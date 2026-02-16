@@ -24,12 +24,15 @@ Last initialized: 2026-02-16
 - Backend DTO + FormRequest + controller behavior are canonical.
 - Consumer/Vendor/Mobile schemas mirror backend contracts.
 - Preserve response envelope semantics (`data` + `metaData`) end-to-end.
+- Order destination must be canonicalized in core API and persisted as both operational relational address and immutable snapshot.
+- When extending core API persistence, evolve existing Laravel domain models and tables instead of creating parallel entities unless the domain truly does not exist.
 
 ## Auth Invariants
 - Sanctum token remains authentication authority.
 - `x-api-token` only at mobile->consumer boundary.
 - `Authorization: Bearer` for consumer/vendor to backend.
 - Vendor session authority remains encrypted httpOnly `session` cookie.
+- Mobile guard redirects must be scoped to active route segment; guest guard may redirect authenticated users only while on guest routes and must not preempt transitions targeting `/account/*`.
 
 ## Drift Guard
 - Source diff triggers verification only.

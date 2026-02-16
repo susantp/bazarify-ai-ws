@@ -84,6 +84,9 @@ Anchor files:
   - `docker compose -f ../../docker-compose-dev.yaml exec frankenphp php artisan test --filter=<TestName> --compact`
 - Preferred formatter command:
   - `docker compose -f ../../docker-compose-dev.yaml exec frankenphp vendor/bin/pint --dirty --format agent`
+- Core API runtime is FrankenPHP Octane.
+- After backend PHP code/config changes, run Octane reload inside container:
+  - `docker compose -f ../../docker-compose-dev.yaml exec frankenphp php artisan octane:reload`
 - Reason: host environment may not have `php`; runtime authority is containerized infra.
 
 ## Frontend/Mobile Command Runbook (Consumer/Vendor/App) (2026-02-16)
@@ -100,3 +103,32 @@ Anchor files:
   - `bun install`
   - `bun run <script>`
 - Do not default to `npm` for these repos unless explicitly required by a task constraint.
+
+## Delivery Destination Canonicalization (2026-02-17)
+- Order placement destination is canonicalized in core API before persistence.
+- Core API supports three input modes for destination normalization:
+  - saved address (`saved_address_id`)
+  - typed destination fields
+  - map destination fields (lat/lng + address text)
+- Persistence invariant:
+  - operational relational address in `order_addresses`
+  - immutable snapshot copy in `orders.shipping_information`
+  - both are identical at order creation time.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/OrderManagement/app/Data/Order/DeliveryDestinationData.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/OrderManagement/app/Services/Order/DeliveryDestinationNormalizer.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Consumer/app/Http/Requests/Order/PlaceOrderRequest.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/OrderManagement/app/Services/Order/Creator.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/OrderManagement/app/Models/OrderAddress.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/OrderManagement/tests/Unit/Services/DeliveryDestinationNormalizerTest.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/OrderManagement/tests/Unit/Services/CreatorDeliveryDestinationPersistenceTest.php`
+
+## Mobile AuthGuard Route-Scope (2026-02-17)
+- Mobile `AuthGuard` guest redirect must be route-scoped.
+- `!requireAuth && token` redirect to `/account/profile` is valid only when active pathname is within guest base path.
+- Guard must not preempt in-flight navigation to account routes from cart/order flows.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authGuard.tsx`
+- `/Users/apache/techbizz/bazzarify-app/app/(tabs)/guest/_layout.tsx`
