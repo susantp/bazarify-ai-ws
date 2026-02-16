@@ -1,0 +1,15 @@
+# Index
+
+Use this index during TASK MODE read order:
+1. Drift check against `MEMORY/.memory-baseline`
+2. Relevant files in `MEMORY/`
+3. Relevant files in `INDEX/`
+4. Relevant files in `MAP/`
+5. Minimal mapped code files only
+
+Primary references:
+- `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavior-anchors.md`
+- `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+- `/Users/apache/techbizz/bazarify-ai-ws/MAP/behavior-map.md`
+- `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/change-log.md`
+- `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/.memory-baseline`
