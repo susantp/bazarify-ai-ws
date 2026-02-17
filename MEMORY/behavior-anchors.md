@@ -242,3 +242,7 @@ Anchor files:
 - `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/redirect/route.ts`
 - `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts`
 - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`
+
+## Transport -> Domain Normalization Ownership (2026-02-18)
+External transport data must be converted into domain-safe structures before entering business logic.
+Auth state mutations may only consume normalized domain values, never raw URL or request params.

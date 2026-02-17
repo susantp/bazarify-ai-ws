@@ -125,3 +125,21 @@
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/authenticated-root-mount-target-and-header-fix.md`
 - Added formal root-cause report for mobile Google OAuth login instability covering callback path ownership, auth-vs-navigation divergence, and restart reconciliation behavior:
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/google-oauth-login-instability-root-cause.md`
+
+## 2026-02-18
+- Added diagnostic report for OAuth callback route flicker showing router first-mount ownership vs delayed resolver transition ownership (no code changes):
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/oauth-callback-router-mount-before-auth-ownership-2026-02-18.md`
+- Implemented mobile auth transition route-hold to prevent first-paint router fallback before resolver ownership (no OAuth/resolver redirect logic changes):
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/atoms/authRouteHoldAtom.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/hooks/useLoginHook.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/token.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/account/hooks/settings/useSettingScreen.tsx`
+- Added implementation report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/oauth-first-paint-neutralization-implementation-2026-02-18.md`
+- Introduced Transport Boundary Rule to prevent raw transport-layer input (deep links/query params/headers/cookies/payloads) from directly mutating domain state; this targets recurrence of OAuth instability, TS2322-style transport-shape mismatches, and auth lifecycle race classes.
+- Added transport normalization ownership anchor and behavioral inconsistency root-cause report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md`
+- OAuth callback now passes through transport normalization adapter producing `AuthCompletionEvent` before mutating auth state.
+- Added implementation report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md`

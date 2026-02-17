@@ -38,6 +38,7 @@ Last initialized: 2026-02-16
 - UI components must determine auth capability from centralized runtime auth state (`authStatus`/auth atoms), never by direct SecureStore token reads.
 - Guest and authenticated routes must be separated into distinct top-level route groups; auth transitions must swap mounted trees rather than dispatch navigation actions.
 - Root auth switching must mount different navigator trees (`AuthenticatedRoot` vs `GuestRoot`), not conditionally swap `Stack.Screen` children within one persistent `Stack`.
+- Router tree must remain unmounted behind a neutral frame while auth transition hold is active; resolver keeps navigation authority during that hold window.
 
 ## Drift Guard
 - Source diff triggers verification only.
@@ -58,3 +59,15 @@ Last initialized: 2026-02-16
 - Bootstrap lifecycle is process-scoped and must not depend on auth or navigation rendering.
 - All auth landing routes must be group-qualified after tree split (guest/auth canonical targets must reference explicit route-group ownership).
 - Guest route classification must follow current route-group ownership (`/(guest)` and `/(guest)/*`), not legacy `/guest` prefixes.
+
+## Transport Boundary Rule (2026-02-18)
+All external input (deep links, query params, headers, cookies, request payloads) is transport-layer data and must never directly mutate domain state.
+
+Before affecting auth/session/application state, transport data must pass through a normalization adapter that converts it into a strict domain event or domain value.
+
+Examples:
+- OAuth callback params -> AuthCompletionEvent
+- URL token -> SessionToken
+- Request body -> ValidatedCommand
+
+No hooks, services, interceptors, or components may parse external data inline and set atoms/state directly.
