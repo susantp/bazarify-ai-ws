@@ -32,7 +32,12 @@ Last initialized: 2026-02-16
 - `x-api-token` only at mobile->consumer boundary.
 - `Authorization: Bearer` for consumer/vendor to backend.
 - Vendor session authority remains encrypted httpOnly `session` cookie.
-- Mobile guard redirects must be scoped to active route segment; guest guard may redirect authenticated users only while on guest routes and must not preempt transitions targeting `/account/*`.
+- Mobile auth eligibility should be resolved before protected route content paints; post-mount layout redirects are fallback safety checks, not primary auth-flow control.
+- Mobile per-layout guards must not perform per-focus SecureStore reads or per-focus render resets; centralized auth state is the routing authority.
+- Protected-route navigation after login/registration must occur from root auth transition handling (after authenticated route tree activation), not directly inside auth action handlers.
+- UI components must determine auth capability from centralized runtime auth state (`authStatus`/auth atoms), never by direct SecureStore token reads.
+- Guest and authenticated routes must be separated into distinct top-level route groups; auth transitions must swap mounted trees rather than dispatch navigation actions.
+- Root auth switching must mount different navigator trees (`AuthenticatedRoot` vs `GuestRoot`), not conditionally swap `Stack.Screen` children within one persistent `Stack`.
 
 ## Drift Guard
 - Source diff triggers verification only.
@@ -42,3 +47,9 @@ Last initialized: 2026-02-16
   - ordering
   - side effects
   - token propagation
+- Mobile non-root layers (axios interceptors, logout handlers, guards) must not redirect between auth domains using `router.replace`; they may mutate auth state only.
+- Unauthorized and logout flows must clear auth session state (`token/user/authStatus`) and allow root auth tree swap to control screen domain transition.
+- Auth transition navigation authority is exclusive to `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`.
+- No other mobile layer may navigate due to auth state change; non-resolver layers may only mutate auth/session state.
+- Bootstrap lifecycle is process-scoped and must not depend on auth or navigation rendering.
+- All auth landing routes must be group-qualified after tree split (guest/auth canonical targets must reference explicit route-group ownership).

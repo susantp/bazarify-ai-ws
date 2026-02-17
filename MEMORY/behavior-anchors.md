@@ -128,7 +128,93 @@ Anchor files:
 - Mobile `AuthGuard` guest redirect must be route-scoped.
 - `!requireAuth && token` redirect to `/account/profile` is valid only when active pathname is within guest base path.
 - Guard must not preempt in-flight navigation to account routes from cart/order flows.
+- Status: superseded by split guest/app root tree structure (kept as fallback legacy guard rule only).
 
 Anchor files:
 - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authGuard.tsx`
-- `/Users/apache/techbizz/bazzarify-app/app/(tabs)/guest/_layout.tsx`
+- `/Users/apache/techbizz/bazzarify-app/app/(guest)/guest/_layout.tsx`
+
+## Mobile Auth Architecture Classification (2026-02-17)
+- Current mobile auth/navigation pattern is reactive post-mount layout guards (`useFocusEffect` + `router.replace`), not conditional auth-tree mounting.
+- Flicker risk anchor: guard currently resets render gate on each focus cycle before async token resolution.
+- Recommended target anchor: root-level auth-resolution gate should become primary control; layout guards remain fallback checks during migration.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authGuard.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/hooks/useBootstrapApp.ts`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/components/AppLayout.tsx`
+- `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/mobile-auth-flow-architecture-profile-flicker.md`
+
+## Mobile Centralized Auth Resolution (2026-02-17)
+- Mobile auth eligibility is now centrally resolved into `authStatus` (`unknown|authenticated|guest`) during bootstrap.
+- Root providers hold a single global loader while auth status is unknown; tab/stack trees are not rendered during unknown state.
+- Layout `AuthGuard` now consumes centralized auth status and no longer reads SecureStore or resets render state on every focus.
+- Segment-scoped guest redirect behavior remains enforced as fallback policy.
+- Post-auth navigation to protected routes is root-transition driven (after tree activation), not directly triggered in login/register handlers.
+- UI component auth decisions (CTA visibility and protected action routing) are driven by centralized auth state and no longer rely on component-level SecureStore checks.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/atoms/authStatusAtom.ts`
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/boot/tokenTask.ts`
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/index.ts`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/hooks/useBootstrapApp.ts`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authGuard.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/hooks/useLoginHook.ts`
+- `/Users/apache/techbizz/bazzarify-app/app/(tabs)/guest/register.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/components/ProductPageBottomView.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/cart/hooks/useCartHook.ts`
+- `/Users/apache/techbizz/bazzarify-app/modules/user/components/DeliveryAddressPicker.tsx`
+
+## Mobile Split Guest/App Roots (2026-02-17)
+- Route tree is structurally split into top-level `(guest)` and `(app)` groups.
+- Root app layout mounts only one auth tree based on centralized auth status.
+- Guest/account/cart are no longer sibling tabs in one tree; auth transition behavior is structural tree swap.
+- Core providers no longer perform auth-transition `router.replace` for primary flow control.
+- App root switching uses separate navigator components for auth domains; it does not conditionally swap screens inside one persistent stack.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-app/modules/core/components/AppLayout.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+- `/Users/apache/techbizz/bazzarify-app/app/(app)/(tabs)/_layout.tsx`
+- `/Users/apache/techbizz/bazzarify-app/app/(guest)/guest/_layout.tsx`
+- `/Users/apache/techbizz/bazzarify-app/app/(app)/(tabs)/account/_layout.tsx`
+- `/Users/apache/techbizz/bazzarify-app/app/(app)/(tabs)/cart/_layout.tsx`
+
+## Mobile Structural Auth Ownership Completion (2026-02-17)
+- Mobile auth-domain normalization no longer uses non-root `router.replace` in unauthorized/logout paths.
+- Unauthorized handling now clears auth session state (storage + auth atoms) and relies on root auth tree remount.
+- Legacy `AuthGuard` redirect authority is retired (inert wrapper).
+- Root auth tree selection (`(app)` vs `(guest)`) remains sole auth-domain navigation authority.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-app/modules/core/components/AppLayout.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/utils/axios.ts`
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/token.ts`
+- `/Users/apache/techbizz/bazzarify-app/modules/account/hooks/settings/useSettingScreen.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authGuard.tsx`
+
+## Mobile Auth Transition Resolver Authority (2026-02-17)
+- Auth transition navigation now has a single authority: `AuthTransitionResolver`.
+- Resolver runs after bootstrap readiness and only on real status transitions (not initial unknown hydration).
+- Transition behavior:
+  - `guest -> authenticated`: consume redirect intent, validate non-guest path, fallback `/account/profile`.
+  - `authenticated -> guest`: route to `/guest/guestAccountIndex`.
+- Non-resolver layers must not navigate due to auth state changes.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authRedirect.ts`
+
+## Expo Router Mountable Auth Group Rule (2026-02-17)
+- Route group must directly own its navigator (`_layout.tsx`) and route files to be mountable from root `Stack.Screen name="(<group>)"`.
+- Extra nested subfolder under a route group (for the same logical auth tree) can break root auth-tree mounting and produce route-name mismatch warnings.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-app/app/(guest)/_layout.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+
+## Root Route Ownership Anchor (2026-02-17)
+- Root `/` must be explicitly owned by `/Users/apache/techbizz/bazzarify-app/app/index.tsx` redirect logic.
+- Auth tree split requires canonical entry redirect to avoid implicit root/default route competition.

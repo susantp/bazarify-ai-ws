@@ -4,6 +4,40 @@
 - Implemented mobile AuthGuard route-scoped guest redirect to prevent profile preemption of account address-create navigation from cart/order flow:
   - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authGuard.tsx`
 - Updated behavior anchors and auth invariants for guard segment-scoping rule.
+- Added mobile auth-flow architecture report for profile flicker analysis and recommended migration target (root auth-resolution gate):
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/mobile-auth-flow-architecture-profile-flicker.md`
+- Updated memory anchors/invariants to classify current reactive guard model and record target direction.
+- Implemented centralized mobile auth resolution gate (`unknown|authenticated|guest`) and refactored layout AuthGuard to use centralized status without per-focus storage reads/resets:
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/atoms/authStatusAtom.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authGuard.tsx`
+- Updated auth transitions to set centralized auth state before navigation on login/registration/logout flows:
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/hooks/useLoginHook.ts`
+  - `/Users/apache/techbizz/bazzarify-app/app/(tabs)/guest/register.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/account/hooks/settings/useSettingScreen.tsx`
+- Added mobile navigation compatibility audit for route-name semantics:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/mobile-navigation-name-based-compatibility-audit.md`
+- Moved post-login/profile navigation responsibility to root auth transition effect (after authenticated tree activation) and removed direct profile replace in auth handlers:
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/hooks/useLoginHook.ts`
+  - `/Users/apache/techbizz/bazzarify-app/app/(tabs)/guest/register.tsx`
+- Added Expo Router routing structure compatibility report for auth-boundary ownership and race-risk analysis:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/mobile-routing-structure-compatibility-report.md`
+- Added component-level auth dependency audit for split-tree readiness:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/component-auth-dependency-report.md`
+- Replaced component-level auth storage checks with centralized runtime auth state in critical UI and protected action entry points:
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/components/ProductPageBottomView.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/user/components/DeliveryAddressPicker.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/cart/hooks/useCartHook.ts`
+  - `/Users/apache/techbizz/bazzarify-app/app/(tabs)/account/_layout.tsx`
+- Restructured Expo Router into split guest/app root trees and removed auth-transition replace as primary control:
+  - `/Users/apache/techbizz/bazzarify-app/app/(guest)/guest/**`
+  - `/Users/apache/techbizz/bazzarify-app/app/(app)/(tabs)/**`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/components/AppLayout.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/axios.ts`
+- Replaced conditional `Stack.Screen` auth switching with conditional navigator trees (`AuthenticatedRoot` / `GuestRoot`) in app root layout:
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/components/AppLayout.tsx`
 
 ## 2026-02-16
 - Initialized workspace memory baseline in INIT MODE.
@@ -36,3 +70,32 @@
 - Updated memory invariants for destination canonicalization and persistence-evolution policy.
 - Documented mobile navigation inconsistency for address-create redirect to profile from cart/order flow with exact auth-guard branch trace:
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/address-create-redirect-to-profile-from-cart-flow.md`
+- Completed mobile structural auth ownership migration by removing non-root auth-domain redirects and enforcing auth-state-driven root tree transitions:
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/axios.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/token.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/account/hooks/settings/useSettingScreen.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authGuard.tsx`
+- Added completion report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/mobile-structural-auth-ownership-completion.md`
+- Introduced centralized mobile auth-transition navigation authority via resolver component and mounted it globally after bootstrap readiness:
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+- Resolver now owns transition routes (`guest -> authenticated`, `authenticated -> guest`) with redirect-intent consumption fallback.
+- Added authority report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/auth-transition-authority.md`
+- Auth transition resolver made navigation lifecycle-safe by gating execution on root navigator readiness, queueing pending transitions, and suppressing same-path replaces:
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`
+- Added Android execution-trace diagnosis for auth bootstrap deadlock (instrumentation + timeline showing bootstrap not starting while authStatus remains unknown):
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/auth-bootstrap-deadlock.md`
+- Bootstrap deadlock resolved and routing ownership centralized in providers:
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/components/AppLayout.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+- Fixed guest tree nesting preventing root auth tree mount by flattening guest routes from `app/(guest)/guest/*` to `app/(guest)/*`.
+- Separated bootstrap lifecycle from reactive providers to prevent repeated hydration by introducing a dedicated bootstrap provider and removing bootstrap execution from auth-reactive core providers.
+- Added navigation lifecycle diagnosis for guest startup path oscillation after auth-tree split, including launch trace and resolver/root path ownership conflict:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/guest-root-path-oscillation-after-auth-tree-split.md`
+- Restored canonical auth entry route contracts to stop guest startup path oscillation by adding explicit root index owner and updating resolver/guest literals to group-qualified paths.
+- Fixed authenticated root stack mount target mismatch (`(app)` -> `(app)/(tabs)`) and forced root-stack header suppression to eliminate startup route warning and unexpected home header visibility:
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+- Added runtime verification report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/authenticated-root-mount-target-and-header-fix.md`
