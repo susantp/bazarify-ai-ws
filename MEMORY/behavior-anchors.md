@@ -218,3 +218,27 @@ Anchor files:
 ## Root Route Ownership Anchor (2026-02-17)
 - Root `/` must be explicitly owned by `/Users/apache/techbizz/bazzarify-app/app/index.tsx` redirect logic.
 - Auth tree split requires canonical entry redirect to avoid implicit root/default route competition.
+
+## Mobile OAuth Redirect + Resolver Ownership (2026-02-18)
+- OAuth redirect URI generation in mobile uses AuthSession redirect URI builder with runtime app scheme and non-screen callback path.
+- OAuth token extraction accepts either `result.params` or callback URL query params.
+- Root index route is auth-neutral loader-only; it does not perform auth-based redirects.
+- Auth transition navigation remains exclusive to `AuthTransitionResolver`.
+- Guest path classification for redirect-intent filtering uses route-group semantics (`/(guest)` and `/(guest)/*`).
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts`
+- `/Users/apache/techbizz/bazzarify-app/app/index.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/utils/axios.ts`
+
+## OAuth Return Data-Only Cross-Repo Contract (2026-02-18)
+- Consumer OAuth return endpoints now emit app-scheme callback URI that is non-route (`bazzarify://oauth-native-callback`), aligned with mobile AuthSession callback URI.
+- Consumer no longer emits `bazzarify://guest/login` in OAuth return flow.
+- OAuth completion remains resolver-owned for final auth-domain landing; callback URL is treated as transport payload entry, not auth-screen route destination.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts`
+- `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/redirect/route.ts`
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts`
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`

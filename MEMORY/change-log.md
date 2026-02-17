@@ -1,5 +1,29 @@
 # Memory Change Log
 
+## 2026-02-18
+- Removed dual-entry OAuth return semantics by aligning consumer OAuth return redirects to non-route AuthSession callback path:
+  - `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts`
+  - `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/redirect/route.ts`
+  - Updated target URI from `bazzarify://guest/login` to `bazzarify://oauth-native-callback`.
+- Verified mobile AuthSession callback URI remains aligned and non-route:
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts`
+- Runtime verification on Android shows OAuth return path observed as `/oauth-native-callback` and subsequent resolver-controlled transition to authenticated landing route.
+- Updated memory invariants/anchors with cross-repo rule: OAuth return must be data-only transport and must not deep-link into expo-router auth screens.
+- Implemented mobile OAuth callback redirect hardening to avoid expo-router screen-path ownership conflicts:
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts`
+  - Redirect URI now uses AuthSession `makeRedirectUri` with runtime app scheme and non-screen callback path.
+  - OAuth token parsing now accepts either `result.params` or callback URL query params.
+- Removed auth-status redirect authority from root index route:
+  - `/Users/apache/techbizz/bazzarify-app/app/index.tsx`
+- Updated legacy guest-prefix path classification to current split-tree route-group semantics:
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/axios.ts`
+- Added mobile dependency required for AuthSession redirect URI builder:
+  - `/Users/apache/techbizz/bazzarify-app/package.json`
+  - `/Users/apache/techbizz/bazzarify-app/bun.lock`
+- Added implementation report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/mobile-oauth-structural-auth-ownership-implementation-2026-02-18.md`
+
 ## 2026-02-17
 - Implemented mobile AuthGuard route-scoped guest redirect to prevent profile preemption of account address-create navigation from cart/order flow:
   - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authGuard.tsx`
@@ -99,3 +123,5 @@
   - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
 - Added runtime verification report:
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/authenticated-root-mount-target-and-header-fix.md`
+- Added formal root-cause report for mobile Google OAuth login instability covering callback path ownership, auth-vs-navigation divergence, and restart reconciliation behavior:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/google-oauth-login-instability-root-cause.md`

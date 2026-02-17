@@ -51,5 +51,10 @@ Last initialized: 2026-02-16
 - Unauthorized and logout flows must clear auth session state (`token/user/authStatus`) and allow root auth tree swap to control screen domain transition.
 - Auth transition navigation authority is exclusive to `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`.
 - No other mobile layer may navigate due to auth state change; non-resolver layers may only mutate auth/session state.
+- Mobile OAuth callback redirect URIs must be built with AuthSession redirect URI builder using app scheme and a non-screen callback path.
+- OAuth return is data-only completion: consumer OAuth callback/redirect endpoints must target a non-routable app-scheme callback path used by AuthSession result handling, not guest/app screen routes.
+- Consumer OAuth endpoints must never emit deep links to expo-router auth screens (for example `guest/login`).
+- `/Users/apache/techbizz/bazzarify-app/app/index.tsx` must remain auth-neutral (no auth-driven `Redirect`/`router.replace`), so auth transitions stay resolver-owned.
 - Bootstrap lifecycle is process-scoped and must not depend on auth or navigation rendering.
 - All auth landing routes must be group-qualified after tree split (guest/auth canonical targets must reference explicit route-group ownership).
+- Guest route classification must follow current route-group ownership (`/(guest)` and `/(guest)/*`), not legacy `/guest` prefixes.
