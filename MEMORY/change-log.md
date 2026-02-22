@@ -217,3 +217,12 @@
 - Updated invariants/anchors to reflect global SKU ownership authority:
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavior-anchors.md`
+- Added diagnostic report for vendor no-store route guard gap and auth-layout hydration mismatch root cause:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/vendor-product-store-guard-and-auth-layout-hydration-diagnostic-2026-02-22.md`
+- Scope: investigation only (no code changes).
+- Implemented vendor frontend remediation for no-store route entry and cookie-banner hydration mismatch:
+  - added server-only vendor store guard utility
+  - applied guard to product create/edit route pages
+  - converted cookie banner to mounted-gate render to avoid SSR/client divergence
+- Added implementation report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/vendor-store-guard-and-cookie-hydration-implementation-2026-02-22.md`
