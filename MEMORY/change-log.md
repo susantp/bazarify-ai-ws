@@ -176,3 +176,15 @@
   - Added implementation report:
     - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-category-product-ownership-foundation-implementation-2026-02-22.md`
   - Verification executed via containerized migrate/backfill/phpstan/pint and Octane reload; full test suite remains baseline-constrained by preset+memory failures.
+
+## 2026-02-23
+- Stabilized backend test execution and removed deterministic PHPUnit memory exhaustion:
+  - Updated `/Users/apache/techbizz/bazzarify-docker/src/backend/phpunit.xml` with test-only `memory_limit=1024M` and `XDEBUG_MODE=off`.
+- Repaired additional real test regressions surfaced after memory stabilization (architecture/preset/controller contract/product update normalization/restore pipeline assertion) to achieve full green suite.
+- Added runbook:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/backend-tests-runbook.md`
+- Added diagnostic+implementation report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/phpunit-memory-exhaustion-tests-2026-02-23.md`
+- Verified final backend full suite command exits `0`:
+  - `docker compose -f ../../docker-compose-dev.yaml exec frankenphp php artisan test -vvv`
+  - Outcome: `80 passed, 3 skipped, 0 failed`.
