@@ -100,3 +100,13 @@ No hooks, services, interceptors, or components may parse external data inline a
 - Ownership identifiers (`store_uuid`) are server-derived from authenticated user context for vendor product mutation flows.
 - Product payload persistence for ownership dimensions is canonical in API DTO/model mapping (`store_uuid`, `leaf_category_uuid`).
 - API exception envelope must preserve authorization denials as HTTP 403 (not HTTP 500).
+
+## SKU Hard Enforcement (Phase 3, 2026-02-22)
+- Product SKU uniqueness authority is database-level composite unique on (`products.store_uuid`, `products.sku`).
+- For store-owned product creation without top-level SKU, API must allocate SKU server-side via deterministic store counter sequence.
+- SKU allocation must be transactional and concurrency-safe at store scope (row-level lock on store counter).
+
+## SKU Global Uniqueness Correction (2026-02-22)
+- Product SKU uniqueness is marketplace-global (`UNIQUE(products.sku)`), not store-scoped.
+- Product SKU allocation authority is server-side global allocator and must not derive uniqueness from `store_uuid`.
+- `store_uuid` remains ownership/authorization scope only; it is not part of SKU identity.

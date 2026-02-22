@@ -290,3 +290,23 @@ Auth state mutations may only consume normalized domain values, never raw URL or
   - `/Users/apache/techbizz/bazzarify-docker/src/backend/bootstrap/app.php`
 - Vendor UI category endpoint anchor:
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/config/routes/category.ts`
+
+## Product SKU Hard Enforcement Anchors (Phase 3, 2026-02-22)
+- Store counter + store-scoped unique migration:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/database/migrations/2026_02_23_030000_create_store_product_sku_counters_and_store_scoped_sku_unique.php`
+- SKU allocator authority:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/StoreProductSkuAllocator.php`
+- Product create SKU resolution authority:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
+- Store-scoped create request uniqueness:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Requests/CreateProductRequest.php`
+
+## Product SKU Global Correction Anchors (2026-02-22)
+- Global uniqueness corrective migration:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/database/migrations/2026_02_23_040000_correct_product_sku_to_global_unique.php`
+- Global allocator authority:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/GlobalProductSkuAllocator.php`
+- Product create global uniqueness validation:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Requests/CreateProductRequest.php`
+- Product create global SKU assignment:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`

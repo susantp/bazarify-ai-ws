@@ -205,3 +205,15 @@
   - Vendor updates: fixed lint command for Next 16 (`bunx eslint .`), aligned ESLint runtime/config compatibility, and resolved all blocking lint errors.
   - Backend update: fixed remaining Pint blocker in `Modules/OrderManagement/app/Services/Order/Creator.php`.
   - Verification: vendor (`lint`, `tsc`, `build`) PASS; backend (`pint --test`, `phpstan`, `artisan test -vvv`) PASS.
+- Implemented Phase 3 SKU hard enforcement for store-owned products (deterministic allocator + store-scoped DB unique + request scoping + regression tests).
+- Added implementation report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-category-product-ownership-phase-3-sku-hard-enforcement-implementation-2026-02-22.md`
+- Updated memory anchors/invariants for product SKU ownership and allocation authority:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavior-anchors.md`
+- Corrected Phase 3 SKU architecture from store-scoped to marketplace-global uniqueness.
+- Added correction report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-category-product-ownership-phase-3-global-sku-correction-implementation-2026-02-22.md`
+- Updated invariants/anchors to reflect global SKU ownership authority:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavior-anchors.md`
