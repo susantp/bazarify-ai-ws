@@ -200,3 +200,8 @@
   - Backend tests PASS (`84 passed, 3 skipped`), phpstan PASS.
   - Backend pint has one pre-existing baseline issue (`Modules/OrderManagementServices/Order/Creator.php`).
   - Vendor build PASS; vendor lint command remains baseline-misconfigured (`next lint` resolves invalid project directory).
+- Stabilized vendor lint pipeline and backend style gate after Phase 2:
+  - Added follow-up report: `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/vendor-lint-and-backend-pint-stabilization-2026-02-22.md`
+  - Vendor updates: fixed lint command for Next 16 (`bunx eslint .`), aligned ESLint runtime/config compatibility, and resolved all blocking lint errors.
+  - Backend update: fixed remaining Pint blocker in `Modules/OrderManagement/app/Services/Order/Creator.php`.
+  - Verification: vendor (`lint`, `tsc`, `build`) PASS; backend (`pint --test`, `phpstan`, `artisan test -vvv`) PASS.
