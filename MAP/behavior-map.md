@@ -86,3 +86,23 @@ Behavior to verify:
 - product/category ownership authority is store-scoped (target), not fragmented user-scoped checks
 - vendor product mutation requires resolvable vendor store context
 - admin override is explicit and centralized in one authorization authority
+
+### Store-Category Assignment Contract (Discovered 2026-02-22)
+Mapped files/patterns:
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/routes/v1/store.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/routes/api.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Category/CategoryController.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/database/migrations/2025_04_20_071519_create_categorizables_table.php`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/actions/category.ts`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useCategory.ts`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useCreateProduct.ts`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useUpdateProduct.ts`
+
+Behavior to verify:
+- store-category assignment persistence exists and is FK-constrained (currently missing)
+- admin assignment endpoint exists and is role-gated (currently missing)
+- vendor category fetch in product flow is store-scoped server-side (currently global)
+- product create/update enforces selected category in store-assigned set (currently missing)

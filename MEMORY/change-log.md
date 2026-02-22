@@ -3,6 +3,8 @@
 ## 2026-02-22
 - Added store ownership current-state diagnostic report (no code changes):
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-ownership-current-state-report-2026-02-22.md`
+- Added store-category assignment current-state diagnostic (no code changes):
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-category-assignment-current-state-diagnostic-2026-02-22.md`
 - Added implementation report documenting mobile account profile/header/settings navigation stabilization ownership and root-cause chain (documentation-only task, no code changes):
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/mobile-account-profile-settings-navigation-implementation-2026-02-22.md`
 

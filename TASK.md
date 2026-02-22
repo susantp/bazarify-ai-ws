@@ -1,230 +1,187 @@
-# cleared
-# TASK.md — INVESTIGATION (STORE-BASED MULTI-VENDOR OWNERSHIP: CURRENT STATE)
+# cleared 
+
+# TASK.md — INVESTIGATION (STORE↔CATEGORY ASSIGNMENT + STORE-SCOPED PRODUCT CREATION CONTRACT)
 
 ## Objective
-Analyze the current Vendor + Backend implementation for store-based multi-vendor ownership and evolve the workspace brain with a deterministic current-state report and robust target plan.
-
-Target domain intent (NOT fully implemented yet):
-- Vendor must have a Store to create/upload products.
-- Product belongs to a Store.
-- Store owns Categories and Products (Store → Categories → Products).
-- Each vendor currently has exactly ONE store (multi-store via subscription is OUT OF SCOPE).
-- Admin can manage all products across all stores.
+Confirm and document the CURRENT implementation state for:
+1) Store ↔ Category assignment (store allowed-categories)
+2) Enforcement points (backend + vendor UI) that restrict product creation to store-assigned categories
+3) Admin workflow vs vendor workflow (today) so future automation/subscription work can build on correct invariants
 
 This is INVESTIGATION ONLY. No code changes.
+
+We already know:
+- Product ownership is currently user-based (`products.user_uuid`)
+- Store exists (`stores.user_uuid`) but is not part of product ownership chain
+- Categories are global (tree) with product categorizables pivot
+
+New business rule to validate:
+- Store has a set of “assigned categories”
+- Vendor may only create products in assigned categories
+- Super-admin assigns categories to store manually today
+- Later: store creation auto-assigns default categories (OUT OF SCOPE)
+
+Deliverable: a precise report that proves where this rule exists (or is missing) and what tables/endpoints implement it.
 
 ---
 
 ## Scope
 
-### Repositories
-- Backend (Laravel/API):  
-  `/Users/apache/techbizz/bazzarify-docker/src/backend`
-- Vendor (admin frontend):  
-  `/Users/apache/techbizz/bazzarify-vendor`
+### Backend/API
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/**`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/**`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/AuthManagement/**`
 
-Mobile + consumer: read-only only if necessary to understand API contract (minimal).
+### Vendor frontend
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/**`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/**`
+- `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/**`
+
+Mobile/consumer: ignore unless a contract reference is unavoidable.
 
 ---
 
-## Brain Evolution Protocol (MANDATORY)
-
-Follow system prompt workflow:
-
-### Phase 0 — Preflight
+## Phase 0 — Preflight
 Read (names only in report):
-- MEMORY/invariants.md
-- MEMORY/behavior-anchors.md
-- MEMORY/change-log.md
-- INDEX/README.md
-- MAP/behavior-map.md
-- Any previous reports mentioning vendor/product/store
-
-Do NOT scan entire repos. Only open relevant modules.
+- `MEMORY/invariants.md`
+- `MEMORY/behavior-anchors.md`
+- `MEMORY/change-log.md`
+- `INDEX/README.md`
+- `MAP/behavior-map.md`
+- The prior store current-state report you just produced (reference it)
 
 ---
 
-## Phase 1 — Domain Model Investigation
+## Phase 1 — Data Model: Store↔Category Assignment
 
-### 1) Build Current ER Map (text-based)
-Identify and document:
+### 1) Locate persistence for store-assigned categories
+Search migrations/models for any of:
+- `store_categories`
+- `category_store`
+- `store_uuid` in any category pivot
+- `assigned_categories`
+- `allowed_categories`
+- `permitted_categories`
+- `store_category`
+- `categorizables` extensions
+- role/capability mapping that references categories
 
-Backend:
-- Migrations for:
-  - stores
-  - vendors
-  - products
-  - categories
-  - users
-- Eloquent Models:
-  - Store
-  - Product
-  - Category
-  - Vendor
-  - User
-- Relationships:
-  - Product → Store? OR Product → Vendor?
-  - Category → Store?
-  - Vendor ↔ Store (1:1 or 1:N?)
-  - Product ownership rule (created_by? vendor_id? store_id?)
+For each match:
+- Identify table name, columns, FKs, unique constraints
+- Identify Eloquent relations on Store and Category (hasMany/belongsToMany/etc)
+- Confirm whether assignment is:
+  - many-to-many (store_categories pivot)
+  - json column on stores
+  - “capability” system mapping categories
+  - something else
 
-Output:
-- Text ER-style summary:
-  - Entity
-  - Key fields
-  - Foreign keys
-  - Relationships
-
-No diagrams unless already used in repo style.
+Output a text ER snippet ONLY for the store-category linkage.
 
 ---
 
-## Phase 2 — Authorization Flow Trace
+## Phase 2 — Backend Enforcement: Where the Rule is Applied
 
-For backend endpoints:
+### 2) Identify endpoints used by super-admin to assign categories to stores
+From Vendor module routes/controllers/services:
+- Find store endpoints related to categories assignment:
+  - assign
+  - sync
+  - attach/detach
+  - update allowed categories
+- Document:
+  - route path
+  - controller action
+  - request payload shape
+  - authorization (admin-only? role gate? middleware?)
+  - underlying DB write behavior
 
-Investigate routes + controllers for:
-- Product create
-- Product update
-- Product delete
-- Product listing (vendor-specific vs global)
-- Category create/update (if relevant)
-
-For each:
-- Where is authorization enforced?
-  - Policy?
-  - Gate?
-  - Middleware?
-  - Service-layer checks?
-  - Query scoping?
-- How does system determine “vendor can only update their own product”?
-  - created_by?
-  - vendor_id?
-  - store_id?
-- How does admin bypass restrictions?
-  - Role check?
-  - Permission?
-  - Guard?
-
-Produce an Ownership Matrix:
-
-| Action | Layer enforcing rule | Field used for ownership | Admin override mechanism |
-
-Use exact file paths + function names.
-
----
-
-## Phase 3 — Vendor Frontend Assumptions
-
-In vendor repo:
-- Find product create/update forms.
-- Inspect API payload for product creation.
-- Check:
-  - Is store_id sent explicitly?
-  - Is vendor_id sent?
-  - Is store context inferred?
-- Determine:
-  - Does vendor UI assume single store?
-  - Is there store selection?
-  - Can vendor without store create product?
+### 3) Identify endpoints used by vendor to fetch “available categories”
+In ProductManagement/Category controllers:
+- Determine how vendor UI loads categories:
+  - does it fetch global categories?
+  - does it fetch store-scoped categories?
+  - does it fetch all then filter client-side?
 
 Document:
-- File paths (component + API client)
-- Payload shape example
+- endpoint path(s)
+- query params (if any)
+- server scoping logic (if any)
+
+### 4) Identify enforcement in product creation/update
+Trace product create/update path end-to-end:
+- Controller validation rules
+- Service-layer checks (if any)
+- Where category assignment to product occurs (pivot write)
+- Determine if backend checks that chosen category is assigned to vendor’s store.
+
+If there is NO enforcement:
+- explicitly state “rule is not enforced server-side”
+- show evidence (where checks would be expected but absent)
 
 ---
 
-## Phase 4 — Gap Analysis vs Target Store-Based Model
+## Phase 3 — Vendor Frontend Behavior
 
-Compare current implementation to intended model:
+### 5) Vendor UI category selection mechanics
+Trace:
+- category list fetch
+- category dropdown/selector component
+- form schema validation (zod)
+- payload mapping to API
 
-List concrete gaps, for example (validate with evidence, do not assume):
-- Product missing store_id
-- Categories not store-scoped
-- Vendor without store allowed to create product
-- No DB constraint tying product to store
-- Listing endpoints not scoped by store
-- Cross-store data leakage possible
-- Store existence not enforced before mutation
+Answer:
+- Does vendor UI only show store-assigned categories today?
+- If yes: is it because API returns filtered list, or because UI filters?
+- If no: does UI allow selecting any global category?
 
-Each gap must include:
-- Evidence (file path + explanation)
-- Risk (data leakage? inconsistent domain? future multi-store blocker?)
+Document file paths + function names.
 
 ---
 
-## Phase 5 — Industry-Standard Target Design (PLAN ONLY)
+## Phase 4 — Authority + Risk Summary
 
-Produce ONE robust target design aligned with current backend pattern.
+### 6) Produce the “Assignment Authority Matrix”
+| Concern | Canonical authority today | Evidence | Risk |
+|---|---|---|---|
+| Who assigns categories to store? | ? | routes/controllers | unauthorized assignment? |
+| Who validates product category is allowed? | ? | controller/policy/service | bypass via API? |
+| Where is store context derived? | ? | auth user -> store | missing store edge? |
 
-Must include:
-
-### A) Canonical Ownership Rule
-- Vendor must have exactly one store (for now).
-- Product must belong to store.
-- Category must belong to store.
-- Vendor can only mutate products where product.store_id == vendor.store_id.
-- Admin can mutate all.
-
-### B) Enforcement Layer (single authority)
-Choose ONE:
-- Laravel Policy (preferred if repo already uses policies)
-- OR Service-layer check if that is established pattern
-
-Do NOT introduce competing checks across controller + service + policy.
-
-### C) Data Model Adjustments
-If required:
-- store_id FK on products
-- store_id FK on categories
-- unique constraints if needed
-- foreign key constraints
-- backfill/migration plan
-
-### D) API Contract Strategy
-- store_id derived from authenticated vendor server-side (preferred)
-- client must NOT be trusted for ownership
-
-### E) Phased Rollout Plan
-Step-by-step minimal migration path:
-1. Add store_id non-breaking.
-2. Backfill existing data.
-3. Introduce scoped queries.
-4. Enforce vendor must have store.
-5. Lock down policies.
-
-No code changes yet. Just plan.
+### 7) Identify the missing invariants
+Based on findings, propose (PLAN ONLY) the minimum invariant set needed for correctness:
+- store must exist for vendor to create products
+- product category must be in store-assigned set
+- admin can manage all assignments
+But DO NOT implement anything yet.
 
 ---
 
 ## Deliverables
 
-1) Create:
-`MEMORY/behavioral-inconsistencies/store-ownership-current-state-report-2026-02-22.md`
+### A) Create report
+`MEMORY/behavioral-inconsistencies/store-category-assignment-current-state-diagnostic-2026-02-22.md`
 
-Report must include:
-- Date
-- Scope
-- System map (modules involved)
-- Current ER model summary
-- Authorization matrix
-- Vendor UI/API assumptions
-- Gap list
-- Target design
-- Phased rollout plan
-- Drift checks performed
+Must include:
+- Date, scope, preflight list
+- Store↔category persistence (table/model)
+- Assignment endpoints (admin)
+- Category fetch endpoints (vendor)
+- Enforcement points (create/update)
+- Vendor UI behavior
+- Authority matrix
+- Risks + confirmed gaps
+- Suggested invariants (plan only)
 
-2) Update:
-`MEMORY/change-log.md`
-Append entry:
-“Added store ownership current-state diagnostic report (no code changes).”
+### B) Update change log
+Append in `MEMORY/change-log.md`:
+- “Added store-category assignment current-state diagnostic (no code changes).”
 
 ---
 
 ## Constraints
 - Investigation only.
-- No backend or vendor code edits.
-- No invariant changes unless conclusively proven and justified in report.
+- No code edits.
+- No invariant edits unless strictly proven and required; otherwise only propose in report.
 
 ---
 
