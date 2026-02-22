@@ -1,346 +1,464 @@
-commit cc223e3716733e3c65539f04e138fc465b6cd56b
+commit b9e803b5a7ae0eb5c67b58ce7c4dd95cb0d4a5ba
 Author: Susant Paudel <techbizznepal@gmail.com>
-Date:   Wed Feb 18 03:32:21 2026 +0545
+Date:   Sun Feb 22 23:30:53 2026 +0545
 
-    fix: auth
+    investigation: behavioral incons..
 
-diff --git a/MEMORY/behavior-anchors.md b/MEMORY/behavior-anchors.md
-index e001e7e..1662f5f 100644
---- a/MEMORY/behavior-anchors.md
-+++ b/MEMORY/behavior-anchors.md
-@@ -242,3 +242,7 @@ Anchor files:
- - `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/redirect/route.ts`
- - `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts`
- - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`
-+
-+## Transport -> Domain Normalization Ownership (2026-02-18)
-+External transport data must be converted into domain-safe structures before entering business logic.
-+Auth state mutations may only consume normalized domain values, never raw URL or request params.
-diff --git a/MEMORY/behavioral-inconsistencies/oauth-callback-router-mount-before-auth-ownership-2026-02-18.md b/MEMORY/behavioral-inconsistencies/oauth-callback-router-mount-before-auth-ownership-2026-02-18.md
+diff --git a/MEMORY/behavioral-inconsistencies/store-category-product-ownership-foundation-diagnostic-2026-02-22.md b/MEMORY/behavioral-inconsistencies/store-category-product-ownership-foundation-diagnostic-2026-02-22.md
 new file mode 100644
-index 0000000..396fb30
+index 0000000..123f1ae
 --- /dev/null
-+++ b/MEMORY/behavioral-inconsistencies/oauth-callback-router-mount-before-auth-ownership-2026-02-18.md
-@@ -0,0 +1,111 @@
-+# Behavioral Inconsistency Report
-+
-+## Title
-+Router mount occurs before auth-transition ownership for OAuth callback deep link (`/oauth-native-callback`).
-+
++++ b/MEMORY/behavioral-inconsistencies/store-category-product-ownership-foundation-diagnostic-2026-02-22.md
+@@ -0,0 +1,243 @@
 +## Date
-+2026-02-18
++2026-02-22
 +
 +## Scope
-+- Mobile: `/Users/apache/techbizz/bazzarify-app`
-+- Consumer verification only: `/Users/apache/techbizz/bazzarify-consumer`
++- Backend/API:
++  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/**`
++  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/**`
++  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/AuthManagement/**`
++- Vendor frontend:
++  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/**`
++  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/**`
++  - `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/**`
 +
-+## 1) Callback Entry Verification (consumer)
++## Preflight Files Read (Names Only)
++- `invariants.md`
++- `behavior-anchors.md`
++- `change-log.md`
++- `README.md`
++- `behavior-map.md`
 +
-+Consumer callback emits the app URL in this exact format:
-+- `bazzarify://oauth-native-callback?token=<token>&success=true`
++## Relevant Prior Reports Read
++- `store-ownership-current-state-report-2026-02-22.md`
++- `store-category-assignment-current-state-diagnostic-2026-02-22.md`
 +
-+Evidence:
-+- `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts:18`
-+- `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts:19`
-+- `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts:20`
-+- `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts:21`
++## A) Data Model Reality (Backend)
++### Stores
++- Migration `2025_11_16_010408_create_stores_table.php`:
++  - `stores.uuid` primary key.
++  - `stores.user_uuid` FK to `users.uuid`, nullable.
++  - `stores.slug` unique.
++  - initially `stores.name` unique.
++- Migration `2025_12_28_011748_update_stores_table.php`:
++  - drops unique on `name`.
++  - adds unique on `email` and `phone`.
++- Confirmed: no unique index on `stores.user_uuid`, so one-store-per-vendor is not DB-enforced.
 +
-+Matching status against Expo Router files:
-+- No route file exists for `oauth-native-callback`.
-+- Therefore this path is not a declared screen route and resolves as an unmatched pathname when the app receives the deep link.
++### Products
++- Migration `2025_04_03_093850_create_products_table.php`:
++  - `products.user_uuid` FK to `users.uuid`.
++  - no `store_uuid`.
++  - inline TODO comment references future `user_uuid -> store_uuid` deprecation path.
++- Model `Product`:
++  - owner field constant is `COL_OWNER_UUID = user_uuid`.
++  - relationship is `user(): belongsTo(User)`.
++  - no store relation.
 +
-+Evidence:
-+- Route file scan in mobile app returned no `oauth-native-callback` file under `app/**`.
++### Categories
++- Migration `2025_03_30_223624_create_categories_table.php`:
++  - global table keyed by `uuid`.
++  - hierarchy uses legacy `id` and `parent_id`.
++  - no `store_uuid`.
++- Model `Category`:
++  - tree behavior via `parent()/children()` on `parent_id`/`id`.
++  - no store relationship.
 +
-+## 2) Initial Route Resolution Chain (mobile)
++### Category-product linkage
++- Migration `2025_04_20_071519_create_categorizables_table.php`:
++  - polymorphic pivot (`category_uuid`, `categorizable_type`, `categorizable_uuid`) with composite primary key.
++- Product-category writes:
++  - `RetailProductStrategy::create()` and `::update()` use `categories()->sync([category_uuid])`.
++- Practical effect today:
++  - schema allows polymorphic many-to-many.
++  - create/update behavior currently enforces one active category assignment per product write path.
 +
-+Initial mount chain:
-+1. Root layout mounts providers and app layout.
-+   - `/Users/apache/techbizz/bazzarify-app/app/_layout.tsx:15`
-+   - `/Users/apache/techbizz/bazzarify-app/app/_layout.tsx:22`
-+2. `AppLayout` mounts `BootstrapProvider` then `CoreProviders`.
-+   - `/Users/apache/techbizz/bazzarify-app/modules/core/components/AppLayout.tsx:8`
-+   - `/Users/apache/techbizz/bazzarify-app/modules/core/components/AppLayout.tsx:9`
-+3. After bootstrap ready, `CoreProviders` mounts `AuthTransitionResolver` and the guest/auth stack tree based on `authStatus`.
-+   - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:45`
-+   - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:50`
-+   - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:51`
-+4. Resolver reads current pathname through `usePathname()` (this is where `/oauth-native-callback` is observed in runtime).
-+   - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:64`
-+   - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:67`
++## Current Schema ERD (Text)
++- `users (uuid PK)`
++  - hasOne `stores` by `stores.user_uuid`
++  - hasRoles via `model_has_roles`
++- `stores (uuid PK, user_uuid FK nullable, slug unique, email unique, phone unique)`
++  - belongsTo `users`
++  - no relation to categories/products
++- `products (uuid PK, user_uuid FK, sku unique, slug unique, ...)`
++  - belongsTo `users`
++  - morphToMany `categories` via `categorizables`
++- `categories (uuid PK, id legacy, parent_id legacy, ...)`
++  - tree relations by parent_id
++  - morphedByMany `products` via `categorizables`
++- `categorizables (category_uuid, categorizable_type, categorizable_uuid)`
++  - links categories to product UUIDs (and potentially other morph types)
 +
-+During guest state, mounted stack is `GuestRoot`; it includes `+not-found` fallback.
-+- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:28`
-+- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:31`
-+- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:34`
++## Target Schema ERD (Locked Decision Alignment)
++- `users (uuid PK)`
++  - vendor users identified via role assignment (`model_has_roles` + `roles.name = vendor`)
++- `stores (uuid PK, user_uuid FK UNIQUE NOT NULL, slug unique, ...)`
++  - one vendor user -> one store (DB-enforced)
++- `categories (uuid PK, parent_id/id tree, global taxonomy)`
++  - admin-owned global tree only
++- `store_categories (store_uuid FK, category_uuid FK, assigned_by_uuid FK nullable, timestamps)`
++  - PK/unique: (`store_uuid`, `category_uuid`)
++  - category set allowed for store
++- `products (uuid PK, store_uuid FK NOT NULL, user_uuid legacy nullable/deprecated, leaf_category_uuid FK NOT NULL, ...)`
++  - belongsTo `stores`
++  - belongsTo `categories` via `leaf_category_uuid` (single leaf category)
++  - optional transitional compatibility with existing category relation until cutover
 +
-+Conclusion for this step:
-+- The callback path is first handled by router matching inside the mounted root stack (guest at that moment), not by resolver preemption.
++## B) Current Authorization & Ownership Enforcement (Backend)
++### Authorization Matrix
++| Endpoint | Route/Auth | Ownership Rule Today | Enforcement Location |
++|---|---|---|---|
++| `GET /api/v1/product-management/products` | `auth:sanctum` | none (global listing) | `ProductController::index()` query has no actor scope |
++| `GET /api/v1/product-management/products/{product}` | `auth:sanctum` | none | `ProductController::show()` no owner/store check |
++| `GET /api/v1/product-management/products/{product}/edit` | `auth:sanctum` | none | `EditProduct::__invoke()` no owner/store check |
++| `POST /api/v1/product-management/products` | `auth:sanctum` | ownership set as authenticated user UUID | `ProductController::store()` + strategy create mapping to `user_uuid` |
++| `PUT/PATCH /api/v1/product-management/products/{product}` | `auth:sanctum` | owner-or-super-admin check | inline in `ProductController::update()` using `products.user_uuid` and `RoleType::SUPER_ADMIN` |
++| `DELETE /api/v1/product-management/products/{product}` | `auth:sanctum` | not implemented in controller class | route exists via `apiResource`, `ProductController` has no `destroy()` |
++| `GET /api/v1/product-management/categories` | `auth:sanctum` | none (global categories) | `CategoryController::index()` global `QueryBuilder::for(Category::class)` |
++| `GET /api/v1/product-management/categories/{category}/specifications` | `auth:sanctum` | none (category-bound only) | `ViewSpecificationsController::__invoke()` by category payload arrays |
++| `PATCH /api/v1/product-management/categories/{category}` | `auth:sanctum` | none (any authenticated actor can attempt) | `CategoryController::update()` validates + updates category |
++| `POST /api/v1/vendor/{user}/stores` | `auth:sanctum` | store owner forced to route-bound user | `StoreController::store()` sets `user_uuid = {user}.uuid`, no role gate |
++| `GET /api/v1/vendor/{user}/stores/{id}` | `auth:sanctum` | no API ownership logic | `StoreController::show()` placeholder view |
++| `PUT/PATCH /api/v1/vendor/{user}/stores/{id}` | `auth:sanctum` | none | `StoreController::update()` empty |
++| `DELETE /api/v1/vendor/{user}/stores/{id}` | `auth:sanctum` | none | `StoreController::destroy()` empty |
 +
-+## 3) Router Matching Behavior
++### Notes
++- Route-level auth is consistently `auth:sanctum` for the above management endpoints.
++- Ownership authority is fragmented and currently user-based (`products.user_uuid`), not store-based.
 +
-+Observed behavior from current tree:
-+- Top-level route groups are declared via file system (`/(guest)` and `/(app)/(tabs)` routes).
-+- For guest state, `GuestRoot` mounts a stack with the `(guest)` group plus `+not-found`.
-+- Since `/oauth-native-callback` does not map to any declared route file, it is unmatched and falls back to `+not-found`.
++## C) Store-Category Assignment Capability (Backend)
++### Result
++Store-assigned-category capability is fully absent in current implementation.
 +
-+Evidence:
-+- Guest stack includes `+not-found`: `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:34`
-+- Not-found component is explicit unmatched UI: `/Users/apache/techbizz/bazzarify-app/app/+not-found.tsx:8`
-+- Not-found text rendered: `/Users/apache/techbizz/bazzarify-app/app/+not-found.tsx:13`
++### Evidence
++1. No persistence:
++- no `store_categories`/`category_store` migration.
++- no `store_uuid` in categories.
++- no store-category relation in `Store` or `Category` models.
 +
-+## 4) Rendered Component During Flicker
++2. No admin assignment API:
++- Vendor route surface only exposes `stores` resource and no category assignment actions.
++- ProductManagement routes expose category CRUD/specs but no store-category linking operations.
 +
-+When `authStatus = guest` and pathname is `/oauth-native-callback`, rendered screen is `NotFoundScreen` from:
-+- `/Users/apache/techbizz/bazzarify-app/app/+not-found.tsx`
++3. No enforcement during product mutation:
++- create/update paths never verify category against store-assigned set (because set does not exist in persistence).
 +
-+Reason:
-+- Path has no file-system route and guest stack explicitly mounts `+not-found` as fallback.
++## Capability Gap List
++1. Missing store-category linkage table/model relations.
++2. Missing admin-only assignment endpoints (assign/sync/detach categories to store).
++3. Missing server-side guard: vendor can only choose assigned categories.
++4. Missing precondition gate: vendor must have store before product CRUD.
++5. Missing store-based product ownership key (`products.store_uuid`).
 +
-+## 5) Resolver Timing
++## D) Vendor UI Behavior (Frontend)
++### Category source
++- Product create page calls `actionGetCategories({ filter: { rootOnly: true }, sort: "name" })`.
++- `actionGetCategories` hits `/product-management/categories` via authenticated axios.
++- No store context passed in query or path.
 +
-+`AuthTransitionResolver` cannot own first paint because navigation replace is delayed by effect timing and gating:
-+- It waits until root navigation state is ready (`isNavReady`).
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:65`
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:66`
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:112`
-+- It waits for a pending auth transition to be registered in a previous effect.
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:73`
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:116`
-+- `router.replace(target)` executes only in the second effect after those conditions pass.
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:111`
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:148`
++### Category selection and payload
++- `useCategory` drives root/sub/subchild selection and fetches specs/attributes by selected category.
++- `useCreateProduct` and `useUpdateProduct` map selected leaf as `category: selectedCategories.at(2)?.uuid`.
++- Product form schemas require only category UUID; no `store_uuid` input.
++- Product mutation actions send multipart form payload with category and variant fields; no store identifier.
 +
-+Therefore, unmatched callback route can render before resolver replacement runs.
++### Store presence behavior
++- Auth layout gates only on token.
++- Dashboard shows advisory warning when vendor host and `!authUser?.store`.
++- Product pages remain reachable even when store is missing.
 +
-+## 6) Ownership Conclusion
++## Vendor Flow Trace (Timeline)
++1. Vendor opens `/products/create` under auth layout; only token is required.
++2. Server page preloads category list from global categories endpoint.
++3. User selects category path (root -> sub -> subchild); UI stores leaf UUID.
++4. Form submit sends payload containing `category` UUID and product fields.
++5. Backend stores product owner as `request->user()->uuid` and syncs selected category; no store-assignment validation.
 +
-+First render ownership belongs to Expo Router mount/match of the currently mounted auth tree (`GuestRoot` while auth is still guest), which resolves unknown callback path to `+not-found`. Post-auth corrective navigation ownership belongs to `AuthTransitionResolver`, but only after navigation readiness and transition gating in effects. This split explains the transient callback-path flicker: router mount decides first frame; resolver decides later transition.
++## E) Migration Safety Plan (No Implementation)
++### Phase 0: Preconditions Audit
++- Identify vendor users via role mapping (`roles` + `model_has_roles`, role name `vendor`).
++- Detect users with:
++  - no store,
++  - more than one store (possible because `stores.user_uuid` not unique),
++  - products with user_uuid but unresolved store mapping.
 +
-+## Drift Checks (Read-only)
++### Phase 1: Backfill default stores for missing vendor stores
++- Deterministic store naming strategy (example):
++  - `name = "Default Store " + first8(user_uuid)`
++  - `slug = "default-store-" + first12(user_uuid)`
++  - `email/phone` deterministic placeholders only if business constraints require non-null uniqueness and no real data exists.
++- Guarantee idempotency:
++  - upsert by `user_uuid` where possible.
 +
-+1. No screen file for callback path:
-+- `app/**` file scan shows no `oauth-native-callback` route file.
++### Phase 2: Enforce one-store-per-vendor precondition
++- Resolve multi-store users with deterministic canonical choice before uniqueness lock:
++  - rule example: earliest `created_at`, tie-breaker lexical `uuid`.
++- Add unique index on `stores.user_uuid` only after cleanup.
 +
-+2. No explicit navigation to callback route:
-+- Search found only redirect URI construction path string, not `router.push/replace` to callback path.
-+- Evidence: `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts:31`
++### Phase 3: Add store ownership to products (non-breaking)
++- Add nullable `products.store_uuid` FK.
++- Backfill by join: `products.user_uuid -> stores.user_uuid`.
++- For ambiguous users (if unresolved), stop enforcement rollout and produce exception list.
 +
-+3. Entry via deep-link resolution:
-+- Mobile opens OAuth browser session with redirect URI (AuthSession flow):
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts:36`
-+- Consumer returns deep-link redirect to app callback URI:
-+  - `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts:21`
++### Phase 4: Introduce store-category assignment pivot
++- Add `store_categories(store_uuid, category_uuid)` with FK constraints + unique pair index.
++- Safe default for existing behavior:
++  - seed each store’s allowed categories from categories currently used by that store’s products.
++  - optional broader bootstrap (all leaf categories) only if business accepts wide initial access.
 +
-+No code changes were made in mobile or consumer for this task.
-diff --git a/MEMORY/behavioral-inconsistencies/oauth-first-paint-neutralization-implementation-2026-02-18.md b/MEMORY/behavioral-inconsistencies/oauth-first-paint-neutralization-implementation-2026-02-18.md
-new file mode 100644
-index 0000000..93eaace
---- /dev/null
-+++ b/MEMORY/behavioral-inconsistencies/oauth-first-paint-neutralization-implementation-2026-02-18.md
-@@ -0,0 +1,58 @@
-+# Implementation Report
++### Phase 5: Enforce runtime restrictions
++- Product create/update must reject categories not in `store_categories` for actor store.
++- Vendor without store must be blocked from product CRUD at API layer.
++- Preserve admin/super-admin bypass for management operations.
 +
-+## Title
-+Neutralize router first paint before auth ownership for OAuth callback deep-link return.
++### Phase 6: Tighten schema
++- Make `products.store_uuid` non-null after verification.
++- Introduce single canonical product leaf category FK (`leaf_category_uuid`) and deprecate compatibility path when migration completes.
 +
-+## Date
-+2026-02-18
++## No-Break Guarantees
++1. Existing products remain editable by ensuring store assignment backfill and category-allowlist seeding from existing product categories before enforcement.
++2. Enforcement gates are enabled only after:
++  - all vendor users have deterministic store mapping,
++  - all products have mapped `store_uuid`,
++  - each store has allowlist entries covering its existing product categories.
++3. Rollback-safe sequencing: additive columns/tables first, validation checks later, non-null/strict constraints last.
 +
-+## Scope
-+- Mobile only: `/Users/apache/techbizz/bazzarify-app`
++## Proposed Invariants (For Future Ratification, Not Applied Yet)
++1. Vendor product mutation requires resolvable vendor store.
++2. Product ownership authority is store-based (`products.store_uuid`), not user-based.
++3. Product category authority is exactly one leaf category per product.
++4. Vendor-selected category must be member of store assigned category set.
++5. Categories remain global taxonomy; store assignment references global category UUIDs without duplicating category trees per store.
 +
-+## Objective
-+Prevent Expo Router from mounting guest/app route trees during auth transition windows so callback deep-link path cannot render `+not-found` before resolver-owned navigation completes.
-+
-+## Changes Implemented
-+
-+1. Added auth route-hold atom:
-+- `/Users/apache/techbizz/bazzarify-app/modules/auth/atoms/authRouteHoldAtom.ts`
-+
-+2. Gated route-tree mount in core providers while hold is active:
-+- Resolver remains mounted.
-+- Guest/app trees are not mounted during hold.
-+- Neutral loader is rendered instead.
-+- File: `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
-+
-+3. Activated hold during login initiation:
-+- OAuth login start sets hold true.
-+- Credentials login start sets hold true.
-+- Login error paths release hold false.
-+- Login user-resolution failure path releases hold false.
-+- File: `/Users/apache/techbizz/bazzarify-app/modules/auth/hooks/useLoginHook.ts`
-+
-+4. Activated hold for authenticated -> guest auth clears:
-+- `clearAuthState()` sets hold true only when current status is `authenticated`.
-+- File: `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/token.ts`
-+
-+5. Activated hold in explicit logout flow:
-+- Logout now sets hold true before guest state mutation.
-+- File: `/Users/apache/techbizz/bazzarify-app/modules/account/hooks/settings/useSettingScreen.tsx`
-+
-+## Behavioral Ownership Outcome
-+- First paint during transition now shows neutral loader frame (no route groups mounted).
-+- Resolver remains the only navigation authority (`router.replace` still only in resolver).
-+- No callback-path special casing was introduced.
-+- No OAuth/consumer/resolver route logic was modified.
-+
-+## Drift Check (Task-Scope)
-+- Resolver authority preserved (no edit to resolver file).
-+- No new auth redirects were added outside resolver.
-+- Route-tree ownership remains structural in root providers; hold only controls mount timing.
-+
-+## Verification
-+- Static check run:
-+  - `bunx tsc --noEmit` (repo has existing unrelated type errors; no new type error introduced by the route-hold files themselves).
-+- Runtime verification for Google login flicker on Android simulator is pending manual QA.
-+
-+## Notes
-+- Existing unrelated working-tree modifications were present before this task and were not altered.
-diff --git a/MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md b/MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md
-new file mode 100644
-index 0000000..55c33c8
---- /dev/null
-+++ b/MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md
-@@ -0,0 +1,52 @@
-+# Implementation Report
-+
-+## Title
-+OAuth callback transport normalization boundary implemented with domain event conversion.
-+
-+## Date
-+2026-02-18
-+
-+## Scope
-+- Mobile auth module only: `/Users/apache/techbizz/bazzarify-app/modules/auth/**`
-+
-+## Objective
-+Ensure transport-layer OAuth callback data is normalized before domain/auth state consumption, aligned with the Transport Boundary Rule.
-+
-+## What Was Implemented
-+
-+1. Domain event introduced:
-+- `/Users/apache/techbizz/bazzarify-app/modules/auth/domain/AuthCompletionEvent.ts`
-+- Defines strict auth completion value: `token: string`.
-+
-+2. Transport normalization adapter introduced:
-+- `/Users/apache/techbizz/bazzarify-app/modules/auth/transport/normalizeOAuthCallback.ts`
-+- Accepts raw callback sources (`url` and optional raw params object).
-+- Parses query params, collapses `string | string[] | undefined` into strict string/null.
-+- Converts success marker to boolean check.
-+- Returns `AuthCompletionEvent` or `null`.
-+- No navigation and no atom/state mutation.
-+
-+3. OAuth service boundary refactored:
-+- `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts`
-+- Removed inline query/transport parsing.
-+- Delegates callback interpretation to `normalizeOAuthCallback`.
-+- Returns `AuthCompletionEvent` (not raw token string transport value).
-+
-+4. Login hook domain consumption updated:
-+- `/Users/apache/techbizz/bazzarify-app/modules/auth/hooks/useLoginHook.ts`
-+- `handleAfterLoginFlow` now accepts `AuthCompletionEvent`.
-+- Auth flow consumes only `event.token`.
-+- Hook no longer parses transport callback structures.
-+
-+## Boundary Enforcement Result
-+- Auth files outside `transport/*` no longer parse callback query params.
-+- Auth domain and hooks consume strict domain values/events only.
-+- Transport parsing is isolated to the transport adapter.
-+
-+## Verification
-+- Ran: `bunx tsc --noEmit` in `/Users/apache/techbizz/bazzarify-app`.
-+- Result: repository still has unrelated pre-existing type errors, but the prior OAuth service TS2322 transport-union error is no longer present.
-+- No type assertions were added to silence transport-boundary typing.
-+
-+## Notes
-+- This change addresses boundary correctness (transport -> domain normalization), not only compile symptoms.
-diff --git a/MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md b/MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md
-new file mode 100644
-index 0000000..173924c
---- /dev/null
-+++ b/MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md
-@@ -0,0 +1,29 @@
-+# Behavioral Inconsistency Report
-+
-+## Title
-+Missing transport-to-domain normalization boundary in auth lifecycle flows.
-+
-+## Date
-+2026-02-18
-+
-+## Summary
-+Previous OAuth instability, TS2322 type failures, and login race conditions shared the same root cause class: transport-layer input (callback URL params/query/header-derived values) was consumed too close to state mutation without a strict normalization boundary.
-+
-+## Root Cause
-+Transport data entered auth/session mutation paths in raw or weakly normalized form. This allowed shape ambiguity and timing ambiguity to leak into domain state transitions (`authStatus`, token/user session atoms), producing:
-+- callback parsing fragility,
-+- type mismatch pressure (for example TS2322-style incompatibilities when transport value forms vary),
-+- ordering races between router mount, resolver transition, and auth state mutation.
-+
-+## Why Prior Fixes Were Necessary But Incomplete
-+Resolver authority fixes, root ownership fixes, and mount-hold stabilization improved navigation ownership and timing. However, those changes primarily addressed control-flow ownership. They did not establish a universal architectural guarantee that transport input must be normalized before any domain mutation.
-+
-+## New Invariant Protection
-+The Transport Boundary Rule formalizes a required boundary:
-+- external transport input must first become strict domain values/events,
-+- only normalized domain values may drive auth/session/application state mutation.
-+
-+This prevents recurrence of the same bug class across OAuth, MFA, and session restoration flows by removing raw transport parsing from mutation edges.
-+
-+## Applicability
-+This rule applies to deep links, URL query params, headers, cookies, and request payloads across hooks, services, interceptors, and components.
++## Evidence Index (Primary Files)
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/database/migrations/2025_11_16_010408_create_stores_table.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/database/migrations/2025_12_28_011748_update_stores_table.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/database/migrations/2025_04_03_093850_create_products_table.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/database/migrations/2025_03_30_223624_create_categories_table.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/database/migrations/2025_04_20_071519_create_categorizables_table.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/routes/api.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/EditProduct.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Category/CategoryController.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Category/ViewSpecificationsController.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
++- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
++- `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/layout.tsx`
++- `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/products/create/page.tsx`
++- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/actions/category.ts`
++- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/actions/product.ts`
++- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useCategory.ts`
++- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useCreateProduct.ts`
++- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useUpdateProduct.ts`
++- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/config/schemas/product.ts`
++- `/Users/apache/techbizz/bazzarify-vendor/src/modules/dashboard/components/server/DashboardContainer.tsx`
 diff --git a/MEMORY/change-log.md b/MEMORY/change-log.md
-index 98b402e..0814eea 100644
+index f3c139e..cea5163 100644
 --- a/MEMORY/change-log.md
 +++ b/MEMORY/change-log.md
-@@ -125,3 +125,21 @@
-   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/authenticated-root-mount-target-and-header-fix.md`
- - Added formal root-cause report for mobile Google OAuth login instability covering callback path ownership, auth-vs-navigation divergence, and restart reconciliation behavior:
-   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/google-oauth-login-instability-root-cause.md`
-+
-+## 2026-02-18
-+- Added diagnostic report for OAuth callback route flicker showing router first-mount ownership vs delayed resolver transition ownership (no code changes):
-+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/oauth-callback-router-mount-before-auth-ownership-2026-02-18.md`
-+- Implemented mobile auth transition route-hold to prevent first-paint router fallback before resolver ownership (no OAuth/resolver redirect logic changes):
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/atoms/authRouteHoldAtom.ts`
-+  - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/hooks/useLoginHook.ts`
-+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/token.ts`
-+  - `/Users/apache/techbizz/bazzarify-app/modules/account/hooks/settings/useSettingScreen.tsx`
-+- Added implementation report:
-+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/oauth-first-paint-neutralization-implementation-2026-02-18.md`
-+- Introduced Transport Boundary Rule to prevent raw transport-layer input (deep links/query params/headers/cookies/payloads) from directly mutating domain state; this targets recurrence of OAuth instability, TS2322-style transport-shape mismatches, and auth lifecycle race classes.
-+- Added transport normalization ownership anchor and behavioral inconsistency root-cause report:
-+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md`
-+- OAuth callback now passes through transport normalization adapter producing `AuthCompletionEvent` before mutating auth state.
-+- Added implementation report:
-+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md`
-diff --git a/MEMORY/invariants.md b/MEMORY/invariants.md
-index 42f409d..10545fa 100644
---- a/MEMORY/invariants.md
-+++ b/MEMORY/invariants.md
-@@ -38,6 +38,7 @@ Last initialized: 2026-02-16
- - UI components must determine auth capability from centralized runtime auth state (`authStatus`/auth atoms), never by direct SecureStore token reads.
- - Guest and authenticated routes must be separated into distinct top-level route groups; auth transitions must swap mounted trees rather than dispatch navigation actions.
- - Root auth switching must mount different navigator trees (`AuthenticatedRoot` vs `GuestRoot`), not conditionally swap `Stack.Screen` children within one persistent `Stack`.
-+- Router tree must remain unmounted behind a neutral frame while auth transition hold is active; resolver keeps navigation authority during that hold window.
+@@ -1,6 +1,8 @@
+ # Memory Change Log
  
- ## Drift Guard
- - Source diff triggers verification only.
-@@ -58,3 +59,15 @@ Last initialized: 2026-02-16
- - Bootstrap lifecycle is process-scoped and must not depend on auth or navigation rendering.
- - All auth landing routes must be group-qualified after tree split (guest/auth canonical targets must reference explicit route-group ownership).
- - Guest route classification must follow current route-group ownership (`/(guest)` and `/(guest)/*`), not legacy `/guest` prefixes.
-+
-+## Transport Boundary Rule (2026-02-18)
-+All external input (deep links, query params, headers, cookies, request payloads) is transport-layer data and must never directly mutate domain state.
-+
-+Before affecting auth/session/application state, transport data must pass through a normalization adapter that converts it into a strict domain event or domain value.
-+
-+Examples:
-+- OAuth callback params -> AuthCompletionEvent
-+- URL token -> SessionToken
-+- Request body -> ValidatedCommand
-+
-+No hooks, services, interceptors, or components may parse external data inline and set atoms/state directly.
+ ## 2026-02-22
++- Added store-category-product ownership foundation diagnostic report (no code changes):
++  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-category-product-ownership-foundation-diagnostic-2026-02-22.md`
+ - Added store ownership current-state diagnostic report (no code changes):
+   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-ownership-current-state-report-2026-02-22.md`
+ - Added store-category assignment current-state diagnostic (no code changes):
+diff --git a/TASK.md b/TASK.md
+index 82b7271..d22c622 100644
+--- a/TASK.md
++++ b/TASK.md
+@@ -1,189 +1 @@
+-# cleared 
+-
+-# TASK.md — INVESTIGATION (STORE↔CATEGORY ASSIGNMENT + STORE-SCOPED PRODUCT CREATION CONTRACT)
+-
+-## Objective
+-Confirm and document the CURRENT implementation state for:
+-1) Store ↔ Category assignment (store allowed-categories)
+-2) Enforcement points (backend + vendor UI) that restrict product creation to store-assigned categories
+-3) Admin workflow vs vendor workflow (today) so future automation/subscription work can build on correct invariants
+-
+-This is INVESTIGATION ONLY. No code changes.
+-
+-We already know:
+-- Product ownership is currently user-based (`products.user_uuid`)
+-- Store exists (`stores.user_uuid`) but is not part of product ownership chain
+-- Categories are global (tree) with product categorizables pivot
+-
+-New business rule to validate:
+-- Store has a set of “assigned categories”
+-- Vendor may only create products in assigned categories
+-- Super-admin assigns categories to store manually today
+-- Later: store creation auto-assigns default categories (OUT OF SCOPE)
+-
+-Deliverable: a precise report that proves where this rule exists (or is missing) and what tables/endpoints implement it.
+-
+----
+-
+-## Scope
+-
+-### Backend/API
+-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/**`
+-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/**`
+-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/AuthManagement/**`
+-
+-### Vendor frontend
+-- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/**`
+-- `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/**`
+-- `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/**`
+-
+-Mobile/consumer: ignore unless a contract reference is unavoidable.
+-
+----
+-
+-## Phase 0 — Preflight
+-Read (names only in report):
+-- `MEMORY/invariants.md`
+-- `MEMORY/behavior-anchors.md`
+-- `MEMORY/change-log.md`
+-- `INDEX/README.md`
+-- `MAP/behavior-map.md`
+-- The prior store current-state report you just produced (reference it)
+-
+----
+-
+-## Phase 1 — Data Model: Store↔Category Assignment
+-
+-### 1) Locate persistence for store-assigned categories
+-Search migrations/models for any of:
+-- `store_categories`
+-- `category_store`
+-- `store_uuid` in any category pivot
+-- `assigned_categories`
+-- `allowed_categories`
+-- `permitted_categories`
+-- `store_category`
+-- `categorizables` extensions
+-- role/capability mapping that references categories
+-
+-For each match:
+-- Identify table name, columns, FKs, unique constraints
+-- Identify Eloquent relations on Store and Category (hasMany/belongsToMany/etc)
+-- Confirm whether assignment is:
+-  - many-to-many (store_categories pivot)
+-  - json column on stores
+-  - “capability” system mapping categories
+-  - something else
+-
+-Output a text ER snippet ONLY for the store-category linkage.
+-
+----
+-
+-## Phase 2 — Backend Enforcement: Where the Rule is Applied
+-
+-### 2) Identify endpoints used by super-admin to assign categories to stores
+-From Vendor module routes/controllers/services:
+-- Find store endpoints related to categories assignment:
+-  - assign
+-  - sync
+-  - attach/detach
+-  - update allowed categories
+-- Document:
+-  - route path
+-  - controller action
+-  - request payload shape
+-  - authorization (admin-only? role gate? middleware?)
+-  - underlying DB write behavior
+-
+-### 3) Identify endpoints used by vendor to fetch “available categories”
+-In ProductManagement/Category controllers:
+-- Determine how vendor UI loads categories:
+-  - does it fetch global categories?
+-  - does it fetch store-scoped categories?
+-  - does it fetch all then filter client-side?
+-
+-Document:
+-- endpoint path(s)
+-- query params (if any)
+-- server scoping logic (if any)
+-
+-### 4) Identify enforcement in product creation/update
+-Trace product create/update path end-to-end:
+-- Controller validation rules
+-- Service-layer checks (if any)
+-- Where category assignment to product occurs (pivot write)
+-- Determine if backend checks that chosen category is assigned to vendor’s store.
+-
+-If there is NO enforcement:
+-- explicitly state “rule is not enforced server-side”
+-- show evidence (where checks would be expected but absent)
+-
+----
+-
+-## Phase 3 — Vendor Frontend Behavior
+-
+-### 5) Vendor UI category selection mechanics
+-Trace:
+-- category list fetch
+-- category dropdown/selector component
+-- form schema validation (zod)
+-- payload mapping to API
+-
+-Answer:
+-- Does vendor UI only show store-assigned categories today?
+-- If yes: is it because API returns filtered list, or because UI filters?
+-- If no: does UI allow selecting any global category?
+-
+-Document file paths + function names.
+-
+----
+-
+-## Phase 4 — Authority + Risk Summary
+-
+-### 6) Produce the “Assignment Authority Matrix”
+-| Concern | Canonical authority today | Evidence | Risk |
+-|---|---|---|---|
+-| Who assigns categories to store? | ? | routes/controllers | unauthorized assignment? |
+-| Who validates product category is allowed? | ? | controller/policy/service | bypass via API? |
+-| Where is store context derived? | ? | auth user -> store | missing store edge? |
+-
+-### 7) Identify the missing invariants
+-Based on findings, propose (PLAN ONLY) the minimum invariant set needed for correctness:
+-- store must exist for vendor to create products
+-- product category must be in store-assigned set
+-- admin can manage all assignments
+-But DO NOT implement anything yet.
+-
+----
+-
+-## Deliverables
+-
+-### A) Create report
+-`MEMORY/behavioral-inconsistencies/store-category-assignment-current-state-diagnostic-2026-02-22.md`
+-
+-Must include:
+-- Date, scope, preflight list
+-- Store↔category persistence (table/model)
+-- Assignment endpoints (admin)
+-- Category fetch endpoints (vendor)
+-- Enforcement points (create/update)
+-- Vendor UI behavior
+-- Authority matrix
+-- Risks + confirmed gaps
+-- Suggested invariants (plan only)
+-
+-### B) Update change log
+-Append in `MEMORY/change-log.md`:
+-- “Added store-category assignment current-state diagnostic (no code changes).”
+-
+----
+-
+-## Constraints
+-- Investigation only.
+-- No code edits.
+-- No invariant edits unless strictly proven and required; otherwise only propose in report.
+-
+----
+-
+-## Cleanup
+-- Do NOT clear TASK.md (investigation phase).
+\ No newline at end of file
++# cleared

@@ -77,3 +77,18 @@ No hooks, services, interceptors, or components may parse external data inline a
 - Private capability routes mount only when `authStatus = authenticated`.
 - Guest auth routes mount only when `authStatus = guest`.
 - Capability ownership is structural (route-group placement), not a centralized route list.
+
+## Documentation Immutability Rule (2026-02-22)
+- Diagnostic and architectural reports under `MEMORY/behavioral-inconsistencies/` are immutable historical records.
+- Existing report contents must not be deleted or overwritten.
+- Any evolution must be recorded by either:
+  - creating a new versioned report file, or
+  - appending an `Addendum` section to the existing report.
+- History preservation is mandatory; new findings must layer on top of prior records.
+
+## Store Ownership Foundation (Phase A, 2026-02-22)
+- Product store ownership foundation is persisted in API schema via nullable `products.store_uuid`.
+- Product canonical leaf category foundation is persisted via nullable `products.leaf_category_uuid`.
+- Store-allowed category foundation is persisted via `store_categories` with unique (`store_uuid`, `category_uuid`).
+- Phase A remains additive/non-breaking: authorization enforcement is not enabled in this phase.
+- Backfill authority is server-side command `vendor:backfill-store-foundation`; client payload cannot authoritatively assign ownership.

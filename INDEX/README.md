@@ -13,3 +13,6 @@ Primary references:
 - `/Users/apache/techbizz/bazarify-ai-ws/MAP/behavior-map.md`
 - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/change-log.md`
 - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/.memory-baseline`
+
+Documentation policy:
+- Reports in `MEMORY/behavioral-inconsistencies/` are immutable history. Update by new versioned file or `Addendum`, never overwrite/delete prior report content.

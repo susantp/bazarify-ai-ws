@@ -1,6 +1,12 @@
 # Memory Change Log
 
 ## 2026-02-22
+- Added immutable documentation policy for diagnostic/architectural reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/INDEX/README.md`
+  - Rule: never delete/overwrite existing reports in `MEMORY/behavioral-inconsistencies/`; evolve via versioned file or `Addendum`.
+- Refreshed store-category-product ownership foundation diagnostic with full current-state evidence, single-authority policy design, migration-safe phased rollout, and runbook documentation (no implementation/code changes):
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-category-product-ownership-foundation-diagnostic-2026-02-22.md`
 - Added store-category-product ownership foundation diagnostic report (no code changes):
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-category-product-ownership-foundation-diagnostic-2026-02-22.md`
 - Added store ownership current-state diagnostic report (no code changes):
@@ -160,3 +166,13 @@
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/capability-based-access-implementation-2026-02-18.md`
 - Added runtime stabilization addendum for post-capability migration regressions (bootstrap re-entry loop, profile hardware-back behavior, account header interaction semantics, settings route target correction, private cart child registration):
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/mobile-navigation-stabilization-addendum-2026-02-18.md`
+- Implemented Phase A store/category/product ownership foundation in backend (additive only, no enforcement):
+  - Added migrations:
+    - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/database/migrations/2026_02_22_120000_add_store_and_leaf_category_to_products_table.php`
+    - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/database/migrations/2026_02_22_120100_create_store_categories_table.php`
+  - Added and registered deterministic idempotent backfill command:
+    - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Console/BackfillStoreCategoryProductFoundation.php`
+    - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Providers/VendorServiceProvider.php`
+  - Added implementation report:
+    - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-category-product-ownership-foundation-implementation-2026-02-22.md`
+  - Verification executed via containerized migrate/backfill/phpstan/pint and Octane reload; full test suite remains baseline-constrained by preset+memory failures.

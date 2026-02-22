@@ -257,3 +257,14 @@ Auth state mutations may only consume normalized domain values, never raw URL or
   - mount private only when authenticated
   - mount guest only when guest
 - Resolver guest default landing points to public home, not guest account entry.
+
+## Store-Category-Product Foundation Anchors (Phase A, 2026-02-22)
+- Additive schema anchors:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/database/migrations/2026_02_22_120000_add_store_and_leaf_category_to_products_table.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/database/migrations/2026_02_22_120100_create_store_categories_table.php`
+- Backfill authority anchor:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Console/BackfillStoreCategoryProductFoundation.php`
+- Command registration anchor:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Providers/VendorServiceProvider.php`
+- Runtime report anchor (sample run):
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/storage/app/reports/store-category-product-foundation-backfill-report-20260223-000620.json`
