@@ -1,5 +1,11 @@
 # Memory Change Log
 
+## 2026-02-22
+- Added store ownership current-state diagnostic report (no code changes):
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-ownership-current-state-report-2026-02-22.md`
+- Added implementation report documenting mobile account profile/header/settings navigation stabilization ownership and root-cause chain (documentation-only task, no code changes):
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/mobile-account-profile-settings-navigation-implementation-2026-02-22.md`
+
 ## 2026-02-18
 - Removed dual-entry OAuth return semantics by aligning consumer OAuth return redirects to non-route AuthSession callback path:
   - `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts`
@@ -143,3 +149,10 @@
 - OAuth callback now passes through transport normalization adapter producing `AuthCompletionEvent` before mutating auth state.
 - Added implementation report:
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md`
+- Implemented capability-based route ownership in mobile: public routes always mounted, private routes authenticated-only, guest auth routes guest-only.
+- Migrated route groups from `(app)` to `(public)` and introduced `(private)` ownership for account and checkout/payment-sensitive screens.
+- Updated resolver guest landing to public home capability and kept resolver as sole auth-transition navigation authority.
+- Added implementation report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/capability-based-access-implementation-2026-02-18.md`
+- Added runtime stabilization addendum for post-capability migration regressions (bootstrap re-entry loop, profile hardware-back behavior, account header interaction semantics, settings route target correction, private cart child registration):
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/mobile-navigation-stabilization-addendum-2026-02-18.md`

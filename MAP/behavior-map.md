@@ -67,3 +67,22 @@ Behavior to verify:
 - graph remains `mobile -> consumer -> api` for consumer flows
 - vendor redis usage remains session-user cache adjunct only
 - no direct consumer mobile-to-api path introduction
+
+### Vendor Store Ownership And Product Scope (Discovered 2026-02-22)
+Mapped files/patterns:
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Models/Product.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/database/migrations/2025_04_03_093850_create_products_table.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Category/CategoryController.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/database/migrations/2025_03_30_223624_create_categories_table.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Models/Store.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/actions/product.ts`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useCreateProduct.ts`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useUpdateProduct.ts`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/store-actions.ts`
+
+Behavior to verify:
+- product/category ownership authority is store-scoped (target), not fragmented user-scoped checks
+- vendor product mutation requires resolvable vendor store context
+- admin override is explicit and centralized in one authorization authority

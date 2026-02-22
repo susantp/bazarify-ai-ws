@@ -71,3 +71,9 @@ Examples:
 - Request body -> ValidatedCommand
 
 No hooks, services, interceptors, or components may parse external data inline and set atoms/state directly.
+
+## Capability Ownership Rule (2026-02-18)
+- Public capability routes are always mounted and must remain browsable for guest and authenticated users.
+- Private capability routes mount only when `authStatus = authenticated`.
+- Guest auth routes mount only when `authStatus = guest`.
+- Capability ownership is structural (route-group placement), not a centralized route list.

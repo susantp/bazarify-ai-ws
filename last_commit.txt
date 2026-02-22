@@ -1,0 +1,346 @@
+commit cc223e3716733e3c65539f04e138fc465b6cd56b
+Author: Susant Paudel <techbizznepal@gmail.com>
+Date:   Wed Feb 18 03:32:21 2026 +0545
+
+    fix: auth
+
+diff --git a/MEMORY/behavior-anchors.md b/MEMORY/behavior-anchors.md
+index e001e7e..1662f5f 100644
+--- a/MEMORY/behavior-anchors.md
++++ b/MEMORY/behavior-anchors.md
+@@ -242,3 +242,7 @@ Anchor files:
+ - `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/redirect/route.ts`
+ - `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts`
+ - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`
++
++## Transport -> Domain Normalization Ownership (2026-02-18)
++External transport data must be converted into domain-safe structures before entering business logic.
++Auth state mutations may only consume normalized domain values, never raw URL or request params.
+diff --git a/MEMORY/behavioral-inconsistencies/oauth-callback-router-mount-before-auth-ownership-2026-02-18.md b/MEMORY/behavioral-inconsistencies/oauth-callback-router-mount-before-auth-ownership-2026-02-18.md
+new file mode 100644
+index 0000000..396fb30
+--- /dev/null
++++ b/MEMORY/behavioral-inconsistencies/oauth-callback-router-mount-before-auth-ownership-2026-02-18.md
+@@ -0,0 +1,111 @@
++# Behavioral Inconsistency Report
++
++## Title
++Router mount occurs before auth-transition ownership for OAuth callback deep link (`/oauth-native-callback`).
++
++## Date
++2026-02-18
++
++## Scope
++- Mobile: `/Users/apache/techbizz/bazzarify-app`
++- Consumer verification only: `/Users/apache/techbizz/bazzarify-consumer`
++
++## 1) Callback Entry Verification (consumer)
++
++Consumer callback emits the app URL in this exact format:
++- `bazzarify://oauth-native-callback?token=<token>&success=true`
++
++Evidence:
++- `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts:18`
++- `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts:19`
++- `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts:20`
++- `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts:21`
++
++Matching status against Expo Router files:
++- No route file exists for `oauth-native-callback`.
++- Therefore this path is not a declared screen route and resolves as an unmatched pathname when the app receives the deep link.
++
++Evidence:
++- Route file scan in mobile app returned no `oauth-native-callback` file under `app/**`.
++
++## 2) Initial Route Resolution Chain (mobile)
++
++Initial mount chain:
++1. Root layout mounts providers and app layout.
++   - `/Users/apache/techbizz/bazzarify-app/app/_layout.tsx:15`
++   - `/Users/apache/techbizz/bazzarify-app/app/_layout.tsx:22`
++2. `AppLayout` mounts `BootstrapProvider` then `CoreProviders`.
++   - `/Users/apache/techbizz/bazzarify-app/modules/core/components/AppLayout.tsx:8`
++   - `/Users/apache/techbizz/bazzarify-app/modules/core/components/AppLayout.tsx:9`
++3. After bootstrap ready, `CoreProviders` mounts `AuthTransitionResolver` and the guest/auth stack tree based on `authStatus`.
++   - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:45`
++   - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:50`
++   - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:51`
++4. Resolver reads current pathname through `usePathname()` (this is where `/oauth-native-callback` is observed in runtime).
++   - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:64`
++   - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:67`
++
++During guest state, mounted stack is `GuestRoot`; it includes `+not-found` fallback.
++- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:28`
++- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:31`
++- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:34`
++
++Conclusion for this step:
++- The callback path is first handled by router matching inside the mounted root stack (guest at that moment), not by resolver preemption.
++
++## 3) Router Matching Behavior
++
++Observed behavior from current tree:
++- Top-level route groups are declared via file system (`/(guest)` and `/(app)/(tabs)` routes).
++- For guest state, `GuestRoot` mounts a stack with the `(guest)` group plus `+not-found`.
++- Since `/oauth-native-callback` does not map to any declared route file, it is unmatched and falls back to `+not-found`.
++
++Evidence:
++- Guest stack includes `+not-found`: `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx:34`
++- Not-found component is explicit unmatched UI: `/Users/apache/techbizz/bazzarify-app/app/+not-found.tsx:8`
++- Not-found text rendered: `/Users/apache/techbizz/bazzarify-app/app/+not-found.tsx:13`
++
++## 4) Rendered Component During Flicker
++
++When `authStatus = guest` and pathname is `/oauth-native-callback`, rendered screen is `NotFoundScreen` from:
++- `/Users/apache/techbizz/bazzarify-app/app/+not-found.tsx`
++
++Reason:
++- Path has no file-system route and guest stack explicitly mounts `+not-found` as fallback.
++
++## 5) Resolver Timing
++
++`AuthTransitionResolver` cannot own first paint because navigation replace is delayed by effect timing and gating:
++- It waits until root navigation state is ready (`isNavReady`).
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:65`
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:66`
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:112`
++- It waits for a pending auth transition to be registered in a previous effect.
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:73`
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:116`
++- `router.replace(target)` executes only in the second effect after those conditions pass.
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:111`
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx:148`
++
++Therefore, unmatched callback route can render before resolver replacement runs.
++
++## 6) Ownership Conclusion
++
++First render ownership belongs to Expo Router mount/match of the currently mounted auth tree (`GuestRoot` while auth is still guest), which resolves unknown callback path to `+not-found`. Post-auth corrective navigation ownership belongs to `AuthTransitionResolver`, but only after navigation readiness and transition gating in effects. This split explains the transient callback-path flicker: router mount decides first frame; resolver decides later transition.
++
++## Drift Checks (Read-only)
++
++1. No screen file for callback path:
++- `app/**` file scan shows no `oauth-native-callback` route file.
++
++2. No explicit navigation to callback route:
++- Search found only redirect URI construction path string, not `router.push/replace` to callback path.
++- Evidence: `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts:31`
++
++3. Entry via deep-link resolution:
++- Mobile opens OAuth browser session with redirect URI (AuthSession flow):
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts:36`
++- Consumer returns deep-link redirect to app callback URI:
++  - `/Users/apache/techbizz/bazzarify-consumer/src/app/api/v1/auth/callback/route.ts:21`
++
++No code changes were made in mobile or consumer for this task.
+diff --git a/MEMORY/behavioral-inconsistencies/oauth-first-paint-neutralization-implementation-2026-02-18.md b/MEMORY/behavioral-inconsistencies/oauth-first-paint-neutralization-implementation-2026-02-18.md
+new file mode 100644
+index 0000000..93eaace
+--- /dev/null
++++ b/MEMORY/behavioral-inconsistencies/oauth-first-paint-neutralization-implementation-2026-02-18.md
+@@ -0,0 +1,58 @@
++# Implementation Report
++
++## Title
++Neutralize router first paint before auth ownership for OAuth callback deep-link return.
++
++## Date
++2026-02-18
++
++## Scope
++- Mobile only: `/Users/apache/techbizz/bazzarify-app`
++
++## Objective
++Prevent Expo Router from mounting guest/app route trees during auth transition windows so callback deep-link path cannot render `+not-found` before resolver-owned navigation completes.
++
++## Changes Implemented
++
++1. Added auth route-hold atom:
++- `/Users/apache/techbizz/bazzarify-app/modules/auth/atoms/authRouteHoldAtom.ts`
++
++2. Gated route-tree mount in core providers while hold is active:
++- Resolver remains mounted.
++- Guest/app trees are not mounted during hold.
++- Neutral loader is rendered instead.
++- File: `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
++
++3. Activated hold during login initiation:
++- OAuth login start sets hold true.
++- Credentials login start sets hold true.
++- Login error paths release hold false.
++- Login user-resolution failure path releases hold false.
++- File: `/Users/apache/techbizz/bazzarify-app/modules/auth/hooks/useLoginHook.ts`
++
++4. Activated hold for authenticated -> guest auth clears:
++- `clearAuthState()` sets hold true only when current status is `authenticated`.
++- File: `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/token.ts`
++
++5. Activated hold in explicit logout flow:
++- Logout now sets hold true before guest state mutation.
++- File: `/Users/apache/techbizz/bazzarify-app/modules/account/hooks/settings/useSettingScreen.tsx`
++
++## Behavioral Ownership Outcome
++- First paint during transition now shows neutral loader frame (no route groups mounted).
++- Resolver remains the only navigation authority (`router.replace` still only in resolver).
++- No callback-path special casing was introduced.
++- No OAuth/consumer/resolver route logic was modified.
++
++## Drift Check (Task-Scope)
++- Resolver authority preserved (no edit to resolver file).
++- No new auth redirects were added outside resolver.
++- Route-tree ownership remains structural in root providers; hold only controls mount timing.
++
++## Verification
++- Static check run:
++  - `bunx tsc --noEmit` (repo has existing unrelated type errors; no new type error introduced by the route-hold files themselves).
++- Runtime verification for Google login flicker on Android simulator is pending manual QA.
++
++## Notes
++- Existing unrelated working-tree modifications were present before this task and were not altered.
+diff --git a/MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md b/MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md
+new file mode 100644
+index 0000000..55c33c8
+--- /dev/null
++++ b/MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md
+@@ -0,0 +1,52 @@
++# Implementation Report
++
++## Title
++OAuth callback transport normalization boundary implemented with domain event conversion.
++
++## Date
++2026-02-18
++
++## Scope
++- Mobile auth module only: `/Users/apache/techbizz/bazzarify-app/modules/auth/**`
++
++## Objective
++Ensure transport-layer OAuth callback data is normalized before domain/auth state consumption, aligned with the Transport Boundary Rule.
++
++## What Was Implemented
++
++1. Domain event introduced:
++- `/Users/apache/techbizz/bazzarify-app/modules/auth/domain/AuthCompletionEvent.ts`
++- Defines strict auth completion value: `token: string`.
++
++2. Transport normalization adapter introduced:
++- `/Users/apache/techbizz/bazzarify-app/modules/auth/transport/normalizeOAuthCallback.ts`
++- Accepts raw callback sources (`url` and optional raw params object).
++- Parses query params, collapses `string | string[] | undefined` into strict string/null.
++- Converts success marker to boolean check.
++- Returns `AuthCompletionEvent` or `null`.
++- No navigation and no atom/state mutation.
++
++3. OAuth service boundary refactored:
++- `/Users/apache/techbizz/bazzarify-app/modules/auth/services/oAuthLogin.ts`
++- Removed inline query/transport parsing.
++- Delegates callback interpretation to `normalizeOAuthCallback`.
++- Returns `AuthCompletionEvent` (not raw token string transport value).
++
++4. Login hook domain consumption updated:
++- `/Users/apache/techbizz/bazzarify-app/modules/auth/hooks/useLoginHook.ts`
++- `handleAfterLoginFlow` now accepts `AuthCompletionEvent`.
++- Auth flow consumes only `event.token`.
++- Hook no longer parses transport callback structures.
++
++## Boundary Enforcement Result
++- Auth files outside `transport/*` no longer parse callback query params.
++- Auth domain and hooks consume strict domain values/events only.
++- Transport parsing is isolated to the transport adapter.
++
++## Verification
++- Ran: `bunx tsc --noEmit` in `/Users/apache/techbizz/bazzarify-app`.
++- Result: repository still has unrelated pre-existing type errors, but the prior OAuth service TS2322 transport-union error is no longer present.
++- No type assertions were added to silence transport-boundary typing.
++
++## Notes
++- This change addresses boundary correctness (transport -> domain normalization), not only compile symptoms.
+diff --git a/MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md b/MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md
+new file mode 100644
+index 0000000..173924c
+--- /dev/null
++++ b/MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md
+@@ -0,0 +1,29 @@
++# Behavioral Inconsistency Report
++
++## Title
++Missing transport-to-domain normalization boundary in auth lifecycle flows.
++
++## Date
++2026-02-18
++
++## Summary
++Previous OAuth instability, TS2322 type failures, and login race conditions shared the same root cause class: transport-layer input (callback URL params/query/header-derived values) was consumed too close to state mutation without a strict normalization boundary.
++
++## Root Cause
++Transport data entered auth/session mutation paths in raw or weakly normalized form. This allowed shape ambiguity and timing ambiguity to leak into domain state transitions (`authStatus`, token/user session atoms), producing:
++- callback parsing fragility,
++- type mismatch pressure (for example TS2322-style incompatibilities when transport value forms vary),
++- ordering races between router mount, resolver transition, and auth state mutation.
++
++## Why Prior Fixes Were Necessary But Incomplete
++Resolver authority fixes, root ownership fixes, and mount-hold stabilization improved navigation ownership and timing. However, those changes primarily addressed control-flow ownership. They did not establish a universal architectural guarantee that transport input must be normalized before any domain mutation.
++
++## New Invariant Protection
++The Transport Boundary Rule formalizes a required boundary:
++- external transport input must first become strict domain values/events,
++- only normalized domain values may drive auth/session/application state mutation.
++
++This prevents recurrence of the same bug class across OAuth, MFA, and session restoration flows by removing raw transport parsing from mutation edges.
++
++## Applicability
++This rule applies to deep links, URL query params, headers, cookies, and request payloads across hooks, services, interceptors, and components.
+diff --git a/MEMORY/change-log.md b/MEMORY/change-log.md
+index 98b402e..0814eea 100644
+--- a/MEMORY/change-log.md
++++ b/MEMORY/change-log.md
+@@ -125,3 +125,21 @@
+   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/authenticated-root-mount-target-and-header-fix.md`
+ - Added formal root-cause report for mobile Google OAuth login instability covering callback path ownership, auth-vs-navigation divergence, and restart reconciliation behavior:
+   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/google-oauth-login-instability-root-cause.md`
++
++## 2026-02-18
++- Added diagnostic report for OAuth callback route flicker showing router first-mount ownership vs delayed resolver transition ownership (no code changes):
++  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/oauth-callback-router-mount-before-auth-ownership-2026-02-18.md`
++- Implemented mobile auth transition route-hold to prevent first-paint router fallback before resolver ownership (no OAuth/resolver redirect logic changes):
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/atoms/authRouteHoldAtom.ts`
++  - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/hooks/useLoginHook.ts`
++  - `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/token.ts`
++  - `/Users/apache/techbizz/bazzarify-app/modules/account/hooks/settings/useSettingScreen.tsx`
++- Added implementation report:
++  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/oauth-first-paint-neutralization-implementation-2026-02-18.md`
++- Introduced Transport Boundary Rule to prevent raw transport-layer input (deep links/query params/headers/cookies/payloads) from directly mutating domain state; this targets recurrence of OAuth instability, TS2322-style transport-shape mismatches, and auth lifecycle race classes.
++- Added transport normalization ownership anchor and behavioral inconsistency root-cause report:
++  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md`
++- OAuth callback now passes through transport normalization adapter producing `AuthCompletionEvent` before mutating auth state.
++- Added implementation report:
++  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md`
+diff --git a/MEMORY/invariants.md b/MEMORY/invariants.md
+index 42f409d..10545fa 100644
+--- a/MEMORY/invariants.md
++++ b/MEMORY/invariants.md
+@@ -38,6 +38,7 @@ Last initialized: 2026-02-16
+ - UI components must determine auth capability from centralized runtime auth state (`authStatus`/auth atoms), never by direct SecureStore token reads.
+ - Guest and authenticated routes must be separated into distinct top-level route groups; auth transitions must swap mounted trees rather than dispatch navigation actions.
+ - Root auth switching must mount different navigator trees (`AuthenticatedRoot` vs `GuestRoot`), not conditionally swap `Stack.Screen` children within one persistent `Stack`.
++- Router tree must remain unmounted behind a neutral frame while auth transition hold is active; resolver keeps navigation authority during that hold window.
+ 
+ ## Drift Guard
+ - Source diff triggers verification only.
+@@ -58,3 +59,15 @@ Last initialized: 2026-02-16
+ - Bootstrap lifecycle is process-scoped and must not depend on auth or navigation rendering.
+ - All auth landing routes must be group-qualified after tree split (guest/auth canonical targets must reference explicit route-group ownership).
+ - Guest route classification must follow current route-group ownership (`/(guest)` and `/(guest)/*`), not legacy `/guest` prefixes.
++
++## Transport Boundary Rule (2026-02-18)
++All external input (deep links, query params, headers, cookies, request payloads) is transport-layer data and must never directly mutate domain state.
++
++Before affecting auth/session/application state, transport data must pass through a normalization adapter that converts it into a strict domain event or domain value.
++
++Examples:
++- OAuth callback params -> AuthCompletionEvent
++- URL token -> SessionToken
++- Request body -> ValidatedCommand
++
++No hooks, services, interceptors, or components may parse external data inline and set atoms/state directly.

@@ -246,3 +246,14 @@ Anchor files:
 ## Transport -> Domain Normalization Ownership (2026-02-18)
 External transport data must be converted into domain-safe structures before entering business logic.
 Auth state mutations may only consume normalized domain values, never raw URL or request params.
+
+## Capability-Based Route Ownership (2026-02-18)
+- Mobile route ownership is capability-scoped by route groups:
+  - `/(public)` for public browsing
+  - `/(private)` for authenticated-only sensitive flows
+  - `/(guest)` for auth-entry flows
+- Core provider mount policy:
+  - always mount public
+  - mount private only when authenticated
+  - mount guest only when guest
+- Resolver guest default landing points to public home, not guest account entry.
