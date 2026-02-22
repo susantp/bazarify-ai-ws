@@ -268,3 +268,25 @@ Auth state mutations may only consume normalized domain values, never raw URL or
   - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Providers/VendorServiceProvider.php`
 - Runtime report anchor (sample run):
   - `/Users/apache/techbizz/bazzarify-docker/src/backend/storage/app/reports/store-category-product-foundation-backfill-report-20260223-000620.json`
+
+## Store-Category-Product Enforcement Anchors (Phase 2, 2026-02-23)
+- Product policy authority:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Policies/ProductPolicy.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Providers/ProductManagementServiceProvider.php`
+- Product controller policy usage + vendor scope:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/EditProduct.php`
+- Vendor assigned category tree endpoint:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Category/CategoryController.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/routes/api.php`
+- Admin store-category assignment endpoints:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/routes/v1/store.php`
+- Product ownership field persistence anchors:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Data/Product/ProductCreateData.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Data/Product/ProductUpdateData.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
+- Exception envelope auth-deny mapping anchor:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/bootstrap/app.php`
+- Vendor UI category endpoint anchor:
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/config/routes/category.ts`

@@ -121,3 +121,8 @@ Mode: Implementation (additive, non-enforcement)
 ## Notes / Known Follow-up
 - Backfill unresolved rows are expected in current dataset and are documented in generated report.
 - Full `php artisan test` baseline remains unstable due memory/preset issues unrelated to this migration scope; this should be addressed separately.
+
+## Addendum (2026-02-23)
+- Enforcement follow-up has been implemented in:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/store-category-product-ownership-phase-2-enforcement-implementation-2026-02-23.md`
+- Phase A record remains valid as additive foundation history.

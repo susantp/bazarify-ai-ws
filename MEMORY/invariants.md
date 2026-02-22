@@ -92,3 +92,11 @@ No hooks, services, interceptors, or components may parse external data inline a
 - Store-allowed category foundation is persisted via `store_categories` with unique (`store_uuid`, `category_uuid`).
 - Phase A remains additive/non-breaking: authorization enforcement is not enabled in this phase.
 - Backfill authority is server-side command `vendor:backfill-store-foundation`; client payload cannot authoritatively assign ownership.
+
+## Store Ownership Enforcement (Phase 2, 2026-02-23)
+- Product authorization authority is `ProductPolicy` (create/viewAny/view/update/delete + category assignment check).
+- Vendor product visibility is store-scoped: vendor index/show/edit/update/delete are restricted to products where `products.store_uuid == vendor_store.uuid`.
+- Vendor create/update category assignment is valid only when leaf category is present in `store_categories` for the vendor store.
+- Ownership identifiers (`store_uuid`) are server-derived from authenticated user context for vendor product mutation flows.
+- Product payload persistence for ownership dimensions is canonical in API DTO/model mapping (`store_uuid`, `leaf_category_uuid`).
+- API exception envelope must preserve authorization denials as HTTP 403 (not HTTP 500).
