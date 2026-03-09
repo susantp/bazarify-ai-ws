@@ -1,5 +1,101 @@
 # Memory Change Log
 
+## 2026-03-10
+- Shifted mobile auth architecture toward a two-domain capability model (`public + private`) with auth-entry screens mounted inside the public shell:
+  - `/Users/apache/techbizz/bazzarify-app/app/(public)/_layout.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/app/(public)/auth/login.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/app/(public)/auth/register.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/app/(public)/auth/request-password-reset.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/app/(public)/auth/verify-password-reset.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/PublicAuthEntryBoundary.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/protectedNavigation.ts`
+- Outcome:
+  - auth-entry screens now live in the public shell under `/auth/*`
+  - guest root no longer mounts the guest route group as primary capability ownership
+  - authenticated users are redirected away from public auth-entry screens
+  - protected intent handoff now lands on `/auth/login`
+- Memory alignment:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/route-domain-model.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavior-anchors.md`
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-entry-flow-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-entry-flow-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-entry-flow-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-two-domain-auth-architecture-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-two-domain-auth-architecture-cleanup.md`
+
+## 2026-03-10
+- Normalized mobile auth-entry navigation to preserve public-shell back history:
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/screens/GuestAccountLandingScreen.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/components/account/LoginFormHelperText.tsx`
+- Outcome:
+  - guest account landing now enters login/register with forward navigation (`push`) instead of destructive replacement
+  - forgot-password helper now uses canonical current guest route path
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-entry-flow-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-entry-flow-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-entry-flow-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-entry-flow-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-entry-flow-cleanup.md`
+
+## 2026-03-10
+- Added route-domain clarification note to formalize the distinction between `public`, `guest`, and `private` mobile route ownership:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/route-domain-model.md`
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-route-domain-model-note-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-route-domain-model-note-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-route-domain-model-note-cleanup.md`
+
+## 2026-03-10
+- Re-owned mobile guest account tab entry under the public account route and tightened bootstrap/session cleanup behavior:
+  - `/Users/apache/techbizz/bazzarify-app/app/(public)/(tabs)/_layout.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/app/(public)/(tabs)/account.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/app/(guest)/guestAccountIndex.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/screens/GuestAccountLandingScreen.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/hooks/useBootstrapApp.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/boot/cartTask.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/boot/createAddressesTask.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/cart/utils/hydrateCart.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/hydrateAddresses.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/index.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/token.ts`
+- Outcome:
+  - guest account tab now stays inside the public tab domain instead of jumping into the guest stack
+  - bootstrap resolves auth token once and only runs authenticated cart/address hydration when token is present
+  - guest bootstrap explicitly clears user/cart/address state
+  - session clear now also clears cart/address guest-sensitive atoms
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-guest-account-bootstrap-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-guest-account-bootstrap-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-guest-account-bootstrap-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-guest-account-bootstrap-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-guest-account-bootstrap-cleanup.md`
+
+## 2026-03-09
+- Implemented bounded mobile auth-domain ownership cleanup to reduce naive redirect behavior and align protected-entry flows with resolver-owned auth transitions:
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authRedirect.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/protectedNavigation.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/app/(public)/(tabs)/_layout.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/cart/hooks/useCartHook.ts`
+  - `/Users/apache/techbizz/bazzarify-app/modules/core/components/ProductPageBottomView.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/user/components/DeliveryAddressPicker.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/modules/account/hooks/settings/useSettingScreen.tsx`
+  - `/Users/apache/techbizz/bazzarify-app/app/(private)/(tabs)/account/profile.tsx`
+- Outcome:
+  - auth redirect persistence now accepts protected destinations only
+  - protected CTA escalation into guest login is centralized in one helper
+  - logout uses canonical session clear authority
+  - public account tab no longer relies on the public `/account` route as its primary navigation owner
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-redirection-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-redirection-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-redirection-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-redirection-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-redirection-cleanup.md`
+
 ## 2026-02-22
 - Added immutable documentation policy for diagnostic/architectural reports:
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`

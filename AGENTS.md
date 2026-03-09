@@ -1,0 +1,26 @@
+# Agent Bootstrap
+
+This repository is the operational brain for the Bazarify ecosystem. Extend it in place. Do not replace `INDEX/`, `MAP/`, `MEMORY/`, `TASK.md`, `last_commit.txt`, or `MEMORY/.memory-baseline`.
+
+## Required Read Order
+1. `INDEX/README.md`
+2. `GOVERNANCE.md`
+3. `CORE/TASK_LIFECYCLE.md`
+4. `MEMORY/invariants.md`
+5. `MAP/behavior-map.md`
+6. `TASK.md`
+
+## Operating Rules
+- Treat `INDEX/`, `MAP/`, `MEMORY/`, `TASK.md`, `last_commit.txt`, and `MEMORY/.memory-baseline` as authoritative existing brain components.
+- This workspace governs multiple sibling repositories. Inspect this repository and the sibling Bazarify application repositories before making governance or memory updates.
+- Planning, analysis, implementation, verification, and cleanup artifacts must be written to `REPORTS/` when a persisted report is required.
+- After the required bootstrap read order, consult the relevant file in `MEMORY/distilled/` when the task maps to a recurring domain, then follow its source references into raw reports as needed.
+- Do not create tool-specific planning directories or shadow systems such as `.cursor/`, `.cursor/plans/`, `.ai/`, or `.tmp/`.
+- Prefer references to existing authoritative files over duplicating content into new documents.
+- Do not modify application code from this workspace task unless the task explicitly requires code work in a sibling repository.
+
+## Bootstrap Intent
+- `INDEX/README.md` provides the current memory-first entrypoint.
+- `GOVERNANCE.md` defines cross-agent operating policy.
+- `CORE/` defines lifecycle, reporting, cleanup, source-of-truth, architecture review, and reconciliation expectations.
+- `MEMORY/` remains the historical and operational memory authority.

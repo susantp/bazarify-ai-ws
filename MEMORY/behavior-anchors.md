@@ -207,6 +207,22 @@ Anchor files:
 - `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
 - `/Users/apache/techbizz/bazzarify-app/modules/core/utils/authRedirect.ts`
 
+## Mobile Public-Shell Auth Entry Model (2026-03-10)
+- Mobile capability structure is now effectively two-domain:
+  - `/(public)` for always-mounted public capability
+  - `/(private)` for authenticated-only capability
+- Auth-entry screens (`login`, `register`, password reset) are mounted inside the public shell under `/auth/*`.
+- Guest state still exists in auth lifecycle (`authStatus = guest`), but it is not modeled as a third capability domain.
+- Public auth-entry screens must redirect away when `authStatus = authenticated`.
+- Protected intent handoff still lands in auth-entry flow first, then resolver-owned transition completes authenticated navigation after login.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-app/app/(public)/_layout.tsx`
+- `/Users/apache/techbizz/bazzarify-app/app/(public)/auth/login.tsx`
+- `/Users/apache/techbizz/bazzarify-app/app/(public)/auth/register.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/auth/components/PublicAuthEntryBoundary.tsx`
+- `/Users/apache/techbizz/bazzarify-app/modules/core/providers/coreProviders.tsx`
+
 ## Expo Router Mountable Auth Group Rule (2026-02-17)
 - Route group must directly own its navigator (`_layout.tsx`) and route files to be mountable from root `Stack.Screen name="(<group>)"`.
 - Extra nested subfolder under a route group (for the same logical auth tree) can break root auth-tree mounting and produce route-name mismatch warnings.

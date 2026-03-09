@@ -1,0 +1,15 @@
+# Cleanup Policy
+
+Cleanup is a mandatory task phase.
+
+## Required Cleanup Checks
+- Remove temporary notes, exports, or scratch artifacts created during the current task unless they were intentionally promoted into governed documentation.
+- Keep planning and analysis artifacts inside `REPORTS/`.
+- Do not leave tool-specific planning directories such as `.cursor/`, `.cursor/plans/`, `.ai/`, or `.tmp/`.
+- Confirm documentation references still point at valid authoritative files.
+- Ensure any new governance document does not create a competing source of truth.
+
+## Preservation Rules
+- Never delete or rewrite authoritative memory components to satisfy cleanup.
+- Never delete historical reports under `MEMORY/behavioral-inconsistencies/`.
+- When cleanup would remove potentially useful operational context, convert it into governed documentation first or leave it untouched.

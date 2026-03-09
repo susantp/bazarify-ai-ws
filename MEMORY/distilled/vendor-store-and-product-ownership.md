@@ -1,0 +1,51 @@
+# Domain
+Vendor Store And Product Ownership
+
+## Summary
+Vendor product behavior is store-scoped and backend-owned. The API is the authority for ownership, policy enforcement, category assignment, and SKU allocation rules; vendor UI should enforce UX preconditions but must not become the business authority.
+
+## Architectural Invariant
+- Product ownership is derived from authenticated vendor store context on the backend.
+- Category assignment validity is enforced against store-assigned categories.
+- Store ownership and category scope are authorization dimensions; SKU identity has separate canonical rules.
+- Frontend store guards are UX protections only; backend policy remains the mutation authority.
+
+## Common Failure Modes
+- Product visibility or mutation logic fragmented across user-scoped checks instead of store authority.
+- Vendor category selection showing global categories when store-assigned categories should be enforced.
+- UI allowing navigation into flows that backend policy will later reject.
+- SKU architecture drifting between store-scoped and marketplace-global uniqueness assumptions.
+
+## Affected Repositories Or Modules
+- `bazzarify-docker/src/backend`
+  - `Modules/ProductManagement/**`
+  - `Modules/Vendor/**`
+- `bazzarify-vendor`
+  - `src/modules/product.management/**`
+  - `src/modules/vendor/**`
+  - `src/app/(auth)/products/**`
+
+## Implementation Anchors
+- Backend ownership authority:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Policies/ProductPolicy.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
+- Backend persistence and assignment foundation:
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Models/Product.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Models/Store.php`
+- Vendor UX boundary:
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/config/routes/category.ts`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`
+
+## Source References
+- `MEMORY/behavioral-inconsistencies/store-ownership-current-state-report-2026-02-22.md`
+- `MEMORY/behavioral-inconsistencies/store-category-assignment-current-state-diagnostic-2026-02-22.md`
+- `MEMORY/behavioral-inconsistencies/store-category-product-ownership-foundation-diagnostic-2026-02-22.md`
+- `MEMORY/behavioral-inconsistencies/store-category-product-ownership-foundation-implementation-2026-02-22.md`
+- `MEMORY/behavioral-inconsistencies/store-category-product-ownership-phase-2-enforcement-implementation-2026-02-23.md`
+- `MEMORY/behavioral-inconsistencies/store-category-product-ownership-phase-3-sku-hard-enforcement-implementation-2026-02-22.md`
+- `MEMORY/behavioral-inconsistencies/store-category-product-ownership-phase-3-global-sku-correction-implementation-2026-02-22.md`
+- `MEMORY/behavioral-inconsistencies/vendor-product-store-guard-and-auth-layout-hydration-diagnostic-2026-02-22.md`
+- `MEMORY/behavioral-inconsistencies/vendor-store-guard-and-cookie-hydration-implementation-2026-02-22.md`
+- `MEMORY/invariants.md`
+- `MAP/behavior-map.md`

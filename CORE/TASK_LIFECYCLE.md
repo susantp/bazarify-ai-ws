@@ -1,0 +1,38 @@
+# Task Lifecycle
+
+All non-trivial work follows this seven-phase lifecycle.
+
+## 1. Issue Intake
+- Capture the active task in `TASK.md`.
+- Identify which repositories, modules, and memory records are in scope.
+- Check `MEMORY/.memory-baseline` and `last_commit.txt` for drift context.
+
+## 2. Analysis
+- Read relevant entries from `INDEX/`, `MEMORY/`, and `MAP/` before proposing changes.
+- Confirm facts from the sibling application repositories when the task touches runtime behavior, contracts, or architecture.
+- Record confirmed facts and open assumptions in `REPORTS/` when persisted reporting is required.
+
+## 3. Planning
+- Create plan artifacts in `REPORTS/`.
+- Plans must identify affected modules, side effects, verification strategy, and documentation impact.
+- Structural or architectural work requires explicit architecture validation before implementation.
+
+## 4. Implementation
+- Apply the smallest change set that satisfies the plan.
+- Preserve existing authorities and avoid creating parallel systems.
+- Keep implementation aligned with `MEMORY/invariants.md` and mapped ownership boundaries.
+
+## 5. Verification
+- Run the relevant checks for the affected repositories.
+- Verify behavior, contracts, and side effects, not just file diffs.
+- Persist verification findings in `REPORTS/` when the task is non-trivial.
+
+## 6. Cleanup
+- Remove obsolete temporary artifacts created during the task.
+- Ensure no tool-specific scratch directories or orphaned planning files remain outside `REPORTS/`.
+- Confirm the workspace is left in an operable state for the next agent.
+
+## 7. Documentation Update
+- Update documentation whenever architecture, workflow, or operational expectations changed.
+- Prefer appending to the established memory model instead of rewriting historical files.
+- Architecture validation is required before structural changes and must be reflected in the final task documentation.

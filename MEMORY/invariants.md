@@ -36,9 +36,10 @@ Last initialized: 2026-02-16
 - Mobile per-layout guards must not perform per-focus SecureStore reads or per-focus render resets; centralized auth state is the routing authority.
 - Protected-route navigation after login/registration must occur from root auth transition handling (after authenticated route tree activation), not directly inside auth action handlers.
 - UI components must determine auth capability from centralized runtime auth state (`authStatus`/auth atoms), never by direct SecureStore token reads.
-- Guest and authenticated routes must be separated into distinct top-level route groups; auth transitions must swap mounted trees rather than dispatch navigation actions.
+- Public and authenticated capability trees must remain structurally separated; auth transitions must swap mounted trees rather than dispatch navigation actions.
 - Root auth switching must mount different navigator trees (`AuthenticatedRoot` vs `GuestRoot`), not conditionally swap `Stack.Screen` children within one persistent `Stack`.
 - Router tree must remain unmounted behind a neutral frame while auth transition hold is active; resolver keeps navigation authority during that hold window.
+- Auth-entry routes (login/register/password reset) may live inside the public shell, but they must not become owners of authenticated capability. When reached while authenticated, they must redirect away to an authenticated destination.
 
 ## Drift Guard
 - Source diff triggers verification only.
@@ -75,7 +76,7 @@ No hooks, services, interceptors, or components may parse external data inline a
 ## Capability Ownership Rule (2026-02-18)
 - Public capability routes are always mounted and must remain browsable for guest and authenticated users.
 - Private capability routes mount only when `authStatus = authenticated`.
-- Guest auth routes mount only when `authStatus = guest`.
+- Auth-entry routes are public-shell routes for pre-auth interruption flows; they must remain outside private capability ownership and should redirect away when `authStatus = authenticated`.
 - Capability ownership is structural (route-group placement), not a centralized route list.
 
 ## Documentation Immutability Rule (2026-02-22)
