@@ -1,0 +1,47 @@
+# Engineering Principles
+
+These principles guide solution quality in this workspace.
+
+## Principles
+- Optimize for user continuity, not just technical correctness.
+- Put auth boundaries where user ownership begins, not where it is easiest to code.
+- Keep backend as business authority; frontend improves experience, not rule ownership.
+- Prefer one clear authority for transitions, contracts, and side effects.
+- Avoid parallel systems when an existing domain already exists.
+- Treat temporary fixes as debt unless they align with the preferred architecture.
+- When inventing, keep the invention aligned with product purpose and invariant boundaries.
+- Prefer battle-tested industry patterns before inventing custom mechanisms.
+- Choose the smallest effective solution that remains durable under expected change.
+- Use `KISS`, `DRY`, and `SOLID` as judgment tools, not slogans:
+  - `KISS` to remove unnecessary complexity
+  - `DRY` to eliminate wasteful duplication without over-abstracting
+  - `SOLID` to keep responsibilities and dependencies coherent when structure changes
+- Refresh assumptions against current authoritative documentation when framework or platform behavior is solution-critical.
+- Prefer strict typing where the stack supports it; avoid unnecessary `any`-style escape hatches and weakly defined interfaces.
+- Name variables, functions, types, and constants so their purpose is visible in code without requiring surrounding guesswork.
+- Write code so the code itself describes the intention; comments should clarify non-obvious reasoning, not compensate for vague structure.
+- Do not solve issues with patch-shaped code that fights the long-term product and architecture direction.
+- Keep module boundaries honest: UI, transport, orchestration, domain, and persistence responsibilities should be separable in both naming and implementation.
+- Prefer framework-agnostic or framework-light core logic where practical so business behavior is easier to reason about, test, and evolve.
+- Use framework features where they are the right edge owner, but do not let framework convenience become the architecture.
+
+## Anti-Patterns
+- Redirect patching instead of structural ownership.
+- Client-side business authority.
+- Silent contract drift.
+- Feedback that is technically accurate but hard for users to act on.
+- Local convenience that weakens cross-repo coherence.
+- Premature abstraction introduced “just in case”.
+- Clever custom patterns where a proven simple pattern would work.
+- Solving today’s issue by adding complexity that tomorrow’s team must undo.
+- Vague names that hide business meaning or ownership.
+- Weak typing that makes contracts and intent ambiguous.
+- Local patches that technically work but leave the code harder to reason about.
+- “Modular” folders with tightly coupled behavior and unclear ownership.
+- Domain logic embedded directly in controllers, screens, hooks, or transport adapters when it should be extracted.
+- Framework APIs shaping core business decisions when those decisions should belong to the domain model.
+
+## Source References
+- `MEMORY/product-purpose.md`
+- `MEMORY/architecture-direction.md`
+- `MEMORY/invariants.md`

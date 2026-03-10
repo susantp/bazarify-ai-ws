@@ -1,6 +1,61 @@
 # Memory Change Log
 
 ## 2026-03-10
+- Strengthened brain standards around modularity and separation of concerns:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/GOVERNANCE.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/CORE/ARCHITECTURE_CHECKLIST.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/engineering-principles.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/architecture-direction.md`
+- Outcome:
+  - brain now explicitly prefers real module boundaries over folder-only modularity
+  - brain now explicitly prefers framework-light core logic where practical
+  - brain now explicitly guards against responsibility leakage across layers
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-modularity-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-modularity-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-modularity-cleanup.md`
+
+## 2026-03-10
+- Added explicit brain standards for code expression quality:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/GOVERNANCE.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/engineering-principles.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/product-purpose.md`
+- Outcome:
+  - brain now explicitly prefers strict typing, meaningful naming, and intention-revealing code
+  - brain now explicitly rejects patch-only fixes that ignore long-term product direction
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-code-quality-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-code-quality-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-code-quality-cleanup.md`
+
+## 2026-03-10
+- Strengthened brain governance around engineering quality and documentation freshness:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/GOVERNANCE.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/CORE/PLAN_POLICY.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/CORE/ARCHITECTURE_CHECKLIST.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/engineering-principles.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/brain-self-update-policy.md`
+- Outcome:
+  - brain now explicitly prefers battle-tested, industry-standard, minimal-effective solutions
+  - brain now explicitly guards against over-engineering
+  - brain now explicitly requires documentation refresh when tech behavior may have drifted
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-standards-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-standards-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-standards-cleanup.md`
+
+## 2026-03-10
+- Added living-direction memory notes for product purpose, architecture direction, engineering principles, and explicit brain self-update triggers:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/product-purpose.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/architecture-direction.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/engineering-principles.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/brain-self-update-policy.md`
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-direction-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-direction-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-direction-cleanup.md`
+
+## 2026-03-10
 - Shifted mobile auth architecture toward a two-domain capability model (`public + private`) with auth-entry screens mounted inside the public shell:
   - `/Users/apache/techbizz/bazzarify-app/app/(public)/_layout.tsx`
   - `/Users/apache/techbizz/bazzarify-app/app/(public)/auth/login.tsx`

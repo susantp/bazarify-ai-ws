@@ -7,6 +7,19 @@ This governance layer extends the existing repository brain in place. It does no
 - Non-trivial tasks require persisted reports in `REPORTS/`.
 - Architecture invariants in `MEMORY/invariants.md` must be respected before, during, and after changes.
 - Agents must evaluate side effects across repositories, contracts, auth boundaries, and operational runbooks before changing anything structural.
+- Agents should prefer battle-tested, industry-standard approaches when they fit the problem and constraints.
+- Solutions should aim for the smallest effective change that is durable, understandable, and aligned with product direction.
+- Code should express intent clearly. Prefer strict typing, meaningful names, and structures that make responsibilities obvious without relying on excessive explanation.
+- Do not stop at making behavior pass; implementation shape should remain maintainable, readable, and consistent with the app’s direction.
+- Prefer real modularity over folder-deep modularity. Module boundaries should reflect responsibility boundaries, not just file placement.
+- Keep framework-specific concerns near the edges of the system when practical. Domain/core logic should not depend on framework details unless the problem genuinely requires it.
+- Separation of concerns must be visible in the implementation: transport, UI, state coordination, domain logic, and persistence concerns should not be casually mixed.
+- Apply established engineering heuristics where relevant:
+  - `KISS` over unnecessary complexity
+  - `DRY` without forcing premature abstraction
+  - `SOLID` when designing or reshaping responsibilities
+- Avoid over-engineering. Do not introduce abstraction, indirection, or future-proofing that is not justified by the current problem.
+- For framework, library, or platform-sensitive work, agents must verify against current authoritative documentation when the relevant behavior may have changed or when stale assumptions would create risk.
 - Cleanup must occur before completion. Temporary artifacts, stale notes, and superseded task scratch files must not be left behind.
 - Architecture updates require corresponding documentation updates when behavior, contracts, ownership, or operating assumptions change.
 - Existing historical memory under `MEMORY/behavioral-inconsistencies/` is immutable. Evolve history by addendum or new versioned report, never destructive rewrite.

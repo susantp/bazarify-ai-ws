@@ -6,6 +6,9 @@ Planning must happen after analysis and before non-trivial implementation.
 - Plans must be grounded in inspected repository facts, not assumptions alone.
 - Plans must identify repositories in scope across the Bazarify ecosystem.
 - Plans must call out contract boundaries, auth boundaries, persistence boundaries, and operational runbooks when relevant.
+- Plans should justify why the proposed approach is the simplest durable solution, not just the first possible fix.
+- Plans should explicitly call out when an abstraction is necessary versus when a direct change is better.
+- Plans should identify when framework/library/platform documentation needs to be checked because solution correctness depends on current behavior.
 - Plans must define how success will be verified.
 - Plans must be persisted to `REPORTS/` for non-trivial tasks.
 
