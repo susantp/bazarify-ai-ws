@@ -405,3 +405,7 @@
 - Follow-up fixes from resumed verification:
   - corrected new backend test implementation detail in `ProductUpdateVariantContractTest`
   - fixed `ProductController` so strategy-thrown `ValidationException` returns HTTP 422 instead of HTTP 500
+- Continued vendor product-flow refactor after the initial slice:
+  - extracted shared product authoring utilities for category-context loading and multipart submission preparation
+  - tightened frontend product validation schema with explicit variant shape
+  - reduced duplicated orchestration between `useCreateProduct` and `useUpdateProduct`

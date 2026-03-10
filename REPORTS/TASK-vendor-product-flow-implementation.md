@@ -24,8 +24,18 @@
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/editProductUtils.ts`
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useVariant.ts`
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useUpdateProduct.ts`
-  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/productForm.ts`
-  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/ui/VariantGrid.tsx`
+    - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/productForm.ts`
+    - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/ui/VariantGrid.tsx`
+- Create/update product authoring now shares more explicit orchestration:
+  - shared category-context loader
+  - shared typed submission preparation
+  - stricter variant schema in frontend validation
+  - files:
+    - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/productAuthoring.ts`
+    - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/config/schemas/product.ts`
+    - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useCreateProduct.ts`
+    - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useUpdateProduct.ts`
+    - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useCategory.ts`
 - Backend update contract is tighter:
   - update requests now validate `variants.*.sku`
   - product update rejects variant UUIDs that do not belong to the target product
@@ -59,6 +69,7 @@
 - Added a dedicated store-required interruption route instead of redirecting no-store vendors to `/`.
 - Added return-path sanitization so successful store creation returns to intended product flow safely.
 - Replaced formatting-dependent variant row identity with explicit draft-key helpers based on ordered option values.
+- Extracted shared product authoring utilities so create/update no longer duplicate category-context loading and multipart submission preparation.
 - Loaded category specifications during edit hydration so category-driven product state is more coherent on update.
 - Tightened backend update contract so new variants on update must carry SKU at request-validation time and foreign variant UUIDs fail clearly.
 

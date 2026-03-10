@@ -6,6 +6,9 @@
 ## Confirmed Facts
 - `bunx tsc --noEmit` in `/Users/apache/techbizz/bazzarify-vendor` completed without reported errors.
 - `bunx eslint` on the touched vendor files completed without code findings from the edited files; the only emitted output was an external baseline-browser-mapping staleness warning.
+- After the deeper shared-authoring refactor, vendor checks were rerun successfully:
+  - `bunx tsc --noEmit`
+  - `bunx eslint 'src/modules/product.management/hooks/useCreateProduct.ts' 'src/modules/product.management/hooks/useUpdateProduct.ts' 'src/modules/product.management/hooks/useCategory.ts' 'src/modules/product.management/utils/productAuthoring.ts' 'src/modules/product.management/config/schemas/product.ts'`
 - Host `php` is not available in this shell, but backend verification was resumed successfully through the FrankenPHP container using:
   - `docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml exec frankenphp php artisan test --filter=ProductUpdateTest -vvv`
   - `docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml exec frankenphp php artisan test --filter=ProductUpdateValidationAdditionalTest -vvv`
