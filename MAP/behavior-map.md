@@ -102,7 +102,9 @@ Mapped files/patterns:
 - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useUpdateProduct.ts`
 
 Behavior to verify:
-- store-category assignment persistence exists and is FK-constrained (currently missing)
-- admin assignment endpoint exists and is role-gated (currently missing)
-- vendor category fetch in product flow is store-scoped server-side (currently global)
-- product create/update enforces selected category in store-assigned set (currently missing)
+- store-category assignment persistence exists and remains FK-constrained
+- admin assignment endpoint exists and remains role-gated
+- vendor category fetch in product flow remains store-scoped server-side via assigned-category endpoint
+- product create/update continues enforcing selected category in store-assigned set
+- vendor no-store product-management entry uses prerequisite interruption flow instead of intent-losing redirect
+- variant create/update flow preserves stable draft identity between hydration, editing, and payload serialization

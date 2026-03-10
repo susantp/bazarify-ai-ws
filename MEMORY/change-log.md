@@ -380,3 +380,28 @@
 - Phase 3 SKU global uniqueness enforcement completed.
 - Vendor no-store route-entry guard completed.
 - Hydration-safe cookie banner behavior completed.
+
+## 2026-03-11
+- Implemented the next vendor product-flow stabilization slice across vendor and backend:
+  - vendor no-store product-management entry now redirects into a dedicated store-required interruption flow with sanitized return intent
+  - store setup submission path was separated from guest-registration-specific redirect assumptions
+  - vendor variant create/update flow now uses stable draft keys for hydration, editing, and payload assembly instead of formatting-dependent string keys
+  - edit flow now reloads category specifications during sub-child hydration
+  - backend update request now validates `variants.*.sku` and update persistence rejects variant UUIDs that do not belong to the target product
+- Added reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-product-flow-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-product-flow-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-product-flow-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-product-flow-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-product-flow-cleanup.md`
+- Clarified backend PHP command execution rule in the brain:
+  - canonical workspace-aware prefix is `dc -f $BAZZARIFY_DEV_PATH/docker-compose-dev.yaml exec frankenphp ...`
+  - backend PHP verification should default to container execution, not host `php`
+  - updated runbook: `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/backend-tests-runbook.md`
+- Resumed backend verification for vendor product-flow work via FrankenPHP container:
+  - `ProductUpdateTest` PASS
+  - `ProductUpdateValidationAdditionalTest` PASS
+  - `ProductUpdateVariantContractTest` PASS
+- Follow-up fixes from resumed verification:
+  - corrected new backend test implementation detail in `ProductUpdateVariantContractTest`
+  - fixed `ProductController` so strategy-thrown `ValidationException` returns HTTP 422 instead of HTTP 500

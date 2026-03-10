@@ -9,6 +9,26 @@ From `/Users/apache/techbizz/bazzarify-docker/src/backend` run:
 docker compose -f ../../docker-compose-dev.yaml exec frankenphp php artisan test -vvv
 ```
 
+## Preferred Workspace-Aware Command Prefix
+When running from the broader Bazarify workspace or when the backend directory should not be assumed as cwd, prefer the workspace-resolved container path:
+
+```bash
+dc -f $BAZZARIFY_DEV_PATH/docker-compose-dev.yaml exec frankenphp ...
+```
+
+Examples:
+
+```bash
+dc -f $BAZZARIFY_DEV_PATH/docker-compose-dev.yaml exec frankenphp php artisan test -vvv
+dc -f $BAZZARIFY_DEV_PATH/docker-compose-dev.yaml exec frankenphp vendor/bin/pint --test
+dc -f $BAZZARIFY_DEV_PATH/docker-compose-dev.yaml exec frankenphp sh -lc 'vendor/bin/phpstan analyse --memory-limit=512M'
+```
+
+## Operational Rule
+- Backend PHP commands should default to the FrankenPHP container, not host `php`.
+- If host `php` is unavailable, that is not a blocker by itself; use the container path above.
+- Only use host-level PHP execution when the task explicitly requires it and the environment is known to support it.
+
 ## Why This Is Deterministic
 - `phpunit.xml` now enforces test-only runtime settings:
   - `memory_limit=1024M`

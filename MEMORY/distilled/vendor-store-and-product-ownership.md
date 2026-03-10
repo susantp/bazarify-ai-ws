@@ -14,6 +14,8 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - Product visibility or mutation logic fragmented across user-scoped checks instead of store authority.
 - Vendor category selection showing global categories when store-assigned categories should be enforced.
 - UI allowing navigation into flows that backend policy will later reject.
+- No-store vendor redirects that lose product-flow intent instead of guiding store setup.
+- Existing variant hydration/editing depending on formatting-dependent keys rather than stable draft identity.
 - SKU architecture drifting between store-scoped and marketplace-global uniqueness assumptions.
 
 ## Affected Repositories Or Modules
@@ -36,6 +38,8 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - Vendor UX boundary:
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/config/routes/category.ts`
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/store-required/page.tsx`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/variantDraft.ts`
 
 ## Source References
 - `MEMORY/behavioral-inconsistencies/store-ownership-current-state-report-2026-02-22.md`
