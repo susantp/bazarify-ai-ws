@@ -1,5 +1,17 @@
 # Memory Change Log
 
+## 2026-03-11
+- Added vendor runtime recovery guidance for stale Next generated artifacts:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-runtime-verification.md`
+- Outcome:
+  - brain now explicitly treats `.next/` as disposable generated state when it blocks vendor verification
+  - future agents should prefer regenerating route metadata with `bunx next typegen .` and may delete stale `.next/` output when needed
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-next-generated-cache-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-next-generated-cache-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-next-generated-cache-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-next-generated-cache-cleanup.md`
+
 ## 2026-03-10
 - Strengthened brain standards around modularity and separation of concerns:
   - updated `/Users/apache/techbizz/bazarify-ai-ws/GOVERNANCE.md`
@@ -409,3 +421,10 @@
   - extracted shared product authoring utilities for category-context loading and multipart submission preparation
   - tightened frontend product validation schema with explicit variant shape
   - reduced duplicated orchestration between `useCreateProduct` and `useUpdateProduct`
+- Added explicit vendor runtime verification guidance:
+  - canonical vendor dev command is `bun dev --port 3001` from `/Users/apache/techbizz/bazzarify-vendor`
+  - added runbook: `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-runtime-verification.md`
+- Implemented vendor product route-identity cleanup:
+  - product route segment renamed from `[slug]` to `[uuid]`
+  - shared vendor route typing and navigation now reflect UUID ownership for product routes
+  - verification used `bun dev --port 3001`, `bunx next typegen .`, `bunx tsc --noEmit`, and targeted ESLint
