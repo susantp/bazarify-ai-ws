@@ -15,6 +15,7 @@ Backend contracts are authoritative. Frontends and BFF layers must mirror backen
 - Order destination behavior depending on raw payload shape instead of backend normalization.
 - Contract drift between backend DTOs and consumer/vendor/mobile schemas.
 - Treating transport payloads as business data before normalization.
+- Treating canonical envelope presence as failure presence when `metaData` exists on both happy and sad paths.
 
 ## Affected Repositories Or Modules
 - `bazzarify-docker/src/backend`
@@ -44,6 +45,7 @@ Backend contracts are authoritative. Frontends and BFF layers must mirror backen
 - `MEMORY/behavioral-inconsistencies/cart-line-identity-variant-duplication.md`
 - `MEMORY/behavioral-inconsistencies/delivery-destination-canonicalization-gap.md`
 - `MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md`
+- `REPORTS/TASK-remote-error-contract-clarification-implementation.md`
 - `MEMORY/behavior-anchors.md`
 - `MEMORY/invariants.md`
 - `MAP/behavior-map.md`

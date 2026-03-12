@@ -1,5 +1,51 @@
 # Memory Change Log
 
+## 2026-03-13
+- Added explicit commit discipline to the governed task lifecycle:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/CORE/TASK_LIFECYCLE.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/GOVERNANCE.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/CORE/CLEANUP_POLICY.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/brain-self-update-policy.md`
+- Outcome:
+  - meaningful commits are now part of clean lifecycle completion when repository state supports a coherent slice
+  - if commit is deferred, that deferral should be intentional and documented
+  - git history is now treated explicitly as part of system evolution history
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-lifecycle-commit-discipline-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-lifecycle-commit-discipline-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-lifecycle-commit-discipline-cleanup.md`
+
+## 2026-03-13
+- Refactored vendor product authoring toward a shared orchestration controller:
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useProductAuthoring.ts`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useCreateProduct.ts`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useUpdateProduct.ts`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/components/client/product/Create.tsx`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/components/client/product/Edit.tsx`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/productAuthoring.ts`
+- Outcome:
+  - create/update now share one vendor-side authoring controller surface
+  - specification state is no longer split between create and edit-specific paths
+  - UI composition now depends on a narrower authoring contract instead of broad hook internals
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-product-authoring-architecture-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-product-authoring-architecture-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-product-authoring-architecture-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-product-authoring-architecture-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-product-authoring-architecture-cleanup.md`
+
+## 2026-03-13
+- Clarified canonical remote-error classification rules after vendor feedback helper misuse treated envelope presence as potential failure:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavior-anchors.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/distilled/api-contracts-and-canonicalization.md`
+- Outcome:
+  - brain now explicitly distinguishes envelope presence from failure presence
+  - future client helpers must classify remote failure by `metaData` values, not by `metaData` existence
+  - vendor helper naming is now aligned with sad-path extraction intent
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-remote-error-contract-clarification-implementation.md`
+
 ## 2026-03-11
 - Added vendor runtime recovery guidance for stale Next generated artifacts:
   - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-runtime-verification.md`

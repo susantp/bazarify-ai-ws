@@ -9,6 +9,9 @@ Last initialized: 2026-02-16
 - Success baseline from backend helpers:
   - `metaData.error` empty string
   - `metaData.errorCode` semantic success code (`20000`) at DTO-level
+- Classification rule:
+  - success/failure is determined from canonical metadata values, not from the presence of `metaData`
+  - client helpers that extract remote error feedback must return no error for success envelopes with `metaData.error = ""`
 - Consumer BFF mirrors into edge responses and validates upstream envelopes with Zod before returning.
 
 Anchor files:
