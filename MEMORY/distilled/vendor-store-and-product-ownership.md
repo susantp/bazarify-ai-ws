@@ -14,9 +14,9 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - Product visibility or mutation logic fragmented across user-scoped checks instead of store authority.
 - Vendor category selection showing global categories when store-assigned categories should be enforced.
 - UI allowing navigation into flows that backend policy will later reject.
-- No-store vendor redirects that lose product-flow intent instead of guiding store setup.
+- No-store product-authoring access bypassing store setup because guard behavior is host-scoped instead of capability-scoped.
 - Existing variant hydration/editing depending on formatting-dependent keys rather than stable draft identity.
-- SKU architecture drifting between store-scoped and marketplace-global uniqueness assumptions.
+- Variant SKU generation drifting out of sync between payload generation and backend validation.
 
 ## Affected Repositories Or Modules
 - `bazzarify-docker/src/backend`

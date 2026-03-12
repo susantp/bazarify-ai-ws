@@ -1,6 +1,22 @@
 # Memory Change Log
 
 ## 2026-03-13
+- Tightened store-scoped product-authoring prerequisite and restored deterministic variant SKU payload generation:
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/productForm.ts`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/productAuthoring.ts`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useProductAuthoring.ts`
+- Outcome:
+  - store prerequisite now applies to store-scoped product authoring regardless of host
+  - variant SKU is again derived deterministically from product SKU plus variant identity in the vendor payload path
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-store-guard-and-variant-sku-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-store-guard-and-variant-sku-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-store-guard-and-variant-sku-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-store-guard-and-variant-sku-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-store-guard-and-variant-sku-cleanup.md`
+
+## 2026-03-13
 - Added explicit commit discipline to the governed task lifecycle:
   - updated `/Users/apache/techbizz/bazarify-ai-ws/CORE/TASK_LIFECYCLE.md`
   - updated `/Users/apache/techbizz/bazarify-ai-ws/GOVERNANCE.md`

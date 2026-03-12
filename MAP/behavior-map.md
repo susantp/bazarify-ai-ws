@@ -106,5 +106,5 @@ Behavior to verify:
 - admin assignment endpoint exists and remains role-gated
 - vendor category fetch in product flow remains store-scoped server-side via assigned-category endpoint
 - product create/update continues enforcing selected category in store-assigned set
-- vendor no-store product-management entry uses prerequisite interruption flow instead of intent-losing redirect
+- store-scoped product-authoring entry uses prerequisite interruption flow regardless of host instead of intent-losing redirect
 - variant create/update flow preserves stable draft identity between hydration, editing, and payload serialization
