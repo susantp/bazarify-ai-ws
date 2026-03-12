@@ -8,6 +8,7 @@ Cleanup is a mandatory task phase.
 - Do not leave tool-specific planning directories such as `.cursor/`, `.cursor/plans/`, `.ai/`, or `.tmp/`.
 - Confirm documentation references still point at valid authoritative files.
 - Ensure any new governance document does not create a competing source of truth.
+- If the task produced a clean implementation slice, stage it for commit or explicitly record why commit is deferred.
 
 ## Preservation Rules
 - Never delete or rewrite authoritative memory components to satisfy cleanup.

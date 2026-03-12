@@ -36,6 +36,7 @@ After any non-trivial task, ask:
 - Did architecture direction change?
 - Did our understanding change?
 - Will a future agent make a worse decision if memory is not updated?
+- Is the completed work slice committed with a message that preserves evolution history, or is there a documented reason it is not yet committed?
 
 If the answer to any is yes, the brain must update itself before task closeout.
 

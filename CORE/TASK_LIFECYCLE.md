@@ -31,8 +31,11 @@ All non-trivial work follows this seven-phase lifecycle.
 - Remove obsolete temporary artifacts created during the task.
 - Ensure no tool-specific scratch directories or orphaned planning files remain outside `REPORTS/`.
 - Confirm the workspace is left in an operable state for the next agent.
+- Prepare coherent commits for the completed task slice when repository state allows it.
+- Commit messages should describe the real behavioral or architectural change, not just the file activity.
 
 ## 7. Documentation Update
 - Update documentation whenever architecture, workflow, or operational expectations changed.
 - Prefer appending to the established memory model instead of rewriting historical files.
 - Architecture validation is required before structural changes and must be reflected in the final task documentation.
+- When the task changes governed code or memory and the repository state is cleanly sliceable, close the lifecycle with a meaningful commit so git history reflects system evolution.
