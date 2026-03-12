@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Lifecycle backfill for remote error contract clarification
+Vendor development login shortcut
 
 ## Status
 Completed
 
 ## Scope
-- Record the lifecycle/commit-discipline backfill for the remote error clarification issue
-- Explicitly document why commit was deferred
-- Keep the correction trail inside governed reports
+- Finalize the vendor development-login shortcut
+- Keep the standard sign-in path unchanged
+- Commit only the clean login-form feature slice
 
 ## Reports
-- `REPORTS/TASK-lifecycle-backfill-remote-error-clarification-analysis.md`
-- `REPORTS/TASK-lifecycle-backfill-remote-error-clarification-plan.md`
-- `REPORTS/TASK-lifecycle-backfill-remote-error-clarification-implementation.md`
-- `REPORTS/TASK-lifecycle-backfill-remote-error-clarification-verification.md`
-- `REPORTS/TASK-lifecycle-backfill-remote-error-clarification-cleanup.md`
+- `REPORTS/TASK-vendor-dev-login-analysis.md`
+- `REPORTS/TASK-vendor-dev-login-plan.md`
+- `REPORTS/TASK-vendor-dev-login-implementation.md`
+- `REPORTS/TASK-vendor-dev-login-verification.md`
+- `REPORTS/TASK-vendor-dev-login-cleanup.md`
