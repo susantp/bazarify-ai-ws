@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Vendor development login shortcut
+Vendor product authoring architecture cleanup
 
 ## Status
 Completed
 
 ## Scope
-- Finalize the vendor development-login shortcut
-- Keep the standard sign-in path unchanged
-- Commit only the clean login-form feature slice
+- Record the completed vendor product authoring architecture cleanup task
+- Keep the governed lifecycle artifacts for the architecture refactor together in `REPORTS/`
+- Preserve the existing implementation/verification history as a workspace-only slice
 
 ## Reports
-- `REPORTS/TASK-vendor-dev-login-analysis.md`
-- `REPORTS/TASK-vendor-dev-login-plan.md`
-- `REPORTS/TASK-vendor-dev-login-implementation.md`
-- `REPORTS/TASK-vendor-dev-login-verification.md`
-- `REPORTS/TASK-vendor-dev-login-cleanup.md`
+- `REPORTS/TASK-vendor-product-authoring-architecture-analysis.md`
+- `REPORTS/TASK-vendor-product-authoring-architecture-plan.md`
+- `REPORTS/TASK-vendor-product-authoring-architecture-implementation.md`
+- `REPORTS/TASK-vendor-product-authoring-architecture-verification.md`
+- `REPORTS/TASK-vendor-product-authoring-architecture-cleanup.md`
