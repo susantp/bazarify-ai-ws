@@ -53,7 +53,7 @@ Completion Notes:
 - dry-run mode allows safe preview without mutation
 
 ## Chunk 4: Verification And Admin Surface Recheck
-Status: Pending
+Status: Completed
 
 Scope:
 - verify role-corrected data on the admin `users` surface
@@ -62,6 +62,15 @@ Scope:
 Deliverables:
 - runtime verification
 - follow-up notes for any residual IA or data-quality issues
+
+Completion Notes:
+- dry-run preview matched the intended policy: `50` eligible, `1` skipped ambiguous store owner
+- live backfill completed successfully
+- post-backfill counts are now:
+  - `50` consumer-role users
+  - `0` roleless users without stores
+  - `1` roleless user with store (intentionally skipped)
+- backend admin `users` API now returns consumer rows for `filter[role]=consumer`
 
 ## Progress Rule
 - Do not mix forward assignment and historical backfill into one unverified change.

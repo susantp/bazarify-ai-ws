@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Consumer role remediation roadmap chunk 3 legacy backfill tool
+Consumer role remediation roadmap chunk 4 verification and admin surface recheck
 
 ## Status
-In Progress
+Completed
 
 ## Scope
-- add a safe backfill command for legacy roleless end users
-- target only roleless users without stores and report skipped ambiguous cases
-- keep forward registration fix and historical remediation independently verifiable
+- verify consumer-role remediation against the live data path
+- recheck the admin `users` surface once remediation is applied
+- keep the additive consumer-to-vendor upgrade path out of this remediation slice
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -128,3 +128,10 @@ In Progress
 - `REPORTS/TASK-consumer-role-remediation-chunk3-implementation.md`
 - `REPORTS/TASK-consumer-role-remediation-chunk3-verification.md`
 - `REPORTS/TASK-consumer-role-remediation-chunk3-cleanup.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-followup-note.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk4-analysis.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk4-plan.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk4-implementation.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk4-verification.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk4-cleanup.md`
+- `REPORTS/TASK-roleless-store-owner-followup-note.md`

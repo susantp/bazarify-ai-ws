@@ -785,3 +785,11 @@
   - added `auth:backfill-consumer-role` for eligible legacy roleless users
   - roleless users with stores are skipped as ambiguous instead of being auto-labeled
   - dry-run support and focused command tests now protect the historical remediation path
+- Recorded deferred additive-role follow-up:
+  - consumer-to-vendor upgrade should be analyzed as an additive capability path
+  - likely friction exists today around vendor phone-based registration and existing-user conflict handling
+- Completed consumer-role remediation Chunk 4:
+  - dry-run preview confirmed `50` eligible legacy users and `1` skipped ambiguous store owner
+  - live backfill assigned `consumer` to the eligible roleless users
+  - post-backfill admin `users` API now returns explicit consumer-role rows
+  - one roleless store owner remains as a separate targeted follow-up
