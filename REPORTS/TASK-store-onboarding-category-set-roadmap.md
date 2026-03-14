@@ -131,18 +131,28 @@ Completion Notes:
 - the route rename question is explicitly deferred and not mixed into this visibility slice
 
 ## Chunk 7: Explicit Bulk Apply Tool
-Status: Deferred
+Status: Completed
 
 Scope:
 - explicit admin-triggered bulk apply of onboarding defaults to selected existing stores
 
-Reason For Deferral:
-- useful, but not required for initial rollout
-- can create high-risk side effects if done before core onboarding path is stable
+Verification:
+- live backend preview/apply contract verification
+- vendor admin runtime verification
+- vendor static verification
+
+Completion Notes:
+- explicit bulk apply now exists inside the admin onboarding management surface
+- the first release is additive only and preserves existing store-specific assignments
+- preview and apply are separated so blast radius is visible before mutation
+- backend file-level automated coverage still needs separate bootstrap repair, but live contract verification closed the shipped behavior
 
 ## Progress Rule
 - Each chunk should become its own governed task with analysis, plan, implementation, verification, cleanup, and commit when repository state allows a clean slice.
 - Chunk completion should update this roadmap report by changing the relevant `Status`.
 
 ## Current Recommendation
-Start with Chunk 1, then Chunk 2. Those two establish the real backend and onboarding authority before UX polish or admin visibility work.
+The locked onboarding rollout is now complete through Chunk 7. Any further work should be treated as follow-up tasks, not as part of the initial rollout:
+- backend bootstrap repair for the focused bulk-apply test
+- deferred `/users` to `consumers` naming cleanup
+- deferred sidebar drawer/backdrop UX cleanup

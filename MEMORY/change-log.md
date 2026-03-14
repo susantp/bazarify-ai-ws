@@ -703,3 +703,8 @@
   - product route segment renamed from `[slug]` to `[uuid]`
   - shared vendor route typing and navigation now reflect UUID ownership for product routes
   - verification used `bun dev --port 3001`, `bunx next typegen .`, `bunx tsc --noEmit`, and targeted ESLint
+- Completed Store Onboarding rollout Chunk 7:
+  - added explicit admin bulk-apply preview/apply tooling for existing stores inside onboarding management
+  - bulk apply is additive only and preserves existing store-specific category assignments
+  - verified live backend preview/apply contracts and vendor admin runtime rendering
+  - backend focused bulk-apply test still has an isolated bootstrap issue (`Target class [config] does not exist.`) and remains a separate follow-up

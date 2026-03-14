@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Store onboarding rollout chunk 6 admin visibility and reusable grid
+Store onboarding rollout chunk 7 explicit bulk apply tool
 
 ## Status
 Completed
 
 ## Scope
-- Add superadmin management for onboarding sets per store type
-- Keep one active onboarding set per store type explicit
-- Provide category preview and future-stores-only semantics in admin UX
+- Add explicit admin preview/apply tooling for onboarding defaults on existing stores
+- Keep the first version additive only and scoped by store type
+- Preserve current store-category authority and avoid destructive reconciliation semantics
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -62,3 +62,8 @@ Completed
 - `REPORTS/TASK-store-onboarding-chunk6-cleanup.md`
 - `REPORTS/TASK-users-to-consumers-rename-note.md`
 - `REPORTS/TASK-sidebar-drawer-backlog-note.md`
+- `REPORTS/TASK-store-onboarding-chunk7-analysis.md`
+- `REPORTS/TASK-store-onboarding-chunk7-plan.md`
+- `REPORTS/TASK-store-onboarding-chunk7-implementation.md`
+- `REPORTS/TASK-store-onboarding-chunk7-verification.md`
+- `REPORTS/TASK-store-onboarding-chunk7-cleanup.md`

@@ -8,7 +8,7 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - Product ownership is derived from authenticated vendor store context on the backend.
 - Category assignment validity is enforced against store-assigned categories.
 - Initial vendor category entitlement may be bootstrapped from a typed onboarding category set, but runtime authority remains `store_categories`.
-- Onboarding category sets are curated by superadmin per store type and apply only to future stores unless an explicit later bulk tool is introduced.
+- Onboarding category sets are curated by superadmin per store type and apply to future stores by default; existing stores change only through the explicit additive bulk-apply tool.
 - Store ownership and category scope are authorization dimensions; SKU identity has separate canonical rules.
 - Frontend store guards are UX protections only; backend policy remains the mutation authority.
 - Product-authoring readiness requires runtime category assignment, not just store existence.
@@ -19,6 +19,7 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - UI allowing navigation into flows that backend policy will later reject.
 - No-store product-authoring access bypassing store setup because guard behavior is host-scoped instead of capability-scoped.
 - New-store onboarding requiring later manual category sync before product authoring can begin.
+- Existing stores missing onboarding defaults being mutated implicitly instead of through explicit admin preview/apply flow.
 - Legacy zero-category stores being treated as product-authoring-ready because UI only checks store existence.
 - Existing variant hydration/editing depending on formatting-dependent keys rather than stable draft identity.
 - Variant SKU generation drifting out of sync between payload generation and backend validation.
@@ -38,6 +39,7 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
   - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
   - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
   - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreTypeController.php`
+  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/AdminStoreOnboardingController.php`
   - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Services/StoreOnboardingCategorySetResolver.php`
 - Backend persistence and assignment foundation:
   - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Models/Product.php`
@@ -47,6 +49,7 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - Vendor UX boundary:
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/config/routes/category.ts`
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/components/client/StoreOnboardingManagement.tsx`
   - `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/store-required/page.tsx`
   - `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/store-remediation/page.tsx`
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/guest/components/client/registration/SetBusinessAndEmailForm.tsx`
