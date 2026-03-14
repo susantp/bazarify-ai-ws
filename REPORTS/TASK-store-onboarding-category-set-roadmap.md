@@ -110,7 +110,7 @@ Completion Notes:
 - runtime verification closed both read and save behavior after correcting the backend path and subdomain-parameter handling
 
 ## Chunk 6: Admin Visibility And Reusable Grid
-Status: Pending
+Status: Completed
 
 Scope:
 - surface store/onboarding status from `/users`
@@ -124,6 +124,11 @@ Deliverables:
 Verification:
 - current screens remain functional
 - new filters work with existing datasets
+
+Completion Notes:
+- `/users` now has store/onboarding visibility instead of a generic identity-only listing
+- reusable filtering for the current slice is anchored in core client components instead of another one-off page-only table
+- the route rename question is explicitly deferred and not mixed into this visibility slice
 
 ## Chunk 7: Explicit Bulk Apply Tool
 Status: Deferred

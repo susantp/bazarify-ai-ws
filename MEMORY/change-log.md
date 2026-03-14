@@ -1,6 +1,26 @@
 # Memory Change Log
 
 ## 2026-03-15
+- Implemented Chunk 6 of store onboarding rollout:
+  - added backend admin users index with store readiness and store-type visibility
+  - replaced the old `/users` identity-only page with an onboarding visibility surface
+  - added a small reusable filter toolbar for current admin visibility needs
+- Follow-up correction:
+  - removed the temporary local `/api/admin/users` layer
+  - re-anchored `/users` to a server-driven fetch flow after drift review
+  - corrected shared dynamic table overflow so admin tables scroll within the viewport instead of expanding page width
+- Outcome:
+  - admin can now inspect store presence and onboarding readiness from `/users`
+  - visibility work is complete without mixing in the later `/users` -> `consumers` rename
+  - chunk 6 is runtime-closed
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk6-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk6-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk6-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk6-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk6-cleanup.md`
+
+## 2026-03-15
 - Implemented Chunk 5 of store onboarding rollout:
   - added superadmin onboarding-set management per store type
   - added vendor admin surface under `/vendors/onboarding`
