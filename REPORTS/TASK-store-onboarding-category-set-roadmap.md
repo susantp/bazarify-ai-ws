@@ -59,7 +59,10 @@ Verification:
 Completion Notes:
 - interrupted-flow return intent remains structurally preserved
 - direct store creation now has a dedicated success route/state
-- authenticated runtime confirmation is still recommended as a final UX check
+- persona-backed browser verification now covers:
+  - no-store guarded product entry
+  - store-backed product entry
+  - direct store-created success-route access
 
 ## Chunk 4: Legacy Remediation And Guarding
 Status: Pending

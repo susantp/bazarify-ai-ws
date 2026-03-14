@@ -1,6 +1,17 @@
 # Memory Change Log
 
 ## 2026-03-15
+- Closed the remaining Chunk 3 runtime verification gap:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk3-verification.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-category-set-roadmap.md`
+- Outcome:
+  - Chunk 3 is now runtime-closed rather than only statically verified
+  - the onboarding rollout can now move to Chunk 4 without carrying the earlier post-creation UX verification caveat
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk3-closeout.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-verification-blocker-closure-verification.md`
+
+## 2026-03-15
 - Added a local-only vendor auth throttle bypass for verification personas and updated runtime guidance:
   - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-runtime-verification.md`
 - Outcome:

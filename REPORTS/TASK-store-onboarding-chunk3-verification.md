@@ -14,8 +14,11 @@ Store onboarding rollout chunk 3 verification
 ## Results
 - Vendor typecheck passed.
 - Targeted ESLint produced only the pre-existing `baseline-browser-mapping` staleness warning and no code findings for the touched files.
+- Authenticated runtime confirmation is now closed through the later persona-backed browser verification slice:
+  - direct store-backed access to `/store-created` is verified
+  - store-backed access to `/products/create` is verified
+  - no-store guarded access to `/products/create` is verified
 
-## Remaining Verification Gap
-- Authenticated runtime confirmation is still worth doing for:
-  - direct dashboard store creation -> `/store-created`
-  - interrupted product-authoring setup -> intended return route
+## Final Runtime Status
+- Chunk 3 is runtime-closed for the current intended paths.
+- Any further onboarding work should now move to Chunk 4 instead of reopening Chunk 3 verification.

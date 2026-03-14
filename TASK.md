@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Vendor verification blocker closure before Chunk 3
+Store onboarding rollout chunk 3 closeout
 
 ## Status
 Completed
 
 ## Scope
-- Close the remaining verification blockers before resuming Chunk 3
-- Verify store-backed persona browser states that were previously blocked by auth/session gaps
-- Confirm the backend runtime reload command path is available locally
+- Close the remaining runtime verification gap for Chunk 3
+- Reconcile the brain so Chunk 3 is marked complete from a product-flow perspective
+- Prepare the workspace to move into Chunk 4 next
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -44,3 +44,4 @@ Completed
 - `REPORTS/TASK-backend-octane-reload-note-implementation.md`
 - `REPORTS/TASK-vendor-verification-blocker-closure-analysis.md`
 - `REPORTS/TASK-vendor-verification-blocker-closure-verification.md`
+- `REPORTS/TASK-store-onboarding-chunk3-closeout.md`
