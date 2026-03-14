@@ -708,3 +708,8 @@
   - bulk apply is additive only and preserves existing store-specific category assignments
   - verified live backend preview/apply contracts and vendor admin runtime rendering
   - backend focused bulk-apply test still has an isolated bootstrap issue (`Target class [config] does not exist.`) and remains a separate follow-up
+- Added deferred follow-up note for admin onboarding IA/UI cleanup:
+  - onboarding management route should move out of `/vendors/onboarding` into a clearer admin/settings-owned space
+  - onboarding category membership UI should become more compact and scanable rather than rendering long expanded lists
+- Clarified UI component preference scope:
+  - `shadcn` preference is vendor-repo specific and should not be treated as a global ecosystem rule
