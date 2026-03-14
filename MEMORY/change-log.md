@@ -713,3 +713,9 @@
   - onboarding category membership UI should become more compact and scanable rather than rendering long expanded lists
 - Clarified UI component preference scope:
   - `shadcn` preference is vendor-repo specific and should not be treated as a global ecosystem rule
+- Followed up on the onboarding bulk-apply backend test gap:
+  - fixed Pest bootstrap path mismatch by including lowercase module `tests` globs
+  - named vendor admin onboarding bulk-apply routes and aligned the focused test to `route(..., ['subdomain' => 'local-ne'])`
+  - corrected the focused test to assert the actual POST success contract (`201`)
+  - focused backend verification now passes:
+    - `docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml exec -T -e XDEBUG_MODE=off frankenphp php artisan test Modules/Vendor/tests/Feature/AdminStoreOnboardingBulkApplyTest.php --compact`

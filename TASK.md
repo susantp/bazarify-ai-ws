@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Store onboarding rollout chunk 7 explicit bulk apply tool
+Backend bulk apply test bootstrap repair
 
 ## Status
 Completed
 
 ## Scope
-- Add explicit admin preview/apply tooling for onboarding defaults on existing stores
-- Keep the first version additive only and scoped by store type
-- Preserve current store-category authority and avoid destructive reconciliation semantics
+- Repair the backend test bootstrap mismatch for the onboarding bulk-apply feature test
+- Align the focused test with the backend suite’s existing route and bootstrap patterns
+- Document the remaining verification limitation from this shell environment
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -67,3 +67,8 @@ Completed
 - `REPORTS/TASK-store-onboarding-chunk7-implementation.md`
 - `REPORTS/TASK-store-onboarding-chunk7-verification.md`
 - `REPORTS/TASK-store-onboarding-chunk7-cleanup.md`
+- `REPORTS/TASK-backend-bulk-apply-test-bootstrap-repair-analysis.md`
+- `REPORTS/TASK-backend-bulk-apply-test-bootstrap-repair-plan.md`
+- `REPORTS/TASK-backend-bulk-apply-test-bootstrap-repair-implementation.md`
+- `REPORTS/TASK-backend-bulk-apply-test-bootstrap-repair-verification.md`
+- `REPORTS/TASK-backend-bulk-apply-test-bootstrap-repair-cleanup.md`
