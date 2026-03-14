@@ -761,3 +761,7 @@
   - added backend role-filter support on the summary list
   - constrained the vendor/admin `Consumers` surface to `consumer` rows
   - hid the `Consumers` navigation entry from lower actors and redirected non-`super-admin` actors away from the page
+- Completed admin user access roadmap Chunk 3:
+  - slimmed the backend admin user list to a summary-first contract
+  - replaced store-onboarding-oriented consumer list columns with a search-first consumer review surface
+  - kept the current empty `Consumers` state identified as a legacy role-data/backfill issue rather than a list-contract defect

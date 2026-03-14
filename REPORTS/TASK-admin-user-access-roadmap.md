@@ -50,7 +50,7 @@ Completion Notes:
 - vendor shell no longer exposes the `Consumers` entry to lower actors, and the page redirects non-`super-admin` actors away
 
 ## Chunk 3: Query-Shaped List Surface
-Status: Pending
+Status: Completed
 
 Scope:
 - keep list endpoints summary-only
@@ -59,6 +59,12 @@ Scope:
 Deliverables:
 - lightweight admin list contract
 - role/store/status filters
+
+Completion Notes:
+- backend admin user rows now use a summary-first contract instead of broad profile/store payloads
+- role/store/status filters remain supported at the backend level
+- the current `Consumers` surface now renders a search-first consumer review table rather than store-onboarding columns
+- the current empty state remains a legacy role-data issue, not a list-contract defect
 
 ## Chunk 4: Detail Surface Split
 Status: Pending

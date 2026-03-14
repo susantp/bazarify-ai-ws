@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Admin user access roadmap chunk 2 backend authorization tightening
+Admin user access roadmap chunk 3 query-shaped list surface
 
 ## Status
 Completed
 
 ## Scope
-- tighten backend global user-directory access to match the accepted access matrix
-- ensure the `consumers` surface requests consumer-only rows instead of broad mixed-role data
-- align vendor/admin navigation visibility with the reduced-authority rule for this chunk
+- make the admin user list contract summary-first instead of returning broad profile/store payloads
+- make the `consumers` surface scan-oriented for actual consumer review rather than store-onboarding inspection
+- keep this chunk focused on list contract and filter shape, not detail pages or role backfill
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -100,3 +100,8 @@ Completed
 - `REPORTS/TASK-admin-user-access-chunk2-implementation.md`
 - `REPORTS/TASK-admin-user-access-chunk2-verification.md`
 - `REPORTS/TASK-admin-user-access-chunk2-cleanup.md`
+- `REPORTS/TASK-admin-user-access-chunk3-analysis.md`
+- `REPORTS/TASK-admin-user-access-chunk3-plan.md`
+- `REPORTS/TASK-admin-user-access-chunk3-implementation.md`
+- `REPORTS/TASK-admin-user-access-chunk3-verification.md`
+- `REPORTS/TASK-admin-user-access-chunk3-cleanup.md`
