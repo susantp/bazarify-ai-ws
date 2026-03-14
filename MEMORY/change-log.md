@@ -733,3 +733,8 @@
   - renamed the sidebar entry to `Store Onboarding`
   - replaced the long category checkbox wall with a compact searchable selector built from existing vendor `shadcn` primitives
   - browser verification passed for the new settings route under an authenticated session
+- Completed deferred sidebar drawer behavior cleanup in vendor:
+  - removed desktop sidebar width reservation from the shared sidebar primitive
+  - kept the sidebar as an overlay/fixed container rather than a content-pushing layout participant
+  - added desktop backdrop and collapsed edge trigger so the overlay remains discoverable and easy to reopen
+  - verified the updated auth layout on a real authenticated vendor route after generated-state recovery

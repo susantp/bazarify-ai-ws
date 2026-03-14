@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Admin onboarding IA and UI compaction cleanup
+Sidebar drawer behavior cleanup
 
 ## Status
 Completed
 
 ## Scope
-- Move onboarding management out of `/vendors/onboarding` into a settings-owned route
-- Compact the onboarding category selection UI using existing vendor `shadcn` primitives
-- Preserve existing onboarding and bulk-apply behavior while improving route ownership and scanability
+- Remove desktop sidebar width reservation that pushes authenticated content horizontally
+- Keep desktop sidebar behavior overlay-like while preserving mobile sheet behavior
+- Verify the updated auth layout against a real authenticated vendor route
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -86,3 +86,8 @@ Completed
 - `REPORTS/TASK-admin-onboarding-ia-ui-regression-fix-implementation.md`
 - `REPORTS/TASK-admin-onboarding-ia-ui-regression-fix-verification.md`
 - `REPORTS/TASK-admin-onboarding-ia-ui-regression-fix-cleanup.md`
+- `REPORTS/TASK-sidebar-drawer-analysis.md`
+- `REPORTS/TASK-sidebar-drawer-plan.md`
+- `REPORTS/TASK-sidebar-drawer-implementation.md`
+- `REPORTS/TASK-sidebar-drawer-verification.md`
+- `REPORTS/TASK-sidebar-drawer-cleanup.md`
