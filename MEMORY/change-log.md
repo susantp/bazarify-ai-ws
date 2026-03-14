@@ -765,3 +765,7 @@
   - slimmed the backend admin user list to a summary-first contract
   - replaced store-onboarding-oriented consumer list columns with a search-first consumer review surface
   - kept the current empty `Consumers` state identified as a legacy role-data/backfill issue rather than a list-contract defect
+- Completed admin user access roadmap Chunk 4:
+  - added a dedicated super-admin-only backend user-detail contract
+  - added read-only vendor detail routing from the summary list into a dedicated detail page
+  - kept detail loading separate from the summary list payload and from the generic self-view user route

@@ -67,7 +67,7 @@ Completion Notes:
 - the current empty state remains a legacy role-data issue, not a list-contract defect
 
 ## Chunk 4: Detail Surface Split
-Status: Pending
+Status: Completed
 
 Scope:
 - add drill-down detail surfaces for actor-specific inspection
@@ -77,6 +77,12 @@ Deliverables:
 - consumer detail page
 - vendor detail page
 - on-demand loading from list navigation
+
+Completion Notes:
+- backend now exposes a dedicated super-admin-only user detail contract
+- vendor summary rows now link to a read-only detail page
+- the first detail slice remains route-local and read-only, without mutation actions
+- detail loading stays separated from the summary list contract
 
 ## Chunk 5: Navigation And IA Cleanup
 Status: Pending

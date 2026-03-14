@@ -33,6 +33,7 @@ This note records the current preferred engineering direction for the Bazarify e
 - Move platform user visibility toward actor-scoped UI surfaces with `super-admin` as the default global user-management authority and vendors limited to transaction-scoped customer context.
 - Keep platform-admin user lists summary-first, consumer/vendor-scoped at the UI surface, and backed by stricter role authorization than the canonical backend `users` entity.
 - Keep list contracts optimized for scanning and filtering; richer actor details belong to separate detail surfaces rather than nested list payloads.
+- Prefer dedicated admin detail contracts for platform inspection instead of stretching self-service user endpoints across different authorization models.
 - Update memory whenever architecture direction or product intent materially shifts.
 
 ## Source References

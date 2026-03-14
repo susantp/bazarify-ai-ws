@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Admin user access roadmap chunk 3 query-shaped list surface
+Admin user access roadmap chunk 4 detail surface split
 
 ## Status
 Completed
 
 ## Scope
-- make the admin user list contract summary-first instead of returning broad profile/store payloads
-- make the `consumers` surface scan-oriented for actual consumer review rather than store-onboarding inspection
-- keep this chunk focused on list contract and filter shape, not detail pages or role backfill
+- define actor-specific drill-down detail surfaces for platform-admin user inspection
+- keep list pages summary-first and move richer data into dedicated detail routes
+- avoid mixing this chunk with the deferred route-home correction from `consumers` back to `users`
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -105,3 +105,9 @@ Completed
 - `REPORTS/TASK-admin-user-access-chunk3-implementation.md`
 - `REPORTS/TASK-admin-user-access-chunk3-verification.md`
 - `REPORTS/TASK-admin-user-access-chunk3-cleanup.md`
+- `REPORTS/TASK-admin-user-access-surface-followup-note.md`
+- `REPORTS/TASK-admin-user-access-chunk4-analysis.md`
+- `REPORTS/TASK-admin-user-access-chunk4-plan.md`
+- `REPORTS/TASK-admin-user-access-chunk4-implementation.md`
+- `REPORTS/TASK-admin-user-access-chunk4-verification.md`
+- `REPORTS/TASK-admin-user-access-chunk4-cleanup.md`
