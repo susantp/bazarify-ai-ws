@@ -1,7 +1,7 @@
 # Active Task
 
 ## Title
-Store onboarding rollout chunk 5 admin management surface
+Store onboarding rollout chunk 6 admin visibility and reusable grid
 
 ## Status
 Completed
@@ -55,3 +55,10 @@ Completed
 - `REPORTS/TASK-store-onboarding-chunk5-implementation.md`
 - `REPORTS/TASK-store-onboarding-chunk5-verification.md`
 - `REPORTS/TASK-store-onboarding-chunk5-cleanup.md`
+- `REPORTS/TASK-store-onboarding-chunk6-analysis.md`
+- `REPORTS/TASK-store-onboarding-chunk6-plan.md`
+- `REPORTS/TASK-store-onboarding-chunk6-implementation.md`
+- `REPORTS/TASK-store-onboarding-chunk6-verification.md`
+- `REPORTS/TASK-store-onboarding-chunk6-cleanup.md`
+- `REPORTS/TASK-users-to-consumers-rename-note.md`
+- `REPORTS/TASK-sidebar-drawer-backlog-note.md`
