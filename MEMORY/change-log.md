@@ -1,6 +1,106 @@
 # Memory Change Log
 
 ## 2026-03-15
+- Added a local-only vendor auth throttle bypass for verification personas and updated runtime guidance:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-runtime-verification.md`
+- Outcome:
+  - repeated local persona-backed CLI/browser verification no longer has to fail on vendor auth throttling
+  - the brain now records the local-only bypass rules and the one-time cache clear needed for stale pre-bypass limiter state
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-auth-throttle-bypass-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-auth-throttle-bypass-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-auth-throttle-bypass-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-auth-throttle-bypass-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-auth-throttle-bypass-cleanup.md`
+
+## 2026-03-15
+- Added deterministic vendor verification persona seeding to the actual backend data path:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-runtime-verification.md`
+- Outcome:
+  - recurring vendor verification can now rely on seeded no-store and store-backed personas instead of accidental local data
+  - the brain now records that migration state must be current before persona seeding is expected to work
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-verification-personas-seed-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-verification-personas-seed-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-verification-personas-seed-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-verification-personas-seed-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-verification-personas-seed-cleanup.md`
+
+## 2026-03-15
+- Added a backend Octane reload rule to the brain:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/backend-tests-runbook.md`
+- Outcome:
+  - future backend runtime verification should reload Octane workers after backend code changes instead of trusting stale local worker state
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-backend-octane-reload-note-implementation.md`
+
+## 2026-03-15
+- Added vendor verification persona strategy to the brain:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-runtime-verification.md`
+- Outcome:
+  - the brain now defines the preferred seeded vendor persona set for recurring local verification
+  - ephemeral test data is now explicitly treated as programmatic, scenario-specific, and cleanup-required
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-verification-personas-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-verification-personas-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-verification-personas-cleanup.md`
+
+## 2026-03-15
+- Added vendor browser-auth verification capability:
+  - added `playwright` in `/Users/apache/techbizz/bazzarify-vendor/package.json`
+  - added `/Users/apache/techbizz/bazzarify-vendor/scripts/vendor-browser-auth-check.ts`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-runtime-verification.md`
+- Outcome:
+  - vendor verification now has both CLI-auth and browser-auth paths
+  - the brain now explicitly distinguishes which class of issue each path should be used for
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-browser-auth-helper-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-browser-auth-helper-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-browser-auth-helper-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-browser-auth-helper-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-browser-auth-helper-cleanup.md`
+
+## 2026-03-15
+- Added a vendor CLI auth verification helper and documented when to use CLI vs browser session verification:
+  - added `/Users/apache/techbizz/bazzarify-vendor/scripts/vendor-auth-session.ts`
+  - updated `/Users/apache/techbizz/bazzarify-vendor/package.json`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-runtime-verification.md`
+- Outcome:
+  - vendor tasks can now verify authenticated SSR/protected-route behavior from CLI without relying on browser login every time
+  - the brain now explicitly separates CLI-auth verification from browser-auth verification by verification boundary
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-cli-auth-helper-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-cli-auth-helper-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-cli-auth-helper-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-cli-auth-helper-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-cli-auth-helper-cleanup.md`
+
+## 2026-03-15
+- Added vendor dev-login runbook guidance for authenticated local verification:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-runtime-verification.md`
+- Outcome:
+  - future agents can rely on the development-only `Dev Login` button on `/login` when local vendor runtime verification requires an authenticated session
+  - the brain now records that this path uses the real login/session flow rather than a fake token shortcut
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-dev-login-runbook-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-dev-login-runbook-implementation.md`
+
+## 2026-03-15
+- Implemented Chunk 3 of store onboarding rollout:
+  - added a direct store-created success route for non-interrupted onboarding
+  - preserved explicit interrupted-flow return intent after store creation
+  - stopped collapsing no-`returnTo` store setup into a blind fallback redirect
+- Outcome:
+  - post-store-creation UX now distinguishes direct onboarding from interrupted protected flow recovery
+  - vendors creating a store directly can see assigned categories and the next CTA instead of landing in a generic redirect
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk3-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk3-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk3-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk3-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk3-cleanup.md`
+
+## 2026-03-15
 - Corrected the store onboarding route contract after the initial chunk implementation left a doubled version segment in the backend vendor API route file:
   - updated `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/routes/v1/api.php`
   - updated `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/Tests/Feature/Store/StoreOnboardingCategorySetTest.php`

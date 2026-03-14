@@ -7,7 +7,7 @@ Store onboarding category set roadmap
 Break the onboarding-category rollout into implementation slices that can be completed, verified, and committed independently while preserving the locked design decisions.
 
 ## Chunk 1: Domain Foundation
-Status: Pending
+Status: Completed
 
 Scope:
 - introduce store types as DB-backed authority for onboarding assignment
@@ -24,7 +24,7 @@ Verification:
 - no effect on existing store behavior yet
 
 ## Chunk 2: Store Creation Assignment
-Status: Pending
+Status: Completed
 
 Scope:
 - require store type during store creation
@@ -41,7 +41,7 @@ Verification:
 - backend store creation tests
 
 ## Chunk 3: Post-Creation UX
-Status: Pending
+Status: Completed
 
 Scope:
 - preserve interrupted-flow return intent
@@ -55,6 +55,11 @@ Deliverables:
 Verification:
 - interrupted flow runtime test
 - direct store creation runtime test
+
+Completion Notes:
+- interrupted-flow return intent remains structurally preserved
+- direct store creation now has a dedicated success route/state
+- authenticated runtime confirmation is still recommended as a final UX check
 
 ## Chunk 4: Legacy Remediation And Guarding
 Status: Pending

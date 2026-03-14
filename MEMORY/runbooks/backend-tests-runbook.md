@@ -28,6 +28,17 @@ dc -f $BAZZARIFY_DEV_PATH/docker-compose-dev.yaml exec frankenphp sh -lc 'vendor
 - Backend PHP commands should default to the FrankenPHP container, not host `php`.
 - If host `php` is unavailable, that is not a blocker by itself; use the container path above.
 - Only use host-level PHP execution when the task explicitly requires it and the environment is known to support it.
+- After backend code changes, reload Octane workers before trusting runtime verification:
+
+```bash
+dc -f $BAZZARIFY_DEV_PATH/docker-compose-dev.yaml exec frankenphp php artisan octane:reload
+```
+
+- If working from `/Users/apache/techbizz/bazzarify-docker/src/backend`, the equivalent relative command is:
+
+```bash
+docker compose -f ../../docker-compose-dev.yaml exec frankenphp php artisan octane:reload
+```
 
 ## Why This Is Deterministic
 - `phpunit.xml` now enforces test-only runtime settings:
