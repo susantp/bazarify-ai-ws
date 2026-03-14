@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Store onboarding rollout chunk 3 closeout
+Store onboarding rollout chunk 4 remediation and guarding
 
 ## Status
 Completed
 
 ## Scope
-- Close the remaining runtime verification gap for Chunk 3
-- Reconcile the brain so Chunk 3 is marked complete from a product-flow perspective
-- Prepare the workspace to move into Chunk 4 next
+- Block product authoring for legacy zero-category stores
+- Route zero-category stores to a remediation state instead of store creation or success
+- Keep no-store and zero-category guarding consistent across product-authoring entry points
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -45,3 +45,8 @@ Completed
 - `REPORTS/TASK-vendor-verification-blocker-closure-analysis.md`
 - `REPORTS/TASK-vendor-verification-blocker-closure-verification.md`
 - `REPORTS/TASK-store-onboarding-chunk3-closeout.md`
+- `REPORTS/TASK-store-onboarding-chunk4-analysis.md`
+- `REPORTS/TASK-store-onboarding-chunk4-plan.md`
+- `REPORTS/TASK-store-onboarding-chunk4-implementation.md`
+- `REPORTS/TASK-store-onboarding-chunk4-verification.md`
+- `REPORTS/TASK-store-onboarding-chunk4-cleanup.md`

@@ -10,6 +10,7 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - Initial vendor category entitlement may be bootstrapped from a typed onboarding category set, but runtime authority remains `store_categories`.
 - Store ownership and category scope are authorization dimensions; SKU identity has separate canonical rules.
 - Frontend store guards are UX protections only; backend policy remains the mutation authority.
+- Product-authoring readiness requires runtime category assignment, not just store existence.
 
 ## Common Failure Modes
 - Product visibility or mutation logic fragmented across user-scoped checks instead of store authority.
@@ -17,6 +18,7 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - UI allowing navigation into flows that backend policy will later reject.
 - No-store product-authoring access bypassing store setup because guard behavior is host-scoped instead of capability-scoped.
 - New-store onboarding requiring later manual category sync before product authoring can begin.
+- Legacy zero-category stores being treated as product-authoring-ready because UI only checks store existence.
 - Existing variant hydration/editing depending on formatting-dependent keys rather than stable draft identity.
 - Variant SKU generation drifting out of sync between payload generation and backend validation.
 
@@ -45,6 +47,7 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/config/routes/category.ts`
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`
   - `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/store-required/page.tsx`
+  - `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/store-remediation/page.tsx`
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/guest/components/client/registration/SetBusinessAndEmailForm.tsx`
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/variantDraft.ts`
 

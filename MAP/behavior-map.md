@@ -110,4 +110,8 @@ Behavior to verify:
 - vendor store setup surfaces only store types that have an active onboarding set with categories
 - store creation snapshots the selected store type's active onboarding categories synchronously
 - store-scoped product-authoring entry uses prerequisite interruption flow regardless of host instead of intent-losing redirect
+- product-authoring readiness is distinct from store existence:
+  - no-store users route to `/store-required`
+  - zero-category stores route to remediation
+  - only stores with assigned runtime categories can stay in product authoring
 - variant create/update flow preserves stable draft identity between hydration, editing, and payload serialization

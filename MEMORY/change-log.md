@@ -1,6 +1,21 @@
 # Memory Change Log
 
 ## 2026-03-15
+- Implemented Chunk 4 of store onboarding rollout:
+  - added runtime distinction between store existence and product-authoring readiness
+  - added zero-category remediation route/state for legacy stores
+  - updated guards so product authoring now requires assigned runtime categories
+- Outcome:
+  - zero-category legacy stores no longer enter product authoring as if they were ready
+  - no-store, zero-category, and ready-store personas now resolve to different intended routes
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk4-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk4-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk4-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk4-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk4-cleanup.md`
+
+## 2026-03-15
 - Closed the remaining Chunk 3 runtime verification gap:
   - updated `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk3-verification.md`
   - updated `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-category-set-roadmap.md`

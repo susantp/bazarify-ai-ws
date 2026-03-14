@@ -110,6 +110,12 @@ No hooks, services, interceptors, or components may parse external data inline a
 - Store creation snapshots onboarding categories into `store_categories` in the same transaction; onboarding set tables are bootstrap sources, not runtime authorization authorities.
 - Product authoring/category visibility continues to resolve from `store_categories`, not directly from onboarding-set tables.
 
+## Store Authoring Readiness Guard (Chunk 4, 2026-03-15)
+- Store existence alone is not sufficient for vendor product authoring.
+- Vendor product authoring is ready only when the authenticated store has runtime category authority in `store_categories`.
+- No-store vendors route to store creation prerequisites.
+- Existing zero-category stores route to remediation/completion, not store creation and not product authoring.
+
 ## SKU Hard Enforcement (Phase 3, 2026-02-22)
 - Product SKU uniqueness authority is database-level composite unique on (`products.store_uuid`, `products.sku`).
 - For store-owned product creation without top-level SKU, API must allocate SKU server-side via deterministic store counter sequence.

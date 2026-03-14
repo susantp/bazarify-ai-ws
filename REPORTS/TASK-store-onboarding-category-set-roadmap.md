@@ -65,7 +65,7 @@ Completion Notes:
   - direct store-created success-route access
 
 ## Chunk 4: Legacy Remediation And Guarding
-Status: Pending
+Status: Completed
 
 Scope:
 - block product authoring for legacy zero-category stores
@@ -81,6 +81,11 @@ Verification:
 - no-store user
 - zero-category legacy store
 - normal assigned store
+
+Completion Notes:
+- no-store and zero-category states are now distinct
+- zero-category legacy stores no longer enter product authoring or remain on the success route
+- ready stores keep the normal product-authoring path
 
 ## Chunk 5: Admin Management Surface
 Status: Pending
