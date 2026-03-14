@@ -111,6 +111,10 @@ docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yam
   - `bunx eslint ...`
 - But runtime-sensitive vendor tasks should not be considered fully verified until local browser behavior is checked when feasible.
 
+## Related UI Guidance
+- For vendor/admin UI work that benefits from `shadcn` registry discovery or canonical pattern lookup, see:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/vendor-shadcn-mcp-runbook.md`
+
 ## Generated Cache Recovery
 - If stale Next-generated artifacts in `.next/` block verification, type generation, or route typing, it is safe to remove them.
 - `.next/` is generated output, not source-of-truth application code.

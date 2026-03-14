@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Rename admin `/users` surface to `consumers`
+Admin onboarding IA and UI compaction cleanup
 
 ## Status
 Completed
 
 ## Scope
-- Rename the vendor admin surface from `/users` to `/consumers`
-- Update visible navigation and page wording to match the consumer actor model
-- Keep backend fetch contracts unchanged in this slice
+- Move onboarding management out of `/vendors/onboarding` into a settings-owned route
+- Compact the onboarding category selection UI using existing vendor `shadcn` primitives
+- Preserve existing onboarding and bulk-apply behavior while improving route ownership and scanability
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -77,3 +77,12 @@ Completed
 - `REPORTS/TASK-users-to-consumers-implementation.md`
 - `REPORTS/TASK-users-to-consumers-verification.md`
 - `REPORTS/TASK-users-to-consumers-cleanup.md`
+- `REPORTS/TASK-admin-onboarding-ia-and-ui-analysis.md`
+- `REPORTS/TASK-admin-onboarding-ia-and-ui-plan.md`
+- `REPORTS/TASK-admin-onboarding-ia-and-ui-implementation.md`
+- `REPORTS/TASK-admin-onboarding-ia-and-ui-verification.md`
+- `REPORTS/TASK-admin-onboarding-ia-and-ui-cleanup.md`
+- `REPORTS/TASK-admin-onboarding-ia-ui-regression-fix-analysis.md`
+- `REPORTS/TASK-admin-onboarding-ia-ui-regression-fix-implementation.md`
+- `REPORTS/TASK-admin-onboarding-ia-ui-regression-fix-verification.md`
+- `REPORTS/TASK-admin-onboarding-ia-ui-regression-fix-cleanup.md`

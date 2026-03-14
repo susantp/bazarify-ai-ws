@@ -722,3 +722,14 @@
 - Renamed the admin visibility surface from `/users` to `/consumers` in vendor:
   - updated route ownership, sidebar label, page title, and route-driven filter navigation
   - intentionally kept backend `auth/admin/users` fetch contract stable for this slice
+- Added vendor-scoped `shadcn` MCP guidance:
+  - future vendor/admin UI work can use the official `shadcn` MCP workflow when registry discovery or canonical component guidance is useful
+  - Codex MCP configuration is recorded as a runbook note rather than a global governance rule
+- Fixed an introduced onboarding IA/UI regression in vendor:
+  - removed duplicate `Checkbox` import from `StoreOnboardingManagement.tsx`
+  - vendor `next typegen`, `tsc`, and targeted ESLint returned to passing state apart from the existing baseline-browser-mapping warning
+- Completed admin onboarding IA/UI cleanup in vendor:
+  - moved onboarding management from `/vendors/onboarding` to `/settings/store-onboarding`
+  - renamed the sidebar entry to `Store Onboarding`
+  - replaced the long category checkbox wall with a compact searchable selector built from existing vendor `shadcn` primitives
+  - browser verification passed for the new settings route under an authenticated session
