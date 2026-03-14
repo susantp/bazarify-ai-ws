@@ -793,3 +793,11 @@
   - live backfill assigned `consumer` to the eligible roleless users
   - post-backfill admin `users` API now returns explicit consumer-role rows
   - one roleless store owner remains as a separate targeted follow-up
+- Analyzed additive consumer-to-vendor upgrade path:
+  - current vendor signup/verify request validation rejects existing phone numbers
+  - current vendor registration controller also rejects existing users by phone before additive role logic can run
+  - a separate chunked roadmap is required for identity linking and additive `vendor` role upgrade
+- Locked consumer-to-vendor upgrade entry policy:
+  - authenticated consumer upgrade is the preferred path
+  - guest vendor signup may upgrade an eligible existing user after phone OTP verification instead of failing as duplicate-account creation
+  - user-facing messaging must explicitly describe vendor access as an upgrade of the existing account

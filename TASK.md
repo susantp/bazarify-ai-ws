@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Consumer role remediation roadmap chunk 4 verification and admin surface recheck
+Consumer to vendor additive upgrade roadmap chunk 2 entry policy
 
 ## Status
-Completed
+In Progress
 
 ## Scope
-- verify consumer-role remediation against the live data path
-- recheck the admin `users` surface once remediation is applied
-- keep the additive consumer-to-vendor upgrade path out of this remediation slice
+- lock the accepted entry policy for additive consumer-to-vendor upgrade
+- define how authenticated and guest vendor entry paths should behave when identity already exists
+- define the user-facing messaging that clarifies upgrade instead of new-user creation
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -135,3 +135,7 @@ Completed
 - `REPORTS/TASK-consumer-role-remediation-chunk4-verification.md`
 - `REPORTS/TASK-consumer-role-remediation-chunk4-cleanup.md`
 - `REPORTS/TASK-roleless-store-owner-followup-note.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-analysis.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-roadmap.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-chunk2-analysis.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-chunk2-plan.md`
