@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Admin user access roadmap chunk 4 detail surface split
+Admin user access roadmap chunk 5 navigation and ia cleanup
 
 ## Status
 Completed
 
 ## Scope
-- define actor-specific drill-down detail surfaces for platform-admin user inspection
-- keep list pages summary-first and move richer data into dedicated detail routes
-- avoid mixing this chunk with the deferred route-home correction from `consumers` back to `users`
+- move the current platform-admin user surface out of the too-narrow `consumers` route home
+- align sidebar labels and route ownership with canonical backend `users`
+- keep vendor-facing operational navigation separate from platform-admin user management
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -111,3 +111,8 @@ Completed
 - `REPORTS/TASK-admin-user-access-chunk4-implementation.md`
 - `REPORTS/TASK-admin-user-access-chunk4-verification.md`
 - `REPORTS/TASK-admin-user-access-chunk4-cleanup.md`
+- `REPORTS/TASK-admin-user-access-chunk5-analysis.md`
+- `REPORTS/TASK-admin-user-access-chunk5-plan.md`
+- `REPORTS/TASK-admin-user-access-chunk5-implementation.md`
+- `REPORTS/TASK-admin-user-access-chunk5-verification.md`
+- `REPORTS/TASK-admin-user-access-chunk5-cleanup.md`

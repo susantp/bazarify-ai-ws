@@ -85,7 +85,7 @@ Completion Notes:
 - detail loading stays separated from the summary list contract
 
 ## Chunk 5: Navigation And IA Cleanup
-Status: Pending
+Status: Completed
 
 Scope:
 - align sidebar/navigation with platform-admin responsibilities
@@ -94,6 +94,12 @@ Scope:
 Deliverables:
 - stable admin navigation labels and ownership
 - no misleading global-user surfaces for vendor actors
+
+Completion Notes:
+- the platform-admin list/detail surface now lives under `/users` instead of the too-narrow `/consumers`
+- the sidebar entry is now `Users`
+- vendor-facing navigation remains separate from platform-admin user management
+- backend canonical `users` naming and API endpoints remain unchanged
 
 ## Progress Rule
 - Execute this roadmap in chunks, not as one large rewrite.

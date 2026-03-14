@@ -769,3 +769,7 @@
   - added a dedicated super-admin-only backend user-detail contract
   - added read-only vendor detail routing from the summary list into a dedicated detail page
   - kept detail loading separate from the summary list payload and from the generic self-view user route
+- Completed admin user access roadmap Chunk 5:
+  - moved the platform-admin user surface from `consumers` to `users`
+  - aligned sidebar naming and row navigation with canonical backend `users` ownership
+  - kept vendor-facing navigation separate without reopening backend contracts
