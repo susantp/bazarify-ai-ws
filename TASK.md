@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Consumer role remediation roadmap chunk 2 forward assignment fix
+Consumer role remediation roadmap chunk 3 legacy backfill tool
 
 ## Status
 In Progress
 
 ## Scope
-- assign `consumer` during canonical consumer credential registration
-- verify the forward path without mixing legacy backfill into this slice
-- keep vendor and super-admin role assignment behavior unchanged
+- add a safe backfill command for legacy roleless end users
+- target only roleless users without stores and report skipped ambiguous cases
+- keep forward registration fix and historical remediation independently verifiable
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -123,3 +123,8 @@ In Progress
 - `REPORTS/TASK-consumer-role-remediation-chunk2-implementation.md`
 - `REPORTS/TASK-consumer-role-remediation-chunk2-verification.md`
 - `REPORTS/TASK-consumer-role-remediation-chunk2-cleanup.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk3-analysis.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk3-plan.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk3-implementation.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk3-verification.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk3-cleanup.md`

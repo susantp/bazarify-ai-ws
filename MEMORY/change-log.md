@@ -781,3 +781,7 @@
   - canonical credential registration now assigns the `consumer` role
   - focused backend coverage protects the forward registration path
   - historical roleless-user remediation remains deferred to backfill
+- Completed consumer-role remediation Chunk 3:
+  - added `auth:backfill-consumer-role` for eligible legacy roleless users
+  - roleless users with stores are skipped as ambiguous instead of being auto-labeled
+  - dry-run support and focused command tests now protect the historical remediation path

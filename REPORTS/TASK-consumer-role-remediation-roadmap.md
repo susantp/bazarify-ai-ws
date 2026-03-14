@@ -36,7 +36,7 @@ Completion Notes:
 - legacy roleless users remain deferred to the backfill chunk
 
 ## Chunk 3: Legacy Backfill Tool
-Status: Pending
+Status: Completed
 
 Scope:
 - create a safe backfill path for roleless legacy end users
@@ -45,6 +45,12 @@ Scope:
 Deliverables:
 - explicit command or governed backfill mechanism
 - dry-run or preview capability if practical
+
+Completion Notes:
+- backend now exposes `auth:backfill-consumer-role`
+- command targets only roleless users without stores
+- roleless users with stores are skipped rather than auto-labeled
+- dry-run mode allows safe preview without mutation
 
 ## Chunk 4: Verification And Admin Surface Recheck
 Status: Pending
