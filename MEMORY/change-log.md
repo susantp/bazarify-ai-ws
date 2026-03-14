@@ -773,3 +773,11 @@
   - moved the platform-admin user surface from `consumers` to `users`
   - aligned sidebar naming and row navigation with canonical backend `users` ownership
   - kept vendor-facing navigation separate without reopening backend contracts
+- Audited consumer-role data and assignment path:
+  - current live dataset has `0` explicit consumer-role users and `51` roleless users
+  - credential registration currently creates the user/token without assigning `consumer`
+  - remediation will proceed as a chunked follow-up: forward assignment first, then legacy backfill
+- Completed consumer-role remediation Chunk 2:
+  - canonical credential registration now assigns the `consumer` role
+  - focused backend coverage protects the forward registration path
+  - historical roleless-user remediation remains deferred to backfill

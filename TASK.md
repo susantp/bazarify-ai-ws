@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Admin user access roadmap chunk 5 navigation and ia cleanup
+Consumer role remediation roadmap chunk 2 forward assignment fix
 
 ## Status
-Completed
+In Progress
 
 ## Scope
-- move the current platform-admin user surface out of the too-narrow `consumers` route home
-- align sidebar labels and route ownership with canonical backend `users`
-- keep vendor-facing operational navigation separate from platform-admin user management
+- assign `consumer` during canonical consumer credential registration
+- verify the forward path without mixing legacy backfill into this slice
+- keep vendor and super-admin role assignment behavior unchanged
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -116,3 +116,10 @@ Completed
 - `REPORTS/TASK-admin-user-access-chunk5-implementation.md`
 - `REPORTS/TASK-admin-user-access-chunk5-verification.md`
 - `REPORTS/TASK-admin-user-access-chunk5-cleanup.md`
+- `REPORTS/TASK-consumer-role-remediation-analysis.md`
+- `REPORTS/TASK-consumer-role-remediation-roadmap.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk2-analysis.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk2-plan.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk2-implementation.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk2-verification.md`
+- `REPORTS/TASK-consumer-role-remediation-chunk2-cleanup.md`
