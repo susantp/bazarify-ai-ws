@@ -35,6 +35,7 @@ All non-trivial work follows this seven-phase lifecycle.
 - Prepare coherent commits for the completed task slice when repository state allows it.
 - Commit messages should describe the real behavioral or architectural change, not just the file activity.
 - For chunked work, cleanup and commit should happen per chunk when possible rather than waiting for the whole larger program of work to finish.
+- If verification is complete and no slice-local regression remains, commit should be the default closeout action rather than an optional extra step.
 
 ## 7. Documentation Update
 - Update documentation whenever architecture, workflow, or operational expectations changed.

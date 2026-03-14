@@ -45,6 +45,10 @@ If the answer to any is yes, the brain must update itself before task closeout.
 - Chunk boundaries should follow real behavioral, architectural, or verification boundaries rather than arbitrary file counts.
 - Future agents should not wait for the user to restate chunking preference when the task is obviously too large for one safe slice.
 
+## Commit Default Rule
+- If a slice has completed analysis, planning, implementation, verification, cleanup, and documentation update, and no slice-local regression remains, commit should happen by default.
+- Only defer commit when there is a clear reason such as mixed unrelated repo state or intentionally unfinished dependent work.
+
 ## Source References
 - `GOVERNANCE.md`
 - `CORE/TASK_LIFECYCLE.md`

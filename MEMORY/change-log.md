@@ -744,3 +744,10 @@
 - Added chunking-by-default policy to the brain:
   - large, cross-cutting, or hard-to-verify changes should be split into governed chunks by default
   - chunking is now explicitly tied to planning, verification, cleanup, and commit boundaries
+- Strengthened commit-by-default discipline:
+  - once a slice is lifecycle-complete and regression-clean, commit should happen by default unless there is an explicit reason to defer
+- Added roadmap for admin user access redesign:
+  - super-admin-scoped global user visibility
+  - lightweight list surfaces
+  - actor-specific detail pages
+  - vendor should not have a global user directory

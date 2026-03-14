@@ -23,6 +23,7 @@ This governance layer extends the existing repository brain in place. It does no
 - Cleanup must occur before completion. Temporary artifacts, stale notes, and superseded task scratch files must not be left behind.
 - Non-trivial completed task slices should be committed with meaningful messages when repository state allows a clean boundary; commit history is part of the system's evolution record.
 - When a task is too broad, cross-cutting, risky, or difficult to verify cleanly as one unit, agents should default to chunking it into smaller governed slices rather than forcing one large implementation pass.
+- Once a slice has completed the lifecycle and no unresolved regression remains for that slice, agents should commit by default rather than waiting for the user to restate commit preference.
 - Architecture updates require corresponding documentation updates when behavior, contracts, ownership, or operating assumptions change.
 - Existing historical memory under `MEMORY/behavioral-inconsistencies/` is immutable. Evolve history by addendum or new versioned report, never destructive rewrite.
 - Distilled knowledge under `MEMORY/distilled/` summarizes repeated findings and must always reference its source reports; it is a navigation aid, not a replacement for historical evidence.
