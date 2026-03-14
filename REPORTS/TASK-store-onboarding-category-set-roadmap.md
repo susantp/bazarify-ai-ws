@@ -1,0 +1,125 @@
+# Task Plan
+
+## Title
+Store onboarding category set roadmap
+
+## Objective
+Break the onboarding-category rollout into implementation slices that can be completed, verified, and committed independently while preserving the locked design decisions.
+
+## Chunk 1: Domain Foundation
+Status: Pending
+
+Scope:
+- introduce store types as DB-backed authority for onboarding assignment
+- introduce onboarding default category-set authority scoped by store type
+- seed initial generic store types for bootstrap only
+
+Deliverables:
+- backend schema/model/service foundation
+- admin-safe source-of-truth for active set per store type
+- migration/seed path for initial setup
+
+Verification:
+- backend migration/tests
+- no effect on existing store behavior yet
+
+## Chunk 2: Store Creation Assignment
+Status: Pending
+
+Scope:
+- require store type during store creation
+- preview assigned categories for selected type in vendor UI
+- snapshot selected type’s onboarding categories into `store_categories` during store creation
+
+Deliverables:
+- updated vendor store creation flow
+- synchronous assignment in backend application service
+- no temporary empty-category state for new stores
+
+Verification:
+- vendor runtime flow
+- backend store creation tests
+
+## Chunk 3: Post-Creation UX
+Status: Pending
+
+Scope:
+- preserve interrupted-flow return intent
+- add direct store-creation success state for non-interrupted onboarding
+- show assigned categories and CTA to create first product
+
+Deliverables:
+- vendor UX transition screen/state
+- return-intent behavior remains intact
+
+Verification:
+- interrupted flow runtime test
+- direct store creation runtime test
+
+## Chunk 4: Legacy Remediation And Guarding
+Status: Pending
+
+Scope:
+- block product authoring for legacy zero-category stores
+- route legacy incomplete stores to remediation/completion state instead of store creation
+- keep global store/category prerequisite consistent across product-authoring entry points
+
+Deliverables:
+- remediation path
+- guard updates
+- explicit incomplete-setup messaging
+
+Verification:
+- no-store user
+- zero-category legacy store
+- normal assigned store
+
+## Chunk 5: Admin Management Surface
+Status: Pending
+
+Scope:
+- superadmin controls onboarding sets per store type
+- one active set per store type
+- preview categories in each set
+- future-stores-only semantics clearly shown
+
+Deliverables:
+- admin management UI
+- active-set semantics
+
+Verification:
+- admin runtime flow
+- no retroactive mutation of existing stores
+
+## Chunk 6: Admin Visibility And Reusable Grid
+Status: Pending
+
+Scope:
+- surface store/onboarding status from `/users`
+- add filters for users with stores and onboarding state
+- extract or complete reusable grid/filter capability without breaking current screens
+
+Deliverables:
+- admin visibility into store onboarding status
+- reusable data-grid/filter path adopted in this slice
+
+Verification:
+- current screens remain functional
+- new filters work with existing datasets
+
+## Chunk 7: Explicit Bulk Apply Tool
+Status: Deferred
+
+Scope:
+- explicit admin-triggered bulk apply of onboarding defaults to selected existing stores
+
+Reason For Deferral:
+- useful, but not required for initial rollout
+- can create high-risk side effects if done before core onboarding path is stable
+
+## Progress Rule
+- Each chunk should become its own governed task with analysis, plan, implementation, verification, cleanup, and commit when repository state allows a clean slice.
+- Chunk completion should update this roadmap report by changing the relevant `Status`.
+
+## Current Recommendation
+Start with Chunk 1, then Chunk 2. Those two establish the real backend and onboarding authority before UX polish or admin visibility work.

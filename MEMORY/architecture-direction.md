@@ -28,6 +28,7 @@ This note records the current preferred engineering direction for the Bazarify e
 ## Near-Term Heading
 - Remove remaining legacy route residue where it no longer matches the preferred model.
 - Keep feedback, auth-entry flow, and capability ownership consistent across surfaces.
+- Move vendor onboarding toward store-type-scoped default category assignment so new stores become product-authoring-ready without manual superadmin category bottlenecks.
 - Update memory whenever architecture direction or product intent materially shifts.
 
 ## Source References

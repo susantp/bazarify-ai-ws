@@ -1,19 +1,24 @@
 # Active Task
 
 ## Title
-Vendor store guard and variant SKU regression
+Store onboarding category set rollout - Chunks 1 and 2 route follow-up
 
 ## Status
 Completed
 
 ## Scope
-- Verify why a no-store superadmin can still access product creation
-- Resolve the `variants.*.sku` regression against the intended auto-generation behavior
-- Preserve correct distinction between admin product management and vendor store-scoped product management
+- Correct the store-type options route contract introduced during Chunks 1 and 2
+- Re-verify the vendor onboarding read path against the backend route prefix
 
 ## Reports
-- `REPORTS/TASK-vendor-store-guard-and-variant-sku-analysis.md`
-- `REPORTS/TASK-vendor-store-guard-and-variant-sku-plan.md`
-- `REPORTS/TASK-vendor-store-guard-and-variant-sku-implementation.md`
-- `REPORTS/TASK-vendor-store-guard-and-variant-sku-verification.md`
-- `REPORTS/TASK-vendor-store-guard-and-variant-sku-cleanup.md`
+- `REPORTS/TASK-store-onboarding-category-set-lock.md`
+- `REPORTS/TASK-store-onboarding-category-set-roadmap.md`
+- `REPORTS/TASK-store-onboarding-chunk1-2-analysis.md`
+- `REPORTS/TASK-store-onboarding-chunk1-2-plan.md`
+- `REPORTS/TASK-store-onboarding-chunk1-2-implementation.md`
+- `REPORTS/TASK-store-onboarding-chunk1-2-verification.md`
+- `REPORTS/TASK-store-onboarding-chunk1-2-cleanup.md`
+- `REPORTS/TASK-store-onboarding-chunk1-2-route-followup-analysis.md`
+- `REPORTS/TASK-store-onboarding-chunk1-2-route-followup-plan.md`
+- `REPORTS/TASK-store-onboarding-chunk1-2-route-followup-implementation.md`
+- `REPORTS/TASK-store-onboarding-chunk1-2-route-followup-verification.md`

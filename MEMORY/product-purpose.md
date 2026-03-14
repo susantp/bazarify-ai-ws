@@ -17,6 +17,7 @@ Bazarify is a multi-vendor commerce platform.
 - Auth-required actions are clear, well-timed, and never surprising.
 - Feedback is concise, actionable, and consistent across surfaces.
 - Backend rules remain authoritative while frontend flows feel fast and coherent.
+- New vendors should reach first-product readiness quickly after store setup, without hidden admin bottlenecks for baseline category access.
 - Code changes should support that experience directly, not just satisfy local technical fixes.
 - Implementation language, naming, and structure should help future engineers preserve the product’s intent.
 

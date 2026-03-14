@@ -106,5 +106,8 @@ Behavior to verify:
 - admin assignment endpoint exists and remains role-gated
 - vendor category fetch in product flow remains store-scoped server-side via assigned-category endpoint
 - product create/update continues enforcing selected category in store-assigned set
+- store creation onboarding may bootstrap `store_categories`, but product/runtime authority still resolves from `store_categories`, not from the onboarding set tables directly
+- vendor store setup surfaces only store types that have an active onboarding set with categories
+- store creation snapshots the selected store type's active onboarding categories synchronously
 - store-scoped product-authoring entry uses prerequisite interruption flow regardless of host instead of intent-losing redirect
 - variant create/update flow preserves stable draft identity between hydration, editing, and payload serialization

@@ -1,5 +1,55 @@
 # Memory Change Log
 
+## 2026-03-15
+- Corrected the store onboarding route contract after the initial chunk implementation left a doubled version segment in the backend vendor API route file:
+  - updated `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/routes/v1/api.php`
+  - updated `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/Tests/Feature/Store/StoreOnboardingCategorySetTest.php`
+- Outcome:
+  - vendor store type option loading now follows the canonical backend route-prefix contract
+  - onboarding chunk verification now passes on the corrected route shape
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk1-2-route-followup-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk1-2-route-followup-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk1-2-route-followup-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk1-2-route-followup-verification.md`
+
+## 2026-03-15
+- Implemented store onboarding rollout Chunks 1 and 2:
+  - backend now has `store_types`, onboarding-category-set models/migrations/seeders, and store creation snapshots onboarding categories into `store_categories`
+  - vendor store setup now requires store type selection, previews starter categories, and uses the typed onboarding read endpoint
+  - added backend feature coverage for typed store onboarding and store-category snapshot assignment
+- Outcome:
+  - new store creation can now bootstrap category entitlement instead of waiting for later manual sync
+  - runtime product/category authority still remains `store_categories`
+  - admin management surface is still deferred to later chunks
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk1-2-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk1-2-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk1-2-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk1-2-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk1-2-cleanup.md`
+
+## 2026-03-15
+- Locked the store onboarding default-category questionnaire and defined a chunked rollout roadmap:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TEMPLATE-store-onboarding-default-category-set.md`
+  - added `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-category-set-lock.md`
+  - added `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-category-set-roadmap.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/architecture-direction.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/product-purpose.md`
+- Outcome:
+  - onboarding-category decisions are now locked design input
+  - rollout is split into explicit chunks with progress states
+  - future work can advance incrementally while preserving the agreed onboarding policy
+
+## 2026-03-15
+- Added a discussion-style note for future agents:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/AGENTS.md`
+- Outcome:
+  - when the user explicitly frames a turn as discussion, future agents should answer concisely for a senior-engineer audience
+  - discussion turns should emphasize decisions, tradeoffs, and implementation consequences without layman-style exposition
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-discussion-style-note-implementation.md`
+
 ## 2026-03-13
 - Tightened store-scoped product-authoring prerequisite and restored deterministic variant SKU payload generation:
   - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`

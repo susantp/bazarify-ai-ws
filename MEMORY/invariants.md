@@ -104,6 +104,12 @@ No hooks, services, interceptors, or components may parse external data inline a
 - Product payload persistence for ownership dimensions is canonical in API DTO/model mapping (`store_uuid`, `leaf_category_uuid`).
 - API exception envelope must preserve authorization denials as HTTP 403 (not HTTP 500).
 
+## Store Onboarding Category Foundation (Chunks 1 and 2, 2026-03-15)
+- Store onboarding defaults are DB-backed and typed by `store_types`; they are not category-level global flags.
+- Vendor store creation must select a store type that has an active onboarding set with categories.
+- Store creation snapshots onboarding categories into `store_categories` in the same transaction; onboarding set tables are bootstrap sources, not runtime authorization authorities.
+- Product authoring/category visibility continues to resolve from `store_categories`, not directly from onboarding-set tables.
+
 ## SKU Hard Enforcement (Phase 3, 2026-02-22)
 - Product SKU uniqueness authority is database-level composite unique on (`products.store_uuid`, `products.sku`).
 - For store-owned product creation without top-level SKU, API must allocate SKU server-side via deterministic store counter sequence.
