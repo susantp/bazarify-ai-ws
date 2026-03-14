@@ -30,6 +30,8 @@ This note records the current preferred engineering direction for the Bazarify e
 - Remove remaining legacy route residue where it no longer matches the preferred model.
 - Keep feedback, auth-entry flow, and capability ownership consistent across surfaces.
 - Move vendor onboarding toward store-type-scoped default category assignment so new stores become product-authoring-ready without manual superadmin category bottlenecks.
+- Move platform user visibility toward actor-scoped UI surfaces with `super-admin` as the default global user-management authority and vendors limited to transaction-scoped customer context.
+- Keep platform-admin user lists summary-first, consumer/vendor-scoped at the UI surface, and backed by stricter role authorization than the canonical backend `users` entity.
 - Update memory whenever architecture direction or product intent materially shifts.
 
 ## Source References

@@ -741,6 +741,11 @@
 - Clarified backend/UI naming boundary for user actors:
   - backend keeps `users` as the canonical cross-role entity
   - vendor/admin UI can use narrower actor labels such as `Consumers` where the surface is intentionally scoped
+- Completed admin user access roadmap Chunk 1:
+  - locked access-matrix direction for `super-admin`, `admin`, and `vendor`
+  - `super-admin` is the default global user-management authority
+  - `vendor` is explicitly limited to transaction-scoped customer visibility
+  - list surfaces should stay summary-first and load richer actor-specific detail on demand
 - Added chunking-by-default policy to the brain:
   - large, cross-cutting, or hard-to-verify changes should be split into governed chunks by default
   - chunking is now explicitly tied to planning, verification, cleanup, and commit boundaries
@@ -751,3 +756,8 @@
   - lightweight list surfaces
   - actor-specific detail pages
   - vendor should not have a global user directory
+- Completed admin user access roadmap Chunk 2:
+  - tightened backend global user-directory access to `super-admin`
+  - added backend role-filter support on the summary list
+  - constrained the vendor/admin `Consumers` surface to `consumer` rows
+  - hid the `Consumers` navigation entry from lower actors and redirected non-`super-admin` actors away from the page

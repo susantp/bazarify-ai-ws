@@ -13,7 +13,7 @@ Reshape platform user visibility so actor scope, list/detail boundaries, and aut
 - Lists stay lightweight and filterable; richer data belongs on detail pages.
 
 ## Chunk 1: Access Matrix
-Status: Pending
+Status: Completed
 
 Scope:
 - define actor-by-actor visibility rules:
@@ -26,8 +26,14 @@ Deliverables:
 - accepted access matrix note
 - explicit policy for whether admin matches super-admin or is reduced
 
+Completion Notes:
+- backend remains canonical `users`
+- `super-admin` is the default global user-management authority
+- `vendor` is explicitly non-directory-scoped
+- `admin` is intentionally left reduced by default until a later product decision grants parity
+
 ## Chunk 2: Backend Authorization Tightening
-Status: Pending
+Status: Completed
 
 Scope:
 - enforce actor-based access on admin user list/detail contracts
@@ -36,6 +42,12 @@ Scope:
 Deliverables:
 - backend policy/guard adjustments
 - focused backend tests
+
+Completion Notes:
+- backend global user-directory index is now `super-admin` only
+- backend summary list contract now supports role filtering
+- vendor/admin `Consumers` page now requests `role=consumer`
+- vendor shell no longer exposes the `Consumers` entry to lower actors, and the page redirects non-`super-admin` actors away
 
 ## Chunk 3: Query-Shaped List Surface
 Status: Pending

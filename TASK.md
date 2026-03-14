@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Sidebar drawer behavior cleanup
+Admin user access roadmap chunk 2 backend authorization tightening
 
 ## Status
 Completed
 
 ## Scope
-- Remove desktop sidebar width reservation that pushes authenticated content horizontally
-- Keep desktop sidebar behavior overlay-like while preserving mobile sheet behavior
-- Verify the updated auth layout against a real authenticated vendor route
+- tighten backend global user-directory access to match the accepted access matrix
+- ensure the `consumers` surface requests consumer-only rows instead of broad mixed-role data
+- align vendor/admin navigation visibility with the reduced-authority rule for this chunk
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -91,3 +91,12 @@ Completed
 - `REPORTS/TASK-sidebar-drawer-implementation.md`
 - `REPORTS/TASK-sidebar-drawer-verification.md`
 - `REPORTS/TASK-sidebar-drawer-cleanup.md`
+- `REPORTS/TASK-admin-user-access-roadmap.md`
+- `REPORTS/TASK-admin-user-access-chunk1-analysis.md`
+- `REPORTS/TASK-admin-user-access-chunk1-plan.md`
+- `REPORTS/TASK-admin-user-access-chunk1-access-matrix.md`
+- `REPORTS/TASK-admin-user-access-chunk2-analysis.md`
+- `REPORTS/TASK-admin-user-access-chunk2-plan.md`
+- `REPORTS/TASK-admin-user-access-chunk2-implementation.md`
+- `REPORTS/TASK-admin-user-access-chunk2-verification.md`
+- `REPORTS/TASK-admin-user-access-chunk2-cleanup.md`
