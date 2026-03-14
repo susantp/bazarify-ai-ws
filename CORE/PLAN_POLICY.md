@@ -11,6 +11,7 @@ Planning must happen after analysis and before non-trivial implementation.
 - Plans should identify when framework/library/platform documentation needs to be checked because solution correctness depends on current behavior.
 - Plans must define how success will be verified.
 - Plans must be persisted to `REPORTS/` for non-trivial tasks.
+- Plans should explicitly decide whether the work is a single clean slice or should be chunked. Large or high-risk work should default to chunked execution.
 
 ## Prohibitions
 - Do not keep authoritative task plans only in ephemeral session memory.

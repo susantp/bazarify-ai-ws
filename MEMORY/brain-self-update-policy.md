@@ -40,6 +40,11 @@ After any non-trivial task, ask:
 
 If the answer to any is yes, the brain must update itself before task closeout.
 
+## Chunking Rule
+- If a task grows beyond one cleanly verifiable change set, the brain should prefer chunked execution by default.
+- Chunk boundaries should follow real behavioral, architectural, or verification boundaries rather than arbitrary file counts.
+- Future agents should not wait for the user to restate chunking preference when the task is obviously too large for one safe slice.
+
 ## Source References
 - `GOVERNANCE.md`
 - `CORE/TASK_LIFECYCLE.md`

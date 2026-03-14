@@ -741,3 +741,6 @@
 - Clarified backend/UI naming boundary for user actors:
   - backend keeps `users` as the canonical cross-role entity
   - vendor/admin UI can use narrower actor labels such as `Consumers` where the surface is intentionally scoped
+- Added chunking-by-default policy to the brain:
+  - large, cross-cutting, or hard-to-verify changes should be split into governed chunks by default
+  - chunking is now explicitly tied to planning, verification, cleanup, and commit boundaries

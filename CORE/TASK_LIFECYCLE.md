@@ -16,6 +16,7 @@ All non-trivial work follows this seven-phase lifecycle.
 - Create plan artifacts in `REPORTS/`.
 - Plans must identify affected modules, side effects, verification strategy, and documentation impact.
 - Structural or architectural work requires explicit architecture validation before implementation.
+- If the work is too broad to verify or commit cleanly as one slice, split it into chunks during planning and give each chunk its own governed lifecycle.
 
 ## 4. Implementation
 - Apply the smallest change set that satisfies the plan.
@@ -33,6 +34,7 @@ All non-trivial work follows this seven-phase lifecycle.
 - Confirm the workspace is left in an operable state for the next agent.
 - Prepare coherent commits for the completed task slice when repository state allows it.
 - Commit messages should describe the real behavioral or architectural change, not just the file activity.
+- For chunked work, cleanup and commit should happen per chunk when possible rather than waiting for the whole larger program of work to finish.
 
 ## 7. Documentation Update
 - Update documentation whenever architecture, workflow, or operational expectations changed.
