@@ -4,6 +4,7 @@ This note records the current preferred engineering direction for the Bazarify e
 
 ## Current Direction
 - Backend remains the authority for business logic, validation, pricing, ownership, and persistence.
+- Backend entity naming may remain broader than a given UI surface when backend authority spans multiple actor roles and the UI is intentionally actor-scoped.
 - Mobile consumer experience should behave as:
   - public capability shell
   - private authenticated capability

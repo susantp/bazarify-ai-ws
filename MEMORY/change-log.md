@@ -738,3 +738,6 @@
   - kept the sidebar as an overlay/fixed container rather than a content-pushing layout participant
   - added desktop backdrop and collapsed edge trigger so the overlay remains discoverable and easy to reopen
   - verified the updated auth layout on a real authenticated vendor route after generated-state recovery
+- Clarified backend/UI naming boundary for user actors:
+  - backend keeps `users` as the canonical cross-role entity
+  - vendor/admin UI can use narrower actor labels such as `Consumers` where the surface is intentionally scoped
