@@ -719,3 +719,6 @@
   - corrected the focused test to assert the actual POST success contract (`201`)
   - focused backend verification now passes:
     - `docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml exec -T -e XDEBUG_MODE=off frankenphp php artisan test Modules/Vendor/tests/Feature/AdminStoreOnboardingBulkApplyTest.php --compact`
+- Renamed the admin visibility surface from `/users` to `/consumers` in vendor:
+  - updated route ownership, sidebar label, page title, and route-driven filter navigation
+  - intentionally kept backend `auth/admin/users` fetch contract stable for this slice

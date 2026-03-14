@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Backend bulk apply test bootstrap repair
+Rename admin `/users` surface to `consumers`
 
 ## Status
 Completed
 
 ## Scope
-- Repair the backend test bootstrap mismatch for the onboarding bulk-apply feature test
-- Align the focused test with the backend suite’s existing route and bootstrap patterns
-- Document the remaining verification limitation from this shell environment
+- Rename the vendor admin surface from `/users` to `/consumers`
+- Update visible navigation and page wording to match the consumer actor model
+- Keep backend fetch contracts unchanged in this slice
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -72,3 +72,8 @@ Completed
 - `REPORTS/TASK-backend-bulk-apply-test-bootstrap-repair-implementation.md`
 - `REPORTS/TASK-backend-bulk-apply-test-bootstrap-repair-verification.md`
 - `REPORTS/TASK-backend-bulk-apply-test-bootstrap-repair-cleanup.md`
+- `REPORTS/TASK-users-to-consumers-analysis.md`
+- `REPORTS/TASK-users-to-consumers-plan.md`
+- `REPORTS/TASK-users-to-consumers-implementation.md`
+- `REPORTS/TASK-users-to-consumers-verification.md`
+- `REPORTS/TASK-users-to-consumers-cleanup.md`
