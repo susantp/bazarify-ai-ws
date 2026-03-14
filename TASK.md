@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Store onboarding rollout chunk 4 remediation and guarding
+Store onboarding rollout chunk 5 admin management surface
 
 ## Status
 Completed
 
 ## Scope
-- Block product authoring for legacy zero-category stores
-- Route zero-category stores to a remediation state instead of store creation or success
-- Keep no-store and zero-category guarding consistent across product-authoring entry points
+- Add superadmin management for onboarding sets per store type
+- Keep one active onboarding set per store type explicit
+- Provide category preview and future-stores-only semantics in admin UX
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -50,3 +50,8 @@ Completed
 - `REPORTS/TASK-store-onboarding-chunk4-implementation.md`
 - `REPORTS/TASK-store-onboarding-chunk4-verification.md`
 - `REPORTS/TASK-store-onboarding-chunk4-cleanup.md`
+- `REPORTS/TASK-store-onboarding-chunk5-analysis.md`
+- `REPORTS/TASK-store-onboarding-chunk5-plan.md`
+- `REPORTS/TASK-store-onboarding-chunk5-implementation.md`
+- `REPORTS/TASK-store-onboarding-chunk5-verification.md`
+- `REPORTS/TASK-store-onboarding-chunk5-cleanup.md`

@@ -88,7 +88,7 @@ Completion Notes:
 - ready stores keep the normal product-authoring path
 
 ## Chunk 5: Admin Management Surface
-Status: Pending
+Status: Completed
 
 Scope:
 - superadmin controls onboarding sets per store type
@@ -103,6 +103,11 @@ Deliverables:
 Verification:
 - admin runtime flow
 - no retroactive mutation of existing stores
+
+Completion Notes:
+- superadmin now has a dedicated onboarding-set management surface by store type
+- admin updates are explicitly future-store-only and do not mutate existing stores
+- runtime verification closed both read and save behavior after correcting the backend path and subdomain-parameter handling
 
 ## Chunk 6: Admin Visibility And Reusable Grid
 Status: Pending

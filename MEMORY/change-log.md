@@ -1,6 +1,23 @@
 # Memory Change Log
 
 ## 2026-03-15
+- Implemented Chunk 5 of store onboarding rollout:
+  - added superadmin onboarding-set management per store type
+  - added vendor admin surface under `/vendors/onboarding`
+  - corrected the vendor-to-backend admin path from `vendor/v1/...` to `vendor/...`
+  - corrected backend update handling to account for the module subdomain route parameter
+- Outcome:
+  - onboarding defaults can now be curated explicitly per store type
+  - admin changes are clearly future-store-only and do not mutate existing stores
+  - chunk 5 is runtime-closed, not just statically verified
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk5-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk5-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk5-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk5-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-store-onboarding-chunk5-cleanup.md`
+
+## 2026-03-15
 - Implemented Chunk 4 of store onboarding rollout:
   - added runtime distinction between store existence and product-authoring readiness
   - added zero-category remediation route/state for legacy stores

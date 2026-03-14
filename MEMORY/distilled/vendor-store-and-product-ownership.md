@@ -8,6 +8,7 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - Product ownership is derived from authenticated vendor store context on the backend.
 - Category assignment validity is enforced against store-assigned categories.
 - Initial vendor category entitlement may be bootstrapped from a typed onboarding category set, but runtime authority remains `store_categories`.
+- Onboarding category sets are curated by superadmin per store type and apply only to future stores unless an explicit later bulk tool is introduced.
 - Store ownership and category scope are authorization dimensions; SKU identity has separate canonical rules.
 - Frontend store guards are UX protections only; backend policy remains the mutation authority.
 - Product-authoring readiness requires runtime category assignment, not just store existence.
