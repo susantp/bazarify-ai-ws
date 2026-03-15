@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Consumer to vendor additive upgrade roadmap chunk 4 runtime verification
+Consumer to vendor additive upgrade roadmap complete
 
 ## Status
-In Progress
+Completed
 
 ## Scope
-- verify the additive consumer-to-vendor upgrade path against real runtime constraints
-- confirm the vendor flow surfaces upgrade-oriented user messaging
-- document remaining limitations where the local OTP provider blocks end-to-end verification
+- completed the additive consumer-to-vendor roadmap through policy, backend flow, and verification
+- deferred early duplicate-phone vendor rejection as a UX backlog item
+- keep the next task free to start a new journey cleanly
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -146,3 +146,4 @@ In Progress
 - `REPORTS/TASK-consumer-to-vendor-upgrade-chunk3-cleanup.md`
 - `REPORTS/TASK-consumer-to-vendor-upgrade-chunk4-analysis.md`
 - `REPORTS/TASK-consumer-to-vendor-upgrade-chunk4-plan.md`
+- `REPORTS/TASK-vendor-signup-early-duplicate-phone-ux-followup-note.md`

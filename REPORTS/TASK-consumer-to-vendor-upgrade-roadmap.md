@@ -55,7 +55,7 @@ Completion Notes:
 - focused backend tests cover upgrade, reject, and create paths
 
 ## Chunk 4: Runtime Verification
-Status: In Progress
+Status: Completed with limitation
 
 Scope:
 - verify upgrade flow from real user state
@@ -68,7 +68,8 @@ Deliverables:
 Current Notes:
 - backend runtime behavior is proven by focused tests
 - vendor success-copy wiring is statically verified
-- full local browser proof is still limited by the live verification provider binding for vendor signup
+- user manually confirmed the current flow behavior is acceptable for now
+- earlier rejection of existing-vendor phones before OTP is deferred as a UX follow-up
 
 ## Progress Rule
 - do not mix identity-linking policy, backend additive role flow, and store onboarding into one unbounded change

@@ -809,3 +809,7 @@
 - Opened consumer-to-vendor upgrade roadmap Chunk 4:
   - backend behavior is proven by focused tests
   - full live browser verification is still constrained by the local verification provider binding used for vendor signup
+- Closed the initial consumer-to-vendor upgrade roadmap:
+  - backend additive upgrade flow is in place
+  - existing-vendor rejection currently happens at verify-signup rather than before OTP
+  - earlier duplicate-phone rejection for existing vendors is deferred as a UX follow-up, not a correctness blocker
