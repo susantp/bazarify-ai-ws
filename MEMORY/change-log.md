@@ -887,3 +887,7 @@
     - focused backend tests for admin users and sliders passed
     - `octane:reload` completed
     - backend admin-user search was corrected to use `like` outside PostgreSQL-backed environments after focused verification exposed the `ilike` portability bug
+- Closed a repeated server/client boundary regression:
+  - server route components must not pass table column configs containing `render` functions into client `ServerDataTable`
+  - when a table needs interactive/render-function columns, the table composition should live in a dedicated client wrapper component
+  - slider list now follows that pattern through a client `SlidersServerTable` wrapper instead of constructing renderable columns in the server page
