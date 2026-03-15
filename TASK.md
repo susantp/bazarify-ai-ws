@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Consumer to vendor additive upgrade roadmap complete
+Unified server-driven data table analysis and plan
 
 ## Status
-Completed
+In Progress
 
 ## Scope
-- completed the additive consumer-to-vendor roadmap through policy, backend flow, and verification
-- deferred early duplicate-phone vendor rejection as a UX backlog item
-- keep the next task free to start a new journey cleanly
+- analyze the current vendor table implementations and backend list contracts
+- define one reusable server-driven data table pattern aligned with Spatie Query Builder and paginated backend contracts
+- plan the chunked rollout across categories, orders, products, and users, including cleanup of redundant table variants
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -147,3 +147,5 @@ Completed
 - `REPORTS/TASK-consumer-to-vendor-upgrade-chunk4-analysis.md`
 - `REPORTS/TASK-consumer-to-vendor-upgrade-chunk4-plan.md`
 - `REPORTS/TASK-vendor-signup-early-duplicate-phone-ux-followup-note.md`
+- `REPORTS/TASK-unified-server-datatable-analysis.md`
+- `REPORTS/TASK-unified-server-datatable-plan.md`

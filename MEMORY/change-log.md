@@ -813,3 +813,8 @@
   - backend additive upgrade flow is in place
   - existing-vendor rejection currently happens at verify-signup rather than before OTP
   - earlier duplicate-phone rejection for existing vendors is deferred as a UX follow-up, not a correctness blocker
+- Opened unified server-driven data table work:
+  - vendor currently has multiple divergent table paths (`DataTable`, `DynamicTable`, `CoreDataTable`, page-specific wrappers)
+  - categories/products already have Spatie Query Builder-compatible paginated backend lists
+  - orders are partially aligned in backend but still client-driven in vendor
+  - users need backend pagination/query-builder normalization before they fully match the desired reusable server-driven pattern
