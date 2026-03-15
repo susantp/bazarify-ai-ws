@@ -6,5 +6,7 @@
 - sliders now use the canonical server-driven route/table/loading pattern
 - the old slider client-managed index path was removed instead of left as parallel residue
 
-## Remaining Limitation
-- backend runtime verification and `octane:reload` still need to be run from the normal local Docker-capable environment because this sandbox cannot reach the Docker socket
+## Follow-Up Closed
+- backend focused verification and `octane:reload` were completed after the environment restriction was lifted
+- one additional backend compatibility fix landed during that pass:
+  - admin-user search now falls back to `like` outside PostgreSQL-backed environments

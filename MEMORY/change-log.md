@@ -882,4 +882,8 @@
   - vendor shared lists now consume backend-provided filter/search metadata instead of page-local filter definition arrays
   - list URL query params now use backend-aligned `filter[...]` keys directly
   - sliders were migrated onto the canonical server-driven table route and the old client-managed slider index stack was removed
-  - backend container verification and `octane:reload` remain outstanding from this sandbox because Docker access is blocked here
+  - follow-up verification later completed:
+    - `next typegen` passed in vendor
+    - focused backend tests for admin users and sliders passed
+    - `octane:reload` completed
+    - backend admin-user search was corrected to use `like` outside PostgreSQL-backed environments after focused verification exposed the `ilike` portability bug
