@@ -873,3 +873,13 @@
 - Refined vendor design-token guidance:
   - shared vendor/admin surfaces should use brand treatment for primary CTAs
   - utility controls should remain visually secondary
+- Opened the server-driven table filter-metadata follow-up:
+  - backend should become the source of truth for reusable list filter metadata, not only allowed filter keys
+  - categories, products, orders, and users should stop hardcoding page-local filter definitions in vendor
+  - sliders are explicitly included in this follow-up because their list surface is still outside the canonical server-driven table path
+- Completed the server-driven table filter-metadata and slider follow-up:
+  - live list payloads for categories, products, orders, users, and sliders now expose backend-owned server-table metadata
+  - vendor shared lists now consume backend-provided filter/search metadata instead of page-local filter definition arrays
+  - list URL query params now use backend-aligned `filter[...]` keys directly
+  - sliders were migrated onto the canonical server-driven table route and the old client-managed slider index stack was removed
+  - backend container verification and `octane:reload` remain outstanding from this sandbox because Docker access is blocked here

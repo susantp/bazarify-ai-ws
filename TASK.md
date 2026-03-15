@@ -1,32 +1,20 @@
 # Active Task
 
 ## Title
-Unified server-driven data table rollout
+Server-driven data table filter metadata and slider migration
 
 ## Status
 Completed
 
 ## Scope
-- build one reusable server-driven data table pattern aligned with Spatie Query Builder and paginated backend contracts
-- migrate categories, products, orders, and users to the canonical server-driven pattern in chunks
-- keep filters practical and backend-owned, and remove redundant table variants as they become obsolete
+- extend live server-driven list contracts so backend exposes filter metadata alongside paginated rows
+- update the reusable vendor server-driven table to consume backend-provided filter metadata instead of page-local filter definitions
+- migrate sliders onto the canonical server-driven table path and include them in the unified list system
 
 ## Reports
-- `REPORTS/TASK-unified-server-datatable-analysis.md`
-- `REPORTS/TASK-unified-server-datatable-plan.md`
-- `REPORTS/TASK-unified-server-datatable-chunk1-2-implementation.md`
-- `REPORTS/TASK-unified-server-datatable-chunk1-2-verification.md`
-- `REPORTS/TASK-unified-server-datatable-chunk1-2-cleanup.md`
-- `REPORTS/TASK-unified-server-datatable-chunk3-implementation.md`
-- `REPORTS/TASK-unified-server-datatable-chunk3-verification.md`
-- `REPORTS/TASK-unified-server-datatable-chunk3-cleanup.md`
-- `REPORTS/TASK-unified-server-datatable-chunk4-implementation.md`
-- `REPORTS/TASK-unified-server-datatable-chunk4-verification.md`
-- `REPORTS/TASK-unified-server-datatable-chunk4-cleanup.md`
-- `REPORTS/TASK-unified-server-datatable-chunk5-implementation.md`
-- `REPORTS/TASK-unified-server-datatable-chunk5-verification.md`
-- `REPORTS/TASK-unified-server-datatable-chunk5-cleanup.md`
-- `REPORTS/TASK-unified-server-datatable-chunk6-cleanup.md`
-- `REPORTS/TASK-unified-server-datatable-chunk6-verification.md`
 - `REPORTS/TASK-unified-server-datatable-filter-metadata-direction-note.md`
-- `REPORTS/TASK-sidebar-default-open-note.md`
+- `REPORTS/TASK-server-datatable-filter-metadata-and-sliders-analysis.md`
+- `REPORTS/TASK-server-datatable-filter-metadata-and-sliders-plan.md`
+- `REPORTS/TASK-server-datatable-filter-metadata-and-sliders-implementation.md`
+- `REPORTS/TASK-server-datatable-filter-metadata-and-sliders-verification.md`
+- `REPORTS/TASK-server-datatable-filter-metadata-and-sliders-cleanup.md`
