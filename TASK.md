@@ -4,7 +4,7 @@
 Unified server-driven data table rollout
 
 ## Status
-In Progress
+Completed
 
 ## Scope
 - build one reusable server-driven data table pattern aligned with Spatie Query Builder and paginated backend contracts
@@ -26,4 +26,7 @@ In Progress
 - `REPORTS/TASK-unified-server-datatable-chunk5-implementation.md`
 - `REPORTS/TASK-unified-server-datatable-chunk5-verification.md`
 - `REPORTS/TASK-unified-server-datatable-chunk5-cleanup.md`
+- `REPORTS/TASK-unified-server-datatable-chunk6-cleanup.md`
+- `REPORTS/TASK-unified-server-datatable-chunk6-verification.md`
 - `REPORTS/TASK-unified-server-datatable-filter-metadata-direction-note.md`
+- `REPORTS/TASK-sidebar-default-open-note.md`

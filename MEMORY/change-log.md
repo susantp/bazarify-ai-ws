@@ -863,6 +863,13 @@
   - backend admin users list now uses paginated Query Builder filtering
   - `/users` now uses the canonical server-driven table path with backend-owned filters
   - users filtering is limited to real backend-supported dimensions: search, role, store presence, and store readiness
+- Completed unified server-driven data table Chunk 6 cleanup:
+  - removed truly unused legacy table artifacts and obsolete page-specific wrappers
+  - removed the last legacy `DataTable` path after deleting the unused `/categories/create` route that was keeping it alive
+  - kept `DynamicTable` because it still underpins the canonical server-driven shell and other live surfaces
+  - shared button interaction feedback was strengthened as the final UI polish slice for the rollout
+- Recorded vendor sidebar preference:
+  - desktop sidebar default-open state is intentionally `false`
 - Refined vendor design-token guidance:
   - shared vendor/admin surfaces should use brand treatment for primary CTAs
   - utility controls should remain visually secondary

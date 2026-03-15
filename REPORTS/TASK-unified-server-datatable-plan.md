@@ -78,7 +78,7 @@ Scope:
 - preserve actor and authorization rules already established
 
 ## Chunk 6: Cleanup
-Status: Next
+Status: Completed
 
 Scope:
 - remove stray redundant table implementations and page-specific filter scaffolding made obsolete by the migration
@@ -96,3 +96,7 @@ Scope:
 ## Constraint
 - do not regress current role/store authorization while normalizing list behavior
 - do not move business filtering authority into the vendor UI
+
+## Result
+- Rollout completed through cleanup.
+- Canonical vendor table path is now `ServerDataTable` + `DynamicTable` render primitive.
