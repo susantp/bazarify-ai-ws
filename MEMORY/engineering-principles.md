@@ -24,6 +24,7 @@ These principles guide solution quality in this workspace.
 - Keep module boundaries honest: UI, transport, orchestration, domain, and persistence responsibilities should be separable in both naming and implementation.
 - Prefer framework-agnostic or framework-light core logic where practical so business behavior is easier to reason about, test, and evolve.
 - Use framework features where they are the right edge owner, but do not let framework convenience become the architecture.
+- When extending an existing product surface, preserve its established design system, brand tokens, and interaction language instead of introducing one-off visual treatment.
 
 ## Anti-Patterns
 - Redirect patching instead of structural ownership.

@@ -1,6 +1,12 @@
 # Memory Change Log
 
 ## 2026-03-15
+- Added a vendor/admin UI consistency note:
+  - preserve established design system and brand token usage when extending vendor/admin surfaces
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-design-consistency-note.md`
+
+## 2026-03-15
 - Implemented unified server-driven table rollout Chunk 1 and Chunk 2:
   - added a canonical server-driven vendor table shell
   - added shared skeleton feedback for both route load and pending table updates
