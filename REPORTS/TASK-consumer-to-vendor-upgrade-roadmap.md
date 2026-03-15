@@ -37,7 +37,7 @@ Completion Notes:
 - user-facing copy must explicitly say the existing account is being upgraded for vendor access
 
 ## Chunk 3: Backend Additive Upgrade Flow
-Status: Pending
+Status: Completed
 
 Scope:
 - allow existing eligible users to add `vendor` role instead of failing as duplicate
@@ -47,8 +47,15 @@ Deliverables:
 - backend request/controller/service changes
 - focused backend tests
 
+Completion Notes:
+- duplicate-phone rejection moved out of request validation and into controller eligibility logic
+- existing eligible `consumer` identities now upgrade to `consumer + vendor`
+- existing `vendor` and non-consumer existing identities are rejected explicitly
+- vendor success copy now distinguishes upgrade from new-user creation
+- focused backend tests cover upgrade, reject, and create paths
+
 ## Chunk 4: Runtime Verification
-Status: Pending
+Status: In Progress
 
 Scope:
 - verify upgrade flow from real user state
@@ -57,6 +64,11 @@ Scope:
 Deliverables:
 - runtime verification notes
 - follow-up notes for store onboarding entry if needed
+
+Current Notes:
+- backend runtime behavior is proven by focused tests
+- vendor success-copy wiring is statically verified
+- full local browser proof is still limited by the live verification provider binding for vendor signup
 
 ## Progress Rule
 - do not mix identity-linking policy, backend additive role flow, and store onboarding into one unbounded change

@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Consumer to vendor additive upgrade roadmap chunk 2 entry policy
+Consumer to vendor additive upgrade roadmap chunk 4 runtime verification
 
 ## Status
 In Progress
 
 ## Scope
-- lock the accepted entry policy for additive consumer-to-vendor upgrade
-- define how authenticated and guest vendor entry paths should behave when identity already exists
-- define the user-facing messaging that clarifies upgrade instead of new-user creation
+- verify the additive consumer-to-vendor upgrade path against real runtime constraints
+- confirm the vendor flow surfaces upgrade-oriented user messaging
+- document remaining limitations where the local OTP provider blocks end-to-end verification
 
 ## Reports
 - `REPORTS/TASK-store-onboarding-category-set-lock.md`
@@ -139,3 +139,10 @@ In Progress
 - `REPORTS/TASK-consumer-to-vendor-upgrade-roadmap.md`
 - `REPORTS/TASK-consumer-to-vendor-upgrade-chunk2-analysis.md`
 - `REPORTS/TASK-consumer-to-vendor-upgrade-chunk2-plan.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-chunk3-analysis.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-chunk3-plan.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-chunk3-implementation.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-chunk3-verification.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-chunk3-cleanup.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-chunk4-analysis.md`
+- `REPORTS/TASK-consumer-to-vendor-upgrade-chunk4-plan.md`

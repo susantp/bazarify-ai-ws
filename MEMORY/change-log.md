@@ -801,3 +801,11 @@
   - authenticated consumer upgrade is the preferred path
   - guest vendor signup may upgrade an eligible existing user after phone OTP verification instead of failing as duplicate-account creation
   - user-facing messaging must explicitly describe vendor access as an upgrade of the existing account
+- Completed consumer-to-vendor upgrade roadmap Chunk 3:
+  - duplicate-phone rejection was moved out of vendor signup request validation and into backend eligibility logic
+  - existing eligible consumers now upgrade to `consumer + vendor`
+  - existing vendors and non-consumer identities are rejected explicitly for now
+  - vendor success messaging now surfaces the backend upgrade-vs-create distinction
+- Opened consumer-to-vendor upgrade roadmap Chunk 4:
+  - backend behavior is proven by focused tests
+  - full live browser verification is still constrained by the local verification provider binding used for vendor signup
