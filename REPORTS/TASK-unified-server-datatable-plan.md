@@ -14,7 +14,7 @@ Create one reusable server-driven data table pattern for vendor/admin surfaces, 
 - filters are declarative and Query Builder-compatible
 
 ## Chunk 1: Foundation
-Status: Pending
+Status: Completed
 
 Scope:
 - design one reusable vendor table shell for server-driven lists
@@ -29,7 +29,7 @@ Scope:
   - `CoreDataTable`
 
 ## Chunk 2: Categories
-Status: Pending
+Status: Completed
 
 Scope:
 - migrate categories to the new server-driven table
@@ -40,7 +40,7 @@ Scope:
   - `trashed`
 
 ## Chunk 3: Products
-Status: Pending
+Status: Next
 
 Scope:
 - migrate products to the new server-driven table

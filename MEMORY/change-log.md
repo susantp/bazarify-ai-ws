@@ -1,6 +1,21 @@
 # Memory Change Log
 
 ## 2026-03-15
+- Implemented unified server-driven table rollout Chunk 1 and Chunk 2:
+  - added a canonical server-driven vendor table shell
+  - added shared skeleton feedback for both route load and pending table updates
+  - migrated `/categories` away from the legacy client-owned table flow
+- Outcome:
+  - the reusable pattern is now proven on a real Spatie-backed list surface
+  - the next migration target is `products`
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-unified-server-datatable-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-unified-server-datatable-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-unified-server-datatable-chunk1-2-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-unified-server-datatable-chunk1-2-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-unified-server-datatable-chunk1-2-cleanup.md`
+
+## 2026-03-15
 - Implemented Chunk 6 of store onboarding rollout:
   - added backend admin users index with store readiness and store-type visibility
   - replaced the old `/users` identity-only page with an onboarding visibility surface
