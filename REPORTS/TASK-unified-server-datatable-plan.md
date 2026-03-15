@@ -40,7 +40,7 @@ Scope:
   - `trashed`
 
 ## Chunk 3: Products
-Status: Next
+Status: Completed
 
 Scope:
 - migrate products to the new server-driven table
@@ -52,7 +52,16 @@ Scope:
   - brand if justified
 
 ## Chunk 4: Orders
-Status: Pending
+Status: Next
+
+## Design Direction Note
+- current reusable table shell now supports:
+  - server-driven URL state
+  - top and bottom pagination controls
+  - draft-first filters with explicit submit
+- stronger future direction:
+  - backend should expose filter metadata alongside rows and pagination
+  - vendor should map that metadata instead of hardcoding page-local filter definitions
 
 Scope:
 - move orders from client-state-driven table control to server-driven URL/search-param control

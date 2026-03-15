@@ -1,6 +1,21 @@
 # Memory Change Log
 
 ## 2026-03-15
+- Implemented unified server-driven table rollout Chunk 3:
+  - migrated `/products` onto the shared server-driven list shell
+  - refined the shared shell to use draft-first filters with explicit submit
+  - moved pagination controls to both top-right and bottom positions
+  - widened backend product index filters to include `sku` and `status`
+- Outcome:
+  - products now share the canonical server-driven table path
+  - the stronger backend-provided filter metadata direction is recorded for the next refinement pass
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-unified-server-datatable-chunk3-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-unified-server-datatable-chunk3-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-unified-server-datatable-chunk3-cleanup.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-unified-server-datatable-filter-metadata-direction-note.md`
+
+## 2026-03-15
 - Added a vendor/admin UI consistency note:
   - preserve established design system and brand token usage when extending vendor/admin surfaces
 - Task reports:

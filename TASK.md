@@ -17,3 +17,7 @@ In Progress
 - `REPORTS/TASK-unified-server-datatable-chunk1-2-implementation.md`
 - `REPORTS/TASK-unified-server-datatable-chunk1-2-verification.md`
 - `REPORTS/TASK-unified-server-datatable-chunk1-2-cleanup.md`
+- `REPORTS/TASK-unified-server-datatable-chunk3-implementation.md`
+- `REPORTS/TASK-unified-server-datatable-chunk3-verification.md`
+- `REPORTS/TASK-unified-server-datatable-chunk3-cleanup.md`
+- `REPORTS/TASK-unified-server-datatable-filter-metadata-direction-note.md`
