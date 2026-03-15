@@ -854,3 +854,15 @@
   - categories/products already have Spatie Query Builder-compatible paginated backend lists
   - orders are partially aligned in backend but still client-driven in vendor
   - users need backend pagination/query-builder normalization before they fully match the desired reusable server-driven pattern
+- Completed unified server-driven data table Chunk 4:
+  - orders now use the canonical server-driven table path with route-level skeleton feedback
+  - shared table filters now support calendar-based date-range selection instead of raw text date inputs
+  - order date filters are constrained to a maximum one-month range at the reusable UI layer
+  - authenticated runtime checks passed for `/orders`
+- Completed unified server-driven data table Chunk 5:
+  - backend admin users list now uses paginated Query Builder filtering
+  - `/users` now uses the canonical server-driven table path with backend-owned filters
+  - users filtering is limited to real backend-supported dimensions: search, role, store presence, and store readiness
+- Refined vendor design-token guidance:
+  - shared vendor/admin surfaces should use brand treatment for primary CTAs
+  - utility controls should remain visually secondary

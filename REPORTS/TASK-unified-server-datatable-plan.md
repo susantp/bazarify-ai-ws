@@ -52,7 +52,7 @@ Scope:
   - brand if justified
 
 ## Chunk 4: Orders
-Status: Next
+Status: Completed
 
 ## Design Direction Note
 - current reusable table shell now supports:
@@ -67,9 +67,10 @@ Scope:
 - move orders from client-state-driven table control to server-driven URL/search-param control
 - align filters with Spatie scopes and backend list contract
 - add practical payment/status/date filters
+- use reusable calendar-based date-range filtering for date inputs instead of raw text fields
 
 ## Chunk 5: Users
-Status: Pending
+Status: Completed
 
 Scope:
 - upgrade backend admin users list to paginated Query Builder-compatible contract
@@ -77,11 +78,12 @@ Scope:
 - preserve actor and authorization rules already established
 
 ## Chunk 6: Cleanup
-Status: Pending
+Status: Next
 
 Scope:
 - remove stray redundant table implementations and page-specific filter scaffolding made obsolete by the migration
 - keep only the reusable path(s) still justified by real usage
+- include the final shared button-state/interaction polish slice after the migrations are complete
 
 ## Verification Strategy
 - backend focused tests for any changed list contracts

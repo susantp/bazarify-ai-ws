@@ -20,4 +20,10 @@ In Progress
 - `REPORTS/TASK-unified-server-datatable-chunk3-implementation.md`
 - `REPORTS/TASK-unified-server-datatable-chunk3-verification.md`
 - `REPORTS/TASK-unified-server-datatable-chunk3-cleanup.md`
+- `REPORTS/TASK-unified-server-datatable-chunk4-implementation.md`
+- `REPORTS/TASK-unified-server-datatable-chunk4-verification.md`
+- `REPORTS/TASK-unified-server-datatable-chunk4-cleanup.md`
+- `REPORTS/TASK-unified-server-datatable-chunk5-implementation.md`
+- `REPORTS/TASK-unified-server-datatable-chunk5-verification.md`
+- `REPORTS/TASK-unified-server-datatable-chunk5-cleanup.md`
 - `REPORTS/TASK-unified-server-datatable-filter-metadata-direction-note.md`
