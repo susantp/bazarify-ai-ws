@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Inventory product card availability
+Inventory checkout summary alignment
 
 ## Status
 Completed
 
 ## Scope
-- expose compact inventory summary on product list payloads
-- preserve summary-only list contracts instead of variant-array expansion
-- surface out-of-stock and low-stock state earlier on consumer product cards
-- keep backend as inventory authority through the consumer proxy boundary
+- reuse backend-derived cart inventory snapshot on checkout and payment screens
+- block checkout continuation when the cart contains unavailable items
+- surface low-stock and out-of-stock state in checkout summary lines
+- keep the slice aligned with the existing backend/proxy contract instead of inventing a new one
 
 ## Reports
-- `REPORTS/TASK-inventory-product-card-availability-analysis.md`
-- `REPORTS/TASK-inventory-product-card-availability-implementation.md`
-- `REPORTS/TASK-inventory-product-card-availability-verification.md`
-- `REPORTS/TASK-inventory-product-card-availability-cleanup.md`
+- `REPORTS/TASK-inventory-checkout-summary-alignment-analysis.md`
+- `REPORTS/TASK-inventory-checkout-summary-alignment-implementation.md`
+- `REPORTS/TASK-inventory-checkout-summary-alignment-verification.md`
+- `REPORTS/TASK-inventory-checkout-summary-alignment-cleanup.md`
