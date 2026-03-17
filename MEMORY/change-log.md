@@ -926,3 +926,11 @@
   - vendor order list now shows store-authorized item counts rather than platform-wide item counts
   - vendor order detail now labels and summarizes the vendor’s visible item slice instead of implying full-order control
   - super-admin retains the full-order status action surface and full-order totals
+- Added the first item-scoped vendor processing workflow:
+  - vendors can now ship or cancel only their own remaining order-item quantity
+  - aggregate order status is projected from item fulfillment state (`partially_shipped`, `shipped`, `canceled`) instead of direct vendor whole-order mutation
+  - vendor order detail exposes item-level actions while whole-order status remains platform-admin controlled
+  - focused backend verification passed for:
+    - item fulfillment authorization and aggregate status projection
+    - vendor order store scoping
+    - whole-order status history authorization

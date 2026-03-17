@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Order authority UX refinement for vendor and super-admin
+Item-scoped vendor order processing
 
 ## Status
 Completed
 
 ## Scope
-- align order-management list/detail UX with the new store-scoped authority model
-- prevent vendor whole-order status mutation until item-scoped workflow exists
-- make vendor order pages clearly represent store-authorized items instead of platform-wide order ownership
+- let vendors process only their own order items
+- derive aggregate order status from item fulfillment state instead of direct vendor whole-order mutation
+- expose item-scoped vendor actions in the order detail surface
 
 ## Reports
-- `REPORTS/TASK-order-authority-ux-analysis.md`
-- `REPORTS/TASK-order-authority-ux-plan.md`
-- `REPORTS/TASK-order-authority-ux-implementation.md`
-- `REPORTS/TASK-order-authority-ux-verification.md`
-- `REPORTS/TASK-order-authority-ux-cleanup.md`
+- `REPORTS/TASK-item-scoped-vendor-order-processing-analysis.md`
+- `REPORTS/TASK-item-scoped-vendor-order-processing-plan.md`
+- `REPORTS/TASK-item-scoped-vendor-order-processing-implementation.md`
+- `REPORTS/TASK-item-scoped-vendor-order-processing-verification.md`
+- `REPORTS/TASK-item-scoped-vendor-order-processing-cleanup.md`
