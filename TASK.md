@@ -1,20 +1,20 @@
 # Active Task
 
 ## Title
-Server-driven data table filter metadata and slider migration
+Store-scoped product and order authority cleanup
 
 ## Status
 Completed
 
 ## Scope
-- extend live server-driven list contracts so backend exposes filter metadata alongside paginated rows
-- update the reusable vendor server-driven table to consume backend-provided filter metadata instead of page-local filter definitions
-- migrate sliders onto the canonical server-driven table path and include them in the unified list system
+- make store authority the canonical ownership boundary for products and vendor-processable order items
+- preserve explicit user audit fields for creation/update without leaving audit fields as pseudo-ownership fields
+- clarify vendor versus super-admin order visibility and processing around store-authorized items
 
 ## Reports
-- `REPORTS/TASK-unified-server-datatable-filter-metadata-direction-note.md`
-- `REPORTS/TASK-server-datatable-filter-metadata-and-sliders-analysis.md`
-- `REPORTS/TASK-server-datatable-filter-metadata-and-sliders-plan.md`
-- `REPORTS/TASK-server-datatable-filter-metadata-and-sliders-implementation.md`
-- `REPORTS/TASK-server-datatable-filter-metadata-and-sliders-verification.md`
-- `REPORTS/TASK-server-datatable-filter-metadata-and-sliders-cleanup.md`
+- `REPORTS/TASK-store-scoped-product-order-authority-analysis.md`
+- `REPORTS/TASK-store-scoped-product-order-authority-roadmap.md`
+- `REPORTS/TASK-store-scoped-product-order-authority-dev-mode-recovery.md`
+- `REPORTS/TASK-store-scoped-product-order-authority-implementation.md`
+- `REPORTS/TASK-store-scoped-product-order-authority-verification.md`
+- `REPORTS/TASK-store-scoped-product-order-authority-cleanup.md`

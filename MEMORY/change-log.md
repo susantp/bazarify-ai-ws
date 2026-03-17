@@ -891,3 +891,33 @@
   - server route components must not pass table column configs containing `render` functions into client `ServerDataTable`
   - when a table needs interactive/render-function columns, the table composition should live in a dedicated client wrapper component
   - slider list now follows that pattern through a client `SlidersServerTable` wrapper instead of constructing renderable columns in the server page
+- Opened store-scoped product and order authority cleanup:
+  - product authority is already partly store-scoped, but `user_uuid` still behaves like a pseudo-owner field
+  - order item authority is still vendor-user based rather than store-snapshotted
+  - direction is to make store the canonical business authority while preserving explicit user audit fields for creation/update history
+- Recovered backend dev mode during store-scoped product/order authority work:
+  - restored bind-mounted backend source in `docker-compose-dev.yaml` after the temporary image-only compose experiment blocked normal iteration
+  - restored the original backend `Dockerfile` and `dev.Dockerfile` workflow shape, then kept only the runtime changes needed to stabilize the local service
+  - restored `.dockerignore` and `tests/Pest.php` to their normal mount-based assumptions
+  - final dev-service adjustments are:
+    - `frankenphp` bind host `0.0.0.0`
+    - array-form Octane entrypoint without `composer install`
+    - service `mem_limit` raised to `1536m`
+    - dev PHP `memory_limit` raised to `512M`
+    - Xdebug disabled by default with trigger-based start
+  - stable backend test fallback in this Desktop environment is `docker compose ... run --rm --entrypoint sh frankenphp -lc 'cd /app && php artisan ...'`
+  - with that fallback, the blocked focused product/order tests resumed and passed after one real code fix (`ProductStatus` import in `ProductController`)
+- Completed the product-side slice of store-scoped product/order authority cleanup:
+  - products now use explicit audit fields instead of direct user pseudo-ownership
+  - `store_uuid` remains the canonical product authority boundary
+  - vendor product payloads/types now expose `createdBy` / `updatedBy`
+  - order creation still uses a transitional bridge: vendor authority resolves from store owner first, then product creator fallback
+  - full order-item store authority remains the next chunk, not part of this completed product-side slice
+- Completed the order-item authority slice of store-scoped product/order authority cleanup:
+  - `order_items.user_uuid` is being replaced by explicit `created_by_user_uuid` audit plus `store_uuid` authority snapshot
+  - vendor order index/show/policy checks now resolve through store-owned items instead of direct vendor-user ownership
+  - focused backend verification passed for:
+    - product store ownership enforcement
+    - creator destination persistence
+    - mixed-store order visibility and item filtering
+  - the long-lived FrankenPHP service is still unreliable for `octane:reload` in this Desktop environment, so final verification remained anchored on one-off `docker compose ... run --rm ... php artisan test ...` commands
