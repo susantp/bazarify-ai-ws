@@ -953,3 +953,4 @@
 - 2026-03-18: Added cart and checkout inventory availability prechecks so add/increment and place-order now return normalized stock errors that the consumer app proxy can surface without duplicating stock policy.
 - 2026-03-18: Reflected inventory behavior into the Expo consumer app by exposing variant available-to-sell, disabling unsellable product actions, surfacing real stock failures in cart/checkout, and removing optimistic checkout success.
 - 2026-03-18: Added cart-row inventory snapshot alignment across backend, consumer proxy, and Expo app so cart responses now carry `available_to_sell` / `max_quantity` / `can_increment`, and the app disables invalid increment actions before request.
+- 2026-03-18: Added early inventory visibility on consumer product cards by projecting compact product-level stock summary (`available_to_sell`, `can_purchase`, `low_stock`) through backend summaries, the consumer proxy, and Expo card components.

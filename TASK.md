@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Inventory cart availability alignment
+Inventory product card availability
 
 ## Status
 Completed
 
 ## Scope
-- enrich cart responses with backend-backed availability snapshot
-- preserve the consumer API/proxy boundary for inventory data
-- disable invalid cart increments before request in the Expo app
-- surface cart-row stock/max hints from the same backend contract
+- expose compact inventory summary on product list payloads
+- preserve summary-only list contracts instead of variant-array expansion
+- surface out-of-stock and low-stock state earlier on consumer product cards
+- keep backend as inventory authority through the consumer proxy boundary
 
 ## Reports
-- `REPORTS/TASK-inventory-cart-availability-alignment-analysis.md`
-- `REPORTS/TASK-inventory-cart-availability-alignment-implementation.md`
-- `REPORTS/TASK-inventory-cart-availability-alignment-verification.md`
-- `REPORTS/TASK-inventory-cart-availability-alignment-cleanup.md`
+- `REPORTS/TASK-inventory-product-card-availability-analysis.md`
+- `REPORTS/TASK-inventory-product-card-availability-implementation.md`
+- `REPORTS/TASK-inventory-product-card-availability-verification.md`
+- `REPORTS/TASK-inventory-product-card-availability-cleanup.md`
