@@ -1,22 +1,22 @@
 # Active Task
 
 ## Title
-Inventory reservation during order creation
+Inventory reservation fulfillment reconciliation
 
 ## Status
 Completed
 
 ## Scope
-- reserve inventory atomically during order creation
-- reject oversell using variant available-to-sell semantics
-- keep reservation creation behind the explicit reservation state model
-- verify variant-backed order placement behavior with focused backend tests
+- reconcile reservations when item fulfillment ships or cancels the remaining quantity
+- keep reservation transitions atomic with order-item updates
+- preserve current full-remaining action behavior while leaving partial reconciliation for later chunks
+- verify item fulfillment now updates reservation state correctly
 
 ## Reports
 - `REPORTS/TASK-inventory-reservation-analysis.md`
 - `REPORTS/TASK-inventory-reservation-roadmap.md`
-- `REPORTS/TASK-inventory-reservation-order-creation-analysis.md`
-- `REPORTS/TASK-inventory-reservation-order-creation-plan.md`
-- `REPORTS/TASK-inventory-reservation-order-creation-implementation.md`
-- `REPORTS/TASK-inventory-reservation-order-creation-verification.md`
-- `REPORTS/TASK-inventory-reservation-order-creation-cleanup.md`
+- `REPORTS/TASK-inventory-reservation-fulfillment-reconciliation-analysis.md`
+- `REPORTS/TASK-inventory-reservation-fulfillment-reconciliation-plan.md`
+- `REPORTS/TASK-inventory-reservation-fulfillment-reconciliation-implementation.md`
+- `REPORTS/TASK-inventory-reservation-fulfillment-reconciliation-verification.md`
+- `REPORTS/TASK-inventory-reservation-fulfillment-reconciliation-cleanup.md`

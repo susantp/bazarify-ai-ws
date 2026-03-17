@@ -949,3 +949,4 @@
   - variants now expose canonical reserved-quantity and available-to-sell calculations for future checkout/reservation enforcement
   - focused backend verification passed for the new reservation semantics and existing item-fulfillment behavior
 - 2026-03-18: Added inventory reservation-at-order-creation behavior so order placement now reserves concrete variant stock atomically and rejects oversell before the order commits.
+- 2026-03-18: Added inventory reservation reconciliation so vendor ship/cancel remaining actions now consume or release linked reservations atomically with order-item fulfillment updates.
