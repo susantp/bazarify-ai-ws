@@ -943,3 +943,8 @@
   - reservation and fulfillment should be modeled as state charts, not inferred from scattered booleans and quantity heuristics
   - the inventory roadmap now calls for defining reservation and fulfillment states before implementation
   - this extension was informed by Jake Bennett's Laracon US 2023 `State Machines` talk and supporting summary material
+- Implemented inventory Chunk 1 foundation:
+  - added a dedicated `inventory_reservations` table/model with explicit reservation states
+  - canonical reservation semantics now live alongside order/product domains instead of being implied by raw stock alone
+  - variants now expose canonical reserved-quantity and available-to-sell calculations for future checkout/reservation enforcement
+  - focused backend verification passed for the new reservation semantics and existing item-fulfillment behavior
