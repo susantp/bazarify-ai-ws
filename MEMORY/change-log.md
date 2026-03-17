@@ -934,3 +934,12 @@
     - item fulfillment authorization and aggregate status projection
     - vendor order store scoping
     - whole-order status history authorization
+- Analyzed inventory foundations and locked the next direction:
+  - stock data exists mainly on product variants (`stock`, `available`) but is not governed through a real reservation lifecycle
+  - cart increment/decrement and order creation currently do not enforce or mutate inventory
+  - no reservation ledger/hold exists yet, so oversell prevention is not systemic
+  - the chosen next model is reservation first, then fulfillment/cancel reconciliation
+- Extended the inventory direction with an explicit state-machine requirement:
+  - reservation and fulfillment should be modeled as state charts, not inferred from scattered booleans and quantity heuristics
+  - the inventory roadmap now calls for defining reservation and fulfillment states before implementation
+  - this extension was informed by Jake Bennett's Laracon US 2023 `State Machines` talk and supporting summary material

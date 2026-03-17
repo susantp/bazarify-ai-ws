@@ -1,19 +1,16 @@
 # Active Task
 
 ## Title
-Item-scoped vendor order processing
+Inventory reservation and reconciliation analysis
 
 ## Status
 Completed
 
 ## Scope
-- let vendors process only their own order items
-- derive aggregate order status from item fulfillment state instead of direct vendor whole-order mutation
-- expose item-scoped vendor actions in the order detail surface
+- analyze current inventory data and enforcement gaps across product, cart, checkout, order creation, and fulfillment
+- lock the target model as reservation -> fulfillment/cancel reconciliation
+- define the chunked roadmap before implementation
 
 ## Reports
-- `REPORTS/TASK-item-scoped-vendor-order-processing-analysis.md`
-- `REPORTS/TASK-item-scoped-vendor-order-processing-plan.md`
-- `REPORTS/TASK-item-scoped-vendor-order-processing-implementation.md`
-- `REPORTS/TASK-item-scoped-vendor-order-processing-verification.md`
-- `REPORTS/TASK-item-scoped-vendor-order-processing-cleanup.md`
+- `REPORTS/TASK-inventory-reservation-analysis.md`
+- `REPORTS/TASK-inventory-reservation-roadmap.md`
