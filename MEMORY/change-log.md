@@ -921,3 +921,8 @@
     - creator destination persistence
     - mixed-store order visibility and item filtering
   - the long-lived FrankenPHP service is still unreliable for `octane:reload` in this Desktop environment, so final verification remained anchored on one-off `docker compose ... run --rm ... php artisan test ...` commands
+- Refined order-management UX around the new authority model:
+  - vendor whole-order status mutation is now forbidden; only super-admin may update platform order status
+  - vendor order list now shows store-authorized item counts rather than platform-wide item counts
+  - vendor order detail now labels and summarizes the vendor’s visible item slice instead of implying full-order control
+  - super-admin retains the full-order status action surface and full-order totals

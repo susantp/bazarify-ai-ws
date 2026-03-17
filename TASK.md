@@ -1,20 +1,19 @@
 # Active Task
 
 ## Title
-Store-scoped product and order authority cleanup
+Order authority UX refinement for vendor and super-admin
 
 ## Status
 Completed
 
 ## Scope
-- make store authority the canonical ownership boundary for products and vendor-processable order items
-- preserve explicit user audit fields for creation/update without leaving audit fields as pseudo-ownership fields
-- clarify vendor versus super-admin order visibility and processing around store-authorized items
+- align order-management list/detail UX with the new store-scoped authority model
+- prevent vendor whole-order status mutation until item-scoped workflow exists
+- make vendor order pages clearly represent store-authorized items instead of platform-wide order ownership
 
 ## Reports
-- `REPORTS/TASK-store-scoped-product-order-authority-analysis.md`
-- `REPORTS/TASK-store-scoped-product-order-authority-roadmap.md`
-- `REPORTS/TASK-store-scoped-product-order-authority-dev-mode-recovery.md`
-- `REPORTS/TASK-store-scoped-product-order-authority-implementation.md`
-- `REPORTS/TASK-store-scoped-product-order-authority-verification.md`
-- `REPORTS/TASK-store-scoped-product-order-authority-cleanup.md`
+- `REPORTS/TASK-order-authority-ux-analysis.md`
+- `REPORTS/TASK-order-authority-ux-plan.md`
+- `REPORTS/TASK-order-authority-ux-implementation.md`
+- `REPORTS/TASK-order-authority-ux-verification.md`
+- `REPORTS/TASK-order-authority-ux-cleanup.md`
