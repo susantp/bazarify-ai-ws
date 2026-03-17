@@ -1,19 +1,22 @@
 # Active Task
 
 ## Title
-Inventory reservation foundation
+Inventory reservation during order creation
 
 ## Status
 Completed
 
 ## Scope
-- add the canonical reservation persistence foundation on variants
-- define explicit reservation state semantics in code
-- establish variant-side reserved and available-to-sell calculations for later checkout and fulfillment chunks
+- reserve inventory atomically during order creation
+- reject oversell using variant available-to-sell semantics
+- keep reservation creation behind the explicit reservation state model
+- verify variant-backed order placement behavior with focused backend tests
 
 ## Reports
 - `REPORTS/TASK-inventory-reservation-analysis.md`
 - `REPORTS/TASK-inventory-reservation-roadmap.md`
-- `REPORTS/TASK-inventory-reservation-foundation-implementation.md`
-- `REPORTS/TASK-inventory-reservation-foundation-verification.md`
-- `REPORTS/TASK-inventory-reservation-foundation-cleanup.md`
+- `REPORTS/TASK-inventory-reservation-order-creation-analysis.md`
+- `REPORTS/TASK-inventory-reservation-order-creation-plan.md`
+- `REPORTS/TASK-inventory-reservation-order-creation-implementation.md`
+- `REPORTS/TASK-inventory-reservation-order-creation-verification.md`
+- `REPORTS/TASK-inventory-reservation-order-creation-cleanup.md`

@@ -948,3 +948,4 @@
   - canonical reservation semantics now live alongside order/product domains instead of being implied by raw stock alone
   - variants now expose canonical reserved-quantity and available-to-sell calculations for future checkout/reservation enforcement
   - focused backend verification passed for the new reservation semantics and existing item-fulfillment behavior
+- 2026-03-18: Added inventory reservation-at-order-creation behavior so order placement now reserves concrete variant stock atomically and rejects oversell before the order commits.
