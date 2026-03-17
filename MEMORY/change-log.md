@@ -951,3 +951,4 @@
 - 2026-03-18: Added inventory reservation-at-order-creation behavior so order placement now reserves concrete variant stock atomically and rejects oversell before the order commits.
 - 2026-03-18: Added inventory reservation reconciliation so vendor ship/cancel remaining actions now consume or release linked reservations atomically with order-item fulfillment updates.
 - 2026-03-18: Added cart and checkout inventory availability prechecks so add/increment and place-order now return normalized stock errors that the consumer app proxy can surface without duplicating stock policy.
+- 2026-03-18: Reflected inventory behavior into the Expo consumer app by exposing variant available-to-sell, disabling unsellable product actions, surfacing real stock failures in cart/checkout, and removing optimistic checkout success.
