@@ -1,6 +1,14 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Completed category sellability/browse rollout Chunk 5 on category schema-management consequences:
+  - broader categories can now gain sellability through attributes without a hidden leaf-only admin gate
+  - sellable categories can no longer be stripped back to zero attributes through the current update flow
+  - vendor category management now explains sellability explicitly and exposes a direct schema-management action from the category list
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk5-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk5-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk5-cleanup.md`
 - Completed category sellability/browse rollout Chunk 4 on consumer app/category proxy alignment:
   - consumer proxy schemas now accept the additive category browse payload
   - category browse screens on mobile now use one shared category-context surface

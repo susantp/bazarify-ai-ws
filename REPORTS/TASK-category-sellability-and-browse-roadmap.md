@@ -82,7 +82,7 @@ Consumer app category-page redesign
 Category schema management consequences
 
 ### Status
-- next
+- completed
 
 ### Goal
 - align category editing behavior with inferred sellability
@@ -95,6 +95,9 @@ Category schema management consequences
 
 ## Chunk 6
 Store-category authority alignment
+
+### Status
+- next
 
 ### Goal
 - bring store category grants and product-authoring authorization onto the same sellable-node model
