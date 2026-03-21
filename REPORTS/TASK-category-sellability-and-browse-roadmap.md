@@ -66,7 +66,7 @@ Backend category browse contract redesign
 Consumer app category-page redesign
 
 ### Status
-- next
+- completed
 
 ### Goal
 - turn every category level into a usable shopping surface
@@ -80,6 +80,9 @@ Consumer app category-page redesign
 
 ## Chunk 5
 Category schema management consequences
+
+### Status
+- next
 
 ### Goal
 - align category editing behavior with inferred sellability
