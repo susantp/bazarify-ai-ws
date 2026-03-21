@@ -6,9 +6,10 @@ Category sellability and browse-model rollout
 ## Locked Decisions
 - Product assignment should no longer be leaf-only.
 - A product may be assigned to any sellable category node.
-- Category sellability is inferred from attached specifications and/or attributes.
+- Category sellability is inferred from attached attributes.
+- Specifications remain optional metadata and do not make a category sellable on their own.
 - This rollout is one-directional:
-  - schema presence can enable sellability
+  - attribute linkage can enable sellability
   - no explicit non-sellable management path will be added now
 - Consumer category pages should show both child categories and products at every level.
 - Mobile category browse should use a horizontal child-category rail with products below.
@@ -45,21 +46,10 @@ Vendor product authoring selector redesign
 - warn/reset dependent authoring state when the committed category changes
 
 ## Chunk 3
-Simple-product authoring contract for sellable categories without variant attributes
+Backend category browse contract redesign
 
 ### Status
 - next
-
-### Goal
-- close the gap between inferred sellability and the current mandatory-variant submission model
-
-### Scope
-- decide how products behave when a committed sellable category has specs but no variant attributes
-- align vendor authoring and backend validation/persistence so those categories are truly authorable
-- keep the result coherent with the existing product/variant model instead of introducing ad hoc exceptions
-
-## Chunk 4
-Backend category browse contract redesign
 
 ### Goal
 - make category browse category-context based rather than route-depth based
@@ -72,7 +62,7 @@ Backend category browse contract redesign
   - product feed for that category context
 - decide and implement category-context product aggregation semantics
 
-## Chunk 5
+## Chunk 3
 Consumer app category-page redesign
 
 ### Goal
@@ -85,19 +75,19 @@ Consumer app category-page redesign
 - remove the current “children only until deepest route” assumption
 - keep route structure or simplify it, but the UX must become category-context driven
 
-## Chunk 6
+## Chunk 4
 Category schema management consequences
 
 ### Goal
 - align category editing behavior with inferred sellability
 
 ### Scope
-- ensure category editing clearly reflects that attached specs/attributes enable sellability
+- ensure category editing clearly reflects that attached attributes enable sellability
 - keep the rollout one-directional
 - do not implement explicit demotion to non-sellable
 - document deferred governance for future schema-removal impact handling
 
-## Chunk 7
+## Chunk 5
 Store-category authority alignment
 
 ### Goal
@@ -108,7 +98,8 @@ Store-category authority alignment
 - align store category grants with the new category sellability semantics
 - ensure vendor authoring authorization checks respect store-assigned sellable categories
 - preserve remediation/guard behavior for stores that are not product-authoring-ready
-## Chunk 8
+
+## Chunk 6
 Regression, migration, and cleanup
 
 ### Goal

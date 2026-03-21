@@ -7,7 +7,7 @@ Category sellability and browse-model rollout
 Chunk 1: category domain semantics and backend contract foundation
 
 ## What Changed
-- Category model now infers sellability from attached specifications and/or attributes:
+- Category model now infers sellability from attached attributes only:
   - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Models/Category.php`
 - Product model now has a primary-category semantic alias on top of the existing legacy column:
   - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Models/Product.php`

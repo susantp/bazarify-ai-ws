@@ -31,7 +31,7 @@ Chunk 2: vendor product authoring selector redesign
 - Re-browsing without committing no longer silently resets specifications or variants.
 - Submission now uses the committed category, not `selectedCategories.at(2)`.
 
-## Discovered Adjacent Blocker
-- Categories can now be sellable via linked specifications and/or attributes, but the current product submission contract still assumes variant payloads are always required.
-- That means categories that are sellable by specifications only, with no variant attributes, are not fully product-authoring-ready yet.
-- This should be treated as the next execution gate before continuing deeper into browse redesign.
+## Policy Correction
+- Sellability is tied to linked attributes only.
+- Specifications remain optional metadata and do not create a sellable category on their own.
+- That means the category commitment flow remains aligned with the current variant-capable product model rather than introducing a separate specs-only authoring path.

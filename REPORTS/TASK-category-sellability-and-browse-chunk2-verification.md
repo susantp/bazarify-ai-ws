@@ -16,5 +16,5 @@ Chunk 2: vendor product authoring selector redesign
 
 ## Constraint
 - No authenticated browser-runtime pass was completed in this slice.
-- The selector/state model compiles and the old leaf-only submission assumption is removed from vendor code, but the next product-contract blocker is already known:
-  - sellable categories with specs but no attributes still run into the current mandatory-variants submission model
+- The selector/state model compiles and the old leaf-only submission assumption is removed from vendor code.
+- Sellability is now treated as attribute-backed only, so there is no separate specs-only authoring branch to unblock before browse work continues.

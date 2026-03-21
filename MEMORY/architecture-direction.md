@@ -37,7 +37,7 @@ This note records the current preferred engineering direction for the Bazarify e
 - Keep admin navigation labels aligned with canonical domain ownership; use actor filters inside user-management surfaces rather than misleading route homes.
 - Move product categorization away from a strict leaf-only assumption:
   - any sellable category node may become a product's primary category
-  - sellability should be inferred from attached specifications and/or attributes
+  - sellability should be inferred from attached attributes, with specifications remaining optional metadata
   - store-category authorization should evolve to the same sellable-node model instead of remaining implicitly leaf-only
   - consumer category pages should become browse surfaces at every level, showing both child categories and products for that category context
 - Update memory whenever architecture direction or product intent materially shifts.

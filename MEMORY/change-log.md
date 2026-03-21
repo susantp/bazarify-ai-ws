@@ -1,20 +1,28 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Corrected the category sellability rule across backend foundation and task memory:
+  - sellability is attribute-backed only
+  - specifications remain optional metadata and do not make a category sellable
+  - removed the temporary specs-only sellable blocker branch from the rollout roadmap
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-roadmap.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk1-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk2-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk2-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk2-cleanup.md`
 - Completed category sellability/browse rollout Chunk 2 on vendor authoring:
   - category browsing path is now separate from committed category
   - specs/variants no longer reset on every category click
   - create/edit now submit the committed category rather than assuming the third selected node is final
   - edit hydration filters old `unknown` ancestor placeholders when reconstructing the category path
-- Discovered the next execution blocker:
-  - categories can be sellable through schema attachment, but product submission still assumes variant payloads are mandatory
-  - sellable categories with specs but no attributes need a dedicated authoring contract slice before broader browse work continues
 - Task reports:
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk2-implementation.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk2-verification.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk2-cleanup.md`
 - Completed category sellability/browse rollout Chunk 1 foundation:
-  - category sellability is now inferred from attached specifications and/or attributes
+  - category sellability is now inferred from attached attributes only
   - product category semantics now have a primary-category alias on top of the legacy leaf column
   - vendor category assignment now accepts broader sellable ancestors when store grants currently exist on descendants in that branch
   - assigned vendor category tree now expands broader granted nodes into visible descendants
@@ -24,7 +32,7 @@
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk1-cleanup.md`
 - Locked the new category-domain direction:
   - remove the rigid leaf-only product assignment assumption
-  - infer category sellability from attached specifications and/or attributes
+  - infer category sellability from attached attributes only
   - keep the rollout one-directional for now and do not add explicit non-sellable management
   - include store-category authorization as part of the same impacted domain
   - redesign consumer category pages so each level shows both child categories and products

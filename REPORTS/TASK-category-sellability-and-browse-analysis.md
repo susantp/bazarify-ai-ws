@@ -26,14 +26,15 @@ Category sellability and browse-model rollout
 
 ## Agreed Direction
 - Products should be assignable to any sellable category node.
-- Sellability should be inferred from attached authoring schema:
-  - linked specifications
-  - linked attributes
-  - or both
-- Categories without schema remain navigational/browse nodes only.
+- Sellability should be inferred from linked attributes because sellable categories must support variant combinations.
+- Specifications do not determine sellability:
+  - they may exist on a sellable category
+  - they may be absent on a sellable category
+  - a specifications-only category remains navigational/browse only
+- Categories without attributes remain navigational/browse nodes only.
 - The system should not introduce a manual “make non-sellable” control in this rollout.
 - Category sellability is one-directional for now:
-  - schema attachment can make a category sellable
+  - attribute attachment can make a category sellable
   - this rollout will not implement an admin ability to explicitly force categories back to non-sellable
 
 ## Vendor Authoring Consequences
@@ -62,7 +63,7 @@ Category sellability and browse-model rollout
   - this means category sellability, store category grants, and product authoring authorization must be treated as one connected model
 
 ## Important Policy Constraint
-- Schema-linked categories become sellable by default.
+- Attribute-linked categories become sellable by default.
 - This rollout should not add the reverse administrative power to explicitly demote categories to non-sellable.
 - If future schema-removal behavior needs governance, that should be a later follow-up rather than part of this first implementation.
 
@@ -72,7 +73,7 @@ Category sellability and browse-model rollout
   - sellable
 - In this rollout:
   - all categories remain browsable
-  - sellability is inferred from schema presence
+  - sellability is inferred from attribute presence
 - Product stores one primary assigned category node.
 - Store category grants should also target sellable category nodes under the same semantics instead of remaining implicitly leaf-only.
 - Category browse pages can still show products for category context beyond only directly assigned leaf nodes.
