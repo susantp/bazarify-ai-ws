@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Root category browse parent null fix
+Vendor order list summary contract follow-up
 
 ## Status
 Completed
 
 ## Scope
-- repair the app home -> root category browse path where child categories were not surfacing
-- trace the issue across backend browse payload, consumer proxy validation, and app rendering
-- fix the shared recursive category schema so root categories with `parent: null` pass through the consumer/app boundary
+- repair the vendor `/orders` runtime schema failure
+- keep the order list payload summary-shaped rather than weakening the strict vendor schema
+- remove detail-only fields that leaked into the backend order index response
 
 ## Reports
-- `REPORTS/TASK-root-category-browse-parent-null-fix.md`
+- `REPORTS/TASK-vendor-order-list-summary-contract-followup.md`
