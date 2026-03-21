@@ -26,6 +26,7 @@ This governance layer extends the existing repository brain in place. It does no
 - Once a slice has completed the lifecycle and no unresolved regression remains for that slice, agents should commit by default rather than waiting for the user to restate commit preference.
 - Architecture updates require corresponding documentation updates when behavior, contracts, ownership, or operating assumptions change.
 - When a runtime surface only exposes a generic fallback error, agents should add narrow logs at the true failure boundary first (page/bootstrap, transport/action, local error boundary) before making speculative fixes.
+- When a backend or upstream contract returns field-keyed validation errors, agents must preserve that structure across transport layers and wire it into actionable inline form feedback instead of collapsing it to a summary string.
 - Existing historical memory under `MEMORY/behavioral-inconsistencies/` is immutable. Evolve history by addendum or new versioned report, never destructive rewrite.
 - Distilled knowledge under `MEMORY/distilled/` summarizes repeated findings and must always reference its source reports; it is a navigation aid, not a replacement for historical evidence.
 

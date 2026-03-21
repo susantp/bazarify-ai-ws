@@ -1,6 +1,12 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Added a global field-validation wiring rule:
+  - preserve field-keyed validation through API/BFF transport
+  - wire it into actionable inline/section feedback on form surfaces
+  - treat summary-only validation feedback as an anti-pattern when users are expected to correct fields
+- Task report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-global-field-validation-wiring-rule.md`
 - Completed product authoring validation-feedback follow-up:
   - backend validation exceptions now preserve field-keyed error bags instead of flattening to one summary string
   - vendor product create/update server actions now preserve raw validation details for form rendering
