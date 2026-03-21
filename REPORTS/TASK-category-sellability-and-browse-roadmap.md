@@ -49,7 +49,7 @@ Vendor product authoring selector redesign
 Backend category browse contract redesign
 
 ### Status
-- next
+- completed
 
 ### Goal
 - make category browse category-context based rather than route-depth based
@@ -62,8 +62,11 @@ Backend category browse contract redesign
   - product feed for that category context
 - decide and implement category-context product aggregation semantics
 
-## Chunk 3
+## Chunk 4
 Consumer app category-page redesign
+
+### Status
+- next
 
 ### Goal
 - turn every category level into a usable shopping surface
@@ -75,7 +78,7 @@ Consumer app category-page redesign
 - remove the current “children only until deepest route” assumption
 - keep route structure or simplify it, but the UX must become category-context driven
 
-## Chunk 4
+## Chunk 5
 Category schema management consequences
 
 ### Goal
@@ -87,7 +90,7 @@ Category schema management consequences
 - do not implement explicit demotion to non-sellable
 - document deferred governance for future schema-removal impact handling
 
-## Chunk 5
+## Chunk 6
 Store-category authority alignment
 
 ### Goal
@@ -99,7 +102,7 @@ Store-category authority alignment
 - ensure vendor authoring authorization checks respect store-assigned sellable categories
 - preserve remediation/guard behavior for stores that are not product-authoring-ready
 
-## Chunk 6
+## Chunk 7
 Regression, migration, and cleanup
 
 ### Goal

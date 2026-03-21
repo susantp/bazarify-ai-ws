@@ -1,6 +1,19 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Completed category sellability/browse rollout Chunk 3 on backend browse contracts:
+  - consumer category show now returns additive browse context with:
+    - current category
+    - path
+    - immediate children
+    - paginated products
+    - `self_and_descendants` aggregation
+  - legacy `payload.category` remains intact for compatibility while the app catches up
+  - consumer product browse now reuses the same summary-query foundation as product search
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk3-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk3-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk3-cleanup.md`
 - Corrected the category sellability rule across backend foundation and task memory:
   - sellability is attribute-backed only
   - specifications remain optional metadata and do not make a category sellable
