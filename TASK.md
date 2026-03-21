@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Vendor navigation consistency and order schema fix
+Slider soft-delete semantics follow-up
 
 ## Status
 Completed
 
 ## Scope
-- fix the vendor order list runtime schema crash caused by invalid zod extension shape
-- standardize explicit back-to-list navigation on the non-list pages for categories, products, orders, and sliders
-- keep the new page-level back affordance shared instead of page-by-page drift
+- align the slider delete route with actual soft-delete backend behavior
+- avoid destructive wording on a reversible delete flow
+- record the soft-delete wording rule globally in the brain
 
 ## Reports
-- `REPORTS/TASK-vendor-navigation-and-order-schema-fix.md`
+- `REPORTS/TASK-slider-soft-delete-semantics-followup.md`
