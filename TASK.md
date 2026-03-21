@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Order list summary contract fix
+Consumer home categories backend fix
 
 ## Status
 Completed
 
 ## Scope
-- repair the `/orders` runtime contract mismatch between backend summary rows and vendor list schema
-- keep order list payloads summary-shaped instead of requiring detail payload fields like `items`
-- align backend index select fields with the list UI columns it actually renders
+- repair the consumer home and vendor category feeds that started 500ing
+- fix the backend category-feed services to use category relations rather than product-only relations
+- prevent the same regression on both `/home/getHomeCategories` and vendor category feed paths
 
 ## Reports
-- `REPORTS/TASK-order-list-summary-contract-fix.md`
+- `REPORTS/TASK-consumer-home-categories-backend-fix.md`
