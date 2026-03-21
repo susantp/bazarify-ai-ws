@@ -955,3 +955,4 @@
 - 2026-03-18: Added cart-row inventory snapshot alignment across backend, consumer proxy, and Expo app so cart responses now carry `available_to_sell` / `max_quantity` / `can_increment`, and the app disables invalid increment actions before request.
 - 2026-03-18: Added early inventory visibility on consumer product cards by projecting compact product-level stock summary (`available_to_sell`, `can_purchase`, `low_stock`) through backend summaries, the consumer proxy, and Expo card components.
 - 2026-03-18: Aligned checkout and payment summaries with the existing backend cart inventory contract so unavailable cart lines now block continuation and low-stock warnings remain visible through the final pre-order surfaces.
+- 2026-03-22: Fixed product edit hydration after the ownership cleanup by replacing the stale `Product::user` eager load with explicit `createdBy` and `updatedBy` relations in the edit controller.

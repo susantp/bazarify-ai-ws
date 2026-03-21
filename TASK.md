@@ -1,19 +1,18 @@
 # Active Task
 
 ## Title
-Inventory checkout summary alignment
+Product edit stale user relation fix
 
 ## Status
 Completed
 
 ## Scope
-- reuse backend-derived cart inventory snapshot on checkout and payment screens
-- block checkout continuation when the cart contains unavailable items
-- surface low-stock and out-of-stock state in checkout summary lines
-- keep the slice aligned with the existing backend/proxy contract instead of inventing a new one
+- fix edit existing product hydration after store-scoped ownership cleanup
+- remove stale dependence on `Product::user`
+- keep edit payload aligned with explicit audit relations
 
 ## Reports
-- `REPORTS/TASK-inventory-checkout-summary-alignment-analysis.md`
-- `REPORTS/TASK-inventory-checkout-summary-alignment-implementation.md`
-- `REPORTS/TASK-inventory-checkout-summary-alignment-verification.md`
-- `REPORTS/TASK-inventory-checkout-summary-alignment-cleanup.md`
+- `REPORTS/TASK-product-edit-stale-user-relation-fix-analysis.md`
+- `REPORTS/TASK-product-edit-stale-user-relation-fix-implementation.md`
+- `REPORTS/TASK-product-edit-stale-user-relation-fix-verification.md`
+- `REPORTS/TASK-product-edit-stale-user-relation-fix-cleanup.md`
