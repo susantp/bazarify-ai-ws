@@ -4,7 +4,7 @@
 Category sellability and browse-model rollout
 
 ## Status
-Planned
+In Progress
 
 ## Scope
 - remove the current leaf-only category assumption from product authoring
@@ -18,3 +18,6 @@ Planned
 ## Reports
 - `REPORTS/TASK-category-sellability-and-browse-analysis.md`
 - `REPORTS/TASK-category-sellability-and-browse-roadmap.md`
+- `REPORTS/TASK-category-sellability-and-browse-chunk1-implementation.md`
+- `REPORTS/TASK-category-sellability-and-browse-chunk1-verification.md`
+- `REPORTS/TASK-category-sellability-and-browse-chunk1-cleanup.md`

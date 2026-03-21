@@ -16,6 +16,9 @@ Category sellability and browse-model rollout
 ## Chunk 1
 Category domain semantics and backend contract foundation
 
+### Status
+- completed
+
 ### Goal
 - Replace the current leaf-only semantic center with a sellable-node semantic center.
 
@@ -28,6 +31,9 @@ Category domain semantics and backend contract foundation
 
 ## Chunk 2
 Vendor product authoring selector redesign
+
+### Status
+- next
 
 ### Goal
 - let vendors explore the category tree but explicitly commit any sellable node

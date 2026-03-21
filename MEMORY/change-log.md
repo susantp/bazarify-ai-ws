@@ -1,6 +1,15 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Completed category sellability/browse rollout Chunk 1 foundation:
+  - category sellability is now inferred from attached specifications and/or attributes
+  - product category semantics now have a primary-category alias on top of the legacy leaf column
+  - vendor category assignment now accepts broader sellable ancestors when store grants currently exist on descendants in that branch
+  - assigned vendor category tree now expands broader granted nodes into visible descendants
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk1-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk1-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk1-cleanup.md`
 - Locked the new category-domain direction:
   - remove the rigid leaf-only product assignment assumption
   - infer category sellability from attached specifications and/or attributes
