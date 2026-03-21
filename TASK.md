@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Slider soft-delete semantics follow-up
+Order list summary contract fix
 
 ## Status
 Completed
 
 ## Scope
-- align the slider delete route with actual soft-delete backend behavior
-- avoid destructive wording on a reversible delete flow
-- record the soft-delete wording rule globally in the brain
+- repair the `/orders` runtime contract mismatch between backend summary rows and vendor list schema
+- keep order list payloads summary-shaped instead of requiring detail payload fields like `items`
+- align backend index select fields with the list UI columns it actually renders
 
 ## Reports
-- `REPORTS/TASK-slider-soft-delete-semantics-followup.md`
+- `REPORTS/TASK-order-list-summary-contract-fix.md`
