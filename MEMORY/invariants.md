@@ -125,3 +125,8 @@ No hooks, services, interceptors, or components may parse external data inline a
 - Product SKU uniqueness is marketplace-global (`UNIQUE(products.sku)`), not store-scoped.
 - Product SKU allocation authority is server-side global allocator and must not derive uniqueness from `store_uuid`.
 - `store_uuid` remains ownership/authorization scope only; it is not part of SKU identity.
+
+## Product Authoring Bootstrap Rule (2026-03-22)
+- Product create/edit initialization must use deterministic server-resolved bootstrap data, not layered client-mount promise choreography.
+- Category authoring context (`ancestors`, sibling category lists, specifications, attributes) must come from one backend contract, not multiple fan-out server actions during initial edit hydration.
+- Edit payloads should embed the selected leaf category authoring context so existing-product hydration does not depend on post-mount category refetch.

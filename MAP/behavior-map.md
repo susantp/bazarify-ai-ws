@@ -100,6 +100,12 @@ Mapped files/patterns:
 - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useCategory.ts`
 - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useCreateProduct.ts`
 - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useUpdateProduct.ts`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Category/ViewAuthoringContextController.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/CategoryAuthoringContextBuilder.php`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/components/client/product/Create.tsx`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/components/client/product/Edit.tsx`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/hooks/useProductAuthoring.ts`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/productAuthoring.ts`
 
 Behavior to verify:
 - store-category assignment persistence exists and remains FK-constrained
@@ -115,3 +121,5 @@ Behavior to verify:
   - zero-category stores route to remediation
   - only stores with assigned runtime categories can stay in product authoring
 - variant create/update flow preserves stable draft identity between hydration, editing, and payload serialization
+- product edit bootstrap must not depend on post-mount server-action fan-out for category specifications/attributes
+- category authoring context should be loaded through one backend contract and reused by both create and edit flows

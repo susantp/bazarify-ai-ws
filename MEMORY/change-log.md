@@ -1,5 +1,21 @@
 # Memory Change Log
 
+## 2026-03-22
+- Refactored product authoring bootstrap direction:
+  - documented the real edit-flow problem as layered async bootstrap choreography, not just the stale `Product::user` relation defect
+  - established the product authoring bootstrap rule in invariants and behavior map
+  - migrated the governed task from local stale-relation repair into a broader bootstrap refactor slice
+- Completed the slice:
+  - backend now exposes one category authoring-context contract and embeds it into edit payloads
+  - vendor create/edit pages now resolve bootstrap data on the server and no longer use the old promise-handoff edit hydration path
+  - focused backend bootstrap and existing product update tests both passed
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-bootstrap-refactor-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-bootstrap-refactor-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-bootstrap-refactor-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-bootstrap-refactor-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-bootstrap-refactor-cleanup.md`
+
 ## 2026-03-15
 - Implemented unified server-driven table rollout Chunk 3:
   - migrated `/products` onto the shared server-driven list shell
