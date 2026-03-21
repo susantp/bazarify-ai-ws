@@ -133,3 +133,4 @@ No hooks, services, interceptors, or components may parse external data inline a
 - Product create/edit initialization must use deterministic server-resolved bootstrap data, not layered client-mount promise choreography.
 - Category authoring context (`ancestors`, sibling category lists, specifications, attributes) must come from one backend contract, not multiple fan-out server actions during initial edit hydration.
 - Edit payloads should embed the selected leaf category authoring context so existing-product hydration does not depend on post-mount category refetch.
+- Server-hydrated edit/bootstrap payloads that populate form state must still respect input-boundary normalization rules; numeric form fields must be normalized back to string-form before entering frontend form state.

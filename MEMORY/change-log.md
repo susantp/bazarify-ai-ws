@@ -1,6 +1,11 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Closed the last product edit numeric-boundary leak:
+  - edit/bootstrap hydration was still injecting numeric `base_price`, variant `stock`, and variant `price` into string-form authoring state
+  - fixed by normalizing those hydrated values back to strings before they enter form state
+- Task report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-edit-hydration-numeric-normalization.md`
 - Added a global numeric-input boundary rule:
   - integer and decimal user-entered values may remain strings at form/input edges
   - frontend must normalize before computation
