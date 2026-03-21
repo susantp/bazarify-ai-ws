@@ -1,20 +1,19 @@
 # Active Task
 
 ## Title
-Product authoring bootstrap refactor
+Product authoring validation feedback follow-up
 
 ## Status
 Completed
 
 ## Scope
-- replace layered edit hydration with deterministic server-resolved bootstrap data
-- collapse category specification/attribute fan-out into one authoring-context contract
-- let create flow adopt the same bootstrap direction where it fits cleanly
-- keep recent stale `Product::user` relation fix as prerequisite context, not the full solution
+- preserve backend field-keyed validation errors through the exception envelope
+- preserve structured validation details through vendor product create/update server actions
+- surface visible inline/section feedback in create/edit product authoring instead of only a toast summary
+- remove temporary edit-route diagnostics after root cause confirmation
 
 ## Reports
-- `REPORTS/TASK-product-authoring-bootstrap-refactor-analysis.md`
-- `REPORTS/TASK-product-authoring-bootstrap-refactor-plan.md`
-- `REPORTS/TASK-product-authoring-bootstrap-refactor-implementation.md`
-- `REPORTS/TASK-product-authoring-bootstrap-refactor-verification.md`
-- `REPORTS/TASK-product-authoring-bootstrap-refactor-cleanup.md`
+- `REPORTS/TASK-product-authoring-validation-feedback-analysis.md`
+- `REPORTS/TASK-product-authoring-validation-feedback-implementation.md`
+- `REPORTS/TASK-product-authoring-validation-feedback-verification.md`
+- `REPORTS/TASK-product-authoring-validation-feedback-cleanup.md`

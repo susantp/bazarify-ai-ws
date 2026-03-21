@@ -26,6 +26,7 @@ Last initialized: 2026-02-16
 - Preserve response envelope semantics (`data` + `metaData`) end-to-end.
 - Canonical response envelopes are present on both success and failure paths; callers must not infer failure from `metaData` presence alone.
 - Remote failure classification must use canonical metadata values (primarily non-empty `metaData.error`), not envelope existence.
+- Backend field-keyed validation errors must survive exception rendering and transport layers when the caller needs inline field feedback; do not flatten them to a single message during API/BFF transport.
 - Order destination must be canonicalized in core API and persisted as both operational relational address and immutable snapshot.
 - When extending core API persistence, evolve existing Laravel domain models and tables instead of creating parallel entities unless the domain truly does not exist.
 

@@ -1,6 +1,16 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Completed product authoring validation-feedback follow-up:
+  - backend validation exceptions now preserve field-keyed error bags instead of flattening to one summary string
+  - vendor product create/update server actions now preserve raw validation details for form rendering
+  - create/edit product authoring now shows stronger inline and section-level feedback for backend-validated failures
+  - temporary product-edit diagnostics were removed after root cause confirmation
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-validation-feedback-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-validation-feedback-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-validation-feedback-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-validation-feedback-cleanup.md`
 - Refactored product authoring bootstrap direction:
   - documented the real edit-flow problem as layered async bootstrap choreography, not just the stale `Product::user` relation defect
   - established the product authoring bootstrap rule in invariants and behavior map
@@ -18,12 +28,14 @@
 - Product authoring runtime follow-up:
   - shared date-range trigger was moved off a fragile `data-[state=open]` utility path
   - stale `.next.stale.*` directories inside the vendor repo were identified as a Tailwind/Turbopack content-scan hazard because old generated class tokens can be re-ingested if left under repo root
+  - local vendor image rendering needed explicit dev-only private-IP allowance because backend storage hosts resolve to loopback in local DNS
 - Scope correction:
   - the hidden-error reveal rule is global across runtime surfaces, not vendor-only
   - the vendor runbook now carries only vendor-specific application of that global rule
 - Task reports:
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-runtime-regression-followup.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-hidden-error-reveal-rule-scope-correction.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-local-next-image-private-ip-note.md`
 
 ## 2026-03-15
 - Implemented unified server-driven table rollout Chunk 3:
