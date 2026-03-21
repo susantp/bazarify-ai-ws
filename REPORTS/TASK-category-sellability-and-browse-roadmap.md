@@ -112,7 +112,7 @@ Store-category authority alignment
 Regression, migration, and cleanup
 
 ### Status
-- next
+- completed
 
 ### Goal
 - remove leaf-only residue and close cross-repo drift

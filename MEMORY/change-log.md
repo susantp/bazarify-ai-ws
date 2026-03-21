@@ -1,6 +1,15 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Completed category sellability/browse rollout Chunk 7 on regression and cleanup:
+  - reran the key backend regression slices for product authoring bootstrap, category schema management, sellable store-category authority, onboarding bulk apply, and consumer category browse
+  - verified consumer proxy type safety still holds after the browse-contract rollout
+  - fixed one remaining Expo app browse-path residue where the root categories screen still pushed to the old `/(tabs)/categories/[child]` pathname instead of `/categories/[child]`
+  - left legacy internal names such as `leaf_category_uuid` and three-column `subChild` authoring context as known technical residue rather than broadening this final slice into another refactor
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk7-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk7-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk7-cleanup.md`
 - Completed category sellability/browse rollout Chunk 6 on store-category authority alignment:
   - onboarding sets, store creation, and direct store-category sync now reject non-sellable categories
   - store onboarding/admin vendor UI now selects from sellable categories instead of a leaf-only list
