@@ -33,7 +33,7 @@ Category domain semantics and backend contract foundation
 Vendor product authoring selector redesign
 
 ### Status
-- next
+- completed
 
 ### Goal
 - let vendors explore the category tree but explicitly commit any sellable node
@@ -45,6 +45,20 @@ Vendor product authoring selector redesign
 - warn/reset dependent authoring state when the committed category changes
 
 ## Chunk 3
+Simple-product authoring contract for sellable categories without variant attributes
+
+### Status
+- next
+
+### Goal
+- close the gap between inferred sellability and the current mandatory-variant submission model
+
+### Scope
+- decide how products behave when a committed sellable category has specs but no variant attributes
+- align vendor authoring and backend validation/persistence so those categories are truly authorable
+- keep the result coherent with the existing product/variant model instead of introducing ad hoc exceptions
+
+## Chunk 4
 Backend category browse contract redesign
 
 ### Goal
@@ -58,7 +72,7 @@ Backend category browse contract redesign
   - product feed for that category context
 - decide and implement category-context product aggregation semantics
 
-## Chunk 4
+## Chunk 5
 Consumer app category-page redesign
 
 ### Goal
@@ -71,7 +85,7 @@ Consumer app category-page redesign
 - remove the current “children only until deepest route” assumption
 - keep route structure or simplify it, but the UX must become category-context driven
 
-## Chunk 5
+## Chunk 6
 Category schema management consequences
 
 ### Goal
@@ -83,7 +97,7 @@ Category schema management consequences
 - do not implement explicit demotion to non-sellable
 - document deferred governance for future schema-removal impact handling
 
-## Chunk 6
+## Chunk 7
 Store-category authority alignment
 
 ### Goal
@@ -94,7 +108,7 @@ Store-category authority alignment
 - align store category grants with the new category sellability semantics
 - ensure vendor authoring authorization checks respect store-assigned sellable categories
 - preserve remediation/guard behavior for stores that are not product-authoring-ready
-## Chunk 7
+## Chunk 8
 Regression, migration, and cleanup
 
 ### Goal

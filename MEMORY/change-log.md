@@ -1,6 +1,18 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Completed category sellability/browse rollout Chunk 2 on vendor authoring:
+  - category browsing path is now separate from committed category
+  - specs/variants no longer reset on every category click
+  - create/edit now submit the committed category rather than assuming the third selected node is final
+  - edit hydration filters old `unknown` ancestor placeholders when reconstructing the category path
+- Discovered the next execution blocker:
+  - categories can be sellable through schema attachment, but product submission still assumes variant payloads are mandatory
+  - sellable categories with specs but no attributes need a dedicated authoring contract slice before broader browse work continues
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk2-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk2-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk2-cleanup.md`
 - Completed category sellability/browse rollout Chunk 1 foundation:
   - category sellability is now inferred from attached specifications and/or attributes
   - product category semantics now have a primary-category alias on top of the legacy leaf column

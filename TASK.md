@@ -21,3 +21,6 @@ In Progress
 - `REPORTS/TASK-category-sellability-and-browse-chunk1-implementation.md`
 - `REPORTS/TASK-category-sellability-and-browse-chunk1-verification.md`
 - `REPORTS/TASK-category-sellability-and-browse-chunk1-cleanup.md`
+- `REPORTS/TASK-category-sellability-and-browse-chunk2-implementation.md`
+- `REPORTS/TASK-category-sellability-and-browse-chunk2-verification.md`
+- `REPORTS/TASK-category-sellability-and-browse-chunk2-cleanup.md`
