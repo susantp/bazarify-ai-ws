@@ -112,8 +112,8 @@ docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yam
 - But runtime-sensitive vendor tasks should not be considered fully verified until local browser behavior is checked when feasible.
 
 ## Hidden Error Reveal Rule
-- If the browser only shows a generic segment-level failure (for example the product-route error boundary saying “An unexpected error occurred while loading this segment”), do not guess from the fallback text alone.
-- Add narrow logging at the real runtime boundary first:
+- Apply the global hidden-error rule here too.
+- For vendor routes, the most useful boundary logs are usually:
   - route page bootstrap
   - server action or fetch wrapper
   - route-local error boundary
@@ -123,7 +123,6 @@ docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yam
   - whether each bootstrap payload resolved or returned an envelope error
   - error digest/message/stack where available
 - Then reload once and use the vendor dev-server terminal output as the primary signal.
-- Remove or reduce those temporary diagnostics after the root cause is found.
 
 ## Related UI Guidance
 - For vendor/admin UI work that benefits from `shadcn` registry discovery or canonical pattern lookup, see:

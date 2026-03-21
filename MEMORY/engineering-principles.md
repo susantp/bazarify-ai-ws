@@ -25,6 +25,7 @@ These principles guide solution quality in this workspace.
 - Prefer framework-agnostic or framework-light core logic where practical so business behavior is easier to reason about, test, and evolve.
 - Use framework features where they are the right edge owner, but do not let framework convenience become the architecture.
 - When extending an existing product surface, preserve its established design system, brand tokens, and interaction language instead of introducing one-off visual treatment.
+- When runtime failures are hidden behind generic fallback UI, reveal the real error with boundary-local diagnostics before redesigning or patching behavior.
 
 ## Anti-Patterns
 - Redirect patching instead of structural ownership.
@@ -41,6 +42,7 @@ These principles guide solution quality in this workspace.
 - “Modular” folders with tightly coupled behavior and unclear ownership.
 - Domain logic embedded directly in controllers, screens, hooks, or transport adapters when it should be extracted.
 - Framework APIs shaping core business decisions when those decisions should belong to the domain model.
+- Treating a generic runtime fallback message as sufficient diagnosis.
 
 ## Source References
 - `MEMORY/product-purpose.md`

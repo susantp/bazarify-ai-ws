@@ -18,11 +18,12 @@
 - Product authoring runtime follow-up:
   - shared date-range trigger was moved off a fragile `data-[state=open]` utility path
   - stale `.next.stale.*` directories inside the vendor repo were identified as a Tailwind/Turbopack content-scan hazard because old generated class tokens can be re-ingested if left under repo root
-- Added a vendor runtime debugging rule:
-  - when a route only exposes a generic segment error, add narrow bootstrap-boundary logs first so the next browser hit reveals the real server-side failure
+- Scope correction:
+  - the hidden-error reveal rule is global across runtime surfaces, not vendor-only
+  - the vendor runbook now carries only vendor-specific application of that global rule
 - Task reports:
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-runtime-regression-followup.md`
-  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-vendor-hidden-error-reveal-note.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-hidden-error-reveal-rule-scope-correction.md`
 
 ## 2026-03-15
 - Implemented unified server-driven table rollout Chunk 3:
