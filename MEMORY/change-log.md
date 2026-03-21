@@ -1,6 +1,15 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Completed category sellability/browse rollout Chunk 6 on store-category authority alignment:
+  - onboarding sets, store creation, and direct store-category sync now reject non-sellable categories
+  - store onboarding/admin vendor UI now selects from sellable categories instead of a leaf-only list
+  - vendor store readiness and admin user store-readiness views now count only sellable assigned categories
+  - fixed the long-standing `vendor/{user}/stores/{store}/categories` controller signature mismatch while adding sync coverage
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk6-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk6-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-chunk6-cleanup.md`
 - Completed category sellability/browse rollout Chunk 5 on category schema-management consequences:
   - broader categories can now gain sellability through attributes without a hidden leaf-only admin gate
   - sellable categories can no longer be stripped back to zero attributes through the current update flow

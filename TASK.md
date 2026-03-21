@@ -33,3 +33,6 @@ In Progress
 - `REPORTS/TASK-category-sellability-and-browse-chunk5-implementation.md`
 - `REPORTS/TASK-category-sellability-and-browse-chunk5-verification.md`
 - `REPORTS/TASK-category-sellability-and-browse-chunk5-cleanup.md`
+- `REPORTS/TASK-category-sellability-and-browse-chunk6-implementation.md`
+- `REPORTS/TASK-category-sellability-and-browse-chunk6-verification.md`
+- `REPORTS/TASK-category-sellability-and-browse-chunk6-cleanup.md`

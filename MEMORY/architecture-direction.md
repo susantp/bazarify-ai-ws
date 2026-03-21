@@ -39,6 +39,8 @@ This note records the current preferred engineering direction for the Bazarify e
   - any sellable category node may become a product's primary category
   - sellability should be inferred from attached attributes, with specifications remaining optional metadata
   - store-category authorization should evolve to the same sellable-node model instead of remaining implicitly leaf-only
+  - store onboarding/default sets and direct store-category grants should only carry sellable categories
+  - store remediation/readiness should be based on sellable category grants, not raw category-row counts
   - consumer category pages should become browse surfaces at every level, showing both child categories and products for that category context
 - Update memory whenever architecture direction or product intent materially shifts.
 

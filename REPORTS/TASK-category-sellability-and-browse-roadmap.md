@@ -97,7 +97,7 @@ Category schema management consequences
 Store-category authority alignment
 
 ### Status
-- next
+- completed
 
 ### Goal
 - bring store category grants and product-authoring authorization onto the same sellable-node model
@@ -110,6 +110,9 @@ Store-category authority alignment
 
 ## Chunk 7
 Regression, migration, and cleanup
+
+### Status
+- next
 
 ### Goal
 - remove leaf-only residue and close cross-repo drift
