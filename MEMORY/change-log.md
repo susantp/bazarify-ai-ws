@@ -5,6 +5,7 @@
   - remove the rigid leaf-only product assignment assumption
   - infer category sellability from attached specifications and/or attributes
   - keep the rollout one-directional for now and do not add explicit non-sellable management
+  - include store-category authorization as part of the same impacted domain
   - redesign consumer category pages so each level shows both child categories and products
 - Task reports:
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-analysis.md`

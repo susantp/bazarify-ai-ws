@@ -11,6 +11,7 @@ Planned
 - allow product assignment on any sellable category node, not only third-level leaves
 - infer category sellability from attached specifications and/or attributes
 - keep category sellability one-directional for now; do not introduce a manual non-sellable control
+- evolve store-category assignment and authoring authorization to the same sellable-node category model
 - redesign category browse so every category page can show both child categories and products
 - align vendor authoring, backend browse contracts, and consumer app category UX to the same category-domain model
 

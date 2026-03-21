@@ -23,6 +23,7 @@ Category domain semantics and backend contract foundation
 - define the canonical product category field semantics
 - introduce or rename toward a primary assigned category concept
 - define how sellability is inferred from category schema
+- define how store-category assignment and vendor authoring authorization map to sellable nodes
 - preserve compatibility where needed during transition
 
 ## Chunk 2
@@ -77,6 +78,17 @@ Category schema management consequences
 - document deferred governance for future schema-removal impact handling
 
 ## Chunk 6
+Store-category authority alignment
+
+### Goal
+- bring store category grants and product-authoring authorization onto the same sellable-node model
+
+### Scope
+- revisit store onboarding/default category assumptions that were previously leaf-shaped
+- align store category grants with the new category sellability semantics
+- ensure vendor authoring authorization checks respect store-assigned sellable categories
+- preserve remediation/guard behavior for stores that are not product-authoring-ready
+## Chunk 7
 Regression, migration, and cleanup
 
 ### Goal
@@ -86,4 +98,5 @@ Regression, migration, and cleanup
 - clean stale naming/assumptions
 - reverify product authoring create/edit
 - reverify app category browse at all levels
+- reverify store onboarding and store-category authorization behavior
 - reconcile any leftover route-depth or leaf-only conditionals

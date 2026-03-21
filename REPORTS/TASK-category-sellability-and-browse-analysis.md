@@ -56,6 +56,10 @@ Category sellability and browse-model rollout
 - `leaf_category_uuid` no longer matches the desired business meaning.
 - The category browse contract should become category-context based instead of route-depth based.
 - Products should keep one canonical primary category, but category browse should support category-context discovery at broader levels.
+- The earlier store-category assignment rollout is part of the impacted domain:
+  - store authorization and onboarding defaults were shaped around leaf-category assumptions in parts of the system
+  - store-assigned category authority must evolve alongside product assignment so vendor authoring does not become more flexible than store authorization
+  - this means category sellability, store category grants, and product authoring authorization must be treated as one connected model
 
 ## Important Policy Constraint
 - Schema-linked categories become sellable by default.
@@ -70,6 +74,7 @@ Category sellability and browse-model rollout
   - all categories remain browsable
   - sellability is inferred from schema presence
 - Product stores one primary assigned category node.
+- Store category grants should also target sellable category nodes under the same semantics instead of remaining implicitly leaf-only.
 - Category browse pages can still show products for category context beyond only directly assigned leaf nodes.
 
 ## Why This Fits Bazarify
