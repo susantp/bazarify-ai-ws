@@ -15,6 +15,11 @@
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-bootstrap-refactor-implementation.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-bootstrap-refactor-verification.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-bootstrap-refactor-cleanup.md`
+- Product authoring runtime follow-up:
+  - shared date-range trigger was moved off a fragile `data-[state=open]` utility path
+  - stale `.next.stale.*` directories inside the vendor repo were identified as a Tailwind/Turbopack content-scan hazard because old generated class tokens can be re-ingested if left under repo root
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-authoring-runtime-regression-followup.md`
 
 ## 2026-03-15
 - Implemented unified server-driven table rollout Chunk 3:
