@@ -17,6 +17,7 @@
   - preserve field-keyed validation through API/BFF transport
   - wire it into actionable inline/section feedback on form surfaces
   - treat summary-only validation feedback as an anti-pattern when users are expected to correct fields
+  - clear field-level validation feedback when the user repairs the relevant input
 - Task report:
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-global-field-validation-wiring-rule.md`
 - Completed product authoring validation-feedback follow-up:

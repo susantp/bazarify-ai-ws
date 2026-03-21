@@ -10,6 +10,7 @@
   - field-level messaging where practical
   - section-level visual feedback where multiple nested fields are involved
   - a short summary/banner only as secondary context
+- When a user repairs a field, the corresponding field or section error must clear at that input boundary instead of remaining visible until the next submit.
 
 ## Why
 - Flattening to one string destroys user actionability.
