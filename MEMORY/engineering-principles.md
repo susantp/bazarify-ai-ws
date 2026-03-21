@@ -27,6 +27,7 @@ These principles guide solution quality in this workspace.
 - When extending an existing product surface, preserve its established design system, brand tokens, and interaction language instead of introducing one-off visual treatment.
 - When runtime failures are hidden behind generic fallback UI, reveal the real error with boundary-local diagnostics before redesigning or patching behavior.
 - When form validation is field-keyed upstream, preserve it end-to-end and render it where users can act on it; do not degrade actionable validation into a toast-only summary.
+- For user-entered numeric inputs, preserve editing ergonomics at the input boundary and normalize explicitly at computation boundaries instead of coercing eagerly or letting strings leak into business logic.
 
 ## Anti-Patterns
 - Redirect patching instead of structural ownership.
@@ -45,6 +46,7 @@ These principles guide solution quality in this workspace.
 - Framework APIs shaping core business decisions when those decisions should belong to the domain model.
 - Treating a generic runtime fallback message as sufficient diagnosis.
 - Flattening structured validation into a generic summary that forces users to guess which field failed.
+- Treating raw numeric form strings as domain values or comparing them directly in business logic.
 
 ## Source References
 - `MEMORY/product-purpose.md`

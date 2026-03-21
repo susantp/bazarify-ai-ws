@@ -1,6 +1,13 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Added a global numeric-input boundary rule:
+  - integer and decimal user-entered values may remain strings at form/input edges
+  - frontend must normalize before computation
+  - backend must validate/normalize again before business logic
+  - string-form numeric input must not leak into domain semantics
+- Task report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-numeric-input-boundary-rule.md`
 - Added a global field-validation wiring rule:
   - preserve field-keyed validation through API/BFF transport
   - wire it into actionable inline/section feedback on form surfaces
