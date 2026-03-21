@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Product authoring validation feedback follow-up
+Category sellability and browse-model rollout
 
 ## Status
-Completed
+Planned
 
 ## Scope
-- preserve backend field-keyed validation errors through the exception envelope
-- preserve structured validation details through vendor product create/update server actions
-- surface visible inline/section feedback in create/edit product authoring instead of only a toast summary
-- remove temporary edit-route diagnostics after root cause confirmation
+- remove the current leaf-only category assumption from product authoring
+- allow product assignment on any sellable category node, not only third-level leaves
+- infer category sellability from attached specifications and/or attributes
+- keep category sellability one-directional for now; do not introduce a manual non-sellable control
+- redesign category browse so every category page can show both child categories and products
+- align vendor authoring, backend browse contracts, and consumer app category UX to the same category-domain model
 
 ## Reports
-- `REPORTS/TASK-product-authoring-validation-feedback-analysis.md`
-- `REPORTS/TASK-product-authoring-validation-feedback-implementation.md`
-- `REPORTS/TASK-product-authoring-validation-feedback-verification.md`
-- `REPORTS/TASK-product-authoring-validation-feedback-cleanup.md`
+- `REPORTS/TASK-category-sellability-and-browse-analysis.md`
+- `REPORTS/TASK-category-sellability-and-browse-roadmap.md`

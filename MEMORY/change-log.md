@@ -1,6 +1,14 @@
 # Memory Change Log
 
 ## 2026-03-22
+- Locked the new category-domain direction:
+  - remove the rigid leaf-only product assignment assumption
+  - infer category sellability from attached specifications and/or attributes
+  - keep the rollout one-directional for now and do not add explicit non-sellable management
+  - redesign consumer category pages so each level shows both child categories and products
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-category-sellability-and-browse-roadmap.md`
 - Closed the last product edit numeric-boundary leak:
   - edit/bootstrap hydration was still injecting numeric `base_price`, variant `stock`, and variant `price` into string-form authoring state
   - fixed by normalizing those hydrated values back to strings before they enter form state
