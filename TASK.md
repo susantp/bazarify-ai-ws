@@ -1,21 +1,18 @@
 # Active Task
 
 ## Title
-Order store-scoped monetary projection alignment
+Legacy order grand total remediation
 
 ## Status
 Completed
 
 ## Scope
-- analyze vendor and super-admin order-detail monetary semantics end to end
-- remove frontend-owned recomputation of store-scoped monetary totals where backend should project them
-- define which monetary fields are platform-level versus vendor-attributable
-- align vendor order detail/list presentation with backend-projected scoped totals
+- analyze whether historical order rows still carry pre-fix payment-fee/grand-total drift
+- add a guarded backend remediation path for legacy rows whose persisted grand total no longer matches stored monetary components
+- verify the command against focused tests and the live dev dataset
+- record the remediation outcome in the brain
 
 ## Reports
-- `REPORTS/TASK-order-store-scoped-monetary-projection-analysis.md`
-- `REPORTS/TASK-backend-core-logic-boundary-rule.md`
-- `REPORTS/TASK-order-store-scoped-monetary-projection-implementation.md`
-- `REPORTS/TASK-order-store-scoped-monetary-projection-verification.md`
-- `REPORTS/TASK-order-store-scoped-shipping-attribution-implementation.md`
-- `REPORTS/TASK-order-store-scoped-shipping-attribution-verification.md`
+- `REPORTS/TASK-order-grand-total-legacy-remediation-analysis.md`
+- `REPORTS/TASK-order-grand-total-legacy-remediation-implementation.md`
+- `REPORTS/TASK-order-grand-total-legacy-remediation-verification.md`

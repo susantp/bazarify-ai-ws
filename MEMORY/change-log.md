@@ -1,6 +1,17 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Completed legacy order grand-total remediation:
+  - added a guarded backend command to backfill historical orders whose persisted `grand_total` no longer matched stored monetary components
+  - kept the remediation app-level and minor-unit based to avoid mixed-type SQL arithmetic on the legacy `payment_fee` column
+  - verified the command with focused tests and then executed it against the live dev dataset
+  - corrected 2 historical mismatched orders; post-remediation dry-run now reports 0 mismatches
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-grand-total-legacy-remediation-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-grand-total-legacy-remediation-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-grand-total-legacy-remediation-verification.md`
+
+## 2026-03-30
 - Completed store-scoped order shipping attribution:
   - order items now persist `row_shipping`
   - cart/order aggregate math now carries shipping consistently
