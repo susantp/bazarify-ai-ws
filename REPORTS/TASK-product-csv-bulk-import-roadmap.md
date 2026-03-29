@@ -59,12 +59,13 @@
 - vendor progress and result UI
 - progress polling
 - row error review
-- final summary and downloadable error report if needed
+- final summary
+- rely on backend and runtime logging for operational failure investigation instead of a downloadable error report
 - enforce store-readiness feedback at entry and action surfaces
 
 ## Notes
 - image ZIP execution support was effectively absorbed into Chunk 3 because the processor already materializes archive entries back through the standard backend image pipeline
-- Chunk 5 now includes initial row review and result summaries, but not true background progress polling yet
+- Chunk 6 now adds queue-backed processing in the dev stack, idempotent queue dispatch at the import boundary, and vendor polling against import status
 
 ## Chunk 7
 - regression, operational notes, and cleanup

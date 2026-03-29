@@ -1,6 +1,17 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Completed product CSV bulk-import Chunk 6:
+  - backend import processing can now run through a queue-backed path for real background progress
+  - duplicate process requests while queued now replay current state instead of dispatching duplicate jobs
+  - vendor import UI now polls backend import status during processing and derives terminal summaries from backend state
+  - dev compose now includes a dedicated queue worker for local async import processing
+  - explicitly removed downloadable error-report direction from this rollout; operational debugging should rely on persisted row errors and logging instead
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-chunk6-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-chunk6-verification.md`
+
+## 2026-03-30
 - Added a global public runtime error-tracking rule:
   - public/user-visible failures must leave developer-trackable diagnostic records
   - generic user copy is acceptable only when the failure remains visible to developers through structured logs/reporting
