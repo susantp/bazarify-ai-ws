@@ -4,7 +4,7 @@
 Order store-scoped monetary projection alignment
 
 ## Status
-In Progress
+Completed
 
 ## Scope
 - analyze vendor and super-admin order-detail monetary semantics end to end
@@ -15,3 +15,5 @@ In Progress
 ## Reports
 - `REPORTS/TASK-order-store-scoped-monetary-projection-analysis.md`
 - `REPORTS/TASK-backend-core-logic-boundary-rule.md`
+- `REPORTS/TASK-order-store-scoped-monetary-projection-implementation.md`
+- `REPORTS/TASK-order-store-scoped-monetary-projection-verification.md`

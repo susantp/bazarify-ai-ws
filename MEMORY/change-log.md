@@ -1,6 +1,17 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Completed store-scoped order monetary projection alignment:
+  - backend now projects vendor-scoped order money fields on both index and show
+  - vendor list no longer shows platform `grand_total` as if it belonged to the vendor slice
+  - vendor detail no longer reconstructs scoped totals in UI from item rows
+  - shipping and payment fee remain platform-level because item-level shipping attribution is not yet persisted
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-store-scoped-monetary-projection-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-store-scoped-monetary-projection-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-store-scoped-monetary-projection-verification.md`
+
+## 2026-03-30
 - Added a global backend core-logic boundary rule:
   - core marketplace logic should default to backend ownership
   - when pricing, totals, fee logic, attribution, inventory, authorization, or similar domain rules appear in vendor/consumer/mobile layers, treat that as drift and move the canonical rule back to backend when feasible
