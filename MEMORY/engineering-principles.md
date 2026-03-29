@@ -6,6 +6,7 @@ These principles guide solution quality in this workspace.
 - Optimize for user continuity, not just technical correctness.
 - Put auth boundaries where user ownership begins, not where it is easiest to code.
 - Keep backend as business authority; frontend improves experience, not rule ownership.
+- Keep backend as the default owner of core marketplace logic. Frontend layers may coordinate and present, but they should not accumulate lasting ownership of totals, fee logic, inventory math, vendor attribution, or similar domain rules.
 - Prefer one clear authority for transitions, contracts, and side effects.
 - Avoid parallel systems when an existing domain already exists.
 - Treat temporary fixes as debt unless they align with the preferred architecture.
@@ -45,6 +46,7 @@ These principles guide solution quality in this workspace.
 - “Modular” folders with tightly coupled behavior and unclear ownership.
 - Domain logic embedded directly in controllers, screens, hooks, or transport adapters when it should be extracted.
 - Framework APIs shaping core business decisions when those decisions should belong to the domain model.
+- UI or BFF layers recomputing or redefining canonical business totals when backend could project them directly.
 - Treating a generic runtime fallback message as sufficient diagnosis.
 - Flattening structured validation into a generic summary that forces users to guess which field failed.
 - Treating raw numeric form strings as domain values or comparing them directly in business logic.

@@ -1,19 +1,17 @@
 # Active Task
 
 ## Title
-Order payment fee configuration and total alignment
+Order store-scoped monetary projection alignment
 
 ## Status
-Completed
+In Progress
 
 ## Scope
-- analyze order/cart/payment total calculation from backend through consumer proxy and app
-- move the current hard-coded payment fee into a DB-backed backend configuration path
-- align backend, consumer, and app so payment fee comes from backend authority rather than app hardcodes
-- keep payment-method configuration UI as explicit backlog, not part of this slice
+- analyze vendor and super-admin order-detail monetary semantics end to end
+- remove frontend-owned recomputation of store-scoped monetary totals where backend should project them
+- define which monetary fields are platform-level versus vendor-attributable
+- align vendor order detail/list presentation with backend-projected scoped totals
 
 ## Reports
-- `REPORTS/TASK-order-payment-fee-config-and-total-alignment-analysis.md`
-- `REPORTS/TASK-order-payment-fee-config-and-total-alignment-implementation.md`
-- `REPORTS/TASK-order-payment-fee-config-and-total-alignment-verification.md`
-- `REPORTS/TASK-order-payment-fee-config-ui-backlog-note.md`
+- `REPORTS/TASK-order-store-scoped-monetary-projection-analysis.md`
+- `REPORTS/TASK-backend-core-logic-boundary-rule.md`

@@ -1,6 +1,17 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Added a global backend core-logic boundary rule:
+  - core marketplace logic should default to backend ownership
+  - when pricing, totals, fee logic, attribution, inventory, authorization, or similar domain rules appear in vendor/consumer/mobile layers, treat that as drift and move the canonical rule back to backend when feasible
+- Opened the next order-calculation slice on store-scoped monetary projection:
+  - vendor authorization is correct, but vendor monetary detail still recomputes scoped totals in UI
+  - vendor order detail needs backend-projected store-scoped monetary semantics rather than frontend reconstruction from row fields
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-backend-core-logic-boundary-rule.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-store-scoped-monetary-projection-analysis.md`
+
+## 2026-03-30
 - Completed order payment-fee configuration and total-alignment slice:
   - analyzed current total discrepancies across backend cart/order creation, consumer proxy, and Expo payment flow
   - moved payment-fee authority out of hard-coded enum/app constants into backend DB-backed payment-method configuration
