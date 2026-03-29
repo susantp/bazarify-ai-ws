@@ -21,6 +21,8 @@
 - parser/normalizer
 - row-level validation report with field paths and suggestions
 - validation must explicitly reject unknown categories and store-unauthorized categories
+- validation must explicitly resolve category-linked attributes and existing attribute values
+- validation should preflight image-filename references against the uploaded ZIP before processing
 - no product writes yet
 
 ## Chunk 3
@@ -33,9 +35,9 @@
 
 ## Chunk 4
 - image package support
-- ZIP ingestion
-- filename-to-row mapping for product images and variant images
-- validation for missing image references and orphaned files
+- ZIP extraction/write path during processing
+- filename-to-row mapping for product images and variant images during import execution
+- orphaned archive reporting and post-process cleanup
 
 ## Chunk 5
 - vendor UI entry surface

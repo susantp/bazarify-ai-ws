@@ -1,6 +1,18 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Completed product CSV bulk-import Chunk 2:
+  - added backend CSV template download and native SPL-based preflight validation
+  - staged row validation now persists full row-level errors and suggestions into import rows
+  - import validation now resolves existing categories, target-store authority, category-linked attributes, and existing attribute values before any product write
+  - image filename references are now preflight-checked against the uploaded ZIP archive
+  - admin imports no longer bypass target-store category authority during validation
+  - the JSON-only API middleware now explicitly allows the CSV template download route
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-chunk2-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-chunk2-verification.md`
+
+## 2026-03-30
 - Opened product CSV bulk-import feature analysis:
   - confirmed current backend product authoring is good for single-product mutation but not yet ready for staged CSV import
   - locked the implementation direction around backend-owned import sessions, preflight validation, async-ready progress, and CSV + ZIP image packaging
