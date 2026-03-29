@@ -11,3 +11,4 @@
 - processing reuses existing store/category authoring enforcement
 - row-group failures are isolated and later product groups still continue
 - import status and row status counters update consistently after processing
+- duplicate process retries do not create duplicate products after the import has already started or completed

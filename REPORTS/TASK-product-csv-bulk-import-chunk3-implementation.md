@@ -12,6 +12,7 @@
 - processing reuses the existing retail product authoring strategy instead of inventing a parallel product write path
 - admin imports now create products directly into the explicit target store through the same backend strategy
 - image ZIP entries are extracted and materialized into `UploadedFile` objects so product/variant creation still runs through the normal image-handling path
+- repeated process calls now replay terminal results idempotently instead of re-running duplicate product writes
 - row statuses now advance from `ready` to:
   - `imported`
   - `failed`
@@ -28,6 +29,7 @@
 - one product is created per contiguous `import_key` block
 - identical `import_key` rows must stay contiguous in the CSV so the processor can stream product groups safely
 - product-group failure rolls back only that group, then processing continues with later groups
+- import processing is idempotent at the import-resource boundary once processing has started or finalized
 
 ## Key Files
 - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/Import/ProductImportProcessor.php`

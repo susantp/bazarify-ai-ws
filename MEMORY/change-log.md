@@ -1,6 +1,14 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Added a global idempotency boundary rule:
+  - retry-prone mutations must be reviewed for duplicate-execution risk
+  - prefer lightweight backend-owned replay/guard behavior using natural resource/state boundaries before inventing generic idempotency-key systems
+  - recorded backlog targets including order placement, future payment flows, refunds/payouts, fulfillment retries, and webhook consumers
+- Task report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-idempotency-boundary-rule-and-backlog.md`
+
+## 2026-03-30
 - Completed product CSV bulk-import Chunk 3:
   - added the real backend processing endpoint for validated imports
   - processing now streams contiguous `import_key` groups and writes one product per group
@@ -8,6 +16,7 @@
   - processing now reuses the existing retail product authoring strategy with explicit target-store support for admin imports
   - image archive entries are materialized back into normal uploaded files so product and variant images still use the standard backend image path
   - preflight now also enforces contiguous `import_key` groups to match the streaming processor model
+  - processing endpoint now replays terminal results idempotently instead of re-running duplicate product writes
 - Task reports:
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-chunk3-implementation.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-chunk3-verification.md`

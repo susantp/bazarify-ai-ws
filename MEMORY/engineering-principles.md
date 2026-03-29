@@ -30,6 +30,10 @@ These principles guide solution quality in this workspace.
 - Generic user messaging and precise developer diagnostics should coexist. For boundary failures, log the exact schema/contract path and type mismatch or envelope problem instead of stopping at a generic exception string.
 - When form validation is field-keyed upstream, preserve it end-to-end and render it where users can act on it; do not degrade actionable validation into a toast-only summary.
 - For user-entered numeric inputs, preserve editing ergonomics at the input boundary and normalize explicitly at computation boundaries instead of coercing eagerly or letting strings leak into business logic.
+- Treat idempotency as a first-class design check for mutation surfaces that users, clients, jobs, gateways, or retries may call more than once. Prefer the smallest durable mechanism:
+  - natural resource/state replay first
+  - scoped idempotency tokens only when the domain truly needs them
+  - no blanket framework for every endpoint
 
 ## Anti-Patterns
 - Redirect patching instead of structural ownership.
@@ -50,6 +54,7 @@ These principles guide solution quality in this workspace.
 - Treating a generic runtime fallback message as sufficient diagnosis.
 - Flattening structured validation into a generic summary that forces users to guess which field failed.
 - Treating raw numeric form strings as domain values or comparing them directly in business logic.
+- Non-idempotent mutation endpoints where duplicate retries can create duplicate orders, payments, imports, fulfillments, or similar side effects.
 
 ## Source References
 - `MEMORY/product-purpose.md`
