@@ -1,6 +1,11 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Extended product CSV import direction:
+  - user-facing import guidance should be backend-owned config, not vendor-hardcoded copy
+  - vendor UI should render minimal but detailed instructions directly from backend so the template, validation rules, and help copy stay aligned
+
+## 2026-03-30
 - Completed product CSV bulk-import Chunk 2:
   - added backend CSV template download and native SPL-based preflight validation
   - staged row validation now persists full row-level errors and suggestions into import rows

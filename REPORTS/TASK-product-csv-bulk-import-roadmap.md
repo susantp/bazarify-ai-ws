@@ -3,6 +3,7 @@
 ## Core Decisions
 - bulk import is backend-owned domain logic
 - vendor UI only uploads packages, renders validation feedback, and polls progress
+- import guidance/help should also be backend-owned config so vendor renders current instructions, field meanings, and examples from the canonical contract
 - import package format is:
   - CSV template
   - optional ZIP of product and variant images referenced by filename in the CSV
@@ -43,8 +44,14 @@
 - vendor UI entry surface
 - add bulk import CTA from `/products`
 - sample CSV/template download
+- fetch backend-owned import guide/config payload for instructions, field explanations, and example notes
 - upload package UI
 - show validation results before start
+- keep the UX minimal but information-dense:
+  - what prerequisites are required
+  - what categories/attributes are expected
+  - how image filenames should be prepared
+  - what each CSV field means
 
 ## Chunk 6
 - vendor progress and result UI
