@@ -4,7 +4,7 @@
 Product CSV bulk import with validation and progress
 
 ## Status
-Chunk 3 Completed
+Chunk 5 Completed
 
 ## Scope
 - analyze whether backend product authoring is ready for battle-tested CSV bulk import
@@ -22,3 +22,5 @@ Chunk 3 Completed
 - `REPORTS/TASK-product-csv-bulk-import-chunk2-verification.md`
 - `REPORTS/TASK-product-csv-bulk-import-chunk3-implementation.md`
 - `REPORTS/TASK-product-csv-bulk-import-chunk3-verification.md`
+- `REPORTS/TASK-product-csv-bulk-import-chunk4-5-implementation.md`
+- `REPORTS/TASK-product-csv-bulk-import-chunk4-5-verification.md`

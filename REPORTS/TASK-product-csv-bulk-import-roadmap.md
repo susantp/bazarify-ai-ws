@@ -35,18 +35,20 @@
 - keep the parser streamed/header-driven and the processor chunked/job-driven
 
 ## Chunk 4
-- image package support
-- ZIP extraction/write path during processing
-- filename-to-row mapping for product images and variant images during import execution
-- orphaned archive reporting and post-process cleanup
+- backend guide/config and target-store contract
+- expose canonical import instructions, field guide, sample rows, and prerequisites from backend
+- expose import eligibility for vendor vs admin actors
+- enforce target-store readiness for admin imports instead of allowing not-ready stores
+- provide a narrow admin target-store selector/search contract for the vendor app
 
 ## Chunk 5
 - vendor UI entry surface
 - add bulk import CTA from `/products`
-- sample CSV/template download
+- add sample CSV download through vendor auth boundary
 - fetch backend-owned import guide/config payload for instructions, field explanations, and example notes
 - upload package UI
-- show validation results before start
+- explicit store-missing/store-not-ready feedback at the entry surface instead of a silent redirect
+- initial validation review and processing result surface in vendor UI
 - keep the UX minimal but information-dense:
   - what prerequisites are required
   - what categories/attributes are expected
@@ -59,6 +61,10 @@
 - row error review
 - final summary and downloadable error report if needed
 - enforce store-readiness feedback at entry and action surfaces
+
+## Notes
+- image ZIP execution support was effectively absorbed into Chunk 3 because the processor already materializes archive entries back through the standard backend image pipeline
+- Chunk 5 now includes initial row review and result summaries, but not true background progress polling yet
 
 ## Chunk 7
 - regression, operational notes, and cleanup

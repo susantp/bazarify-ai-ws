@@ -32,6 +32,7 @@ Last initialized: 2026-02-16
 - User-entered numeric inputs may be string-form only at input/transport edges; any frontend computation and all backend business logic must use explicit normalized values, with backend remaining final validation authority.
 - Core marketplace logic is backend-owned. UI/BFF/mobile may not become lasting owners of pricing, totals, fees, inventory, attribution, status transitions, authorization, or other domain rules; if such logic appears outside backend, the preferred correction is to move it back to backend authority and re-project it through contracts.
 - Retry-prone backend mutations with non-trivial side effects must have an explicit idempotency stance. When duplicate execution is harmful, backend must own the replay/guard behavior; caller-side “don’t click twice” UX is not sufficient as the canonical protection.
+- Runtime failures that can surface publicly must leave a developer-trackable diagnostic trail. Generic UX fallback is acceptable only if structured logs or reports preserve enough boundary context to debug and resolve the issue later.
 - When a model uses soft delete as its canonical delete behavior, UI flows must describe the action as reversible trash/archive semantics rather than irreversible removal.
 - Order destination must be canonicalized in core API and persisted as both operational relational address and immutable snapshot.
 - When extending core API persistence, evolve existing Laravel domain models and tables instead of creating parallel entities unless the domain truly does not exist.

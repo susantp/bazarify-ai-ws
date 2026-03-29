@@ -71,6 +71,7 @@ Date: 2026-03-30
   - `console.log` / framework logger is acceptable if structured and boundary-local
 - production:
   - move to a free open-source structured logging stack
+  - treat public runtime failures as operational incidents that must leave searchable evidence even when user-facing copy stays generic
   - keep this as backlog until the operational slice is started
 
 ## Backlog Note

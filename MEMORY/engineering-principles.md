@@ -34,6 +34,7 @@ These principles guide solution quality in this workspace.
   - natural resource/state replay first
   - scoped idempotency tokens only when the domain truly needs them
   - no blanket framework for every endpoint
+- Treat public/runtime error visibility as an operational requirement. If a failure can reach a real user or operator, leave a developer-trackable trail with stable markers and structured context instead of relying on memory or one-off reproduction.
 
 ## Anti-Patterns
 - Redirect patching instead of structural ownership.
@@ -55,6 +56,7 @@ These principles guide solution quality in this workspace.
 - Flattening structured validation into a generic summary that forces users to guess which field failed.
 - Treating raw numeric form strings as domain values or comparing them directly in business logic.
 - Non-idempotent mutation endpoints where duplicate retries can create duplicate orders, payments, imports, fulfillments, or similar side effects.
+- Public-facing runtime failures that only show generic copy and leave no developer-trackable evidence.
 
 ## Source References
 - `MEMORY/product-purpose.md`

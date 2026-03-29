@@ -1,6 +1,27 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Added a global public runtime error-tracking rule:
+  - public/user-visible failures must leave developer-trackable diagnostic records
+  - generic user copy is acceptable only when the failure remains visible to developers through structured logs/reporting
+  - production logging/aggregation remains a deliberate open-source backlog item, not an ad hoc console-only strategy
+- Task report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-public-runtime-error-tracking-rule-and-backlog.md`
+
+## 2026-03-30
+- Completed product CSV bulk-import Chunks 4 and 5:
+  - backend now exposes canonical import guidance, field definitions, prerequisites, image rules, and actor eligibility
+  - admin imports now enforce target-store product-authoring readiness and can query narrow target-store options
+  - vendor now has a real `/products/import` entry surface with:
+    - guidance rendered from backend config
+    - sample CSV download through the vendor auth boundary
+    - explicit store-missing/store-not-ready feedback
+    - upload, validation review, and processing summary UI
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-chunk4-5-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-chunk4-5-verification.md`
+
+## 2026-03-30
 - Added a global idempotency boundary rule:
   - retry-prone mutations must be reviewed for duplicate-execution risk
   - prefer lightweight backend-owned replay/guard behavior using natural resource/state boundaries before inventing generic idempotency-key systems
