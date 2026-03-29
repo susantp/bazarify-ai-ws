@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Vendor order list summary contract follow-up
+Super admin order list nullability fix
 
 ## Status
 Completed
 
 ## Scope
-- repair the vendor `/orders` runtime schema failure
-- keep the order list payload summary-shaped rather than weakening the strict vendor schema
-- remove detail-only fields that leaked into the backend order index response
+- repair the remaining `/orders` schema failure that only affected the super-admin path
+- align the vendor order list transport schema with the real super-admin summary row shape
+- preserve the summary-contract rule while fixing actor-dependent nullability drift
 
 ## Reports
-- `REPORTS/TASK-vendor-order-list-summary-contract-followup.md`
+- `REPORTS/TASK-super-admin-order-list-nullability-fix.md`
