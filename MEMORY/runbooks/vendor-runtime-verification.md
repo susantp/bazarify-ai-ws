@@ -121,6 +121,9 @@ docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yam
   - route identifier
   - entity uuid/slug if relevant
   - whether each bootstrap payload resolved or returned an envelope error
+  - schema/contract name when relevant
+  - failing issue path and expected vs received type when validation fails
+  - compact payload slice instead of an undifferentiated whole-response dump
   - error digest/message/stack where available
 - Then reload once and use the vendor dev-server terminal output as the primary signal.
 

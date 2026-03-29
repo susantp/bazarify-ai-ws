@@ -26,6 +26,7 @@ These principles guide solution quality in this workspace.
 - Use framework features where they are the right edge owner, but do not let framework convenience become the architecture.
 - When extending an existing product surface, preserve its established design system, brand tokens, and interaction language instead of introducing one-off visual treatment.
 - When runtime failures are hidden behind generic fallback UI, reveal the real error with boundary-local diagnostics before redesigning or patching behavior.
+- Generic user messaging and precise developer diagnostics should coexist. For boundary failures, log the exact schema/contract path and type mismatch or envelope problem instead of stopping at a generic exception string.
 - When form validation is field-keyed upstream, preserve it end-to-end and render it where users can act on it; do not degrade actionable validation into a toast-only summary.
 - For user-entered numeric inputs, preserve editing ergonomics at the input boundary and normalize explicitly at computation boundaries instead of coercing eagerly or letting strings leak into business logic.
 
