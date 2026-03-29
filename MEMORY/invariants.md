@@ -37,6 +37,7 @@ Last initialized: 2026-02-16
 - Shared mobile/web fetch helpers must log boundary failures with stable markers and stage context (`transport`, `envelope`, `schema`) so hidden runtime issues are diagnosable without reproducing them blindly in each screen.
 - Actor-owned history or preference features on public/consumer surfaces must remain backend-owned. If anonymous continuity is required, the anonymous actor id must be minted by backend and only replayed by clients.
 - When backend payload semantics change from required to derived/optional/removed, every mirrored consumer/app schema must be updated in the same slice. Repeated proxy parse failures caused by stale duplicate field assumptions are contract drift, not acceptable steady state.
+- When mobile consumes the consumer boundary directly, its schema authority is the consumer contract, not the backend model. Backend capability that has not yet been projected through consumer must remain optional or absent at the mobile boundary.
 - When a model uses soft delete as its canonical delete behavior, UI flows must describe the action as reversible trash/archive semantics rather than irreversible removal.
 - Order destination must be canonicalized in core API and persisted as both operational relational address and immutable snapshot.
 - When extending core API persistence, evolve existing Laravel domain models and tables instead of creating parallel entities unless the domain truly does not exist.
