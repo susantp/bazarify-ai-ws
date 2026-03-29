@@ -1,6 +1,9 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Updated the brain entrypoint with the legacy order-total dry-run command so historical total drift checks are discoverable from `INDEX/README.md`.
+
+## 2026-03-30
 - Completed legacy order grand-total remediation:
   - added a guarded backend command to backfill historical orders whose persisted `grand_total` no longer matched stored monetary components
   - kept the remediation app-level and minor-unit based to avoid mixed-type SQL arithmetic on the legacy `payment_fee` column
