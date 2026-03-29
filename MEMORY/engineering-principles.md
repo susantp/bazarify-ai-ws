@@ -36,6 +36,7 @@ These principles guide solution quality in this workspace.
   - no blanket framework for every endpoint
 - Treat public/runtime error visibility as an operational requirement. If a failure can reach a real user or operator, leave a developer-trackable trail with stable markers and structured context instead of relying on memory or one-off reproduction.
 - Do not let mobile/web clients invent canonical actor identifiers for persisted user-facing features. If anonymous actor continuity is needed, backend should mint the actor id and clients should only replay it.
+- When the same backend field assumption is mirrored across proxy and app schemas, fix the contract drift once at every mirror point in the same slice. Do not leave one layer strict and another relaxed, and do not rediscover the same schema failure repeatedly.
 
 ## Anti-Patterns
 - Redirect patching instead of structural ownership.

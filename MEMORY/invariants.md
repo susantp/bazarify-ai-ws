@@ -34,6 +34,7 @@ Last initialized: 2026-02-16
 - Retry-prone backend mutations with non-trivial side effects must have an explicit idempotency stance. When duplicate execution is harmful, backend must own the replay/guard behavior; caller-side “don’t click twice” UX is not sufficient as the canonical protection.
 - Runtime failures that can surface publicly must leave a developer-trackable diagnostic trail. Generic UX fallback is acceptable only if structured logs or reports preserve enough boundary context to debug and resolve the issue later.
 - Actor-owned history or preference features on public/consumer surfaces must remain backend-owned. If anonymous continuity is required, the anonymous actor id must be minted by backend and only replayed by clients.
+- When backend payload semantics change from required to derived/optional/removed, every mirrored consumer/app schema must be updated in the same slice. Repeated proxy parse failures caused by stale duplicate field assumptions are contract drift, not acceptable steady state.
 - When a model uses soft delete as its canonical delete behavior, UI flows must describe the action as reversible trash/archive semantics rather than irreversible removal.
 - Order destination must be canonicalized in core API and persisted as both operational relational address and immutable snapshot.
 - When extending core API persistence, evolve existing Laravel domain models and tables instead of creating parallel entities unless the domain truly does not exist.
