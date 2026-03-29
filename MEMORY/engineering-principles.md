@@ -28,6 +28,7 @@ These principles guide solution quality in this workspace.
 - When extending an existing product surface, preserve its established design system, brand tokens, and interaction language instead of introducing one-off visual treatment.
 - When runtime failures are hidden behind generic fallback UI, reveal the real error with boundary-local diagnostics before redesigning or patching behavior.
 - Generic user messaging and precise developer diagnostics should coexist. For boundary failures, log the exact schema/contract path and type mismatch or envelope problem instead of stopping at a generic exception string.
+- Shared fetch boundaries should be the first place that canonical response envelopes are interpreted. Do not force each screen to rediscover that an envelope carried an error, and do not let hidden envelope failures collapse into indefinite loaders.
 - When form validation is field-keyed upstream, preserve it end-to-end and render it where users can act on it; do not degrade actionable validation into a toast-only summary.
 - For user-entered numeric inputs, preserve editing ergonomics at the input boundary and normalize explicitly at computation boundaries instead of coercing eagerly or letting strings leak into business logic.
 - Treat idempotency as a first-class design check for mutation surfaces that users, clients, jobs, gateways, or retries may call more than once. Prefer the smallest durable mechanism:
