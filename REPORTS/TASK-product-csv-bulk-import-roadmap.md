@@ -1,0 +1,63 @@
+# Product CSV Bulk Import Roadmap
+
+## Core Decisions
+- bulk import is backend-owned domain logic
+- vendor UI only uploads packages, renders validation feedback, and polls progress
+- import package format is:
+  - CSV template
+  - optional ZIP of product and variant images referenced by filename in the CSV
+- vendor entry must respect existing store-authoring guard
+- import does not create categories or bypass store/category readiness; categories must already exist and already be authorized for the target store
+
+## Chunk 1
+- backend import foundation
+- add import session model, row model, statuses, and package persistence
+- add queue/progress-ready processing contract
+- if queue infrastructure is insufficient, solve that foundation here first
+
+## Chunk 2
+- backend CSV template and preflight validation
+- sample template download endpoint
+- parser/normalizer
+- row-level validation report with field paths and suggestions
+- validation must explicitly reject unknown categories and store-unauthorized categories
+- no product writes yet
+
+## Chunk 3
+- backend processing path
+- process validated import rows into real products through existing backend authoring strategy
+- progress/status counters
+- partial-failure handling and final summary
+- processing should run in row chunks, not one giant request and not one giant in-memory array
+- keep the parser streamed/header-driven and the processor chunked/job-driven
+
+## Chunk 4
+- image package support
+- ZIP ingestion
+- filename-to-row mapping for product images and variant images
+- validation for missing image references and orphaned files
+
+## Chunk 5
+- vendor UI entry surface
+- add bulk import CTA from `/products`
+- sample CSV/template download
+- upload package UI
+- show validation results before start
+
+## Chunk 6
+- vendor progress and result UI
+- progress polling
+- row error review
+- final summary and downloadable error report if needed
+- enforce store-readiness feedback at entry and action surfaces
+
+## Chunk 7
+- regression, operational notes, and cleanup
+- verification across vendor and super-admin actors
+- document runtime prerequisites for queue/progress behavior
+
+## Explicit Non-Goals For First Release
+- remote image URL scraping
+- spreadsheet formulas/xlsx as the primary canonical format
+- frontend-owned row validation rules
+- bypassing category/store authorization during import

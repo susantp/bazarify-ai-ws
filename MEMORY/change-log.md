@@ -1,6 +1,31 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Opened product CSV bulk-import feature analysis:
+  - confirmed current backend product authoring is good for single-product mutation but not yet ready for staged CSV import
+  - locked the implementation direction around backend-owned import sessions, preflight validation, async-ready progress, and CSV + ZIP image packaging
+  - added store-readiness gating as an explicit requirement so bulk import cannot bypass existing vendor authoring prerequisites
+  - reviewed the large-import video direction and kept only the parts that fit Bazarify:
+    - streamed parsing
+    - header-based mapping
+    - chunked/background processing
+  - explicitly rejected copying a raw benchmark-style importer because Bazarify must preserve backend validation, category/store authorization, SKU allocation, variants, and image orchestration
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-roadmap.md`
+
+## 2026-03-30
+- Completed product CSV bulk-import Chunk 1:
+  - backend import sessions and staged import rows now exist
+  - backend upload/status contracts now exist for CSV package staging
+  - vendor imports are blocked unless store authoring prerequisites are already satisfied
+  - admin imports require explicit target store context
+  - import semantics are locked to existing store/category authority; import will not create categories or bootstrap readiness
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-chunk1-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-product-csv-bulk-import-chunk1-verification.md`
+
+## 2026-03-30
 - Updated the brain entrypoint with the legacy order-total dry-run command so historical total drift checks are discoverable from `INDEX/README.md`.
 
 ## 2026-03-30

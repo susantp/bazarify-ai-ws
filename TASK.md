@@ -1,18 +1,20 @@
 # Active Task
 
 ## Title
-Legacy order grand total remediation
+Product CSV bulk import with validation and progress
 
 ## Status
-Completed
+Chunk 1 Completed
 
 ## Scope
-- analyze whether historical order rows still carry pre-fix payment-fee/grand-total drift
-- add a guarded backend remediation path for legacy rows whose persisted grand total no longer matches stored monetary components
-- verify the command against focused tests and the live dev dataset
-- record the remediation outcome in the brain
+- analyze whether backend product authoring is ready for battle-tested CSV bulk import
+- define a backend-owned import model with full preflight validation, informative row errors, and progress feedback
+- include vendor store-readiness gating so bulk import cannot bypass current product authoring prerequisites
+- define an image strategy suitable for bulk import without leaking core logic into vendor UI
+- chunk the implementation so missing backend foundations are solved before UI upload surfaces
 
 ## Reports
-- `REPORTS/TASK-order-grand-total-legacy-remediation-analysis.md`
-- `REPORTS/TASK-order-grand-total-legacy-remediation-implementation.md`
-- `REPORTS/TASK-order-grand-total-legacy-remediation-verification.md`
+- `REPORTS/TASK-product-csv-bulk-import-analysis.md`
+- `REPORTS/TASK-product-csv-bulk-import-roadmap.md`
+- `REPORTS/TASK-product-csv-bulk-import-chunk1-implementation.md`
+- `REPORTS/TASK-product-csv-bulk-import-chunk1-verification.md`
