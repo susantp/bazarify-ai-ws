@@ -1,15 +1,19 @@
 # Active Task
 
 ## Title
-Super admin order list nullability fix
+Order payment fee configuration and total alignment
 
 ## Status
 Completed
 
 ## Scope
-- repair the remaining `/orders` schema failure that only affected the super-admin path
-- align the vendor order list transport schema with the real super-admin summary row shape
-- preserve the summary-contract rule while fixing actor-dependent nullability drift
+- analyze order/cart/payment total calculation from backend through consumer proxy and app
+- move the current hard-coded payment fee into a DB-backed backend configuration path
+- align backend, consumer, and app so payment fee comes from backend authority rather than app hardcodes
+- keep payment-method configuration UI as explicit backlog, not part of this slice
 
 ## Reports
-- `REPORTS/TASK-super-admin-order-list-nullability-fix.md`
+- `REPORTS/TASK-order-payment-fee-config-and-total-alignment-analysis.md`
+- `REPORTS/TASK-order-payment-fee-config-and-total-alignment-implementation.md`
+- `REPORTS/TASK-order-payment-fee-config-and-total-alignment-verification.md`
+- `REPORTS/TASK-order-payment-fee-config-ui-backlog-note.md`

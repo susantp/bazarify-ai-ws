@@ -1,5 +1,19 @@
 # Memory Change Log
 
+## 2026-03-30
+- Completed order payment-fee configuration and total-alignment slice:
+  - analyzed current total discrepancies across backend cart/order creation, consumer proxy, and Expo payment flow
+  - moved payment-fee authority out of hard-coded enum/app constants into backend DB-backed payment-method configuration
+  - aligned live order persistence so `grand_total` includes `payment_fee`
+  - aligned backend cart/order payloads so fee preview and order totals are emitted from backend authority
+  - aligned consumer proxy and Expo app so COD fee is no longer hard-coded client-side
+  - updated focused tests to the current field-keyed validation envelope where needed
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-payment-fee-config-and-total-alignment-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-payment-fee-config-and-total-alignment-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-payment-fee-config-and-total-alignment-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-payment-fee-config-ui-backlog-note.md`
+
 ## 2026-03-22
 - Completed category sellability/browse rollout Chunk 7 on regression and cleanup:
   - reran the key backend regression slices for product authoring bootstrap, category schema management, sellable store-category authority, onboarding bulk apply, and consumer category browse
