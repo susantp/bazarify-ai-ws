@@ -35,6 +35,7 @@ These principles guide solution quality in this workspace.
   - scoped idempotency tokens only when the domain truly needs them
   - no blanket framework for every endpoint
 - Treat public/runtime error visibility as an operational requirement. If a failure can reach a real user or operator, leave a developer-trackable trail with stable markers and structured context instead of relying on memory or one-off reproduction.
+- Do not let mobile/web clients invent canonical actor identifiers for persisted user-facing features. If anonymous actor continuity is needed, backend should mint the actor id and clients should only replay it.
 
 ## Anti-Patterns
 - Redirect patching instead of structural ownership.
