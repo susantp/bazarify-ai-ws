@@ -72,6 +72,14 @@
 - verification across vendor and super-admin actors
 - document runtime prerequisites for queue/progress behavior
 
+## Final State
+- completed
+- runtime verified for:
+  - vendor ready-store import surface
+  - super-admin target-store import surface
+- operational note recorded:
+  - seeded verification persona names have some drift from current readiness semantics, but the import feature behavior is correct
+
 ## Explicit Non-Goals For First Release
 - remote image URL scraping
 - spreadsheet formulas/xlsx as the primary canonical format
