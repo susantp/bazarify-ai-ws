@@ -17,3 +17,5 @@ Completed
 - `REPORTS/TASK-backend-core-logic-boundary-rule.md`
 - `REPORTS/TASK-order-store-scoped-monetary-projection-implementation.md`
 - `REPORTS/TASK-order-store-scoped-monetary-projection-verification.md`
+- `REPORTS/TASK-order-store-scoped-shipping-attribution-implementation.md`
+- `REPORTS/TASK-order-store-scoped-shipping-attribution-verification.md`

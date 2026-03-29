@@ -1,6 +1,16 @@
 # Memory Change Log
 
 ## 2026-03-30
+- Completed store-scoped order shipping attribution:
+  - order items now persist `row_shipping`
+  - cart/order aggregate math now carries shipping consistently
+  - backend store-scoped order projections now include vendor-attributable `shipping_total`
+  - vendor detail surfaces now render backend-projected shipping inside the vendor slice
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-store-scoped-shipping-attribution-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-order-store-scoped-shipping-attribution-verification.md`
+
+## 2026-03-30
 - Completed store-scoped order monetary projection alignment:
   - backend now projects vendor-scoped order money fields on both index and show
   - vendor list no longer shows platform `grand_total` as if it belonged to the vendor slice
