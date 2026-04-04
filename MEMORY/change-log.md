@@ -1,6 +1,18 @@
 # Memory Change Log
 
 ## 2026-04-04
+- Migrated reusable skill authority into the brain workspace:
+  - added canonical skill registry `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/agent-skills-registry.md`
+  - added canonical skill payloads under `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/AGENTS.md` so skill-routing rules now target brain-owned copies instead of Cursor-local paths
+  - added `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/skill-deployment.md` so Cursor and Codex mirrors are treated as deployments, not authority
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/brain-self-update-policy.md` so future skill inventory/content/deployment changes update the canonical skill surfaces
+  - installed and verified Codex mirrors for `laravel-simplifier`, `react-native-best-practices`, and `nextjs-best-practices`
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-skill-authority-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-skill-authority-verification.md`
+
+## 2026-04-04
 - Added a Next.js skill install and auto-routing note for future agents:
   - installed the personal `nextjs-best-practices` skill derived from the Vercel upstream `react-best-practices` skill
   - when work targets a sibling Next.js repository and the task is best-practices review, performance work, polish, or review of recently modified code without intended behavior change, proactively use the installed skill

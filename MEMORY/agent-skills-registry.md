@@ -1,0 +1,79 @@
+# Agent Skills Registry
+
+This file is the canonical registry for reusable cross-tool skills owned by this brain workspace.
+
+## Authority
+- Canonical skill payloads live under `MEMORY/skills/<skill-id>/SKILL.md`.
+- Tool-local skill files in Cursor or Codex are mirrors, not sources of truth.
+- Upstream repositories remain provenance references, not runtime authority.
+- `AGENTS.md` should route to the canonical brain copy, not a tool-local path.
+
+## Update Rule
+- When a brain-owned skill is added, changed, renamed, or re-routed:
+  - update the canonical copy in `MEMORY/skills/`
+  - update this registry
+  - update `MEMORY/runbooks/skill-deployment.md` if deployment steps or targets changed
+  - update `AGENTS.md` if task-routing behavior changed
+  - record the change in `MEMORY/change-log.md`
+
+## Registered Skills
+
+### `laravel-simplifier`
+- Scope:
+  - Laravel and PHP cleanup, simplification, polish, and review of recently modified code without intended behavior change
+- Trigger pattern:
+  - use when sibling Laravel/PHP work is focused on simplification, polish, or review of modified code while preserving behavior
+- Upstream source:
+  - package: `https://github.com/laravel/agent-skills/tree/main/laravel`
+  - source file: `https://raw.githubusercontent.com/laravel/agent-skills/main/laravel/agents/laravel-simplifier.md`
+- Canonical brain copy:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/laravel-simplifier/SKILL.md`
+- Cursor mirror:
+  - `/Users/apache/.cursor/skills/laravel-simplifier/SKILL.md`
+- Codex mirror:
+  - `/Users/apache/.codex/skills/laravel-simplifier/SKILL.md`
+- Derivation note:
+  - concise local adaptation of the upstream Laravel agent file, normalized into portable `SKILL.md` format and stripped of tool-specific `model` and `CLAUDE.md` assumptions
+- Mirror status:
+  - Cursor: installed and verified against the brain copy on 2026-04-04
+  - Codex: installed and verified against the brain copy on 2026-04-04
+
+### `react-native-best-practices`
+- Scope:
+  - React Native and Expo best-practices review, performance work, polish, and review of recently modified app code without intended behavior change
+- Trigger pattern:
+  - use when sibling React Native/Expo work is focused on best practices, performance, or non-behavioral cleanup/polish
+- Upstream source:
+  - package: `https://github.com/callstackincubator/agent-skills/tree/main/skills/react-native-best-practices`
+  - source file: `https://raw.githubusercontent.com/callstackincubator/agent-skills/main/skills/react-native-best-practices/SKILL.md`
+- Canonical brain copy:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/react-native-best-practices/SKILL.md`
+- Cursor mirror:
+  - `/Users/apache/.cursor/skills/react-native-best-practices/SKILL.md`
+- Codex mirror:
+  - `/Users/apache/.codex/skills/react-native-best-practices/SKILL.md`
+- Derivation note:
+  - concise local adaptation of Callstack's upstream React Native optimization skill, reduced to a portable core guide for Cursor and Codex reuse
+- Mirror status:
+  - Cursor: installed and verified against the brain copy on 2026-04-04
+  - Codex: installed and verified against the brain copy on 2026-04-04
+
+### `nextjs-best-practices`
+- Scope:
+  - Next.js best-practices review, performance work, App Router/server-client boundary work, polish, and review of recently modified app code without intended behavior change
+- Trigger pattern:
+  - use when sibling Next.js work is focused on best practices, performance, or non-behavioral cleanup/polish
+- Upstream source:
+  - package: `https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices`
+  - source file: `https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/react-best-practices/SKILL.md`
+- Canonical brain copy:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/nextjs-best-practices/SKILL.md`
+- Cursor mirror:
+  - `/Users/apache/.cursor/skills/nextjs-best-practices/SKILL.md`
+- Codex mirror:
+  - `/Users/apache/.codex/skills/nextjs-best-practices/SKILL.md`
+- Derivation note:
+  - concise local adaptation of Vercel's React and Next.js performance skill, narrowed into a Next.js-focused portable skill for cross-tool reuse
+- Mirror status:
+  - Cursor: installed and verified against the brain copy on 2026-04-04
+  - Codex: installed and verified against the brain copy on 2026-04-04

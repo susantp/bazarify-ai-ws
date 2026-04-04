@@ -14,6 +14,7 @@ The brain must update itself when any of the following happens:
 - cross-repository boundaries or responsibilities change
 - a new principle, guardrail, or anti-pattern is discovered
 - solution standards or preferred engineering approach become clearer
+- brain-owned skill inventory, canonical skill content, or tool deployment mapping changes
 - documentation refresh reveals that prior assumptions or preferred patterns are stale
 
 ## Minimum Required Update
@@ -21,6 +22,8 @@ When triggered, update the smallest authoritative set that keeps the brain truth
 - `TASK.md` for active task truth
 - `REPORTS/` for analysis, implementation, verification, cleanup
 - `MEMORY/change-log.md` when behavior, architecture, or operating assumptions changed
+- `MEMORY/agent-skills-registry.md` and the relevant canonical file under `MEMORY/skills/` when reusable skill authority or content changed
+- relevant `MEMORY/runbooks/` note when tool deployment targets or setup steps changed
 - relevant `MEMORY/distilled/` note when a recurring pattern has materially evolved
 - relevant directional notes in `MEMORY/` when purpose or preferred direction changed
 - `MEMORY/invariants.md` only when the invariant itself changed

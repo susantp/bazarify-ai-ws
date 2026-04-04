@@ -1,16 +1,18 @@
 # Active Task
 
 ## Title
-Next.js skill install and auto-routing
+Brain-owned skill authority
 
 ## Status
 Completed
 
 ## Scope
-- install the personal `nextjs-best-practices` skill derived from the Vercel upstream skill
-- add a persistent brain-level rule for future agents
-- when work targets a sibling Next.js repository and the task matches best-practices review, performance work, polish, or review without intended behavior change, proactively use the installed skill
-- keep the instruction in this workspace rather than `.cursor` repo-local rules
+- move reusable skill authority into this brain workspace
+- create a canonical registry and canonical skill payload copies under `MEMORY/`
+- repoint `AGENTS.md` routing rules to brain-owned skill paths instead of tool-local Cursor paths
+- treat Cursor and Codex skill files as mirrors of the brain-owned copies
+- verify that the three current skills match across brain, Cursor, and Codex
 
 ## Reports
-- `REPORTS/TASK-nextjs-skill-install-and-auto-routing-implementation.md`
+- `REPORTS/TASK-brain-skill-authority-implementation.md`
+- `REPORTS/TASK-brain-skill-authority-verification.md`
