@@ -1,17 +1,15 @@
 # Active Task
 
 ## Title
-Mobile search history and product card cleanup
+Laravel skill auto-routing note
 
 ## Status
 Completed
 
 ## Scope
-- replace hardcoded mobile search history with backend-owned persisted history
-- ensure authenticated users use user-owned history and anonymous users use backend-issued actor identities
-- keep the consumer proxy boundary intact between Expo app and backend
-- correct the reusable mobile product-card presentation so search/category/home/vendor grids share one cleaner visual card implementation
+- add a persistent brain-level rule for future agents
+- when work targets a sibling Laravel/PHP repository and the task matches simplification/polish/review without behavioral change, proactively use the installed `laravel-simplifier` skill
+- keep the instruction in this workspace rather than `.cursor` repo-local rules
 
 ## Reports
-- `REPORTS/TASK-mobile-search-history-and-product-card-implementation.md`
-- `REPORTS/TASK-mobile-search-history-and-product-card-verification.md`
+- `REPORTS/TASK-laravel-skill-auto-routing-implementation.md`

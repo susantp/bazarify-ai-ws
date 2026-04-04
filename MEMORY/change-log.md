@@ -1,5 +1,12 @@
 # Memory Change Log
 
+## 2026-04-04
+- Added a Laravel skill auto-routing note for future agents:
+  - when work targets a sibling Laravel/PHP repository and the task is cleanup, simplification, polish, or review of recently modified code without intended behavior change, proactively use the installed `laravel-simplifier` skill
+  - the instruction now lives in the brain workspace `AGENTS.md` so the user does not need to request the skill explicitly each time
+- Task report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-laravel-skill-auto-routing-implementation.md`
+
 ## 2026-03-30
 - Completed product CSV bulk-import Chunk 6:
   - backend import processing can now run through a queue-backed path for real background progress

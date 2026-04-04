@@ -19,6 +19,7 @@ This repository is the operational brain for the Bazarify ecosystem. Extend it i
 - Prefer references to existing authoritative files over duplicating content into new documents.
 - Do not modify application code from this workspace task unless the task explicitly requires code work in a sibling repository.
 - When the user explicitly frames a turn as discussion, respond concisely for a senior-engineer audience: focus on decision points, tradeoffs, and implementation consequences without layman-style exposition.
+- When a task in a sibling Laravel/PHP repository is about simplifying, polishing, or reviewing recently modified code without changing behavior, proactively read and apply the personal skill at `/Users/apache/.cursor/skills/laravel-simplifier/SKILL.md` without waiting for the user to request it explicitly.
 
 ## Bootstrap Intent
 - `INDEX/README.md` provides the current memory-first entrypoint.
