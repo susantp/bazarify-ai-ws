@@ -1,6 +1,22 @@
 # Memory Change Log
 
 ## 2026-04-04
+- Added a Next.js skill install and auto-routing note for future agents:
+  - installed the personal `nextjs-best-practices` skill derived from the Vercel upstream `react-best-practices` skill
+  - when work targets a sibling Next.js repository and the task is best-practices review, performance work, polish, or review of recently modified code without intended behavior change, proactively use the installed skill
+  - the instruction now lives in the brain workspace `AGENTS.md` so the user does not need to request the skill explicitly each time
+- Task report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-nextjs-skill-install-and-auto-routing-implementation.md`
+
+## 2026-04-04
+- Added a React Native skill install and auto-routing note for future agents:
+  - installed the personal `react-native-best-practices` skill derived from the Callstack upstream skill
+  - when work targets a sibling React Native/Expo repository and the task is best-practices review, performance work, polish, or review of recently modified code without intended behavior change, proactively use the installed skill
+  - the instruction now lives in the brain workspace `AGENTS.md` so the user does not need to request the skill explicitly each time
+- Task report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-react-native-skill-install-and-auto-routing-implementation.md`
+
+## 2026-04-04
 - Added a Laravel skill auto-routing note for future agents:
   - when work targets a sibling Laravel/PHP repository and the task is cleanup, simplification, polish, or review of recently modified code without intended behavior change, proactively use the installed `laravel-simplifier` skill
   - the instruction now lives in the brain workspace `AGENTS.md` so the user does not need to request the skill explicitly each time
