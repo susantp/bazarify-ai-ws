@@ -1,17 +1,17 @@
 # Active Task
 
 ## Title
-Solid skill install and auto-routing
+Expo skills install and auto-routing
 
 ## Status
 Completed
 
 ## Scope
-- install the upstream `solid` skill package into the brain-owned skill system
-- retain its supporting `references/*.md` files in the canonical brain copy and both tool mirrors
-- add a brain-level routing rule for matching SOLID/TDD/code-quality/architecture tasks
-- register and verify the package across brain, Cursor, and Codex
+- install the upstream Expo skill package from `https://github.com/expo/skills` into the brain-owned skill system
+- retain upstream supporting files such as `references/*.md` and `scripts/*` in the canonical brain copy and both tool mirrors
+- add a brain-level routing rule for Expo-specific implementation, deployment, upgrade, and tooling tasks
+- register and verify the imported Expo skills across brain, Cursor, and Codex
 
 ## Reports
-- `REPORTS/TASK-solid-skill-install-and-auto-routing-implementation.md`
-- `REPORTS/TASK-solid-skill-install-and-auto-routing-verification.md`
+- `REPORTS/TASK-expo-skills-install-and-auto-routing-implementation.md`
+- `REPORTS/TASK-expo-skills-install-and-auto-routing-verification.md`

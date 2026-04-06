@@ -1,6 +1,6 @@
 # Skill Deployment Runbook
 
-Date: 2026-04-04
+Date: 2026-04-06
 
 ## Scope
 - This runbook governs deployment of brain-owned reusable skills into tool-local skill folders.
@@ -13,6 +13,18 @@ Date: 2026-04-04
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/react-native-best-practices/SKILL.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/nextjs-best-practices/SKILL.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/solid/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/building-native-ui/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/expo-api-routes/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/expo-cicd-workflows/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/expo-deployment/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/expo-dev-client/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/expo-module/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/expo-tailwind-setup/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/expo-ui-jetpack-compose/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/expo-ui-swift-ui/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/native-data-fetching/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/upgrading-expo/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/use-dom/SKILL.md`
 
 ## Deployment Rule
 - The brain-owned copy is authoritative.
@@ -27,12 +39,36 @@ Date: 2026-04-04
 - `/Users/apache/.cursor/skills/react-native-best-practices/SKILL.md`
 - `/Users/apache/.cursor/skills/nextjs-best-practices/SKILL.md`
 - `/Users/apache/.cursor/skills/solid/SKILL.md`
+- `/Users/apache/.cursor/skills/building-native-ui/SKILL.md`
+- `/Users/apache/.cursor/skills/expo-api-routes/SKILL.md`
+- `/Users/apache/.cursor/skills/expo-cicd-workflows/SKILL.md`
+- `/Users/apache/.cursor/skills/expo-deployment/SKILL.md`
+- `/Users/apache/.cursor/skills/expo-dev-client/SKILL.md`
+- `/Users/apache/.cursor/skills/expo-module/SKILL.md`
+- `/Users/apache/.cursor/skills/expo-tailwind-setup/SKILL.md`
+- `/Users/apache/.cursor/skills/expo-ui-jetpack-compose/SKILL.md`
+- `/Users/apache/.cursor/skills/expo-ui-swift-ui/SKILL.md`
+- `/Users/apache/.cursor/skills/native-data-fetching/SKILL.md`
+- `/Users/apache/.cursor/skills/upgrading-expo/SKILL.md`
+- `/Users/apache/.cursor/skills/use-dom/SKILL.md`
 
 ### Codex
 - `/Users/apache/.codex/skills/laravel-simplifier/SKILL.md`
 - `/Users/apache/.codex/skills/react-native-best-practices/SKILL.md`
 - `/Users/apache/.codex/skills/nextjs-best-practices/SKILL.md`
 - `/Users/apache/.codex/skills/solid/SKILL.md`
+- `/Users/apache/.codex/skills/building-native-ui/SKILL.md`
+- `/Users/apache/.codex/skills/expo-api-routes/SKILL.md`
+- `/Users/apache/.codex/skills/expo-cicd-workflows/SKILL.md`
+- `/Users/apache/.codex/skills/expo-deployment/SKILL.md`
+- `/Users/apache/.codex/skills/expo-dev-client/SKILL.md`
+- `/Users/apache/.codex/skills/expo-module/SKILL.md`
+- `/Users/apache/.codex/skills/expo-tailwind-setup/SKILL.md`
+- `/Users/apache/.codex/skills/expo-ui-jetpack-compose/SKILL.md`
+- `/Users/apache/.codex/skills/expo-ui-swift-ui/SKILL.md`
+- `/Users/apache/.codex/skills/native-data-fetching/SKILL.md`
+- `/Users/apache/.codex/skills/upgrading-expo/SKILL.md`
+- `/Users/apache/.codex/skills/use-dom/SKILL.md`
 
 ## Update Workflow
 1. Update the canonical brain copy under `MEMORY/skills/`.
@@ -51,3 +87,15 @@ Date: 2026-04-04
 - `react-native-best-practices`
 - `nextjs-best-practices`
 - `solid`
+- `building-native-ui`
+- `expo-api-routes`
+- `expo-cicd-workflows`
+- `expo-deployment`
+- `expo-dev-client`
+- `expo-module`
+- `expo-tailwind-setup`
+- `expo-ui-jetpack-compose`
+- `expo-ui-swift-ui`
+- `native-data-fetching`
+- `upgrading-expo`
+- `use-dom`

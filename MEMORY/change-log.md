@@ -1,5 +1,31 @@
 # Memory Change Log
 
+## 2026-04-06
+- Added the upstream Expo skill package to the brain-owned skill system:
+  - added canonical packages under `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/` for:
+    - `building-native-ui`
+    - `expo-api-routes`
+    - `expo-cicd-workflows`
+    - `expo-deployment`
+    - `expo-dev-client`
+    - `expo-module`
+    - `expo-tailwind-setup`
+    - `expo-ui-jetpack-compose`
+    - `expo-ui-swift-ui`
+    - `native-data-fetching`
+    - `upgrading-expo`
+    - `use-dom`
+  - retained upstream supporting `references/` and `scripts/` directories where present
+  - normalized a small set of imported frontmatter fields so the Expo skills validate in the local brain/Cursor/Codex skill system
+  - added Cursor mirror packages under `/Users/apache/.cursor/skills/`
+  - added Codex mirror packages under `/Users/apache/.codex/skills/`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/agent-skills-registry.md` with Expo package provenance, scope, and mirror status
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/skill-deployment.md` with the new canonical and mirror targets
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/AGENTS.md` so future agents auto-route matching Expo-specific tasks to the canonical brain-owned Expo skills
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-expo-skills-install-and-auto-routing-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-expo-skills-install-and-auto-routing-verification.md`
+
 ## 2026-04-04
 - Added the upstream `solid` skill package to the brain-owned skill system:
   - added canonical package `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/solid/` including `SKILL.md` plus supporting `references/*.md`
