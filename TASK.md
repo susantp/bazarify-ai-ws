@@ -1,17 +1,17 @@
 # Active Task
 
 ## Title
-React Native navigation stabilization around auth and search
+Replace Heroicons with Expo icon primitives in the mobile app
 
 ## Status
 Completed
 
 ## Scope
-- stabilize auth and account navigation ownership in the Expo app
-- retire stale duplicate guest auth routes in favor of the canonical public auth-entry paths
-- make search navigation route-driven and reset leaked filter state across query changes
-- verify the slice with targeted repo checks and record toolchain blockers where checks are already broken
+- remove the `react-native-heroicons` dependency from the Expo app
+- replace all Heroicons usages with Expo-supported icon components already available in the app toolchain
+- keep the change behavior-preserving and limited to icon rendering, imports, and dependency cleanup
+- verify the migration with targeted reference, formatting, and repo checks and record unrelated repo blockers
 
 ## Reports
-- `REPORTS/TASK-mobile-navigation-auth-search-stabilization-implementation.md`
-- `REPORTS/TASK-mobile-navigation-auth-search-stabilization-verification.md`
+- `REPORTS/TASK-mobile-expo-icon-migration-implementation.md`
+- `REPORTS/TASK-mobile-expo-icon-migration-verification.md`
