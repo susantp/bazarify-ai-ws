@@ -1,18 +1,16 @@
 # Active Task
 
 ## Title
-Stabilize mobile auth, logout, and auth-domain redirection
+Backend container command convention
 
 ## Status
 Completed
 
 ## Scope
-- audit logout, auth transition ownership, and auth-domain correction in the Expo app
-- fix logout so session clearing, route-tree hold, and post-auth/post-logout navigation are coordinated by the auth lifecycle instead of timer-based root behavior
-- centralize authenticated session writes so login and register use the same token/user persistence semantics
-- clear stale private state and tighten protected redirect storage so auth transitions do not leak private state or invalid redirect targets
-- verify the slice with targeted formatting, type-scan, and auth-surface consistency checks
+- persist a brain-level rule for how agents should run commands in the real core backend container
+- make the rule explicit that backend means `bazzarify-docker` / `frankenphp`, not the `bazzarify-consumer` proxy repo
+- standardize the preferred command form to `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp ...`
+- keep an absolute compose-path fallback for shells where `BAZZARIFY_DEV_PATH` is not exported
 
 ## Reports
-- `REPORTS/TASK-mobile-auth-logout-redirection-implementation.md`
-- `REPORTS/TASK-mobile-auth-logout-redirection-verification.md`
+- `REPORTS/TASK-backend-container-command-convention.md`

@@ -49,11 +49,12 @@ Last initialized: 2026-02-16
 - Vendor session authority remains encrypted httpOnly `session` cookie.
 - Mobile auth eligibility should be resolved before protected route content paints; post-mount layout redirects are fallback safety checks, not primary auth-flow control.
 - Mobile per-layout guards must not perform per-focus SecureStore reads or per-focus render resets; centralized auth state is the routing authority.
+- Mobile runtime auth authority is a single session state machine with explicit phases (`bootstrapping`, `guest`, `authenticating`, `authenticated`, `logging_out`, `reauth_required`); compatibility atoms may derive from it, but no other layer may become a second source of truth.
 - Protected-route navigation after login/registration must occur from root auth transition handling (after authenticated route tree activation), not directly inside auth action handlers.
-- UI components must determine auth capability from centralized runtime auth state (`authStatus`/auth atoms), never by direct SecureStore token reads.
+- UI components must determine auth capability from centralized runtime auth state (`authSession`/derived auth atoms), never by direct SecureStore token reads.
 - Public and authenticated capability trees must remain structurally separated; auth transitions must swap mounted trees rather than dispatch navigation actions.
 - Root auth switching must mount different navigator trees (`AuthenticatedRoot` vs `GuestRoot`), not conditionally swap `Stack.Screen` children within one persistent `Stack`.
-- Router tree must remain unmounted behind a neutral frame while auth transition hold is active; resolver keeps navigation authority during that hold window.
+- Neutral loading frames during bootstrapping/authenticating/logging_out must derive from session phase, not a separately managed route-hold flag.
 - Auth-entry routes (login/register/password reset) may live inside the public shell, but they must not become owners of authenticated capability. When reached while authenticated, they must redirect away to an authenticated destination.
 
 ## Drift Guard
@@ -65,16 +66,17 @@ Last initialized: 2026-02-16
   - side effects
   - token propagation
 - Mobile non-root layers (axios interceptors, logout handlers, guards) must not redirect between auth domains using `router.replace`; they may mutate auth state only.
-- Unauthorized and logout flows must clear auth session state (`token/user/authStatus`) and allow root auth tree swap to control screen domain transition.
+- SecureStore helpers are storage-only adapters; runtime auth transitions belong to the session controller/service layer.
+- Unauthorized and logout flows must clear auth session state and allow root auth tree swap to control screen domain transition.
 - Auth transition navigation authority is exclusive to `/Users/apache/techbizz/bazzarify-app/modules/auth/components/AuthTransitionResolver.tsx`.
 - No other mobile layer may navigate due to auth state change; non-resolver layers may only mutate auth/session state.
 - Mobile OAuth callback redirect URIs must be built with AuthSession redirect URI builder using app scheme and a non-screen callback path.
 - OAuth return is data-only completion: consumer OAuth callback/redirect endpoints must target a non-routable app-scheme callback path used by AuthSession result handling, not guest/app screen routes.
 - Consumer OAuth endpoints must never emit deep links to expo-router auth screens (for example `guest/login`).
 - `/Users/apache/techbizz/bazzarify-app/app/index.tsx` must remain auth-neutral (no auth-driven `Redirect`/`router.replace`), so auth transitions stay resolver-owned.
-- Bootstrap lifecycle is process-scoped and must not depend on auth or navigation rendering.
+- Bootstrap lifecycle restores persisted session identity only; authenticated app-data hydration and foreground refresh must remain separate side effects.
 - All auth landing routes must be group-qualified after tree split (guest/auth canonical targets must reference explicit route-group ownership).
-- Guest route classification must follow current route-group ownership (`/(guest)` and `/(guest)/*`), not legacy `/guest` prefixes.
+- Guest/private/auth-entry route classification must come from one shared route-policy source, not duplicated prefix lists.
 
 ## Transport Boundary Rule (2026-02-18)
 All external input (deep links, query params, headers, cookies, request payloads) is transport-layer data and must never directly mutate domain state.

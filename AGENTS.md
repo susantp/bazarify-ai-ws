@@ -3,6 +3,7 @@
 This repository is the operational brain for the Bazarify ecosystem. Extend it in place. Do not replace `INDEX/`, `MAP/`, `MEMORY/`, `TASK.md`, `last_commit.txt`, or `MEMORY/.memory-baseline`.
 
 ## Required Read Order
+
 1. `INDEX/README.md`
 2. `GOVERNANCE.md`
 3. `CORE/TASK_LIFECYCLE.md`
@@ -11,6 +12,7 @@ This repository is the operational brain for the Bazarify ecosystem. Extend it i
 6. `TASK.md`
 
 ## Operating Rules
+
 - Treat `INDEX/`, `MAP/`, `MEMORY/`, `TASK.md`, `last_commit.txt`, and `MEMORY/.memory-baseline` as authoritative existing brain components.
 - This workspace governs multiple sibling repositories. Inspect this repository and the sibling Bazarify application repositories before making governance or memory updates.
 - Planning, analysis, implementation, verification, and cleanup artifacts must be written to `REPORTS/` when a persisted report is required.
@@ -25,8 +27,10 @@ This repository is the operational brain for the Bazarify ecosystem. Extend it i
 - When a task in a sibling Expo repository is about Expo Router UI, API routes, native data fetching, EAS deployment/workflows, dev clients, SDK upgrades, Expo modules, Tailwind setup, DOM components, or Expo UI packages, proactively read and apply the matching canonical brain skill under `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/` without waiting for the user to request it explicitly.
 - When a task in a sibling Next.js repository is about best practices, performance, polishing, or reviewing recently modified app code without changing intended behavior, proactively read and apply the canonical brain skill at `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/nextjs-best-practices/SKILL.md` without waiting for the user to request it explicitly.
 - When a task in a sibling TypeScript codebase is about SOLID-oriented refactoring, TDD, code quality, testing strategy, debugging, or architecture/design decisions, proactively read and apply the canonical brain skill at `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/solid/SKILL.md` without waiting for the user to request it explicitly.
+- When a task needs command execution inside the real core backend container, treat backend as `bazzarify-docker`/`frankenphp`, not the `bazzarify-consumer` proxy repository. Prefer running backend commands through `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp ...` so the command works from any current directory. If `BAZZARIFY_DEV_PATH` is unavailable in the shell, fall back to the absolute compose path `/Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml`.
 
 ## Bootstrap Intent
+
 - `INDEX/README.md` provides the current memory-first entrypoint.
 - `GOVERNANCE.md` defines cross-agent operating policy.
 - `CORE/` defines lifecycle, reporting, cleanup, source-of-truth, architecture review, and reconciliation expectations.

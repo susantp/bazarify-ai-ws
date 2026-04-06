@@ -1,6 +1,21 @@
 # Memory Change Log
 
 ## 2026-04-06
+- Added a backend container command convention to the brain:
+  - backend command execution now explicitly means the real core backend `frankenphp` service under `bazzarify-docker`, not the `bazzarify-consumer` proxy repo
+  - future agents should prefer `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp ...` for backend commands
+  - when `BAZZARIFY_DEV_PATH` is unavailable in the shell, agents should fall back to `/Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml`
+- Task report:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-backend-container-command-convention.md`
+- Replaced the Expo app auth patch stack with a session-authority redesign:
+  - introduced a single mobile auth session controller with explicit phases for bootstrap, login, logout, authenticated, and reauth-required transitions
+  - refactored `/Users/apache/techbizz/bazzarify-app/modules/auth/utils/token.ts` into storage-only helpers and moved runtime auth mutation into the session controller
+  - replaced duplicated auth/private route-prefix ownership with one shared route-policy source and narrowed root auth navigation back to the resolver
+  - moved login/register success side effects out of auth action handlers and into session-driven effects, while shifting cart/address hydration behind authenticated session entry and resume refresh
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md` to record the new governed mobile auth pattern
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-redesign-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-mobile-auth-redesign-verification.md`
 - Added the upstream Expo skill package to the brain-owned skill system:
   - added canonical packages under `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/` for:
     - `building-native-ui`
