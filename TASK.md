@@ -1,17 +1,17 @@
 # Active Task
 
 ## Title
-Expo skills install and auto-routing
+React Native navigation stabilization around auth and search
 
 ## Status
 Completed
 
 ## Scope
-- install the upstream Expo skill package from `https://github.com/expo/skills` into the brain-owned skill system
-- retain upstream supporting files such as `references/*.md` and `scripts/*` in the canonical brain copy and both tool mirrors
-- add a brain-level routing rule for Expo-specific implementation, deployment, upgrade, and tooling tasks
-- register and verify the imported Expo skills across brain, Cursor, and Codex
+- stabilize auth and account navigation ownership in the Expo app
+- retire stale duplicate guest auth routes in favor of the canonical public auth-entry paths
+- make search navigation route-driven and reset leaked filter state across query changes
+- verify the slice with targeted repo checks and record toolchain blockers where checks are already broken
 
 ## Reports
-- `REPORTS/TASK-expo-skills-install-and-auto-routing-implementation.md`
-- `REPORTS/TASK-expo-skills-install-and-auto-routing-verification.md`
+- `REPORTS/TASK-mobile-navigation-auth-search-stabilization-implementation.md`
+- `REPORTS/TASK-mobile-navigation-auth-search-stabilization-verification.md`
