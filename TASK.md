@@ -1,18 +1,17 @@
 # Active Task
 
 ## Title
-Brain-owned skill authority
+Solid skill install and auto-routing
 
 ## Status
 Completed
 
 ## Scope
-- move reusable skill authority into this brain workspace
-- create a canonical registry and canonical skill payload copies under `MEMORY/`
-- repoint `AGENTS.md` routing rules to brain-owned skill paths instead of tool-local Cursor paths
-- treat Cursor and Codex skill files as mirrors of the brain-owned copies
-- verify that the three current skills match across brain, Cursor, and Codex
+- install the upstream `solid` skill package into the brain-owned skill system
+- retain its supporting `references/*.md` files in the canonical brain copy and both tool mirrors
+- add a brain-level routing rule for matching SOLID/TDD/code-quality/architecture tasks
+- register and verify the package across brain, Cursor, and Codex
 
 ## Reports
-- `REPORTS/TASK-brain-skill-authority-implementation.md`
-- `REPORTS/TASK-brain-skill-authority-verification.md`
+- `REPORTS/TASK-solid-skill-install-and-auto-routing-implementation.md`
+- `REPORTS/TASK-solid-skill-install-and-auto-routing-verification.md`

@@ -12,11 +12,13 @@ Date: 2026-04-04
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/laravel-simplifier/SKILL.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/react-native-best-practices/SKILL.md`
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/nextjs-best-practices/SKILL.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/solid/SKILL.md`
 
 ## Deployment Rule
 - The brain-owned copy is authoritative.
 - Tool-local files are mirrors only.
 - `AGENTS.md` should route to the brain-owned copy, not to a tool-local path.
+- If a skill includes supporting files such as `references/*.md`, mirror the full skill directory, not just `SKILL.md`.
 
 ## Mirror Targets
 
@@ -24,11 +26,13 @@ Date: 2026-04-04
 - `/Users/apache/.cursor/skills/laravel-simplifier/SKILL.md`
 - `/Users/apache/.cursor/skills/react-native-best-practices/SKILL.md`
 - `/Users/apache/.cursor/skills/nextjs-best-practices/SKILL.md`
+- `/Users/apache/.cursor/skills/solid/SKILL.md`
 
 ### Codex
 - `/Users/apache/.codex/skills/laravel-simplifier/SKILL.md`
 - `/Users/apache/.codex/skills/react-native-best-practices/SKILL.md`
 - `/Users/apache/.codex/skills/nextjs-best-practices/SKILL.md`
+- `/Users/apache/.codex/skills/solid/SKILL.md`
 
 ## Update Workflow
 1. Update the canonical brain copy under `MEMORY/skills/`.
@@ -39,9 +43,11 @@ Date: 2026-04-04
 
 ## Verification Rule
 - Verification should compare each tool-local mirror against the canonical brain copy.
+- For package-style skills, verification should compare all mirrored files under the skill directory, not only `SKILL.md`.
 - If a mirror diverges, re-copy the brain-owned version instead of editing the mirror by hand.
 
 ## Current Skills
 - `laravel-simplifier`
 - `react-native-best-practices`
 - `nextjs-best-practices`
+- `solid`

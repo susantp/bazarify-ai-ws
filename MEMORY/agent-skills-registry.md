@@ -4,6 +4,7 @@ This file is the canonical registry for reusable cross-tool skills owned by this
 
 ## Authority
 - Canonical skill payloads live under `MEMORY/skills/<skill-id>/SKILL.md`.
+- Some skills also include supporting files such as `references/*.md` under `MEMORY/skills/<skill-id>/`.
 - Tool-local skill files in Cursor or Codex are mirrors, not sources of truth.
 - Upstream repositories remain provenance references, not runtime authority.
 - `AGENTS.md` should route to the canonical brain copy, not a tool-local path.
@@ -74,6 +75,26 @@ This file is the canonical registry for reusable cross-tool skills owned by this
   - `/Users/apache/.codex/skills/nextjs-best-practices/SKILL.md`
 - Derivation note:
   - concise local adaptation of Vercel's React and Next.js performance skill, narrowed into a Next.js-focused portable skill for cross-tool reuse
+- Mirror status:
+  - Cursor: installed and verified against the brain copy on 2026-04-04
+  - Codex: installed and verified against the brain copy on 2026-04-04
+
+### `solid`
+- Scope:
+  - SOLID-oriented refactoring, TDD, clean-code review, testing strategy, debugging, and architecture/design guidance for sibling TypeScript codebases in this ecosystem
+- Trigger pattern:
+  - use when sibling TypeScript repo work is about SOLID refactoring, code quality, tests, debugging, or architecture/design decisions
+- Upstream source:
+  - package: `https://github.com/ramziddin/solid-skills/tree/main/skills/solid`
+  - source file: `https://raw.githubusercontent.com/ramziddin/solid-skills/main/skills/solid/SKILL.md`
+- Canonical brain copy:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/solid/SKILL.md`
+- Cursor mirror:
+  - `/Users/apache/.cursor/skills/solid/SKILL.md`
+- Codex mirror:
+  - `/Users/apache/.codex/skills/solid/SKILL.md`
+- Derivation note:
+  - exact upstream package mirror with supporting reference docs retained under each skill directory's `references/`
 - Mirror status:
   - Cursor: installed and verified against the brain copy on 2026-04-04
   - Codex: installed and verified against the brain copy on 2026-04-04

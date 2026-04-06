@@ -1,6 +1,18 @@
 # Memory Change Log
 
 ## 2026-04-04
+- Added the upstream `solid` skill package to the brain-owned skill system:
+  - added canonical package `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/solid/` including `SKILL.md` plus supporting `references/*.md`
+  - added Cursor mirror package under `/Users/apache/.cursor/skills/solid/`
+  - added Codex mirror package under `/Users/apache/.codex/skills/solid/`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/agent-skills-registry.md` with scope, trigger, provenance, and mirror status
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/AGENTS.md` so future agents auto-route matching SOLID/TDD/code-quality/architecture tasks to the canonical brain-owned `solid` skill
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/runbooks/skill-deployment.md` and `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/README.md` to support package-style skills with `references/`
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-solid-skill-install-and-auto-routing-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-solid-skill-install-and-auto-routing-verification.md`
+
+## 2026-04-04
 - Migrated reusable skill authority into the brain workspace:
   - added canonical skill registry `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/agent-skills-registry.md`
   - added canonical skill payloads under `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/`
