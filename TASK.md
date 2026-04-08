@@ -1,14 +1,14 @@
 # Active Task
 
 ## Title
-Vendor product import low-memory backlog note
+Admin store category management backlog note
 
 ## Status
 Completed
 
 ## Scope
-- persist the analyzed low-memory risk in the vendor product bulk-import pipeline as a governed backlog note
-- keep the issue discoverable from workspace task history instead of leaving it in session-only discussion
+- persist the need for a separate admin per-store category-management flow
+- keep that future work distinct from store-type onboarding defaults and additive onboarding bulk apply
 
 ## Reports
-- `REPORTS/TASK-vendor-product-import-low-memory-backlog-note.md`
+- `REPORTS/TASK-admin-store-category-management-backlog-note.md`
