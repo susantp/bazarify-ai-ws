@@ -1,16 +1,19 @@
 # Active Task
 
 ## Title
-Fix queue-worker healthcheck in production compose
+Store-onboarding category selector redesign
 
 ## Status
 Completed
 
 ## Scope
-- remove the inherited HTTP healthcheck from the production `queue-worker` service
-- keep the dedicated Redis-backed worker running without false unhealthy status
-- redeploy the worker on the remote VM and verify the runtime status reflects the real process behavior
+- redesign store-onboarding category selection to stop eagerly loading 500 sellable categories
+- keep the current onboarding save and bulk-apply behavior intact
+- reduce cold-route payload and memory pressure with a search-first selector flow
 
 ## Reports
-- `REPORTS/TASK-queue-worker-healthcheck-fix-implementation.md`
-- `REPORTS/TASK-queue-worker-healthcheck-fix-verification.md`
+- `REPORTS/TASK-store-onboarding-selector-analysis.md`
+- `REPORTS/TASK-store-onboarding-selector-plan.md`
+- `REPORTS/TASK-store-onboarding-selector-implementation.md`
+- `REPORTS/TASK-store-onboarding-selector-verification.md`
+- `REPORTS/TASK-store-onboarding-selector-cleanup.md`
