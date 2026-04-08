@@ -1,14 +1,19 @@
 # Active Task
 
 ## Title
-Admin store category management backlog note
+Mobile product-detail variant availability completion
 
 ## Status
 Completed
 
 ## Scope
-- persist the need for a separate admin per-store category-management flow
-- keep that future work distinct from store-type onboarding defaults and additive onboarding bulk apply
+- make variant-level `available_to_sell` canonical on the consumer product-detail boundary
+- tighten consumer and Expo schemas to the real contract
+- remove product-detail fallback logic that assumed variant availability might be absent
 
 ## Reports
-- `REPORTS/TASK-admin-store-category-management-backlog-note.md`
+- `REPORTS/TASK-mobile-product-detail-variant-availability-completion-analysis.md`
+- `REPORTS/TASK-mobile-product-detail-variant-availability-completion-plan.md`
+- `REPORTS/TASK-mobile-product-detail-variant-availability-completion-implementation.md`
+- `REPORTS/TASK-mobile-product-detail-variant-availability-completion-verification.md`
+- `REPORTS/TASK-mobile-product-detail-variant-availability-completion-cleanup.md`
