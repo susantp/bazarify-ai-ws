@@ -56,6 +56,20 @@ Anchor files:
 - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/components/client/StoreOnboardingManagement.tsx`
 - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/store-actions.ts`
 
+## Backend-Owned Toggle Explanation Rule (2026-04-09)
+- Non-obvious vendor/admin controls should explain the boundary between actor intent and backend authority at the point of use.
+- Canonical explanation shape:
+  - what the actor controls manually
+  - what backend still derives or enforces
+- Variant availability anchor:
+  - vendor controls `available`
+  - backend computes `available_to_sell` from availability, stock, and reservations
+  - a raw `Availability` switch alone is semantically incomplete
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/ui/VariantGrid.tsx`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Models/Variant.php`
+
 ## Communication Path Anchors
 - Mobile talks to Consumer BFF paths (`/api/v1/...`) configured through Expo app config.
 - Consumer BFF proxies to backend module routes and validates contracts at edge.

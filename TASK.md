@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Mobile product-detail variant availability completion
+Brain update for backend-owned toggle explanation rule
 
 ## Status
 Completed
 
 ## Scope
-- make variant-level `available_to_sell` canonical on the consumer product-detail boundary
-- tighten consumer and Expo schemas to the real contract
-- remove product-detail fallback logic that assumed variant availability might be absent
+- persist the rule that non-obvious UI controls over backend-owned concepts need concise helper copy
+- anchor the rule with the vendor product variant availability toggle example
+- record where backend remains the source of truth and UI only explains the contract boundary
 
 ## Reports
-- `REPORTS/TASK-mobile-product-detail-variant-availability-completion-analysis.md`
-- `REPORTS/TASK-mobile-product-detail-variant-availability-completion-plan.md`
-- `REPORTS/TASK-mobile-product-detail-variant-availability-completion-implementation.md`
-- `REPORTS/TASK-mobile-product-detail-variant-availability-completion-verification.md`
-- `REPORTS/TASK-mobile-product-detail-variant-availability-completion-cleanup.md`
+- `REPORTS/TASK-brain-backend-owned-toggle-explanation-analysis.md`
+- `REPORTS/TASK-brain-backend-owned-toggle-explanation-plan.md`
+- `REPORTS/TASK-brain-backend-owned-toggle-explanation-implementation.md`
+- `REPORTS/TASK-brain-backend-owned-toggle-explanation-verification.md`
+- `REPORTS/TASK-brain-backend-owned-toggle-explanation-cleanup.md`

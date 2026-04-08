@@ -1,6 +1,19 @@
 # Memory Change Log
 
 ## 2026-04-09
+- Added a backend-owned toggle explanation rule to the workspace brain:
+  - non-obvious UI controls should include concise helper copy when they front backend-owned semantics or backend-derived outcomes
+  - anchored the rule with the vendor product variant availability toggle:
+    - vendor controls `available`
+    - backend computes `available_to_sell`
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-backend-owned-toggle-explanation-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-backend-owned-toggle-explanation-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-backend-owned-toggle-explanation-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-backend-owned-toggle-explanation-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-backend-owned-toggle-explanation-cleanup.md`
+
+## 2026-04-09
 - Added a memory-efficient selection-surface rule to the workspace brain after the vendor store-onboarding selector redesign:
   - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
   - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavior-anchors.md`
