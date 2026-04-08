@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Store-onboarding category selector redesign
+Brain update for memory-efficient selection design
 
 ## Status
 Completed
 
 ## Scope
-- redesign store-onboarding category selection to stop eagerly loading 500 sellable categories
-- keep the current onboarding save and bulk-apply behavior intact
-- reduce cold-route payload and memory pressure with a search-first selector flow
+- add a brain rule for memory-efficient selection surfaces on constrained/authenticated routes
+- record the store-onboarding redesign as the concrete behavior anchor
+- keep the governed memory/report trail aligned with the new design constraint
 
 ## Reports
-- `REPORTS/TASK-store-onboarding-selector-analysis.md`
-- `REPORTS/TASK-store-onboarding-selector-plan.md`
-- `REPORTS/TASK-store-onboarding-selector-implementation.md`
-- `REPORTS/TASK-store-onboarding-selector-verification.md`
-- `REPORTS/TASK-store-onboarding-selector-cleanup.md`
+- `REPORTS/TASK-brain-memory-efficient-selection-analysis.md`
+- `REPORTS/TASK-brain-memory-efficient-selection-plan.md`
+- `REPORTS/TASK-brain-memory-efficient-selection-implementation.md`
+- `REPORTS/TASK-brain-memory-efficient-selection-verification.md`
+- `REPORTS/TASK-brain-memory-efficient-selection-cleanup.md`

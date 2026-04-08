@@ -1,5 +1,20 @@
 # Memory Change Log
 
+## 2026-04-09
+- Added a memory-efficient selection-surface rule to the workspace brain after the vendor store-onboarding selector redesign:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavior-anchors.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/architecture-direction.md`
+- Outcome:
+  - large option-universe selectors should keep selected-state separate from discovery-state
+  - search-first or paginated discovery is preferred over eager-loading full selectable datasets into initial render on constrained/authenticated surfaces
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-memory-efficient-selection-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-memory-efficient-selection-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-memory-efficient-selection-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-memory-efficient-selection-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-memory-efficient-selection-cleanup.md`
+
 ## 2026-04-06
 - Added a backend container command convention to the brain:
   - backend command execution now explicitly means the real core backend `frankenphp` service under `bazzarify-docker`, not the `bazzarify-consumer` proxy repo

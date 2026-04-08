@@ -46,6 +46,16 @@ Anchor files:
 Anchor files:
 - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/*/app/Providers/RouteServiceProvider.php`
 
+## Search-First Selection Surfaces (2026-04-09)
+- Large authenticated selection surfaces should load current selections first and fetch additional options incrementally.
+- Do not preload large option universes into initial server render just to support local filtering.
+- Discovery state (search results / paginated options) must remain separate from selected-state ownership so chosen items stay visible even when not present in the current result page.
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/settings/store-onboarding/page.tsx`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/components/client/StoreOnboardingManagement.tsx`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/store-actions.ts`
+
 ## Communication Path Anchors
 - Mobile talks to Consumer BFF paths (`/api/v1/...`) configured through Expo app config.
 - Consumer BFF proxies to backend module routes and validates contracts at edge.
