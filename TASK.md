@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Brain update for backend-owned toggle explanation rule
+Vendor variant availability helper copy
 
 ## Status
 Completed
 
 ## Scope
-- persist the rule that non-obvious UI controls over backend-owned concepts need concise helper copy
-- anchor the rule with the vendor product variant availability toggle example
-- record where backend remains the source of truth and UI only explains the contract boundary
+- add concise helper copy to the vendor product variant availability surface
+- keep backend authority unchanged while clarifying the manual-vs-derived boundary
+- close the slice under the standard workspace lifecycle
 
 ## Reports
-- `REPORTS/TASK-brain-backend-owned-toggle-explanation-analysis.md`
-- `REPORTS/TASK-brain-backend-owned-toggle-explanation-plan.md`
-- `REPORTS/TASK-brain-backend-owned-toggle-explanation-implementation.md`
-- `REPORTS/TASK-brain-backend-owned-toggle-explanation-verification.md`
-- `REPORTS/TASK-brain-backend-owned-toggle-explanation-cleanup.md`
+- `REPORTS/TASK-vendor-variant-availability-helper-analysis.md`
+- `REPORTS/TASK-vendor-variant-availability-helper-plan.md`
+- `REPORTS/TASK-vendor-variant-availability-helper-implementation.md`
+- `REPORTS/TASK-vendor-variant-availability-helper-verification.md`
+- `REPORTS/TASK-vendor-variant-availability-helper-cleanup.md`
