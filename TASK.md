@@ -1,19 +1,14 @@
 # Active Task
 
 ## Title
-Brain update for memory-efficient selection design
+Vendor product import low-memory backlog note
 
 ## Status
 Completed
 
 ## Scope
-- add a brain rule for memory-efficient selection surfaces on constrained/authenticated routes
-- record the store-onboarding redesign as the concrete behavior anchor
-- keep the governed memory/report trail aligned with the new design constraint
+- persist the analyzed low-memory risk in the vendor product bulk-import pipeline as a governed backlog note
+- keep the issue discoverable from workspace task history instead of leaving it in session-only discussion
 
 ## Reports
-- `REPORTS/TASK-brain-memory-efficient-selection-analysis.md`
-- `REPORTS/TASK-brain-memory-efficient-selection-plan.md`
-- `REPORTS/TASK-brain-memory-efficient-selection-implementation.md`
-- `REPORTS/TASK-brain-memory-efficient-selection-verification.md`
-- `REPORTS/TASK-brain-memory-efficient-selection-cleanup.md`
+- `REPORTS/TASK-vendor-product-import-low-memory-backlog-note.md`
