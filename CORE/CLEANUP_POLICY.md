@@ -8,6 +8,7 @@ Cleanup is a mandatory task phase.
 - Do not leave tool-specific planning directories such as `.cursor/`, `.cursor/plans/`, `.ai/`, or `.tmp/`.
 - Confirm documentation references still point at valid authoritative files.
 - Ensure any new governance document does not create a competing source of truth.
+- For repo-tracked code changes in `/Users/apache/techbizz/bazzarify-docker/src/backend`, run the canonical containerized Pint command inside `frankenphp` before closeout. Docs-only backend slices do not require this step.
 - If the task produced a clean implementation slice, stage it for commit or explicitly record why commit is deferred.
 - If the slice is verified and regression-clean, defer commit only for an explicit reason; otherwise commit by default.
 

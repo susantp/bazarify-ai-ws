@@ -1,6 +1,18 @@
 # Memory Change Log
 
 ## 2026-04-09
+- Added a mandatory backend Pint discipline rule to the workspace brain:
+  - repo-tracked code changes in the main backend must run containerized Pint inside `frankenphp` before closeout
+  - the existing canonical command remains `vendor/bin/pint --dirty --format agent`
+  - docs-only backend slices do not require the formatter step
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-backend-pint-discipline-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-backend-pint-discipline-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-backend-pint-discipline-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-backend-pint-discipline-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-backend-pint-discipline-cleanup.md`
+
+## 2026-04-09
 - Added a backend-owned toggle explanation rule to the workspace brain:
   - non-obvious UI controls should include concise helper copy when they front backend-owned semantics or backend-derived outcomes
   - anchored the rule with the vendor product variant availability toggle:

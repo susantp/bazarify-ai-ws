@@ -21,6 +21,7 @@ This governance layer extends the existing repository brain in place. It does no
 - Avoid over-engineering. Do not introduce abstraction, indirection, or future-proofing that is not justified by the current problem.
 - For framework, library, or platform-sensitive work, agents must verify against current authoritative documentation when the relevant behavior may have changed or when stale assumptions would create risk.
 - Cleanup must occur before completion. Temporary artifacts, stale notes, and superseded task scratch files must not be left behind.
+- Repo-tracked backend code changes in the main `frankenphp` backend must include a containerized Pint formatter run before closeout. Treat a missing Pint run as incomplete backend lifecycle discipline, not an optional polish step.
 - Non-trivial completed task slices should be committed with meaningful messages when repository state allows a clean boundary; commit history is part of the system's evolution record.
 - When a task is too broad, cross-cutting, risky, or difficult to verify cleanly as one unit, agents should default to chunking it into smaller governed slices rather than forcing one large implementation pass.
 - Once a slice has completed the lifecycle and no unresolved regression remains for that slice, agents should commit by default rather than waiting for the user to restate commit preference.
