@@ -27,6 +27,9 @@ Last initialized: 2026-02-16
 - Canonical response envelopes are present on both success and failure paths; callers must not infer failure from `metaData` presence alone.
 - Remote failure classification must use canonical metadata values (primarily non-empty `metaData.error`), not envelope existence.
 - Backend field-keyed validation errors must survive exception rendering and transport layers when the caller needs inline field feedback; do not flatten them to a single message during API/BFF transport.
+- Business failure semantics must originate from domain/application-owned error types, not from framework/controller/transport layers.
+- Framework adapters may translate domain/application errors into protocol-native responses (HTTP status, envelope shape, UI-safe message, logs), but they must not become the canonical source of business error meaning.
+- Domain/application layers must not depend on framework exception classes, controller advice, HTTP status codes, or transport response objects as their business error model.
 - When field-keyed validation reaches a form surface, the UI must bind it into visible field or section feedback; summary-only rendering is insufficient.
 - Once a field-level validation error is visible, the corresponding error must clear on the relevant input-repair boundary; stale errors that only disappear on the next submit are incomplete wiring.
 - User-entered numeric inputs may be string-form only at input/transport edges; any frontend computation and all backend business logic must use explicit normalized values, with backend remaining final validation authority.

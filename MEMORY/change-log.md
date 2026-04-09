@@ -1,6 +1,17 @@
 # Memory Change Log
 
 ## 2026-04-09
+- Added a global domain-error transport-boundary rule to the brain:
+  - business failure semantics must originate in domain/application-owned error types
+  - framework/controller/transport layers may only translate those into HTTP/envelope/UI-safe responses
+  - domain error models must stay independent of framework exception classes and transport response objects
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-domain-error-transport-boundary-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-domain-error-transport-boundary-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-domain-error-transport-boundary-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-domain-error-transport-boundary-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-domain-error-transport-boundary-cleanup.md`
+
 - Added Phase 0 Spring migration design details to the brain:
   - defined the preferred internal identity contract as a short-lived signed JWT carried in a trusted internal header
   - anchored the first Spring-owned endpoint set to vendor/admin ProductManagement read flows

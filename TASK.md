@@ -1,20 +1,20 @@
 # Active Task
 
 ## Title
-Spring Boot phase0 identity and first-slice design
+Brain domain-error transport-boundary rule
 
 ## Status
 Completed
 
 ## Scope
-- design the explicit internal identity contract for Laravel-to-Spring admin/vendor requests
-- define the first Spring endpoint slice for vendor/admin ProductManagement reads
-- anchor the phase0 migration flow to current vendor auth/session behavior and backend product/store policy rules
-- persist the next-step governed reports and distilled migration refinements for implementation follow-up
+- persist a cross-repository architectural rule that business failures must originate as domain-owned errors
+- require framework/controller/transport layers to project domain errors into transport responses without inventing business semantics
+- anchor the rule in workspace invariants and behavior notes so future edits across apps and services follow the same boundary
+- record the rule in the governed report trail and memory change log
 
 ## Reports
-- `REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-analysis.md`
-- `REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-plan.md`
-- `REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-implementation.md`
-- `REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-verification.md`
-- `REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-cleanup.md`
+- `REPORTS/TASK-brain-domain-error-transport-boundary-analysis.md`
+- `REPORTS/TASK-brain-domain-error-transport-boundary-plan.md`
+- `REPORTS/TASK-brain-domain-error-transport-boundary-implementation.md`
+- `REPORTS/TASK-brain-domain-error-transport-boundary-verification.md`
+- `REPORTS/TASK-brain-domain-error-transport-boundary-cleanup.md`

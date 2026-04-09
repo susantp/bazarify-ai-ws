@@ -22,6 +22,18 @@ Anchor files:
 - `/Users/apache/techbizz/bazzarify-consumer/src/modules/core/schemas/ApiResponseSchema.ts`
 - `/Users/apache/techbizz/bazzarify-consumer/src/modules/core/utils/jsonResponse.utils.ts`
 
+## Domain Error Ownership Rule (2026-04-09)
+- Business failures are defined by domain/application-owned error types.
+- Controllers, exception handlers, BFF route handlers, fetch helpers, and other framework edges may only translate those errors into transport-native responses.
+- Framework-native exceptions may still represent infrastructure/runtime faults, but they must not become the canonical source of business semantics.
+- Practical intent:
+  - domain decides what failed
+  - transport decides how that failure is expressed on the wire or UI surface
+
+Anchor files:
+- `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+- `/Users/apache/techbizz/bazarify-ai-ws/GOVERNANCE.md`
+
 ## Auth Authority And Propagation
 - Authority: backend Sanctum token.
 - Mobile -> Consumer: `x-api-token` header.
