@@ -1,6 +1,32 @@
 # Memory Change Log
 
 ## 2026-04-09
+- Added Phase 0 Spring migration design details to the brain:
+  - defined the preferred internal identity contract as a short-lived signed JWT carried in a trusted internal header
+  - anchored the first Spring-owned endpoint set to vendor/admin ProductManagement read flows
+  - explicitly deferred product writes, imports, image mutation, and auth-platform rewrite from the first slice
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-cleanup.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-phase0-followup-backlog-note.md`
+
+## 2026-04-09
+- Added a Spring Boot admin/vendor migration baseline to the brain:
+  - persisted a separate distilled migration note for modular Spring migration
+  - locked the transition direction around explicit internal identity contracts instead of shared Laravel Redis sessions
+  - set the preferred first slices to authenticated admin/vendor modules, with product-management reads as the leading candidate
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-admin-vendor-migration-baseline-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-admin-vendor-migration-baseline-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-admin-vendor-migration-baseline-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-admin-vendor-migration-baseline-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-spring-boot-admin-vendor-migration-baseline-cleanup.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/distilled/spring-boot-admin-vendor-migration.md`
+
+## 2026-04-09
 - Added a mandatory backend Pint discipline rule to the workspace brain:
   - repo-tracked code changes in the main backend must run containerized Pint inside `frankenphp` before closeout
   - the existing canonical command remains `vendor/bin/pint --dirty --format agent`

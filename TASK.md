@@ -1,19 +1,20 @@
 # Active Task
 
 ## Title
-Backend Pint discipline brain update
+Spring Boot phase0 identity and first-slice design
 
 ## Status
 Completed
 
 ## Scope
-- persist that repo-tracked code changes in the main backend must run containerized Pint before closeout
-- keep the canonical formatter command unchanged and anchored to the FrankenPHP runbook
-- record the rule in governance, cleanup policy, and the governed report trail
+- design the explicit internal identity contract for Laravel-to-Spring admin/vendor requests
+- define the first Spring endpoint slice for vendor/admin ProductManagement reads
+- anchor the phase0 migration flow to current vendor auth/session behavior and backend product/store policy rules
+- persist the next-step governed reports and distilled migration refinements for implementation follow-up
 
 ## Reports
-- `REPORTS/TASK-brain-backend-pint-discipline-analysis.md`
-- `REPORTS/TASK-brain-backend-pint-discipline-plan.md`
-- `REPORTS/TASK-brain-backend-pint-discipline-implementation.md`
-- `REPORTS/TASK-brain-backend-pint-discipline-verification.md`
-- `REPORTS/TASK-brain-backend-pint-discipline-cleanup.md`
+- `REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-analysis.md`
+- `REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-plan.md`
+- `REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-implementation.md`
+- `REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-verification.md`
+- `REPORTS/TASK-spring-boot-phase0-identity-and-first-slice-cleanup.md`

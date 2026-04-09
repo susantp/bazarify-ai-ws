@@ -21,5 +21,6 @@ This directory stores stable domain knowledge distilled from recurring findings 
 - `auth-and-session-lifecycle.md`
 - `frontend-state-and-routing.md`
 - `api-contracts-and-canonicalization.md`
+- `spring-boot-admin-vendor-migration.md`
 - `vendor-store-and-product-ownership.md`
 - `verification-and-runtime-stability.md`
