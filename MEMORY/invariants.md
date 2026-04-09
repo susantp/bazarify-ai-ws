@@ -46,6 +46,11 @@ Last initialized: 2026-02-16
 - When a model uses soft delete as its canonical delete behavior, UI flows must describe the action as reversible trash/archive semantics rather than irreversible removal.
 - Order destination must be canonicalized in core API and persisted as both operational relational address and immutable snapshot.
 - When extending core API persistence, evolve existing Laravel domain models and tables instead of creating parallel entities unless the domain truly does not exist.
+- Use module-first hierarchical packaging across repos and languages.
+- First boundary is module/feature ownership, second is layer, third is responsibility cluster.
+- Avoid flat technical dumping grounds such as broad `services`, `utils`, or single-folder `persistence` buckets that mix unrelated concerns.
+- Within a module, nested packages/directories should separate concerns such as transport adapters, application ports/use cases, domain types/errors, persistence entities/repositories/adapters, bootstrap/seed flows, and test fixtures/integration coverage.
+- File moves and new code should preserve or improve this hierarchy rather than append more files into flat buckets.
 
 ## Auth Invariants
 - Sanctum token remains authentication authority.

@@ -1,6 +1,12 @@
 # Memory Change Log
 
 ## 2026-04-09
+- Added a global Module-First Hierarchical Packaging rule to the brain:
+  - organize code first by module/feature ownership, then by layer, then by responsibility cluster
+  - avoid flat technical dumping grounds such as broad `services`, `utils`, or single-bucket `persistence` folders
+  - future agents should preserve or improve hierarchy when editing any repo in the Bazarify ecosystem
+
+## 2026-04-09
 - Added a global domain-error transport-boundary rule to the brain:
   - business failure semantics must originate in domain/application-owned error types
   - framework/controller/transport layers may only translate those into HTTP/envelope/UI-safe responses

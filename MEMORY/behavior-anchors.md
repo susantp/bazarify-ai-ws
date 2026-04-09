@@ -34,6 +34,23 @@ Anchor files:
 - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
 - `/Users/apache/techbizz/bazarify-ai-ws/GOVERNANCE.md`
 
+## Module-First Hierarchical Packaging (2026-04-09)
+- Organize code first by module/feature ownership, then by architectural layer, then by responsibility cluster within that layer.
+- Do not let technical folders become flat dumping grounds.
+- Example preferred shape:
+  - `modules/<feature>/domain`
+  - `modules/<feature>/application`
+  - `modules/<feature>/interfaces/http`
+  - `modules/<feature>/infrastructure/persistence/entity`
+  - `modules/<feature>/infrastructure/persistence/repository`
+  - `modules/<feature>/infrastructure/persistence/adapter`
+  - `modules/<feature>/infrastructure/persistence/bootstrap`
+- Equivalent structure should be applied in non-Java repos using the local language/framework conventions, while preserving the same ownership hierarchy.
+
+Anchor files:
+- `/Users/apache/techbizz/bazarify-backend/src/main/java/com/techbizz/bazarify/modules/productmanagement/`
+- `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+
 ## Auth Authority And Propagation
 - Authority: backend Sanctum token.
 - Mobile -> Consumer: `x-api-token` header.

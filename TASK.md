@@ -1,20 +1,16 @@
 # Active Task
 
 ## Title
-Brain domain-error transport-boundary rule
+Brain module-first hierarchical packaging rule
 
 ## Status
 Completed
 
 ## Scope
-- persist a cross-repository architectural rule that business failures must originate as domain-owned errors
-- require framework/controller/transport layers to project domain errors into transport responses without inventing business semantics
-- anchor the rule in workspace invariants and behavior notes so future edits across apps and services follow the same boundary
-- record the rule in the governed report trail and memory change log
+- persist a cross-repository architectural rule that codebases should prefer module-first hierarchical packaging over flat technical dumping grounds
+- require future edits to preserve module ownership first, then layer boundaries, then responsibility-specific nested grouping
+- anchor the rule in workspace invariants and behavior notes so future edits across apps and services follow the same packaging discipline
+- record the rule in the memory change log
 
 ## Reports
-- `REPORTS/TASK-brain-domain-error-transport-boundary-analysis.md`
-- `REPORTS/TASK-brain-domain-error-transport-boundary-plan.md`
-- `REPORTS/TASK-brain-domain-error-transport-boundary-implementation.md`
-- `REPORTS/TASK-brain-domain-error-transport-boundary-verification.md`
-- `REPORTS/TASK-brain-domain-error-transport-boundary-cleanup.md`
+- none
