@@ -1,16 +1,22 @@
 # Active Task
 
 ## Title
-Brain module-first hierarchical packaging rule
+Paused Spring backend ProductManagement follow-up backlog
 
 ## Status
-Completed
+Paused / Backlog
 
 ## Scope
-- persist a cross-repository architectural rule that codebases should prefer module-first hierarchical packaging over flat technical dumping grounds
-- require future edits to preserve module ownership first, then layer boundaries, then responsibility-specific nested grouping
-- anchor the rule in workspace invariants and behavior notes so future edits across apps and services follow the same packaging discipline
-- record the rule in the memory change log
+- pause the active Spring backend implementation thread without losing next-step context
+- capture the remaining ProductManagement follow-up work for `/Users/apache/techbizz/bazarify-backend`
+- keep the backlog focused on the next implementation slices rather than reopening migration strategy discussion
 
 ## Reports
 - none
+
+## Backlog
+- initialize git in `/Users/apache/techbizz/bazarify-backend` before expecting task-slice commits there
+- replace application ports that expose JPA entities directly with cleaner domain-facing contracts
+- add local Postgres-backed runtime config so non-test app boot matches the intended environment more closely
+- start the first ProductManagement read use case/query slice on top of the new data foundation
+- decide whether bootstrap seeding should remain property-gated or move to a dedicated manual command
