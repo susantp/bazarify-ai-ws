@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Brain update for Eloquent appended-attribute projection boundary
+Fix consumer variant available_to_sell projection
 
 ## Status
 Completed
 
 ## Scope
-- persist the rule that appended/accessor Eloquent attributes must not be selected as physical SQL columns
-- anchor the rule with the `available_to_sell` projection bug on `Variant`
-- prevent repeated confusion between `COL_*` persistence fields and `ATTR_*` serialized/derived fields
+- remove the invalid SQL selection of `Variant::ATTR_AVAILABLE_TO_SELL` from the consumer product detail query
+- keep `available_to_sell` present through normal Eloquent appended serialization instead of fake column selection
+- record the actual code fix and verification limitation for this slice
 
 ## Reports
-- `REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-analysis.md`
-- `REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-plan.md`
-- `REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-implementation.md`
-- `REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-verification.md`
-- `REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-cleanup.md`
+- `REPORTS/TASK-consumer-variant-available-to-sell-projection-fix-analysis.md`
+- `REPORTS/TASK-consumer-variant-available-to-sell-projection-fix-plan.md`
+- `REPORTS/TASK-consumer-variant-available-to-sell-projection-fix-implementation.md`
+- `REPORTS/TASK-consumer-variant-available-to-sell-projection-fix-verification.md`
+- `REPORTS/TASK-consumer-variant-available-to-sell-projection-fix-cleanup.md`
