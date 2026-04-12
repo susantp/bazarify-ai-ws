@@ -1,19 +1,20 @@
 # Active Task
 
 ## Title
-Commit vendor sidebar header contrast follow-up
+Clean up vendor product create discrepancies
 
 ## Status
 Completed
 
 ## Scope
-- accept the user-corrected sidebar header treatment in the vendor repo
-- keep the sidebar background styling intact while closing the pending header diff as its own commit slice
-- avoid mixing this visual follow-up with the upcoming product-authoring discrepancy work
+- harden vendor product authoring submission against duplicate create/update clicks
+- align vendor create validation with backend SKU and rich-text description behavior
+- tighten backend authoring-context reads to the same category authority used for product assignment
+- keep the slice limited to normal product create/edit authoring, not bulk import
 
 ## Reports
-- `REPORTS/TASK-vendor-sidebar-header-followup-analysis.md`
-- `REPORTS/TASK-vendor-sidebar-header-followup-plan.md`
-- `REPORTS/TASK-vendor-sidebar-header-followup-implementation.md`
-- `REPORTS/TASK-vendor-sidebar-header-followup-verification.md`
-- `REPORTS/TASK-vendor-sidebar-header-followup-cleanup.md`
+- `REPORTS/TASK-vendor-product-create-discrepancy-cleanup-analysis.md`
+- `REPORTS/TASK-vendor-product-create-discrepancy-cleanup-plan.md`
+- `REPORTS/TASK-vendor-product-create-discrepancy-cleanup-implementation.md`
+- `REPORTS/TASK-vendor-product-create-discrepancy-cleanup-verification.md`
+- `REPORTS/TASK-vendor-product-create-discrepancy-cleanup-cleanup.md`
