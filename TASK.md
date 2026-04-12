@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Align vendor sidebar styling with admin visual treatment
+Fix vendor sidebar logo contrast on brand background
 
 ## Status
 Completed
 
 ## Scope
-- switch the vendor sidebar to a brand-color background with white foreground text
-- make hover and active states invert to a white surface with brand-colored text
-- keep the change inside the existing sidebar token and shared component system instead of introducing sidebar-specific overrides
+- preserve the new brand-colored vendor sidebar
+- restore logo legibility in the sidebar header without changing the shared logo asset
+- apply the contrast fix at the header surface instead of weakening the sidebar token change
 
 ## Reports
-- `REPORTS/TASK-vendor-sidebar-admin-style-alignment-analysis.md`
-- `REPORTS/TASK-vendor-sidebar-admin-style-alignment-plan.md`
-- `REPORTS/TASK-vendor-sidebar-admin-style-alignment-implementation.md`
-- `REPORTS/TASK-vendor-sidebar-admin-style-alignment-verification.md`
-- `REPORTS/TASK-vendor-sidebar-admin-style-alignment-cleanup.md`
+- `REPORTS/TASK-vendor-sidebar-logo-contrast-fix-analysis.md`
+- `REPORTS/TASK-vendor-sidebar-logo-contrast-fix-plan.md`
+- `REPORTS/TASK-vendor-sidebar-logo-contrast-fix-implementation.md`
+- `REPORTS/TASK-vendor-sidebar-logo-contrast-fix-verification.md`
+- `REPORTS/TASK-vendor-sidebar-logo-contrast-fix-cleanup.md`
