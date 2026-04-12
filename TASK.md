@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Fix vendor sidebar logo contrast on brand background
+Commit vendor sidebar header contrast follow-up
 
 ## Status
 Completed
 
 ## Scope
-- preserve the new brand-colored vendor sidebar
-- restore logo legibility in the sidebar header without changing the shared logo asset
-- apply the contrast fix at the header surface instead of weakening the sidebar token change
+- accept the user-corrected sidebar header treatment in the vendor repo
+- keep the sidebar background styling intact while closing the pending header diff as its own commit slice
+- avoid mixing this visual follow-up with the upcoming product-authoring discrepancy work
 
 ## Reports
-- `REPORTS/TASK-vendor-sidebar-logo-contrast-fix-analysis.md`
-- `REPORTS/TASK-vendor-sidebar-logo-contrast-fix-plan.md`
-- `REPORTS/TASK-vendor-sidebar-logo-contrast-fix-implementation.md`
-- `REPORTS/TASK-vendor-sidebar-logo-contrast-fix-verification.md`
-- `REPORTS/TASK-vendor-sidebar-logo-contrast-fix-cleanup.md`
+- `REPORTS/TASK-vendor-sidebar-header-followup-analysis.md`
+- `REPORTS/TASK-vendor-sidebar-header-followup-plan.md`
+- `REPORTS/TASK-vendor-sidebar-header-followup-implementation.md`
+- `REPORTS/TASK-vendor-sidebar-header-followup-verification.md`
+- `REPORTS/TASK-vendor-sidebar-header-followup-cleanup.md`
