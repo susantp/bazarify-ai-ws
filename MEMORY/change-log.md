@@ -1,5 +1,16 @@
 # Memory Change Log
 
+## 2026-04-12
+- Added an Eloquent projection guardrail to the workspace brain:
+  - appended/accessor attributes must not be selected as if they were physical SQL columns
+  - anchored with `Variant::ATTR_AVAILABLE_TO_SELL`, which is serialized after hydration but is not a `variants.available_to_sell` column
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-analysis.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-plan.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-cleanup.md`
+
 ## 2026-04-10
 - Paused the current Spring backend ProductManagement implementation thread and recorded the next-step backlog in `/Users/apache/techbizz/bazarify-ai-ws/TASK.md`.
 - Backlog emphasis:

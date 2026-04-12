@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Docker compose t2.small resource profile
+Brain update for Eloquent appended-attribute projection boundary
 
 ## Status
 Completed
 
 ## Scope
-- correct the production docker compose profile for the actual `t2.small` host choice
-- keep the memory relief from the micro profile while restoring CPU caps to a true `1 vCPU` budget
-- update deployment notes to reflect the actual host class and tradeoffs
+- persist the rule that appended/accessor Eloquent attributes must not be selected as physical SQL columns
+- anchor the rule with the `available_to_sell` projection bug on `Variant`
+- prevent repeated confusion between `COL_*` persistence fields and `ATTR_*` serialized/derived fields
 
 ## Reports
-- `REPORTS/TASK-docker-compose-t2-small-profile-analysis.md`
-- `REPORTS/TASK-docker-compose-t2-small-profile-plan.md`
-- `REPORTS/TASK-docker-compose-t2-small-profile-implementation.md`
-- `REPORTS/TASK-docker-compose-t2-small-profile-verification.md`
-- `REPORTS/TASK-docker-compose-t2-small-profile-cleanup.md`
+- `REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-analysis.md`
+- `REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-plan.md`
+- `REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-implementation.md`
+- `REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-verification.md`
+- `REPORTS/TASK-brain-eloquent-appended-attribute-projection-boundary-cleanup.md`

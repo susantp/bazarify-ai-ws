@@ -46,6 +46,7 @@ Last initialized: 2026-02-16
 - When a model uses soft delete as its canonical delete behavior, UI flows must describe the action as reversible trash/archive semantics rather than irreversible removal.
 - Order destination must be canonicalized in core API and persisted as both operational relational address and immutable snapshot.
 - When extending core API persistence, evolve existing Laravel domain models and tables instead of creating parallel entities unless the domain truly does not exist.
+- In Laravel/Eloquent code, physical columns and derived/appended attributes must stay distinct at query time. Accessors/appended attributes may be serialized after hydration, but they must not be added to SQL `select(...)` lists unless a real column or explicit SQL alias exists for that field.
 - Use module-first hierarchical packaging across repos and languages.
 - First boundary is module/feature ownership, second is layer, third is responsibility cluster.
 - Avoid flat technical dumping grounds such as broad `services`, `utils`, or single-folder `persistence` buckets that mix unrelated concerns.

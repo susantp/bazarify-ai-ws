@@ -99,6 +99,19 @@ Anchor files:
 - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/ui/VariantGrid.tsx`
 - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Models/Variant.php`
 
+## Eloquent Column vs Appended Attribute Boundary (2026-04-12)
+- Eloquent model constants are not all physical columns.
+- `COL_*` constants represent database columns.
+- `ATTR_*` constants may represent derived/appended/accessor-backed values that exist only after model hydration or explicit projection.
+- Query builders must not place appended/accessor attributes into SQL `select(...)` clauses unless the query defines a real alias for that field.
+- Canonical anchor:
+  - `Variant::ATTR_AVAILABLE_TO_SELL` is an accessor/appended attribute, not a `variants.available_to_sell` column
+  - selecting it directly causes SQL errors on real databases
+
+Anchor files:
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Models/Variant.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Consumer/app/Services/ProductService.php`
+
 ## Communication Path Anchors
 - Mobile talks to Consumer BFF paths (`/api/v1/...`) configured through Expo app config.
 - Consumer BFF proxies to backend module routes and validates contracts at edge.
