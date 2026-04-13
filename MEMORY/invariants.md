@@ -67,6 +67,7 @@ Last initialized: 2026-02-16
 - Root auth switching must mount different navigator trees (`AuthenticatedRoot` vs `GuestRoot`), not conditionally swap `Stack.Screen` children within one persistent `Stack`.
 - Neutral loading frames during bootstrapping/authenticating/logging_out must derive from session phase, not a separately managed route-hold flag.
 - Auth-entry routes (login/register/password reset) may live inside the public shell, but they must not become owners of authenticated capability. When reached while authenticated, they must redirect away to an authenticated destination.
+- Forgot-password flows may only verify already-stored recovery factors. They must never enroll, replace, or repair email/phone recovery data as part of account recovery.
 
 ## Drift Guard
 - Source diff triggers verification only.

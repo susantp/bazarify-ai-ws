@@ -1,19 +1,17 @@
 # Active Task
 
 ## Title
-Harden vendor product edit semantics
+Safer vendor password recovery
 
 ## Status
 Completed
 
 ## Scope
-- prevent edit mode from presenting unsupported category reassignment as a safe operation
-- move persisted product and variant image removals into the edit save transaction instead of deleting immediately
-- add explicit backend update support and regression coverage for save-bound image removals
+- harden backend forgot-password authority around strict stored `email + phone` matching with no recovery-factor mutation
+- complete the vendor SMS reset request and verification flow using reset-specific contracts and reusable verification form primitives
+- keep admin self-service recovery blocked and record the manual-recovery stance in governed task artifacts
 
 ## Reports
-- `REPORTS/TASK-vendor-product-edit-robustness-cleanup-analysis.md`
-- `REPORTS/TASK-vendor-product-edit-robustness-cleanup-plan.md`
-- `REPORTS/TASK-vendor-product-edit-robustness-cleanup-implementation.md`
-- `REPORTS/TASK-vendor-product-edit-robustness-cleanup-verification.md`
-- `REPORTS/TASK-vendor-product-edit-robustness-cleanup-cleanup.md`
+- `REPORTS/TASK-safer-vendor-password-recovery-implementation.md`
+- `REPORTS/TASK-safer-vendor-password-recovery-verification.md`
+- `REPORTS/TASK-safer-vendor-password-recovery-cleanup.md`

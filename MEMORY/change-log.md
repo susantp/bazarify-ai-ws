@@ -1,5 +1,18 @@
 # Memory Change Log
 
+## 2026-04-04
+- Completed a safer vendor password recovery slice across backend, vendor, and workspace governance:
+  - backend forgot-password now resolves by strict stored `email + phone` match and no longer mutates `users.phone` during recovery
+  - vendor forgot-password now has a real request step and OTP verification step with reset-specific transport/hook ownership
+  - admin self-service recovery remains blocked; this slice formalized the manual admin-recovery stance instead of adding a weaker reset path
+- Memory alignment:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/TASK.md`
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-safer-vendor-password-recovery-implementation.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-safer-vendor-password-recovery-verification.md`
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-safer-vendor-password-recovery-cleanup.md`
+
 ## 2026-04-12
 - Added an Eloquent projection guardrail to the workspace brain:
   - appended/accessor attributes must not be selected as if they were physical SQL columns

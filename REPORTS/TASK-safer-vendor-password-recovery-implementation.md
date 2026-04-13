@@ -1,0 +1,23 @@
+# Implementation
+
+- Backend forgot-password authority in `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/AuthManagement/app/Http/Controllers/ResetPasswordController.php` now:
+  - resolves recoverable users by strict stored `email + phone` match
+  - returns a generic request response when the account details do not map to the same stored user
+  - no longer mutates `users.phone` during recovery
+  - treats reset verification failures as one generic invalid-code outcome
+  - stores the new password through the model hash cast instead of manually double-hashing
+- Added `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/AuthManagement/app/Services/PasswordReset/PasswordResetService.php` to keep password-reset-specific normalization and OTP approval checks out of the controller.
+- Backend reset validation in `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/AuthManagement/app/DTOs/UserData.php` now expects the same 10-digit Nepali mobile format for both request and verification steps.
+- Fixed one-time Sparrow OTP cache cleanup in `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Core/app/Services/SmsVerification/SparrowSmsVerificationService.php`.
+- Vendor forgot-password now has a real request flow:
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/guest/components/client/ResetPasswordForm.tsx` submits through a reset-specific hook instead of redirecting unconditionally
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/guest/actions/auth.ts` now owns reset request and reset verification transport separately from registration
+- Vendor reset verification is now implemented:
+  - `/Users/apache/techbizz/bazzarify-vendor/src/app/(guest)/(guestAdmin)/verify-otp/page.tsx` resolves the required `phone` query param and redirects back to `/reset-password` when it is missing
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/guest/components/client/ResetPasswordVerification.tsx` renders the reset completion step
+  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/guest/hooks/usePasswordResetFlow.tsx` centralizes request/verify orchestration, inline validation mapping, and success navigation
+- Reuse was kept at the right seam:
+  - extracted shared verification field schemas in `/Users/apache/techbizz/bazzarify-vendor/src/modules/guest/config/schemas/verification.fields.ts`
+  - introduced a reusable presentational verification form in `/Users/apache/techbizz/bazzarify-vendor/src/modules/guest/components/client/PasswordVerificationForm.tsx`
+  - updated vendor registration to consume the same presentational verification form without sharing reset-specific actions or hooks
+- Admin self-service recovery remains blocked by the existing `admin.` route gate in `/Users/apache/techbizz/bazzarify-vendor/src/proxy.ts`; this slice did not introduce an admin reset surface.
