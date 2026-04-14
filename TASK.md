@@ -1,17 +1,16 @@
 # Active Task
 
 ## Title
-Safer vendor password recovery
+Password reset follow-up: deprecated code cleanup + OTP page UX
 
 ## Status
 Completed
 
 ## Scope
-- harden backend forgot-password authority around strict stored `email + phone` matching with no recovery-factor mutation
-- complete the vendor SMS reset request and verification flow using reset-specific contracts and reusable verification form primitives
-- keep admin self-service recovery blocked and record the manual-recovery stance in governed task artifacts
+- replace all `$request->get()` calls with `$request->input()` in `ResetPasswordController` (deprecated Symfony ParameterBag method)
+- fix and clean up `xdebug.ini` for PhpStorm step-debugging readiness; rebuild dev container
+- improve OTP verification page UX (Gap 3): masked phone display, "Check your phone" copy, expectation-setting subtitle, clearer back-link copy
+- remove deprecated `AppRouterInstance` private Next.js import from vendor reset password hooks
 
 ## Reports
-- `REPORTS/TASK-safer-vendor-password-recovery-implementation.md`
-- `REPORTS/TASK-safer-vendor-password-recovery-verification.md`
-- `REPORTS/TASK-safer-vendor-password-recovery-cleanup.md`
+- `REPORTS/TASK-brain-deprecated-code-avoidance-rule.md`

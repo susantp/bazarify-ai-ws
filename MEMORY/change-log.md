@@ -1,5 +1,30 @@
 # Memory Change Log
 
+## 2026-04-14
+- Password reset follow-up: deprecated code cleanup + OTP page UX:
+  - replaced all `$request->get()` calls with `$request->input()` in `ResetPasswordController` (deprecated Symfony ParameterBag method)
+  - cleaned up `xdebug.ini`: removed conflicting `discover_client_host`, set `mode=debug` and `start_with_request=yes`; rebuilt dev container for PhpStorm step-debugging readiness
+  - OTP verification page (Gap 3 UX): masked phone display (`••••XXXX`), "Check your phone" headline, expectation-setting subtitle, clearer "Go back and verify your details" back-link
+  - removed deprecated `AppRouterInstance` private Next.js import from vendor reset password hooks; `useRouter()` now owned internally by each hook
+- Files changed:
+  - `bazzarify-docker/src/backend/.../ResetPasswordController.php`
+  - `bazzarify-docker/src/backend/conf.d/xdebug.ini`
+  - `bazzarify-vendor/src/modules/guest/components/client/PasswordVerificationForm.tsx`
+  - `bazzarify-vendor/src/modules/guest/components/client/ResetPasswordVerification.tsx`
+  - `bazzarify-vendor/src/modules/guest/components/client/ResetPasswordForm.tsx`
+  - `bazzarify-vendor/src/modules/guest/hooks/usePasswordResetFlow.tsx`
+
+## 2026-04-04
+- Added a brain-wide deprecated-code avoidance rule:
+  - agents must not introduce or preserve deprecated APIs, libraries, framework features, or code paths when a supported replacement exists
+  - deprecation warnings are treated as migration work to complete, not optional cleanup
+- Memory alignment:
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/AGENTS.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/GOVERNANCE.md`
+  - updated `/Users/apache/techbizz/bazarify-ai-ws/TASK.md`
+- Task reports:
+  - `/Users/apache/techbizz/bazarify-ai-ws/REPORTS/TASK-brain-deprecated-code-avoidance-rule.md`
+
 ## 2026-04-04
 - Completed a safer vendor password recovery slice across backend, vendor, and workspace governance:
   - backend forgot-password now resolves by strict stored `email + phone` match and no longer mutates `users.phone` during recovery
