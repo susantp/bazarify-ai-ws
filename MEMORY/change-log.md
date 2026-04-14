@@ -1,5 +1,19 @@
 # Memory Change Log
 
+## 2026-04-14 (Sparrow DDD + condition-ordering rule)
+- Fixed Sparrow SMS response handling and DDD-aligned the SMS verification layer:
+  - `startVerification` now inspects HTTP status and `response_code` body field; Sparrow business errors logged internally only, callers receive generic `error:true`
+  - `DynamicConfigManager` constructor-injected into `SparrowSmsVerificationService`; `app()` service locator removed
+  - `normalizePhone()` extracted and deduplicated across `startVerification` and `checkVerification`
+  - Boolean condition reordered cheapest-first in Sparrow service
+  - Dead Twilio imports/properties removed from Sparrow and Placeholder services
+  - `VendorRegistrationController`: phone normalization removed from controller, OTP check delegated to `PasswordResetService::isVerificationApproved`, all `$request->get()` replaced, `bcrypt()` removed
+  - `AuthManagementServiceProvider` binding updated to inject `DynamicConfigManager`
+  - New feature test for SMS provider failure path
+- Brain updated:
+  - `GOVERNANCE.md` and `AGENTS.md`: condition-ordering rule persisted (cheapest-to-most-expensive in boolean short-circuit expressions)
+- Task report: `REPORTS/TASK-sparrow-ddd-response-fix.md`
+
 ## 2026-04-14
 - Password reset follow-up: deprecated code cleanup + OTP page UX:
   - replaced all `$request->get()` calls with `$request->input()` in `ResetPasswordController` (deprecated Symfony ParameterBag method)
