@@ -62,11 +62,12 @@ Tightening the value side to `z.string()` is a defect — it rejects both valida
 
 1. **DTO cross-check.** Open `bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php` and confirm every PHP type in the property signature has a matching Zod branch. `string|array|null` requires `z.string()`, a record / array branch, AND `.nullable()`.
 2. **Exception-handler cross-check.** Open `bazzarify-docker/src/backend/bootstrap/app.php` (or the equivalent exception-rendering surface) and enumerate every `match` arm. Each arm's `error` value must be accepted by the schema. Record unhandled arms in the schema comment.
-3. **Real-response sample.** Before widening, fetch a real response (curl / `docker compose exec frankenphp artisan tinker`) for the failing endpoint and dump `metaData.error`. Paste it into the commit body. Never widen a schema blind.
-4. **Downstream consumer audit.** `rg "\\.metaData\\.error"` across the sibling repo to enumerate every place the field is consumed; confirm the widened type is still structurally compatible. Widening `string` → `string | Record<string, unknown>` is safe only if every consumer handles both; audit for `toast.error(metaData.error)` style calls that would render `[object Object]` on the record branch and wrap them in a stringifier.
-5. **Log / throw discipline.** Never log the same schema-validation event twice. If the schema fails, `throw new Error(\`\${label} [\${marker}] \${z.prettifyError(parsed.error)}\`)` and let the single outer `catch` log it. Inline `console.error` *plus* outer-catch `console.error` produces the "populated log + `{}` log" pattern that masks which record is authoritative.
+3. **Middleware / edge-layer bypass audit.** List every middleware attached to the route (`php artisan route:list --path=<route>`) and open each one's `handle` method. Any `return new JsonResponse(...)`, `return response()->json(...)`, or direct `Response` construction that does NOT build the body from `ResponseDTO` is an envelope bypass and a bug. The middleware must either `throw` a typed exception (so `bootstrap/app.php` wraps it) or explicitly build a `ResponseDTO`. Symptom that points here: client schema failure reports `expected object, received undefined` at BOTH `data` AND `metaData` simultaneously.
+4. **Real-response sample.** Before widening, fetch a real response (curl / `docker compose exec frankenphp artisan tinker`) for the failing endpoint and dump `metaData.error`. Paste it into the commit body. Never widen a schema blind.
+5. **Downstream consumer audit.** `rg "\\.metaData\\.error"` across the sibling repo to enumerate every place the field is consumed; confirm the widened type is still structurally compatible. Widening `string` → `string | Record<string, unknown>` is safe only if every consumer handles both; audit for `toast.error(metaData.error)` style calls that would render `[object Object]` on the record branch and wrap them in a stringifier.
+6. **Log / throw discipline.** Never log the same schema-validation event twice. If the schema fails, `throw new Error(\`\${label} [\${marker}] \${z.prettifyError(parsed.error)}\`)` and let the single outer `catch` log it. Inline `console.error` *plus* outer-catch `console.error` produces the "populated log + `{}` log" pattern that masks which record is authoritative.
 
-All five checks pass = the schema may ship. Any check fails = fix in the same PR.
+All six checks pass = the schema may ship. Any check fails = fix in the same PR.
 
 ## Known Canonical Mapping (extend on first encounter)
 
@@ -81,11 +82,15 @@ All five checks pass = the schema may ship. Any check fails = fix in the same PR
 - **Duplicate logging.** `console.error(marker, prettifyError(...))` at the inline branch AND `console.error(marker, errorObject)` at the outer catch. One record will always be the source of truth; the other is noise that can render as `{}`.
 - **Narrow-then-cast.** `metaData.error as string` to satisfy a `toast.error` call site, silently crashing or rendering `[object Object]` on the array branch.
 - **Blind widening.** Widening a schema without sampling the real backend response, producing a type that is wider than needed and hides actual shape regressions.
+- **Edge-layer envelope bypass.** Middleware / guards / rate limiters returning `new JsonResponse(['message' => '...'], 400)` directly. The body has no `data` / `metaData` and the schema cannot parse it. Client screens blow up with `Invalid input: expected object, received undefined → at data` and `→ at metaData`. Fix in the middleware (throw a typed exception so `bootstrap/app.php` wraps it), not in the client schema.
+- **Client/server identifier format drift.** Client generates an identifier (idempotency key, correlation ID, pre-allocated UUID) using a generator whose output format diverges from the server's validator under some runtime condition (e.g. `crypto.randomUUID` fallback on non-secure contexts). Surfaces as a 4xx from the middleware with a non-envelope body. Fix the generator to always emit valid output, or omit the header when generation fails.
 
 ## Related Brain References
 
 - `MEMORY/invariants.md#api-envelope-schema-contract-2026-04-20` — the binding invariant.
 - `MEMORY/invariants.md#diagnostic-log-serialization-2026-04-20` — the sibling invariant that governs how schema-validation failures get logged.
+- `MEMORY/invariants.md#edge-layer-envelope-parity-2026-04-20` — extends the envelope contract to middleware / guards / rate limiters so they cannot bypass the handler.
+- `MEMORY/invariants.md#clientserver-identifier-format-parity-2026-04-20` — client-generated identifiers (idempotency keys, correlation IDs) must match the server's validator in every runtime context.
 - `MEMORY/skills/deprecation-migration/SKILL.md` — parallel enforcement model for deprecated symbols whose output also collapses to `{}`.
 - `MEMORY/skills/residue-cleanup/SKILL.md` — the pre-close checklist that catches orphaned schemas left behind after a widening refactor.
 - `bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php` — backend source of truth for the envelope shape.
