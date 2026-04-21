@@ -1,9 +1,9 @@
 ---
 name: api-envelope-contract
-description: Enforce that client-side Zod schemas for the shared Bazarify API response envelope (`{ data: { message, payload }, metaData: { error, errorCode, executionTime } }`) reflect the widest runtime shape the backend can emit — including every branch of the global exception handler at `bazzarify-docker/src/backend/bootstrap/app.php` and every exception-handler path of the `MetaDataDTO` in `bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php`. Use whenever adding, widening, narrowing, or debugging a Zod schema that parses a response from the Bazarify backend, especially when a schema-validation failure surfaces at `metaData.*` or `data.payload`. Applies to every Bazarify TypeScript sibling (`bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, `bazzarify-new-app`, and any future sibling that consumes the envelope).
+description: Enforce that client-side Zod schemas for the shared Bazarify API response envelope (`{ data: { message, payload }, metaData: { error, errorCode, executionTime } }`) AND every leaf field inside `data.payload` reflect the widest runtime shape the backend can emit — including every branch of the global exception handler at `bazzarify-docker/src/backend/bootstrap/app.php`, every `MetaDataDTO` path, and every backend serializer that feeds `payload`. Use whenever adding, widening, narrowing, or debugging a Zod schema that parses a response from the Bazarify backend, especially when a schema-validation failure surfaces at `metaData.*`, `data.payload`, or any nested payload leaf (e.g. `data.payload.rows[N].suggestions`). Applies to every Bazarify TypeScript sibling (`bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, `bazzarify-new-app`, and any future sibling that consumes the envelope).
 ---
 
-# API Envelope Contract
+# API Contract Parity — Envelope + Payload
 
 The Bazarify backend emits every response — success or failure — through a shared envelope:
 
@@ -11,7 +11,12 @@ The Bazarify backend emits every response — success or failure — through a s
 { data: { message, payload }, metaData: { error, errorCode, executionTime } }
 ```
 
-Every client-side Zod schema that parses this envelope inherits a contract that spans more than the happy path: the same envelope carries Laravel validation errors, authentication/authorization errors, business-rule errors, and raw exception messages, each with different `metaData.error` shapes. A schema that only covers the happy path is a correctness defect — at runtime it will fail on the first exception-handler response, hide the real error, and surface instead as a schema-validation failure the user cannot recover from.
+Client-side Zod schemas that parse this response inherit a two-layer contract:
+
+1. **Envelope layer** (`data.message`, `data.payload`, `metaData.*`) — bound to `ResponseDTO` + `MetaDataDTO` + the global exception handler in `bootstrap/app.php`. Multi-branch; a happy-path-only schema is a correctness defect.
+2. **Payload layer** (every leaf inside `data.payload`) — bound to the controller method's serializer output (`serializeImport`, `serializeRow`, `serializeStore`, ...). A Zod field whose shape is inferred from the field name, the PHP type hint, or the DB cast — rather than from the actual `$value = ...` construction site — is a correctness defect.
+
+Both layers must be honoured in every PR. A runtime failure at either layer is a schema defect first; the backend is guilty only after the construction site has been cross-checked.
 
 ## Scope
 
@@ -58,6 +63,27 @@ Tightening the value side to `z.string()` is a defect — it rejects both valida
 
 `payloadItem.nullable()` in `ApiResponseSchema`. The shared envelope always sends `payload: null` on exception-handler responses. Never author an envelope parser that assumes `payload` is non-null before inspecting `metaData.error`.
 
+### `data.payload` leaves (per-endpoint)
+
+Every leaf inside the payload maps 1:1 to the backend serializer's runtime output. Derive the Zod shape from the PHP construction site (`$arr[] = 'x'`, `$arr[$k] = ...`, `$model->col?->value`, etc.), not from the field name or the Eloquent cast declaration.
+
+**PHP `array` is dual-shape.** The same PHP type encodes as a JSON list or a JSON object depending on whether keys are sequential integers. An empty PHP array always encodes as `[]`. A field that collects key-scoped values (`Record<string, T>`) but can also be empty will flip between `{}` and `[]` on the wire unless the server normalizes it.
+
+Canonical PHP → Zod mapping table:
+
+| PHP construction site | JSON wire shape | Zod shape |
+| --- | --- | --- |
+| `$arr[] = 'x'` (list push) | `["x"]` or `[]` | `z.array(z.string())` |
+| `$arr[$key] = 'x'` (keyed assign) | `{"k":"x"}` or `[]` when empty | `z.union([z.array(z.string()), z.record(z.string(), z.string())])` |
+| `$arr[$key][] = 'x'` (keyed push, accumulator) | `{"k":["x"]}` or `[]` when empty | `z.union([z.array(z.string()), z.record(z.string(), z.array(z.string()))])` |
+| `$model->enumColumn?->value` (nullsafe enum) | `"value"` or `null` | `z.string().nullable()` |
+| `$model->relationLoaded('x') && $model->x ? [...] : null` | `{...}` or `null` | `z.object({...}).nullable()` |
+| `optional($carbon)?->toIso8601String()` | ISO string or `null` | `z.string().nullable()` |
+| `(int) $model->getAttribute('col')` | `number` | `z.number().int()` |
+| DB JSON column with `array` cast, stored empty map | Round-trips as `[]` | Treat as dual-shape (row above) |
+
+When in doubt: dump a real response, walk each leaf, trace it to the PHP line that wrote it, apply the table.
+
 ## Pre-Merge Checklist (run before shipping any envelope Zod schema)
 
 1. **DTO cross-check.** Open `bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php` and confirm every PHP type in the property signature has a matching Zod branch. `string|array|null` requires `z.string()`, a record / array branch, AND `.nullable()`.
@@ -66,8 +92,9 @@ Tightening the value side to `z.string()` is a defect — it rejects both valida
 4. **Real-response sample.** Before widening, fetch a real response (curl / `docker compose exec frankenphp artisan tinker`) for the failing endpoint and dump `metaData.error`. Paste it into the commit body. Never widen a schema blind.
 5. **Downstream consumer audit.** `rg "\\.metaData\\.error"` across the sibling repo to enumerate every place the field is consumed; confirm the widened type is still structurally compatible. Widening `string` → `string | Record<string, unknown>` is safe only if every consumer handles both; audit for `toast.error(metaData.error)` style calls that would render `[object Object]` on the record branch and wrap them in a stringifier.
 6. **Log / throw discipline.** Never log the same schema-validation event twice. If the schema fails, `throw new Error(\`\${label} [\${marker}] \${z.prettifyError(parsed.error)}\`)` and let the single outer `catch` log it. Inline `console.error` *plus* outer-catch `console.error` produces the "populated log + `{}` log" pattern that masks which record is authoritative.
+7. **Payload leaf-field audit.** Open the controller method that produces the response and find its serializer (`serializeX`, `resolveX`, `buildX`, or inline array literal). For every field in the serializer: (a) trace the value to its PHP construction site, (b) map it through the PHP → Zod table above, (c) cross-check against the Zod schema field of the same name. Flag every mismatch, including wide-but-wrong (`z.record(z.string(), z.unknown())` when the backend emits `string[]`). Annotate each Zod field with a one-line comment citing the backend source (`// Backend: ProductImportPreflightValidator::addError → Record<string, string[]> or [] when empty`) so the next agent cannot re-tighten blindly.
 
-All six checks pass = the schema may ship. Any check fails = fix in the same PR.
+All seven checks pass = the schema may ship. Any check fails = fix in the same PR.
 
 ## Known Canonical Mapping (extend on first encounter)
 
@@ -84,10 +111,13 @@ All six checks pass = the schema may ship. Any check fails = fix in the same PR.
 - **Blind widening.** Widening a schema without sampling the real backend response, producing a type that is wider than needed and hides actual shape regressions.
 - **Edge-layer envelope bypass.** Middleware / guards / rate limiters returning `new JsonResponse(['message' => '...'], 400)` directly. The body has no `data` / `metaData` and the schema cannot parse it. Client screens blow up with `Invalid input: expected object, received undefined → at data` and `→ at metaData`. Fix in the middleware (throw a typed exception so `bootstrap/app.php` wraps it), not in the client schema.
 - **Client/server identifier format drift.** Client generates an identifier (idempotency key, correlation ID, pre-allocated UUID) using a generator whose output format diverges from the server's validator under some runtime condition (e.g. `crypto.randomUUID` fallback on non-secure contexts). Surfaces as a 4xx from the middleware with a non-envelope body. Fix the generator to always emit valid output, or omit the header when generation fails.
+- **Intent-derived payload schema.** Declaring `z.record(z.string(), z.unknown())` because the field name (`suggestions`, `hints`, `tags`) "feels like a dict" when the backend actually emits a list. Symptom: `Invalid input: expected record, received array → at data.payload.X`. Fix: trace back to the PHP construction site (`$arr[] = 'x'` ⇒ list), not the field name.
+- **PHP empty-branch blindness.** Authoring `z.record(...)` for a field that is `Record<string, T>` when populated but `[]` when empty — the moment the underlying map is empty, the schema fails. Fix: `z.union([z.array(...), z.record(...)])` or normalize server-side to always emit an object (`new \stdClass`) for empty maps.
+- **Cast-declaration bias.** Trusting the Eloquent `$casts` declaration (`'col' => 'array'`) as the wire shape. The cast round-trips through `json_encode`/`json_decode`, which collapses PHP `[]` → JSON `[]` and PHP `['k'=>'v']` → JSON `{}`. The cast tells you the column type, not the wire shape. Always cross-check the actual serializer output.
 
 ## Related Brain References
 
-- `MEMORY/invariants.md#api-envelope-schema-contract-2026-04-20` — the binding invariant.
+- `MEMORY/invariants.md#api-contract-parity--envelope--payload-2026-04-20` — the binding invariant (envelope + payload leaves).
 - `MEMORY/invariants.md#diagnostic-log-serialization-2026-04-20` — the sibling invariant that governs how schema-validation failures get logged.
 - `MEMORY/invariants.md#edge-layer-envelope-parity-2026-04-20` — extends the envelope contract to middleware / guards / rate limiters so they cannot bypass the handler.
 - `MEMORY/invariants.md#clientserver-identifier-format-parity-2026-04-20` — client-generated identifiers (idempotency keys, correlation IDs) must match the server's validator in every runtime context.
@@ -98,4 +128,4 @@ All six checks pass = the schema may ship. Any check fails = fix in the same PR.
 
 ## Commit-Time Reminder
 
-If you widened or authored an envelope schema without the real-response sample and the DTO cross-check recorded, the task is not closed.
+If you widened or authored an envelope or payload schema without: (a) the real-response sample, (b) the DTO cross-check, and (c) the per-leaf walk of the backend serializer through the PHP → Zod mapping table, the task is not closed.
