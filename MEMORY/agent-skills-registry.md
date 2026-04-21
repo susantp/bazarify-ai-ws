@@ -79,6 +79,84 @@ This file is the canonical registry for reusable cross-tool skills owned by this
   - Cursor: installed and verified against the brain copy on 2026-04-04
   - Codex: installed and verified against the brain copy on 2026-04-04
 
+### `deprecation-migration`
+- Scope:
+  - Enforce zero-tolerance for deprecated APIs across every Bazarify codebase (TypeScript, PHP/Laravel, Next.js, React Native/Expo); includes per-stack migration maps (currently Zod v4, Laravel/PHP, Next.js 15+, Expo) that agents must consult and extend
+- Trigger pattern:
+  - use proactively when any diagnostic surfaces a deprecation warning (TypeScript `TS6387`, ESLint `deprecation/deprecation`, PHPStan `deprecatedMethod`, PHP `E_USER_DEPRECATED`, JSDoc/annotation `@deprecated`), when touching a file that already uses deprecated symbols, or when upgrading a library's major version
+- Upstream source:
+  - locally authored; no single upstream canonical equivalent
+- Canonical brain copy:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/deprecation-migration/SKILL.md`
+- Cursor mirror:
+  - `/Users/apache/.cursor/skills/deprecation-migration/SKILL.md`
+- Codex mirror:
+  - `/Users/apache/.codex/skills/deprecation-migration/SKILL.md`
+- Derivation note:
+  - authored in response to repeated agent-side authorship of deprecated Zod v4 `ZodError.flatten()` calls despite the generic rule in `AGENTS.md`; formalizes the pre-merge checklist and maintains a per-stack map that agents both consult and extend
+- Mirror status:
+  - Cursor: installed and verified against the brain copy on 2026-04-20
+  - Codex: installed and verified against the brain copy on 2026-04-20
+
+### `api-envelope-contract`
+- Scope:
+  - Enforce that client-side Zod schemas for the shared Bazarify API envelope (`{ data: { message, payload }, metaData: { error, errorCode, executionTime } }`) reflect the widest possible runtime shape the backend can emit — including every branch of the global exception handler at `bazzarify-docker/src/backend/bootstrap/app.php` and every path of `MetaDataDTO` (`bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php`). Applies to every Bazarify TypeScript sibling that consumes the envelope (`bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, `bazzarify-new-app`, and any future sibling)
+- Trigger pattern:
+  - use whenever adding, widening, narrowing, or debugging a Zod schema that parses a response from the Bazarify backend, especially when a schema-validation failure surfaces at `metaData.*` or `data.payload`, or whenever a `z.prettifyError(...)` output points at a path inside `metaData.*`
+- Upstream source:
+  - locally authored; no single upstream canonical equivalent
+- Canonical brain copy:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/api-envelope-contract/SKILL.md`
+- Cursor mirror:
+  - `/Users/apache/.cursor/skills/api-envelope-contract/SKILL.md`
+- Codex mirror:
+  - `/Users/apache/.codex/skills/api-envelope-contract/SKILL.md`
+- Derivation note:
+  - authored after `[product-import-active-schema]` failed at runtime with `"Invalid input at metaData.error"` because the client `MetaDataSchema.error` union only covered the happy-path `string | Record<string, string>` while the backend at runtime emits `string | Record<string, unknown> | null` (Laravel `ValidationException` → `Record<string, string[]>`; business-rule errors like `assertNoActiveImportForStore` → mixed-value records). Codifies the pre-merge contract-cross-check and records the authoritative runtime shape
+- Mirror status:
+  - Cursor: installed and verified against the brain copy on 2026-04-20
+  - Codex: installed and verified against the brain copy on 2026-04-20
+
+### `residue-cleanup`
+- Scope:
+  - Enforce a zero-residue policy at task close across every Bazarify sibling repository (`bazzarify-vendor`, `bazzarify-docker`, `bazzarify-consumer`, `bazzarify-app`, `bazzarify-new-app`, and any future sibling regardless of language or framework); detect orphaned schemas/types/helpers/components/pages, backward-compat aliases with zero non-self consumers, unpaired `REPORTS/TASK-*` artifacts, session-authored `TODO`/`FIXME` without owner, and placeholder routes/stubs introduced during the session
+- Trigger pattern:
+  - use before closing any task in any sibling repository; also use proactively mid-task when a rewrite replaces a planned-consumer call site with inline logic, leaving the originally-intended schema/type/helper without a consumer
+- Upstream source:
+  - locally authored; no single upstream canonical equivalent
+- Canonical brain copy:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/residue-cleanup/SKILL.md`
+- Cursor mirror:
+  - `/Users/apache/.cursor/skills/residue-cleanup/SKILL.md`
+- Codex mirror:
+  - `/Users/apache/.codex/skills/residue-cleanup/SKILL.md`
+- Derivation note:
+  - authored after the bulk-import + navigation-IA session in `bazzarify-vendor` closed with three concrete residues (unused `ProductImportActiveImportErrorSchema`, unused `TMenuItem` alias, unpaired chunk-7 verification report) despite the intent to close clean; formalizes a pre-merge checklist scope-symmetric to the `deprecation-migration` enforcement model
+- Mirror status:
+  - Cursor: installed and verified against the brain copy on 2026-04-20
+  - Codex: installed and verified against the brain copy on 2026-04-20
+
+### `shadcn-ui`
+- Scope:
+  - Install, compose, and customize shadcn/ui components in sibling Next.js/React repositories using the shadcn CLI as the source of truth; also covers `components.json`, theming, registry authoring, and the shadcn MCP/skills integration
+- Trigger pattern:
+  - use when a task in a sibling Next.js/React repo with a `components.json` adds, upgrades, or edits any primitive under `@/components/ui/*`, composes a new shadcn primitive, onboards shadcn in a new repo, or touches theming/CSS variables/base colors/icon library related to shadcn
+- Upstream source:
+  - docs: `https://ui.shadcn.com/docs/skills`
+  - CLI docs: `https://ui.shadcn.com/docs/cli`
+  - MCP docs: `https://ui.shadcn.com/docs/mcp`
+- Canonical brain copy:
+  - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/skills/shadcn-ui/SKILL.md`
+- Cursor mirror:
+  - `/Users/apache/.cursor/skills/shadcn-ui/SKILL.md`
+- Codex mirror:
+  - `/Users/apache/.codex/skills/shadcn-ui/SKILL.md`
+- Derivation note:
+  - locally authored distillation of shadcn/ui's official CLI-first workflow and skills/MCP integration guidance, normalized into the portable `SKILL.md` format used by sibling repos
+- Mirror status:
+  - Cursor: installed and verified against the brain copy on 2026-04-20
+  - Codex: installed and verified against the brain copy on 2026-04-20
+
 ### `solid`
 - Scope:
   - SOLID-oriented refactoring, TDD, clean-code review, testing strategy, debugging, and architecture/design guidance for sibling TypeScript codebases in this ecosystem
