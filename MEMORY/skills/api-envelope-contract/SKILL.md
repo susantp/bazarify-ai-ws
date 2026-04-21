@@ -93,8 +93,13 @@ When in doubt: dump a real response, walk each leaf, trace it to the PHP line th
 5. **Downstream consumer audit.** `rg "\\.metaData\\.error"` across the sibling repo to enumerate every place the field is consumed; confirm the widened type is still structurally compatible. Widening `string` → `string | Record<string, unknown>` is safe only if every consumer handles both; audit for `toast.error(metaData.error)` style calls that would render `[object Object]` on the record branch and wrap them in a stringifier.
 6. **Log / throw discipline.** Never log the same schema-validation event twice. If the schema fails, `throw new Error(\`\${label} [\${marker}] \${z.prettifyError(parsed.error)}\`)` and let the single outer `catch` log it. Inline `console.error` *plus* outer-catch `console.error` produces the "populated log + `{}` log" pattern that masks which record is authoritative.
 7. **Payload leaf-field audit.** Open the controller method that produces the response and find its serializer (`serializeX`, `resolveX`, `buildX`, or inline array literal). For every field in the serializer: (a) trace the value to its PHP construction site, (b) map it through the PHP → Zod table above, (c) cross-check against the Zod schema field of the same name. Flag every mismatch, including wide-but-wrong (`z.record(z.string(), z.unknown())` when the backend emits `string[]`). Annotate each Zod field with a one-line comment citing the backend source (`// Backend: ProductImportPreflightValidator::addError → Record<string, string[]> or [] when empty`) so the next agent cannot re-tighten blindly.
+8. **Persistent-worker reload.** If any backend file was touched in this PR (controller, serializer, DTO, middleware, route, model), reload the Octane / FrankenPHP workers BEFORE asserting the matching client schema change works end-to-end. FrankenPHP and Octane cache class bodies and serializer output between requests; source edits are NOT live until workers reload. Canonical command:
+   ```
+   docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp php artisan octane:reload
+   ```
+   Fallback when the env var is not set: `docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml exec frankenphp php artisan octane:reload`. Diagnostic signature: client schema fails at a leaf that is EMITTED in the current backend source but absent at runtime — always reload workers and re-reproduce before widening the schema defensively.
 
-All seven checks pass = the schema may ship. Any check fails = fix in the same PR.
+All eight checks pass = the schema may ship. Any check fails = fix in the same PR.
 
 ## Known Canonical Mapping (extend on first encounter)
 
@@ -114,6 +119,7 @@ All seven checks pass = the schema may ship. Any check fails = fix in the same P
 - **Intent-derived payload schema.** Declaring `z.record(z.string(), z.unknown())` because the field name (`suggestions`, `hints`, `tags`) "feels like a dict" when the backend actually emits a list. Symptom: `Invalid input: expected record, received array → at data.payload.X`. Fix: trace back to the PHP construction site (`$arr[] = 'x'` ⇒ list), not the field name.
 - **PHP empty-branch blindness.** Authoring `z.record(...)` for a field that is `Record<string, T>` when populated but `[]` when empty — the moment the underlying map is empty, the schema fails. Fix: `z.union([z.array(...), z.record(...)])` or normalize server-side to always emit an object (`new \stdClass`) for empty maps.
 - **Cast-declaration bias.** Trusting the Eloquent `$casts` declaration (`'col' => 'array'`) as the wire shape. The cast round-trips through `json_encode`/`json_decode`, which collapses PHP `[]` → JSON `[]` and PHP `['k'=>'v']` → JSON `{}`. The cast tells you the column type, not the wire shape. Always cross-check the actual serializer output.
+- **Stale Octane/FrankenPHP workers.** Editing a controller or serializer and immediately running the client against an unreloaded backend. Symptoms are indistinguishable from a contract drift — the client reports "expected object, received undefined → at data.payload.X" for a field that *is* present in the source. Fix: reload workers (`php artisan octane:reload`) BEFORE concluding the client schema is wrong. Antipattern resolution is never to make the new field `.optional()` on the client to "make it work again"; that hides the reload requirement from the next agent and re-introduces the full defect class.
 
 ## Related Brain References
 
@@ -121,6 +127,7 @@ All seven checks pass = the schema may ship. Any check fails = fix in the same P
 - `MEMORY/invariants.md#diagnostic-log-serialization-2026-04-20` — the sibling invariant that governs how schema-validation failures get logged.
 - `MEMORY/invariants.md#edge-layer-envelope-parity-2026-04-20` — extends the envelope contract to middleware / guards / rate limiters so they cannot bypass the handler.
 - `MEMORY/invariants.md#clientserver-identifier-format-parity-2026-04-20` — client-generated identifiers (idempotency keys, correlation IDs) must match the server's validator in every runtime context.
+- `MEMORY/invariants.md#persistent-worker-reload-parity-2026-04-20` — Octane/FrankenPHP source edits are not live until workers reload; payload-widening PRs must reload before verifying the client schema.
 - `MEMORY/skills/deprecation-migration/SKILL.md` — parallel enforcement model for deprecated symbols whose output also collapses to `{}`.
 - `MEMORY/skills/residue-cleanup/SKILL.md` — the pre-close checklist that catches orphaned schemas left behind after a widening refactor.
 - `bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php` — backend source of truth for the envelope shape.
@@ -128,4 +135,4 @@ All seven checks pass = the schema may ship. Any check fails = fix in the same P
 
 ## Commit-Time Reminder
 
-If you widened or authored an envelope or payload schema without: (a) the real-response sample, (b) the DTO cross-check, and (c) the per-leaf walk of the backend serializer through the PHP → Zod mapping table, the task is not closed.
+If you widened or authored an envelope or payload schema without: (a) the real-response sample, (b) the DTO cross-check, (c) the per-leaf walk of the backend serializer through the PHP → Zod mapping table, AND (d) an Octane/FrankenPHP worker reload after any backend edit, the task is not closed.
