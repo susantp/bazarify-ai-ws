@@ -1418,6 +1418,9 @@
 - Implemented capability-based route ownership in mobile: public routes always mounted, private routes authenticated-only, guest auth routes guest-only.
 - Migrated route groups from `(app)` to `(public)` and introduced `(private)` ownership for account and checkout/payment-sensitive screens.
 - Updated resolver guest landing to public home capability and kept resolver as sole auth-transition navigation authority.
+- Locked vendor/admin host authority on vendor-shell admin capabilities:
+  - `settings/store-onboarding` now rejects vendor-subdomain access at the page authority instead of relying on hidden navigation alone
+  - recorded invariant that host-scoped admin capabilities must be enforced by the route/page, with nav visibility treated as advisory only
 - Added implementation report:
   - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavioral-inconsistencies/capability-based-access-implementation-2026-02-18.md`
 - Added runtime stabilization addendum for post-capability migration regressions (bootstrap re-entry loop, profile hardware-back behavior, account header interaction semantics, settings route target correction, private cart child registration):

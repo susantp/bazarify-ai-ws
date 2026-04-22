@@ -107,6 +107,7 @@ No hooks, services, interceptors, or components may parse external data inline a
 - Private capability routes mount only when `authStatus = authenticated`.
 - Auth-entry routes are public-shell routes for pre-auth interruption flows; they must remain outside private capability ownership and should redirect away when `authStatus = authenticated`.
 - Capability ownership is structural (route-group placement), not a centralized route list.
+- Host-scoped admin capabilities must be enforced at the route/page authority, not only hidden in navigation. If a capability is admin-subdomain-only, the page/route must reject vendor-host access even for admin-capable users; UI visibility rules are advisory, not authority.
 
 ## Documentation Immutability Rule (2026-02-22)
 - Diagnostic and architectural reports under `MEMORY/behavioral-inconsistencies/` are immutable historical records.
