@@ -1,21 +1,18 @@
 # Active Task
 
 ## Title
-Sparrow SMS response handling + DDD alignment + condition-ordering brain rule
+Product admin store filter + status-filter Postgres partial-LIKE regression fix
 
 ## Status
 Completed
 
 ## Scope
-- Fix `SparrowSmsVerificationService::startVerification` to inspect HTTP status and `response_code` body field; log Sparrow business detail at the failure boundary; return generic `error:true` signal to callers
-- Constructor-inject `DynamicConfigManager` replacing `app()` service locator
-- Extract and deduplicate `normalizePhone()` across `startVerification` and `checkVerification`
-- Order boolean condition cheapest-first in Sparrow service (`response_code !== 200` before `->successful()` method call)
-- Remove all dead Twilio imports and properties from `SparrowSmsVerificationService` and `PlaceholderVerificationService`
-- DDD-align `VendorRegistrationController`: remove phone normalization from controller, fix response guard, delegate OTP approval check to `PasswordResetService::isVerificationApproved`, replace `$request->get()` with `$request->input()`
-- Update `AuthManagementServiceProvider` binding to inject `DynamicConfigManager` into Sparrow service
-- Add feature test for SMS provider failure path
-- Persist condition-ordering rule in `GOVERNANCE.md` and `AGENTS.md`
+- Extend the shared product list surface with an admin-only async `filter[store_uuid]` picker keyed to `Vendor Name - Store Name`, reusing `/products` on the admin host rather than forking a parallel page
+- Extend the core server-data-table meta schema with an `async-select` discriminated-union branch and a reusable `AsyncFilterSelect` picker component
+- Strip `filter[store_uuid]` from vendor product-index requests and short-circuit the admin-gated callback filter on the backend
+- Serve admin store options from `GET /product-management/products/store-options` (auth + admin-gated), searchable on vendor/store name, slug, email, phone
+- Widen `requireVendorStoreGuard` to let `admin` / `super-admin` through without the vendor-store redirect so the existing product pages are reachable on the admin host
+- Fix the pre-existing Postgres crash where `Product::COL_STATUS` was registered as a bare Spatie filter (defaulting to partial/LIKE) against an integer enum column; convert to `AllowedFilter::exact` and add a regression test
 
 ## Reports
-- `REPORTS/TASK-sparrow-ddd-response-fix.md`
+- `REPORTS/TASK-product-admin-store-filter.md`
