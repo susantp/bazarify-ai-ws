@@ -54,6 +54,6 @@ If the answer to any is yes, the brain must update itself before task closeout.
 
 ## Source References
 - `GOVERNANCE.md`
-- `CORE/TASK_LIFECYCLE.md`
+- `CORE/LIFECYCLE.md`
 - `MEMORY/change-log.md`
 - `MEMORY/invariants.md`

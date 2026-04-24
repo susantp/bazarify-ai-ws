@@ -81,3 +81,14 @@ Date: 2026-03-30
   - searchable field paths
   - cheap/self-hostable operation
   - cross-repo correlation
+
+## RSC / Overlay Boundary Serialization (2026-04-20)
+
+Related invariant: `MEMORY/invariants.md` -> `Diagnostic Log Serialization`.
+
+- Passing a plain object as the second argument to `console.error` / `console.warn` inside a server action, route handler, or any surface whose output flows through the Next.js error overlay or RSC serialization boundary is forbidden. Overlay serializers collapse non-introspectable objects to `{}` and suppress the diagnostic the log exists to produce.
+- Stringify payloads at the call site (template literal + `JSON.stringify`, or a `safeStringify` helper) before emitting.
+- A `console.error` rendering as `{}` in production logs is the same severity as a deprecated logger call rendering as `{}`.
+- Single source of truth per error class: if the inner branch already logs, the outer catch must not re-log the same event. Duplicate logs create the "one populated, one `{}`" pattern that masks which is authoritative.
+
+Preferred pattern for schema-validation errors: embed `z.prettifyError(parsed.error)` into the thrown `Error.message` so the single outer catch surfaces it once.

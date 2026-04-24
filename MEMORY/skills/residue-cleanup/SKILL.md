@@ -102,7 +102,7 @@ On first residue encounter in a new sibling, append a per-stack recipe section t
 
 ## Related Brain References
 
-- `CORE/TASK_LIFECYCLE.md` — implementation/verification pairing expectations.
+- `CORE/LIFECYCLE.md` — implementation/verification pairing expectations.
 - `MEMORY/invariants.md#session-residue-discipline-2026-04-20` — the binding invariant this skill operationalizes.
 - `MEMORY/invariants.md#deprecated-api-discipline-2026-04-20` — the parallel enforcement model this skill is scope-symmetric to.
 - `MEMORY/skills/deprecation-migration/SKILL.md` — same enforcement weight; residue and deprecated usage are both merge-blocking signals.
