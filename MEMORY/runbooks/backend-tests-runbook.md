@@ -3,7 +3,7 @@
 Date: 2026-02-23
 
 ## Canonical Command
-From `/Users/apache/techbizz/bazzarify-docker/src/backend` run:
+From the `backend` sibling root (`/Users/apache/techbizz/bazzarify-docker/src/backend`; see `GOVERNANCE.md` -> `Sibling Repository Layout`) run:
 
 ```bash
 docker compose -f ../../docker-compose-dev.yaml exec frankenphp php artisan test -vvv
@@ -41,7 +41,7 @@ dc -f $BAZZARIFY_DEV_PATH/docker-compose-dev.yaml run --rm --entrypoint sh frank
 dc -f $BAZZARIFY_DEV_PATH/docker-compose-dev.yaml exec frankenphp php artisan octane:reload
 ```
 
-- If working from `/Users/apache/techbizz/bazzarify-docker/src/backend`, the equivalent relative command is:
+- If working from the `backend` sibling root (`/Users/apache/techbizz/bazzarify-docker/src/backend`), the equivalent relative command is:
 
 ```bash
 docker compose -f ../../docker-compose-dev.yaml exec frankenphp php artisan octane:reload

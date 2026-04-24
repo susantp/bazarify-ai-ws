@@ -47,19 +47,23 @@ This governance layer extends the existing repository brain in place. It does no
 - Governance decisions here must be informed by current sibling repository structure, entry points, and build/test systems.
 
 ### Sibling Repository Layout
-Canonical authority for sibling git roots and code subpaths. All other brain files must reference this anchor instead of restating paths; agents must NOT infer sibling locations from repo-name guessing (e.g. there is no `bazarify-backend` repo — the backend lives inside `bazzarify-docker`).
+Canonical authority for sibling git repositories. All other brain files must reference this anchor instead of restating paths; agents must NOT infer sibling locations from repo-name guessing.
 
-| Sibling (git root) | Absolute path | Role | Code subpath(s) of note |
+The backend is its own sibling git repository — it is NOT a subpath of `bazzarify-docker`. The `bazzarify-docker` checkout happens to nest the backend repo at `src/backend/` for local dev convenience, but they are independent git repos with independent remotes, branches, and histories. When the term "backend" is used anywhere (user conversation, runbooks, commits, skills), it refers to the `backend` sibling below, NOT to `bazzarify-docker`. Any enumeration of "all siblings" / "every Bazarify sibling" MUST include the backend as a peer with the others.
+
+| Sibling (git root) | Absolute path | Remote | Role |
 | --- | --- | --- | --- |
-| `bazzarify-docker` | `/Users/apache/techbizz/bazzarify-docker` | Docker orchestration repo that also hosts the Laravel/PHP backend source tree. The repo root is NOT the backend; it also holds `docker-compose-dev.yaml`, infra configs, and other service sources. | Backend source: `/Users/apache/techbizz/bazzarify-docker/src/backend` (Laravel modules under `Modules/*`, DTOs under `app/DTOs/*`, bootstrap at `bootstrap/app.php`). Compose file: `/Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml`. |
-| `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify-vendor` | Next.js 15+ / React 19+ / TypeScript / Zod v4 vendor portal. | Repo root is the Next.js app. |
-| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify-consumer` | Next.js consumer storefront (TypeScript / React). Proxies to the backend; it is NOT the backend. | Repo root is the Next.js app. |
-| `bazzarify-app` | `/Users/apache/techbizz/bazzarify-app` | React Native / Expo consumer mobile app (TypeScript + native Kotlin/Swift). | Repo root is the Expo app. |
+| `backend` | `/Users/apache/techbizz/bazzarify-docker/src/backend` | `git@github.com:susantp/ecommerce.git` | Laravel/PHP backend serving both vendor and admin API surfaces. Stack: PHP 8.4+, Laravel 12.x, Laravel Octane 2.x on FrankenPHP. Modules under `Modules/*`, DTOs under `app/DTOs/*`, bootstrap at `bootstrap/app.php`. This is THE backend repo; no other sibling is the backend. |
+| `bazzarify-docker` | `/Users/apache/techbizz/bazzarify-docker` | (docker infra repo) | Docker orchestration / compose repo. Owns `docker-compose-dev.yaml`, infra configs, and nests the `backend` repo at `src/backend/` purely as a working-tree co-location. Touching `bazzarify-docker` is infra work, never backend application work. |
+| `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify-vendor` | — | Vendor portal. Stack: Next.js 16.x (App Router) / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x. |
+| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify-consumer` | — | Consumer storefront. Stack: Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x. Proxies to `backend`; it is NOT the backend. |
+| `bazzarify-app` | `/Users/apache/techbizz/bazzarify-app` | — | Consumer mobile app. Stack: Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x + native Kotlin/Swift modules. |
 
 Rules for use:
-- "Backend repo" is ambiguous terminology — prefer "the backend source tree (`bazzarify-docker/src/backend`)" when referring to Laravel code, and "the `bazzarify-docker` repo" when referring to infra/compose/orchestration.
-- A sibling listed here without a code subpath means the git root IS the code root.
-- Adding a new sibling (or a new code subpath inside an existing sibling) requires updating this table in the same change that introduces the reference.
+- "Backend" always means the `backend` sibling above (`/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git`), never `bazzarify-docker`.
+- Any list of siblings (enumerations in invariants, skills, runbooks, change-log entries) MUST include `backend` alongside `bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, and `bazzarify-docker`. Omitting `backend` from such a list is a brain defect.
+- Git operations (`git status`, `git log`, commits, hooks, `core.hooksPath`) for backend work target the `backend` repo at `/Users/apache/techbizz/bazzarify-docker/src/backend`, not `bazzarify-docker`. The two repos have independent branches and remotes.
+- Adding a new sibling requires updating this table in the same change that introduces the reference.
 
 ## Source Of Truth Hierarchy
 1. `GOVERNANCE.md`

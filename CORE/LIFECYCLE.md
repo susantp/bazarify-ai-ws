@@ -67,7 +67,7 @@ Cleanup is a mandatory phase and begins only after explicit Verification sign-of
 - Do not leave tool-specific planning directories (`.cursor/`, `.cursor/plans/`, `.ai/`, `.tmp/`).
 - Confirm documentation references still point at valid authoritative files.
 - Ensure any new governance document does not create a competing source of truth (see `GOVERNANCE.md` -> `Source Of Truth Hierarchy`).
-- For repo-tracked code changes in `bazzarify-docker/src/backend`, run the canonical containerized Pint command inside `frankenphp` before closeout: `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp vendor/bin/pint --dirty --format agent`. Docs-only backend slices do not require this step.
+- For repo-tracked code changes in the `backend` sibling (`GOVERNANCE.md` -> `Sibling Repository Layout`), run the canonical containerized Pint command inside `frankenphp` before closeout: `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp vendor/bin/pint --dirty --format agent`. Docs-only backend slices do not require this step.
 - Run the Session Residue audit (`MEMORY/skills/residue-cleanup/SKILL.md`) before closeout.
 - If the task produced a clean implementation slice, stage it for commit or explicitly record why commit is deferred. Once the user signs off, commit is the expected closeout action — do not leave a signed-off slice uncommitted.
 - For chunked work, cleanup and commit happen per chunk when possible rather than waiting for the whole program of work.

@@ -1,6 +1,6 @@
 ---
 name: residue-cleanup
-description: Enforce a zero-residue policy at task close across every Bazarify sibling repository (bazzarify-vendor, bazzarify-docker, bazzarify-consumer, bazzarify-app, and any future sibling). Use before closing any task to confirm that no orphaned schemas, types, helpers, components, pages, backward-compat aliases, session-authored `TODO`/`FIXME` without an owner, or unpaired `REPORTS/TASK-*` artifacts remain. This skill is mandatory — symmetric in enforcement weight to `deprecation-migration`.
+description: Enforce a zero-residue policy at task close across every Bazarify sibling repository (backend, bazzarify-vendor, bazzarify-consumer, bazzarify-app, bazzarify-docker, and any future sibling). Use before closing any task to confirm that no orphaned schemas, types, helpers, components, pages, backward-compat aliases, session-authored `TODO`/`FIXME` without an owner, or unpaired `REPORTS/TASK-*` artifacts remain. This skill is mandatory — symmetric in enforcement weight to `deprecation-migration`.
 ---
 
 # Residue Cleanup
@@ -11,10 +11,11 @@ Residue is session-authored code that outlives the call site that motivated it. 
 
 This skill binds every Bazarify sibling repository, regardless of the stack where the triggering session lived:
 
-- `bazzarify-vendor` — Next.js vendor portal (TypeScript / React 19+ / Zod v4).
-- `bazzarify-docker` — docker orchestration + compose repo; hosts the Laravel/PHP backend source at `src/backend/` serving both vendor and admin API surfaces. Authoritative layout: `GOVERNANCE.md` -> Sibling Repository Layout.
-- `bazzarify-consumer` — Next.js storefront (TypeScript / React).
-- `bazzarify-app` — React Native / Expo mobile app (TypeScript + native Kotlin/Swift modules).
+- `bazzarify-vendor` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x vendor portal.
+- `backend` — Laravel/PHP backend sibling (git root at `/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git`). Stack: PHP 8.4+, Laravel 12.x, Laravel Octane 2.x on FrankenPHP. Serves both vendor and admin API surfaces. Peer sibling, not a subpath of `bazzarify-docker`.
+- `bazzarify-docker` — docker orchestration + compose sibling; co-locates the `backend` repo at `src/backend/` for dev convenience. Owns infra files only. Authoritative layout: `GOVERNANCE.md` -> Sibling Repository Layout.
+- `bazzarify-consumer` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x storefront.
+- `bazzarify-app` — Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x mobile app (native Kotlin/Swift modules).
 - Any future Bazarify sibling regardless of language or framework — residue is a cross-language defect class, and its detection recipe goes into the per-stack map below on first encounter.
 
 ## Core Rule
@@ -66,7 +67,7 @@ All six checks pass = task may close. Any check fails = fix in the same PR.
 - `ts-prune` or `knip` can surface orphaned exports project-wide when available.
 - `rg '^export' -- <declaring-file>` to enumerate exports, then grep each across `src/` to confirm external consumers.
 
-### PHP / Laravel (`bazzarify-docker`)
+### PHP / Laravel (`backend`)
 
 - PHPStan detects unused `private` methods/properties (`noUnusedPrivateMethods`, via `phpstan-strict-rules`).
 - `rg '@deprecated|@internal'` for session-authored alias annotations with zero consumers.

@@ -25,7 +25,7 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - Variant SKU generation drifting out of sync between payload generation and backend validation.
 
 ## Affected Repositories Or Modules
-- `bazzarify-docker/src/backend`
+- `backend` sibling (`/Users/apache/techbizz/bazzarify-docker/src/backend`)
   - `Modules/ProductManagement/**`
   - `Modules/Vendor/**`
 - `bazzarify-vendor`

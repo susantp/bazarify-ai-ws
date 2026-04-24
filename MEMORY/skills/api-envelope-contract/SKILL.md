@@ -1,6 +1,6 @@
 ---
 name: api-envelope-contract
-description: Enforce that client-side Zod schemas for the shared Bazarify API response envelope (`{ data: { message, payload }, metaData: { error, errorCode, executionTime } }`) AND every leaf field inside `data.payload` reflect the widest runtime shape the backend can emit — including every branch of the global exception handler at `bazzarify-docker/src/backend/bootstrap/app.php`, every `MetaDataDTO` path, and every backend serializer that feeds `payload`. Use whenever adding, widening, narrowing, or debugging a Zod schema that parses a response from the Bazarify backend, especially when a schema-validation failure surfaces at `metaData.*`, `data.payload`, or any nested payload leaf (e.g. `data.payload.rows[N].suggestions`). Applies to every Bazarify TypeScript sibling (`bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, and any future sibling that consumes the envelope).
+description: Enforce that client-side Zod schemas for the shared Bazarify API response envelope (`{ data: { message, payload }, metaData: { error, errorCode, executionTime } }`) AND every leaf field inside `data.payload` reflect the widest runtime shape the `backend` sibling can emit — including every branch of the global exception handler at `backend/bootstrap/app.php`, every `MetaDataDTO` path, and every backend serializer that feeds `payload`. Use whenever adding, widening, narrowing, or debugging a Zod schema that parses a response from the `backend` sibling, especially when a schema-validation failure surfaces at `metaData.*`, `data.payload`, or any nested payload leaf (e.g. `data.payload.rows[N].suggestions`). Applies to every Bazarify TypeScript sibling (`bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, and any future sibling that consumes the envelope). The `backend` sibling itself is the emitter; its repository layout is canonically defined in `GOVERNANCE.md` -> `Sibling Repository Layout`.
 ---
 
 # API Contract Parity — Envelope + Payload
@@ -20,18 +20,18 @@ Both layers must be honoured in every PR. A runtime failure at either layer is a
 
 ## Scope
 
-- `bazzarify-vendor` — Next.js vendor portal.
-- `bazzarify-consumer` — Next.js storefront.
-- `bazzarify-app` — React Native / Expo mobile app.
+- `bazzarify-vendor` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x vendor portal.
+- `bazzarify-consumer` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x storefront.
+- `bazzarify-app` — Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x mobile app.
 - Any future Bazarify TypeScript sibling that parses the shared envelope.
 
-The backend emitter lives in `bazzarify-docker/src/backend/`; this skill is a client-side invariant paired with that emitter. When the backend DTO widens, the client schemas widen in the same PR; when it narrows, the same applies.
+The emitter is the `backend` sibling (`/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git` — see `GOVERNANCE.md` -> `Sibling Repository Layout`); this skill is a client-side invariant paired with that emitter. When the `backend` DTO widens, the client schemas widen in the same PR; when it narrows, the same applies.
 
 ## Authoritative Runtime Shape
 
 ### `metaData.error`
 
-Sourced from `bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php` (`public string|array|null $error = ''`) and the global exception handler in `bazzarify-docker/src/backend/bootstrap/app.php`. Runtime branches, non-exhaustive:
+Sourced from `backend/app/DTOs/MetaDataDTO.php` (`public string|array|null $error = ''`) and the global exception handler in `backend/bootstrap/app.php` (paths rooted at the `backend` sibling). Runtime branches, non-exhaustive:
 
 | Source | Shape | Example |
 | --- | --- | --- |
@@ -86,8 +86,8 @@ When in doubt: dump a real response, walk each leaf, trace it to the PHP line th
 
 ## Pre-Merge Checklist (run before shipping any envelope Zod schema)
 
-1. **DTO cross-check.** Open `bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php` and confirm every PHP type in the property signature has a matching Zod branch. `string|array|null` requires `z.string()`, a record / array branch, AND `.nullable()`.
-2. **Exception-handler cross-check.** Open `bazzarify-docker/src/backend/bootstrap/app.php` (or the equivalent exception-rendering surface) and enumerate every `match` arm. Each arm's `error` value must be accepted by the schema. Record unhandled arms in the schema comment.
+1. **DTO cross-check.** Open `backend/app/DTOs/MetaDataDTO.php` (in the `backend` sibling) and confirm every PHP type in the property signature has a matching Zod branch. `string|array|null` requires `z.string()`, a record / array branch, AND `.nullable()`.
+2. **Exception-handler cross-check.** Open `backend/bootstrap/app.php` (in the `backend` sibling, or the equivalent exception-rendering surface) and enumerate every `match` arm. Each arm's `error` value must be accepted by the schema. Record unhandled arms in the schema comment.
 3. **Middleware / edge-layer bypass audit.** List every middleware attached to the route (`php artisan route:list --path=<route>`) and open each one's `handle` method. Any `return new JsonResponse(...)`, `return response()->json(...)`, or direct `Response` construction that does NOT build the body from `ResponseDTO` is an envelope bypass and a bug. The middleware must either `throw` a typed exception (so `bootstrap/app.php` wraps it) or explicitly build a `ResponseDTO`. Symptom that points here: client schema failure reports `expected object, received undefined` at BOTH `data` AND `metaData` simultaneously.
 4. **Real-response sample.** Before widening, fetch a real response (curl / `docker compose exec frankenphp artisan tinker`) for the failing endpoint and dump `metaData.error`. Paste it into the commit body. Never widen a schema blind.
 5. **Downstream consumer audit.** `rg "\\.metaData\\.error"` across the sibling repo to enumerate every place the field is consumed; confirm the widened type is still structurally compatible. Widening `string` → `string | Record<string, unknown>` is safe only if every consumer handles both; audit for `toast.error(metaData.error)` style calls that would render `[object Object]` on the record branch and wrap them in a stringifier.
@@ -140,8 +140,8 @@ All ten checks pass = the schema may ship. Any check fails = fix in the same PR.
 - `MEMORY/invariants.md#live-catalog-sample-parity-2026-04-20` — templates/samples/examples must source taxonomy-owned keys from the live database, not `const` literals; validators must match user-typed taxonomy case-insensitively (Postel's Law) and rewrite to canonical casing.
 - `MEMORY/skills/deprecation-migration/SKILL.md` — parallel enforcement model for deprecated symbols whose output also collapses to `{}`.
 - `MEMORY/skills/residue-cleanup/SKILL.md` — the pre-close checklist that catches orphaned schemas left behind after a widening refactor.
-- `bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php` — backend source of truth for the envelope shape.
-- `bazzarify-docker/src/backend/bootstrap/app.php` — backend global exception handler that produces the non-happy-path `metaData.error` shapes.
+- `backend` sibling -> `app/DTOs/MetaDataDTO.php` — source of truth for the envelope shape (absolute: `/Users/apache/techbizz/bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php`).
+- `backend` sibling -> `bootstrap/app.php` — global exception handler that produces the non-happy-path `metaData.error` shapes (absolute: `/Users/apache/techbizz/bazzarify-docker/src/backend/bootstrap/app.php`).
 
 ## Commit-Time Reminder
 

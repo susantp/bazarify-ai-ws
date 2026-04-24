@@ -18,7 +18,7 @@ Backend contracts are authoritative. Frontends and BFF layers must mirror backen
 - Treating canonical envelope presence as failure presence when `metaData` exists on both happy and sad paths.
 
 ## Affected Repositories Or Modules
-- `bazzarify-docker/src/backend`
+- `backend` sibling (`/Users/apache/techbizz/bazzarify-docker/src/backend`)
   - `Modules/Consumer/**`
   - `Modules/OrderManagement/**`
   - `app/DTOs/**`

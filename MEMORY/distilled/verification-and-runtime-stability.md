@@ -16,7 +16,7 @@ Operational stability depends on environment-correct verification. Backend behav
 - Treating verification blockers as isolated tooling issues when they hide domain regressions underneath.
 
 ## Affected Repositories Or Modules
-- `bazzarify-docker/src/backend`
+- `backend` sibling (`/Users/apache/techbizz/bazzarify-docker/src/backend`)
 - `bazzarify-vendor`
 - `bazzarify-consumer`
 - `bazzarify-app`

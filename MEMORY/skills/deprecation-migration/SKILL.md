@@ -1,6 +1,6 @@
 ---
 name: deprecation-migration
-description: Enforce zero-tolerance for deprecated APIs across every Bazarify sibling repository (bazzarify-vendor, bazzarify-docker, bazzarify-consumer, bazzarify-app, and any future sibling regardless of language or framework). Use whenever a diagnostic surfaces a `@deprecated` symbol (TypeScript TS6387, ESLint `deprecation/deprecation`, PHPStan `deprecatedMethod`, PHP `E_USER_DEPRECATED`, Laravel framework deprecations, JSDoc `@deprecated`, Kotlin/Swift `@Deprecated`) or when a task touches a file that uses deprecated APIs. This skill is mandatory — not best-effort.
+description: Enforce zero-tolerance for deprecated APIs across every Bazarify sibling repository (backend, bazzarify-vendor, bazzarify-consumer, bazzarify-app, bazzarify-docker, and any future sibling regardless of language or framework). Use whenever a diagnostic surfaces a `@deprecated` symbol (TypeScript TS6387, ESLint `deprecation/deprecation`, PHPStan `deprecatedMethod`, PHP `E_USER_DEPRECATED`, Laravel framework deprecations, JSDoc `@deprecated`, Kotlin/Swift `@Deprecated`) or when a task touches a file that uses deprecated APIs. This skill is mandatory — not best-effort.
 ---
 
 # Deprecation Migration
@@ -11,10 +11,11 @@ Deprecated APIs are not optional cleanup. They are merge-blocking correctness si
 
 This skill binds every Bazarify sibling repository, not just the one where a given deprecation was first observed. The triggering bug that motivated the skill was in `bazzarify-vendor` (Zod v4), but the rule is scope-symmetric across the ecosystem:
 
-- `bazzarify-vendor` — Next.js 15+ / React 19+ / TypeScript / Zod v4 vendor portal.
-- `bazzarify-docker` — docker orchestration + compose repo; hosts the Laravel/PHP backend source at `src/backend/` (Modules/* under that subpath) serving both the vendor and admin API surfaces. Authoritative layout: `GOVERNANCE.md` -> Sibling Repository Layout.
-- `bazzarify-consumer` — Next.js storefront (TypeScript / React).
-- `bazzarify-app` — React Native / Expo mobile app (TypeScript + native Kotlin/Swift modules).
+- `bazzarify-vendor` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x vendor portal.
+- `backend` — Laravel/PHP backend sibling (git root at `/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git`). Stack: PHP 8.4+, Laravel 12.x, Laravel Octane 2.x on FrankenPHP. Serves both the vendor and admin API surfaces. Peer sibling to the TS/mobile siblings, NOT a subpath of `bazzarify-docker`.
+- `bazzarify-docker` — docker orchestration + compose sibling; co-locates the `backend` repo at `src/backend/` purely as a working-tree convenience. Owns infra (`docker-compose-dev.yaml`, service configs). Authoritative layout: `GOVERNANCE.md` -> Sibling Repository Layout.
+- `bazzarify-consumer` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x storefront.
+- `bazzarify-app` — Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x mobile app (native Kotlin/Swift modules).
 - Any future Bazarify sibling regardless of language or framework — the diagnostic class its language server, linter, or compiler emits becomes the authoritative merge-blocker, and its stack gets a new section in the per-stack migration map below on first encounter.
 
 A deprecation observed in one repo never gives other repos a pass on their own deprecations. If you edit a file in any of the siblings above and your tooling flags a deprecation, this skill applies.
@@ -76,7 +77,7 @@ if (!parsed.success) {
 
 Never log `parsed.error` directly and never log `parsed.error.flatten()`. Both are brittle (the former loses structure across process boundaries, the latter is deprecated and has produced `{}` in production logs in this ecosystem).
 
-### Laravel / PHP (applies to `bazzarify-docker`, `bazzarify-consumer`)
+### Laravel / PHP (applies to `backend`)
 
 | Deprecated | Replacement | Notes |
 | --- | --- | --- |
@@ -86,7 +87,7 @@ Never log `parsed.error` directly and never log `parsed.error.flatten()`. Both a
 
 Cross-reference `MEMORY/skills/laravel-simplifier/SKILL.md` for the Laravel-specific `@throws` and deprecation-audit checklist.
 
-### Next.js 15+ / React 19+
+### Next.js 16+ / React 19+
 
 | Deprecated | Replacement | Notes |
 | --- | --- | --- |

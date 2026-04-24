@@ -41,7 +41,7 @@ Correct order for any payload-widening change:
 
 ## Pre-Merge Check
 
-Step 8 of the pre-merge checklist in `MEMORY/skills/api-envelope-contract/SKILL.md` is the worker-reload audit. Run it after any edit inside `bazzarify-docker/src/backend/**`.
+Step 8 of the pre-merge checklist in `MEMORY/skills/api-envelope-contract/SKILL.md` is the worker-reload audit. Run it after any edit inside the `backend` sibling (`GOVERNANCE.md` -> `Sibling Repository Layout`).
 
 ## Composes With
 
