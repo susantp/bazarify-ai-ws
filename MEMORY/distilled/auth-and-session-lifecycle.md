@@ -50,4 +50,4 @@ Authentication is a cross-repository lifecycle, not a single-screen event. Stabl
 - `MEMORY/behavioral-inconsistencies/oauth-first-paint-neutralization-implementation-2026-02-18.md`
 - `MEMORY/behavioral-inconsistencies/oauth-transport-normalization-implementation-2026-02-18.md`
 - `MEMORY/invariants.md`
-- `MEMORY/behavior-anchors.md`
+- `MAP/behavior-map.md`

@@ -8,9 +8,8 @@ Use this index during TASK MODE read order:
 5. Minimal mapped code files only
 
 Primary references:
-- `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/behavior-anchors.md`
 - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
-- `/Users/apache/techbizz/bazarify-ai-ws/MAP/behavior-map.md`
+- `/Users/apache/techbizz/bazarify-ai-ws/MAP/behavior-map.md` (merged authority; absorbed former `MEMORY/behavior-anchors.md`)
 - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/change-log.md`
 - `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/.memory-baseline`
 

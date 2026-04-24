@@ -46,6 +46,6 @@ Backend contracts are authoritative. Frontends and BFF layers must mirror backen
 - `MEMORY/behavioral-inconsistencies/delivery-destination-canonicalization-gap.md`
 - `MEMORY/behavioral-inconsistencies/transport-boundary-missing-root-cause.md`
 - `REPORTS/TASK-remote-error-contract-clarification-implementation.md`
-- `MEMORY/behavior-anchors.md`
+- `MAP/behavior-map.md`
 - `MEMORY/invariants.md`
 - `MAP/behavior-map.md`

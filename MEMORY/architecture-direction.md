@@ -47,5 +47,5 @@ This note records the current preferred engineering direction for the Bazarify e
 
 ## Source References
 - `MEMORY/invariants.md`
-- `MEMORY/behavior-anchors.md`
+- `MAP/behavior-map.md`
 - `MEMORY/route-domain-model.md`

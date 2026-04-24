@@ -35,6 +35,6 @@ Operational stability depends on environment-correct verification. Backend behav
 ## Source References
 - `MEMORY/behavioral-inconsistencies/phpunit-memory-exhaustion-tests-2026-02-23.md`
 - `MEMORY/behavioral-inconsistencies/vendor-lint-and-backend-pint-stabilization-2026-02-22.md`
-- `MEMORY/behavior-anchors.md`
+- `MAP/behavior-map.md`
 - `MEMORY/runbooks/backend-tests-runbook.md`
 - `RECONCILIATION/LAST_SCAN.md`
