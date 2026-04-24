@@ -147,6 +147,7 @@ Cross-stack: vendor web sidebar, admin web sidebar, consumer web header, mobile 
 - Peer-shape consistency: all top-level entries in a given surface share shape (domain objects only).
 - Placeholder and unreachable entries (`path: "#"`, `null`, not-yet-wired) must not ship.
 - Active-state colors form a third semantic tier (`--sidebar-selected` / `--sidebar-selected-foreground` or equivalent `*-selected` tokens per surface) distinct from chrome background and chrome foreground in every theme; tokens reuse ecosystem-established values (for example `bazzarify-app/constants/Colors.ts`) rather than inventing new hex values.
+- Interactive control semantics stay visually distinct: primary call-to-action controls (submit, create, save, edit-entry, back-to-object, confirm-next-step) use the primary CTA tier (`bg-primary` / `text-primary-foreground` or the surface-equivalent semantic token), while persistent selected/toggled/filter-chip/segmented-control states use the selected tier (`*-selected` / `*-selected-foreground`). A currently active selection must not fall back to neutral outline styling when the surface already defines selected tokens.
 
 Pre-merge audit: `MEMORY/skills/nextjs-best-practices/SKILL.md` -> Navigation Information Architecture.
 
