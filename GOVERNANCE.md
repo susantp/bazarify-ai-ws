@@ -60,3 +60,6 @@ This governance layer extends the existing repository brain in place. It does no
 
 ## Integration Rule
 - When a new governance document would duplicate an existing invariant, anchor, runbook, or incident record, reference the existing file instead of restating it.
+
+## Authorship Home (Single Source Of Truth Per Rule)
+Authoritative content lives in exactly one file per rule class: invariant statements in `MEMORY/invariants.md`, triage / diagnostic flows in `MEMORY/runbooks/<topic>.md`, enforcement checklists in `MEMORY/skills/<id>/SKILL.md`. `AGENTS.md` references these homes by anchor only and MUST NEVER restate rule bodies; other documents (distilled summaries, maps, READMEs) link to the authoritative home instead of duplicating it. When a new rule is introduced, it is written once in its authoritative home and referenced elsewhere by a one-line anchor — never broadcast as parallel paragraphs across multiple files. Duplication is the regression; deduplication back to the authoritative home is always the correct fix.
