@@ -1,5 +1,15 @@
 # Memory Change Log
 
+## 2026-04-24 (Retire `last_commit.txt` as an authoritative brain component)
+- Trigger: `last_commit.txt` had accumulated nested self-diffs (the file echoed its own prior diff lines recursively) and no longer contributed drift context distinct from `MEMORY/.memory-baseline`. User directed removal as out of workspace intent.
+- Brain changes:
+  - `AGENTS.md` -> `Workspace Discipline`: dropped `last_commit.txt` from the "do not replace" sentence and from the authoritative brain components enumeration.
+  - `CORE/LIFECYCLE.md` -> `1. Issue Intake`: drift-context check now references only `MEMORY/.memory-baseline`.
+  - `CORE/RECONCILIATION_PROTOCOL.md` -> `Required Inputs`: `last_commit.txt` removed; `MEMORY/.memory-baseline` remains the sole drift anchor.
+  - File removed from the workspace root.
+- Preserved as-is (historical snapshots; editing would rewrite history): `RECONCILIATION/LAST_SCAN.md` (2026-03-09 scan) and `MEMORY/distilled/workspace-brain-audit-2026-03-09.md` continue to mention `last_commit.txt` because at that point in time it did exist.
+- Rationale: single drift anchor (`MEMORY/.memory-baseline`) avoids a second file that was never reconciled against reality and had degenerated into self-recursive noise.
+
 ## 2026-04-24 (Sibling Repository Layout anchor; `backend` recognized as peer sibling; version stamps refreshed)
 - Trigger: agent repeatedly miscategorized the Laravel backend. First it assumed `/Users/apache/techbizz/bazarify-backend` as the backend repo; then, after being corrected, it treated `bazzarify-docker/src/backend` as a subpath of `bazzarify-docker` rather than as its own sibling git repository. User pointed out that `/Users/apache/techbizz/bazzarify-docker/src/backend` is an independent git repo (remote `git@github.com:susantp/ecommerce.git`, own branches, own hooks) that merely happens to be nested inside the `bazzarify-docker` working tree for dev convenience. The brain had no single authoritative sibling layout and skill descriptions conflated the two repos.
 - Brain changes:

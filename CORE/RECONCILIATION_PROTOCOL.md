@@ -10,7 +10,6 @@ Use reconciliation to detect repository drift between the governance workspace a
 
 ## Required Inputs
 - `MEMORY/.memory-baseline`
-- `last_commit.txt`
 - Current workspace structure
 - Current sibling repository structure
 - Relevant manifests, entry points, and test/build tooling

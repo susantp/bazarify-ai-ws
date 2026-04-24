@@ -1,6 +1,6 @@
 # Agent Bootstrap
 
-This repository is the operational brain for the Bazarify ecosystem. Extend it in place. Do not replace `INDEX/`, `MAP/`, `MEMORY/`, `TASK.md`, `last_commit.txt`, or `MEMORY/.memory-baseline`.
+This repository is the operational brain for the Bazarify ecosystem. Extend it in place. Do not replace `INDEX/`, `MAP/`, `MEMORY/`, `TASK.md`, or `MEMORY/.memory-baseline`.
 
 ## Required Read Order
 
@@ -16,7 +16,7 @@ This repository is the operational brain for the Bazarify ecosystem. Extend it i
 Authoritative content lives in exactly one home per rule: invariant statements in `MEMORY/invariants.md`, triage flows in `MEMORY/runbooks/<topic>.md`, enforcement checklists in `MEMORY/skills/<id>/SKILL.md`. This file references those homes by anchor only and MUST NEVER restate rule bodies. Every link below resolves to a section heading in the target file.
 
 ### Workspace Discipline
-- `INDEX/`, `MAP/`, `MEMORY/`, `TASK.md`, `last_commit.txt`, and `MEMORY/.memory-baseline` are authoritative brain components.
+- `INDEX/`, `MAP/`, `MEMORY/`, `TASK.md`, and `MEMORY/.memory-baseline` are authoritative brain components.
 - This workspace governs multiple sibling repositories; inspect this repository and siblings before any governance or memory update.
 - Sibling repository paths and code-subpath distinctions (e.g. the Laravel backend lives inside `bazzarify-docker` at `src/backend/`, not at the repo root) are authored exactly once in `GOVERNANCE.md` -> `Sibling Repository Layout`. Never infer a sibling path from its name; consult that table.
 - Planning, analysis, implementation, verification, and cleanup artifacts persist to `REPORTS/` when a persisted report is required.

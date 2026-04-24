@@ -7,7 +7,7 @@ Source of truth hierarchy for conflicts: `GOVERNANCE.md` -> `Source Of Truth Hie
 ## 1. Issue Intake
 - Capture the active task in `TASK.md`.
 - Identify repositories, modules, and memory records in scope.
-- Check `MEMORY/.memory-baseline` and `last_commit.txt` for drift context.
+- Check `MEMORY/.memory-baseline` for drift context.
 
 ## 2. Analysis
 - Read relevant entries from `INDEX/`, `MEMORY/`, and `MAP/` before proposing changes.
