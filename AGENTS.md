@@ -18,6 +18,7 @@ Authoritative content lives in exactly one home per rule: invariant statements i
 ### Workspace Discipline
 - `INDEX/`, `MAP/`, `MEMORY/`, `TASK.md`, `last_commit.txt`, and `MEMORY/.memory-baseline` are authoritative brain components.
 - This workspace governs multiple sibling repositories; inspect this repository and siblings before any governance or memory update.
+- Sibling repository paths and code-subpath distinctions (e.g. the Laravel backend lives inside `bazzarify-docker` at `src/backend/`, not at the repo root) are authored exactly once in `GOVERNANCE.md` -> `Sibling Repository Layout`. Never infer a sibling path from its name; consult that table.
 - Planning, analysis, implementation, verification, and cleanup artifacts persist to `REPORTS/` when a persisted report is required.
 - After bootstrap, consult the matching file under `MEMORY/distilled/` when the task maps to a recurring domain, then follow source references into raw reports as needed.
 - Do not create tool-specific planning directories or shadow systems (`.cursor/`, `.cursor/plans/`, `.ai/`, `.tmp/`).

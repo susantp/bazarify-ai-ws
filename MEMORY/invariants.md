@@ -151,7 +151,7 @@ Cross-stack: vendor web sidebar, admin web sidebar, consumer web header, mobile 
 Pre-merge audit: `MEMORY/skills/nextjs-best-practices/SKILL.md` -> Navigation Information Architecture.
 
 ## Deprecated API Discipline (2026-04-20)
-Cross-stack: every Bazarify sibling (`bazzarify-vendor`, `bazzarify-docker`, `bazzarify-consumer`, `bazzarify-app`, `bazzarify-new-app`, any future sibling regardless of language or framework).
+Cross-stack: every Bazarify sibling (`bazzarify-vendor`, `bazzarify-docker`, `bazzarify-consumer`, `bazzarify-app`, any future sibling regardless of language or framework).
 
 - Zero-tolerance for deprecated APIs in new or modified code. Any symbol whose language server / type checker / linter / runtime flags a deprecation is a merge blocker when the current stack exposes a supported replacement.
 - Deprecation warnings are structural correctness signals with the same priority as `any`, unhandled exceptions, and unused imports. The CI diagnostic class (TypeScript `TS6387`, ESLint `deprecation/deprecation`, PHPStan `deprecatedMethod`, PHP `E_USER_DEPRECATED`, Laravel framework deprecations, JSDoc / Swift / Kotlin `@deprecated`) is merge-blocking.

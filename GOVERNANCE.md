@@ -46,6 +46,21 @@ This governance layer extends the existing repository brain in place. It does no
 - Sibling repositories contain the application code and runtime surfaces.
 - Governance decisions here must be informed by current sibling repository structure, entry points, and build/test systems.
 
+### Sibling Repository Layout
+Canonical authority for sibling git roots and code subpaths. All other brain files must reference this anchor instead of restating paths; agents must NOT infer sibling locations from repo-name guessing (e.g. there is no `bazarify-backend` repo — the backend lives inside `bazzarify-docker`).
+
+| Sibling (git root) | Absolute path | Role | Code subpath(s) of note |
+| --- | --- | --- | --- |
+| `bazzarify-docker` | `/Users/apache/techbizz/bazzarify-docker` | Docker orchestration repo that also hosts the Laravel/PHP backend source tree. The repo root is NOT the backend; it also holds `docker-compose-dev.yaml`, infra configs, and other service sources. | Backend source: `/Users/apache/techbizz/bazzarify-docker/src/backend` (Laravel modules under `Modules/*`, DTOs under `app/DTOs/*`, bootstrap at `bootstrap/app.php`). Compose file: `/Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml`. |
+| `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify-vendor` | Next.js 15+ / React 19+ / TypeScript / Zod v4 vendor portal. | Repo root is the Next.js app. |
+| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify-consumer` | Next.js consumer storefront (TypeScript / React). Proxies to the backend; it is NOT the backend. | Repo root is the Next.js app. |
+| `bazzarify-app` | `/Users/apache/techbizz/bazzarify-app` | React Native / Expo consumer mobile app (TypeScript + native Kotlin/Swift). | Repo root is the Expo app. |
+
+Rules for use:
+- "Backend repo" is ambiguous terminology — prefer "the backend source tree (`bazzarify-docker/src/backend`)" when referring to Laravel code, and "the `bazzarify-docker` repo" when referring to infra/compose/orchestration.
+- A sibling listed here without a code subpath means the git root IS the code root.
+- Adding a new sibling (or a new code subpath inside an existing sibling) requires updating this table in the same change that introduces the reference.
+
 ## Source Of Truth Hierarchy
 1. `GOVERNANCE.md`
 2. Active task reports in `REPORTS/`

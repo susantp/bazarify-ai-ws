@@ -1,6 +1,6 @@
 ---
 name: residue-cleanup
-description: Enforce a zero-residue policy at task close across every Bazarify sibling repository (bazzarify-vendor, bazzarify-docker, bazzarify-consumer, bazzarify-app, bazzarify-new-app, and any future sibling). Use before closing any task to confirm that no orphaned schemas, types, helpers, components, pages, backward-compat aliases, session-authored `TODO`/`FIXME` without an owner, or unpaired `REPORTS/TASK-*` artifacts remain. This skill is mandatory — symmetric in enforcement weight to `deprecation-migration`.
+description: Enforce a zero-residue policy at task close across every Bazarify sibling repository (bazzarify-vendor, bazzarify-docker, bazzarify-consumer, bazzarify-app, and any future sibling). Use before closing any task to confirm that no orphaned schemas, types, helpers, components, pages, backward-compat aliases, session-authored `TODO`/`FIXME` without an owner, or unpaired `REPORTS/TASK-*` artifacts remain. This skill is mandatory — symmetric in enforcement weight to `deprecation-migration`.
 ---
 
 # Residue Cleanup
@@ -12,9 +12,9 @@ Residue is session-authored code that outlives the call site that motivated it. 
 This skill binds every Bazarify sibling repository, regardless of the stack where the triggering session lived:
 
 - `bazzarify-vendor` — Next.js vendor portal (TypeScript / React 19+ / Zod v4).
-- `bazzarify-docker` — Laravel/PHP backend serving both vendor and admin API surfaces.
+- `bazzarify-docker` — docker orchestration + compose repo; hosts the Laravel/PHP backend source at `src/backend/` serving both vendor and admin API surfaces. Authoritative layout: `GOVERNANCE.md` -> Sibling Repository Layout.
 - `bazzarify-consumer` — Next.js storefront (TypeScript / React).
-- `bazzarify-app` / `bazzarify-new-app` — React Native / Expo mobile apps (TypeScript + native Kotlin/Swift modules).
+- `bazzarify-app` — React Native / Expo mobile app (TypeScript + native Kotlin/Swift modules).
 - Any future Bazarify sibling regardless of language or framework — residue is a cross-language defect class, and its detection recipe goes into the per-stack map below on first encounter.
 
 ## Core Rule
@@ -60,7 +60,7 @@ All six checks pass = task may close. Any check fails = fix in the same PR.
 
 ## Per-Stack Detection Recipes
 
-### TypeScript (`bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, `bazzarify-new-app`)
+### TypeScript (`bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`)
 
 - `tsc --noEmit --noUnusedLocals --noUnusedParameters` is the authoritative signal for `TS6133` / `TS6196` on touched files.
 - `ts-prune` or `knip` can surface orphaned exports project-wide when available.
@@ -78,7 +78,7 @@ All six checks pass = task may close. Any check fails = fix in the same PR.
 - Server actions: every `"use server"` action added in the session must be invoked from a client or server component touched in the same PR.
 - Client components: every `"use client"` added in the session must import at least one client-only API (event handlers, hooks). If it doesn't, it's likely a `"use client"` stub and should be removed.
 
-### React Native / Expo (`bazzarify-app`, `bazzarify-new-app`)
+### React Native / Expo (`bazzarify-app`)
 
 - Orphaned screen components: every screen added to `app/` must be wired into the router (Expo Router file-system convention) or a tab/stack navigator. Unregistered screens are residue.
 - Orphaned native modules: Swift/Kotlin modules declared via Expo Modules API but never invoked from JS are residue; see `expo-module` skill for scaffolding vs. shipping distinction.
