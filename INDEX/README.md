@@ -16,6 +16,10 @@ Primary references:
 Documentation policy:
 - Reports in `MEMORY/behavioral-inconsistencies/` are immutable history. Update by new versioned file or `Addendum`, never overwrite/delete prior report content.
 
+Product/SKU architecture references:
+- PRIMARY CURRENT ARCHITECTURE: `docs/product-sku-architecture-current.md`
+- HISTORICAL BASELINE ONLY: `REPORTS/TASK-product-sku-architecture-refactor-analysis.md`
+
 Operational commands worth remembering:
 - Legacy order-total drift check:
   - run `docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml run --rm --entrypoint sh frankenphp -lc 'cd /app && php artisan order:backfill-grand-totals --dry-run'`
