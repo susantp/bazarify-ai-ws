@@ -13,7 +13,7 @@ This skill binds every Bazarify sibling repository, regardless of the stack wher
 
 - `bazzarify-vendor` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x vendor portal.
 - `backend` — Laravel/PHP backend sibling (git root at `/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git`). Stack: PHP 8.4+, Laravel 12.x, Laravel Octane 2.x on FrankenPHP. Serves both vendor and admin API surfaces. Peer sibling, not a subpath of `bazzarify-docker`.
-- `bazzarify-docker` — docker orchestration + compose sibling; co-locates the `backend` repo at `src/backend/` for dev convenience. Owns infra files only. Authoritative layout: `GOVERNANCE.md` -> Sibling Repository Layout.
+- `bazzarify-docker` — docker orchestration + compose sibling; co-locates the `backend` repo at `src/backend/` for dev convenience. Owns infra files only. Authoritative layout: `CORE/SOURCE_OF_TRUTH.md` -> Sibling Repository Layout.
 - `bazzarify-consumer` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x storefront.
 - `bazzarify-app` — Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x mobile app (native Kotlin/Swift modules).
 - Any future Bazarify sibling regardless of language or framework — residue is a cross-language defect class, and its detection recipe goes into the per-stack map below on first encounter.
@@ -103,11 +103,12 @@ On first residue encounter in a new sibling, append a per-stack recipe section t
 
 ## Related Brain References
 
-- `CORE/LIFECYCLE.md` — implementation/verification pairing expectations.
+- `CORE/TASK_LIFECYCLE.md` — implementation/verification pairing expectations; Phase 6 requires this skill before closeout.
 - `KNOWLEDGE/INVARIANTS.md#session-residue-discipline-2026-04-20` — the binding invariant this skill operationalizes.
 - `KNOWLEDGE/INVARIANTS.md#deprecated-api-discipline-2026-04-20` — the parallel enforcement model this skill is scope-symmetric to.
 - `SKILLS/deprecation-migration/SKILL.md` — same enforcement weight; residue and deprecated usage are both merge-blocking signals.
-- `AGENTS.md` — Operating Rule: "Before closing any task in any sibling repository, run the Session Residue Cleanup checklist…"
+- `CORE/DIRECTIVES.md` → Contracts, Diagnostics, Delivery — Session Residue audit before closeout.
+- `CORE/CONTEXT_ROUTER.md` → Skill Routing — proactive trigger for this skill at task close.
 
 ## Commit-Time Reminder
 

@@ -27,13 +27,13 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 ## Task Lifecycle
 
 - Analyze before implementing.
-- Non-trivial tasks require persisted reports in `REPORTS/`.
-- Follow `CORE/TASK_LIFECYCLE.md` seven phases; do not skip phases.
+- Non-trivial tasks that change code or brain state require persisted reports in `REPORTS/`. Exception: read-only `ANALYZE_ONLY` audits (no code/brain writes) may skip `REPORTS/` and `MEMORY/ACTIVE_CONTEXT.md` updates — see `TEMPLATES/ANALYZE_ONLY.md` → Read-only audit exception.
+- Follow `CORE/TASK_LIFECYCLE.md` seven phases; do not skip phases (read-only audits still load the kernel + route, then stop at findings).
 - Classify mode and load matching `TEMPLATES/` file after the kernel.
 - Classify route via `CORE/CONTEXT_ROUTER.md` and load only the matching route map.
 - Check route-relevant `MEMORY/DO_NOT_REPEAT.md` entries during Intake.
 - Check `MEMORY/.memory-baseline` for sibling drift context during Intake.
-- Capture active task state in `MEMORY/ACTIVE_CONTEXT.md`.
+- Capture active task state in `MEMORY/ACTIVE_CONTEXT.md` unless the read-only audit exception applies.
 - Broad / risky work defaults to chunked slices with per-chunk lifecycles.
 - Verification Gate: after Verification, present outcomes and STOP until explicit same-session user affirmative before Cleanup, Commit, or Documentation Update. Symmetric across code, brain reconcile, and plan cleanup.
 - Cleanup before completion; no temporary artifacts left behind.

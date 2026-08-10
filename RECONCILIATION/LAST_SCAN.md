@@ -1,9 +1,10 @@
 # LAST_SCAN
 
 - **timestamp:** 2026-08-10
-- **purpose:** Post brain-architecture tighten (Sellthru-style harness; sibling paths frozen)
+- **purpose:** Post brain-architecture tighten (Sellthru-style harness; sibling paths frozen) + authority cleanup
+- **brain structure:** **observed** on this checkout (`/Users/roblinguser/misc/bazarify-ai-ws`)
 
-## Brain structure summary
+## Brain structure summary (observed)
 
 ```text
 AGENTS.md, HELP.md, INDEX.md, GOVERNANCE.md (redirect)
@@ -23,19 +24,22 @@ REFERENCE/  GOVERNANCE.md (explanations only)
 REPORTS/    task artifacts (archival policy unchanged; no bulk archive this pass)
 ```
 
-## Sibling identity (unchanged)
-
-| Sibling | Absolute path |
-|---|---|
-| `backend` | `/Users/apache/techbizz/bazzarify-docker/src/backend` |
-| `bazzarify-docker` | `/Users/apache/techbizz/bazzarify-docker` |
-| `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify-vendor` |
-| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify-consumer` |
-| `bazzarify-app` | `/Users/apache/techbizz/bazzarify-app` |
+## Sibling identity
 
 Authority: `CORE/SOURCE_OF_TRUTH.md`.
+Status on this machine: **carried-forward/unverified** — authored absolute paths under `/Users/apache/techbizz/...` are not present here; values below are cited from SOURCE_OF_TRUTH, not re-observed.
+
+| Sibling | Absolute path | Status |
+|---|---|---|
+| `backend` | `/Users/apache/techbizz/bazzarify-docker/src/backend` | carried-forward/unverified |
+| `bazzarify-docker` | `/Users/apache/techbizz/bazzarify-docker` | carried-forward/unverified |
+| `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify-vendor` | carried-forward/unverified |
+| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify-consumer` | carried-forward/unverified |
+| `bazzarify-app` | `/Users/apache/techbizz/bazzarify-app` | carried-forward/unverified |
 
 ## Languages / frameworks (siblings)
+
+Status: **carried-forward/unverified** (from authored SOURCE_OF_TRUTH / prior scans; not verified via live manifests on this machine).
 
 - Backend: PHP 8.4+, Laravel 12.x, Octane/FrankenPHP
 - Vendor/Consumer: Next.js 16.x, React 19.x, TypeScript, Zod, Tailwind
@@ -45,6 +49,6 @@ Authority: `CORE/SOURCE_OF_TRUTH.md`.
 ## Notes
 
 - No in-repo `.cursor/` (preserved anti-shadow rule).
-- Historical `REPORTS/TASK-*` may still cite pre-tighten paths; redirects exist for key entrypoints (`GOVERNANCE.md`, `TASK.md`, `CORE/LIFECYCLE.md`, `MEMORY/invariants.md`, `INDEX/README.md`).
+- Historical `REPORTS/TASK-*` may still cite pre-tighten paths; redirects exist for key entrypoints.
 - Bulk REPORTS archival deferred to a future DIGEST task.
-- Sibling absolute paths are operator-machine identity (`/Users/apache/techbizz/...`); this checkout may not contain them. Do not rewrite the table for local portability.
+- Do not rewrite sibling absolute paths for local portability; re-scan as `observed` only when those roots are reachable.

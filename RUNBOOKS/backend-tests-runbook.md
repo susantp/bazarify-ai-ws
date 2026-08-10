@@ -3,7 +3,7 @@
 Date: 2026-02-23
 
 ## Canonical Command
-From the `backend` sibling root (`/Users/apache/techbizz/bazzarify-docker/src/backend`; see `GOVERNANCE.md` -> `Sibling Repository Layout`) run:
+From the `backend` sibling root (`/Users/apache/techbizz/bazzarify-docker/src/backend`; see `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`) run:
 
 ```bash
 docker compose -f ../../docker-compose-dev.yaml exec frankenphp php artisan test -vvv

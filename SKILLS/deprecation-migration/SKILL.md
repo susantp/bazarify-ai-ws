@@ -5,7 +5,7 @@ description: Enforce zero-tolerance for deprecated APIs across every Bazarify si
 
 # Deprecation Migration
 
-Deprecated APIs are not optional cleanup. They are merge-blocking correctness signals. This skill exists because agents in this brain have repeatedly shipped deprecated usage (Zod v4 `ZodError.prototype.flatten()`, among others) despite the general rule in `AGENTS.md`, producing silent failures in production (e.g. schema error logs serializing as `{}` and burying real bugs).
+Deprecated APIs are not optional cleanup. They are merge-blocking correctness signals. This skill exists because agents in this brain have repeatedly shipped deprecated usage (Zod v4 `ZodError.prototype.flatten()`, among others) despite binding deprecation discipline in `CORE/DIRECTIVES.md` / `KNOWLEDGE/INVARIANTS.md`, producing silent failures in production (e.g. schema error logs serializing as `{}` and burying real bugs).
 
 ## Scope
 
@@ -13,7 +13,7 @@ This skill binds every Bazarify sibling repository, not just the one where a giv
 
 - `bazzarify-vendor` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x vendor portal.
 - `backend` — Laravel/PHP backend sibling (git root at `/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git`). Stack: PHP 8.4+, Laravel 12.x, Laravel Octane 2.x on FrankenPHP. Serves both the vendor and admin API surfaces. Peer sibling to the TS/mobile siblings, NOT a subpath of `bazzarify-docker`.
-- `bazzarify-docker` — docker orchestration + compose sibling; co-locates the `backend` repo at `src/backend/` purely as a working-tree convenience. Owns infra (`docker-compose-dev.yaml`, service configs). Authoritative layout: `GOVERNANCE.md` -> Sibling Repository Layout.
+- `bazzarify-docker` — docker orchestration + compose sibling; co-locates the `backend` repo at `src/backend/` purely as a working-tree convenience. Owns infra (`docker-compose-dev.yaml`, service configs). Authoritative layout: `CORE/SOURCE_OF_TRUTH.md` -> Sibling Repository Layout.
 - `bazzarify-consumer` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x storefront.
 - `bazzarify-app` — Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x mobile app (native Kotlin/Swift modules).
 - Any future Bazarify sibling regardless of language or framework — the diagnostic class its language server, linter, or compiler emits becomes the authoritative merge-blocker, and its stack gets a new section in the per-stack migration map below on first encounter.
@@ -120,7 +120,8 @@ This turns every deprecation encounter into a brain upgrade, so the same class o
 ## Related brain references
 
 - `KNOWLEDGE/INVARIANTS.md` → "Deprecated API Discipline (2026-04-20)" — the hard invariant this skill enforces.
-- `AGENTS.md` → operating rule requiring this skill's pre-merge checklist on any task that touches code with deprecation-capable diagnostics.
+- `CORE/DIRECTIVES.md` → Deprecated APIs must not be introduced; treat as migration work via this skill.
+- `CORE/CONTEXT_ROUTER.md` → Skill Routing — proactive deprecation trigger.
 - `SKILLS/laravel-simplifier/SKILL.md` → Laravel-specific deprecation + `@throws` audit.
 - `SKILLS/nextjs-best-practices/SKILL.md` → Server/Client boundary + active-state checklists; extend here for Next/React deprecations when encountered.
 - `MEMORY/change-log.md` → append a one-line entry whenever this map grows.

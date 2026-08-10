@@ -1,6 +1,6 @@
 ---
 name: api-envelope-contract
-description: Enforce that client-side Zod schemas for the shared Bazarify API response envelope (`{ data: { message, payload }, metaData: { error, errorCode, executionTime } }`) AND every leaf field inside `data.payload` reflect the widest runtime shape the `backend` sibling can emit — including every branch of the global exception handler at `backend/bootstrap/app.php`, every `MetaDataDTO` path, and every backend serializer that feeds `payload`. Use whenever adding, widening, narrowing, or debugging a Zod schema that parses a response from the `backend` sibling, especially when a schema-validation failure surfaces at `metaData.*`, `data.payload`, or any nested payload leaf (e.g. `data.payload.rows[N].suggestions`). Applies to every Bazarify TypeScript sibling (`bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, and any future sibling that consumes the envelope). The `backend` sibling itself is the emitter; its repository layout is canonically defined in `GOVERNANCE.md` -> `Sibling Repository Layout`.
+description: Enforce that client-side Zod schemas for the shared Bazarify API response envelope (`{ data: { message, payload }, metaData: { error, errorCode, executionTime } }`) AND every leaf field inside `data.payload` reflect the widest runtime shape the `backend` sibling can emit — including every branch of the global exception handler at `backend/bootstrap/app.php`, every `MetaDataDTO` path, and every backend serializer that feeds `payload`. Use whenever adding, widening, narrowing, or debugging a Zod schema that parses a response from the `backend` sibling, especially when a schema-validation failure surfaces at `metaData.*`, `data.payload`, or any nested payload leaf (e.g. `data.payload.rows[N].suggestions`). Applies to every Bazarify TypeScript sibling (`bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, and any future sibling that consumes the envelope). The `backend` sibling itself is the emitter; its repository layout is canonically defined in `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`.
 ---
 
 # API Contract Parity — Envelope + Payload
@@ -25,7 +25,7 @@ Both layers must be honoured in every PR. A runtime failure at either layer is a
 - `bazzarify-app` — Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x mobile app.
 - Any future Bazarify TypeScript sibling that parses the shared envelope.
 
-The emitter is the `backend` sibling (`/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git` — see `GOVERNANCE.md` -> `Sibling Repository Layout`); this skill is a client-side invariant paired with that emitter. When the `backend` DTO widens, the client schemas widen in the same PR; when it narrows, the same applies.
+The emitter is the `backend` sibling (`/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git` — see `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`); this skill is a client-side invariant paired with that emitter. When the `backend` DTO widens, the client schemas widen in the same PR; when it narrows, the same applies.
 
 ## Authoritative Runtime Shape
 

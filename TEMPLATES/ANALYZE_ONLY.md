@@ -16,3 +16,5 @@ When the user asks for a no-change review / audit / internalization:
 - Do **not** require a `REPORTS/` file unless the user asks to persist one.
 - Do **not** modify brain or sibling code.
 - Present findings in-session and stop.
+
+This exception is authorized by `CORE/DIRECTIVES.md` → Task Lifecycle (directives win; templates do not invent obligations).
