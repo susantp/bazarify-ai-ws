@@ -47,3 +47,4 @@ Authority: `CORE/SOURCE_OF_TRUTH.md`.
 - No in-repo `.cursor/` (preserved anti-shadow rule).
 - Historical `REPORTS/TASK-*` may still cite pre-tighten paths; redirects exist for key entrypoints (`GOVERNANCE.md`, `TASK.md`, `CORE/LIFECYCLE.md`, `MEMORY/invariants.md`, `INDEX/README.md`).
 - Bulk REPORTS archival deferred to a future DIGEST task.
+- Sibling absolute paths are operator-machine identity (`/Users/apache/techbizz/...`); this checkout may not contain them. Do not rewrite the table for local portability.

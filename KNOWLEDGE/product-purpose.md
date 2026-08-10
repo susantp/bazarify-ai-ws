@@ -22,6 +22,6 @@ Bazarify is a multi-vendor commerce platform.
 - Implementation language, naming, and structure should help future engineers preserve the product’s intent.
 
 ## Source References
-- `MEMORY/route-domain-model.md`
+- `KNOWLEDGE/route-domain-model.md`
 - `KNOWLEDGE/INVARIANTS.md`
 - `REPORTS/TASK-mobile-guest-account-bootstrap-analysis.md`

@@ -34,11 +34,11 @@ Brain governance, workflow, memory, skills, runbooks, indexes, digestion, reconc
 | Reports | `REPORTS/` |
 | Mode templates | `TEMPLATES/` |
 
-## Hard Rules
+## Binding Reminders (pointers only — do not treat as rule homes)
 
-- No in-repo `.cursor/`, `.ai/`, `.tmp/`
-- Do not rewrite sibling absolute paths
-- Do not restate rule bodies in `AGENTS.md`
+- Shadow dirs / no `.cursor/` → `CORE/DIRECTIVES.md` → Workspace & Brain
+- Sibling path identity → `CORE/SOURCE_OF_TRUTH.md`
+- `AGENTS.md` anchor-only discipline → `CORE/SOURCE_OF_TRUTH.md` → Authorship Home
 
 ## Subroutes
 

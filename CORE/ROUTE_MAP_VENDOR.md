@@ -1,6 +1,6 @@
 # Route Map — Vendor
 
-Sibling root (frozen): `/Users/apache/techbizz/bazzarify-vendor`  
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify-vendor`  )
 See `CORE/SOURCE_OF_TRUTH.md`.
 
 ## Load When

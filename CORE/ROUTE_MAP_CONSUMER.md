@@ -1,6 +1,6 @@
 # Route Map — Consumer
 
-Sibling root (frozen): `/Users/apache/techbizz/bazzarify-consumer`  
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify-consumer`  )
 See `CORE/SOURCE_OF_TRUTH.md`. This sibling is a **proxy/BFF**, not the backend.
 
 ## Load When

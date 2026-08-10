@@ -1,6 +1,12 @@
 # Source Of Truth
 
-Canonical authorities for sibling identity and conflict resolution. All other brain files reference this document instead of restating sibling paths.
+Canonical authorities for sibling identity and conflict resolution.
+
+**Authorship of sibling roots:** the table below is the only place that *authors* sibling absolute paths, remotes, and roles. Other files must not invent alternate roots or duplicate this full table.
+
+**Citation:** route maps, `MAP/behavior-map.md`, and runbooks may *cite* the exact absolute strings from this table for code anchors and commands. Prefer naming the sibling key (`backend`, `bazzarify-vendor`, …) plus a pointer here when a narrative reference is enough.
+
+**Portability:** these absolute paths are operator-machine identity for the Bazarify workspace (historically `/Users/apache/techbizz/...`). They are intentionally not relative. A checkout on another machine may not contain those paths; do not “fix” them to the local clone path unless the organization relocates the sibling table.
 
 ## Sibling Repository Layout
 

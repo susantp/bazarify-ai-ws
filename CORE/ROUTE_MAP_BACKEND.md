@@ -1,6 +1,6 @@
 # Route Map — Backend
 
-Sibling root (frozen): `/Users/apache/techbizz/bazzarify-docker/src/backend`  
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify-docker/src/backend`)
 Remote: `git@github.com:susantp/ecommerce.git`  
 See `CORE/SOURCE_OF_TRUTH.md`. Git ops target this root, not `bazzarify-docker`.
 

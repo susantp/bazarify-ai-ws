@@ -1,6 +1,6 @@
 # Route Map — Mobile
 
-Sibling root (frozen): `/Users/apache/techbizz/bazzarify-app`  
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify-app`  )
 See `CORE/SOURCE_OF_TRUTH.md`.
 
 ## Load When

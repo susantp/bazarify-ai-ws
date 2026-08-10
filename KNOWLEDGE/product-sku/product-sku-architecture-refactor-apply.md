@@ -61,12 +61,12 @@
 
 ### Workspace Docs
 - `REPORTS/TASK-product-sku-architecture-refactor-analysis.md`
-- `INDEX/README.md`
-- `docs/product-sku-architecture-current.md`
-- `docs/product-sku-architecture-refactor-apply.md`
-- `docs/product-sku-architecture-refactor-tests.md`
-- `docs/product-sku-architecture-refactor-migration.md`
-- `docs/product-sku-architecture-evolution-log.md`
+- `INDEX.md`
+- `KNOWLEDGE/product-sku/product-sku-architecture-current.md`
+- `KNOWLEDGE/product-sku/product-sku-architecture-refactor-apply.md`
+- `KNOWLEDGE/product-sku/product-sku-architecture-refactor-tests.md`
+- `KNOWLEDGE/product-sku/product-sku-architecture-refactor-migration.md`
+- `KNOWLEDGE/product-sku/product-sku-architecture-evolution-log.md`
 
 ## Backend Behavior After Implementation
 - `variants[]` remains the persistence contract.

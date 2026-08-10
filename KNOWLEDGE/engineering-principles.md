@@ -64,6 +64,6 @@ These principles guide solution quality in this workspace.
 - Public-facing runtime failures that only show generic copy and leave no developer-trackable evidence.
 
 ## Source References
-- `MEMORY/product-purpose.md`
-- `MEMORY/architecture-direction.md`
+- `KNOWLEDGE/product-purpose.md`
+- `KNOWLEDGE/architecture-direction.md`
 - `KNOWLEDGE/INVARIANTS.md`

@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Dashboard selected-state styling rule and vendor toggle fix
+None (idle)
 
 ## Status
-In Progress
+Idle
 
-## Scope
-- Confirm the current dashboard window toggle styling gap in `bazzarify-vendor`
-- Persist the cross-surface CTA and selected-state styling rule in the authoritative brain location
-- Update the dashboard period toggle in `bazzarify-vendor` to use the selected-state tier
+## Notes
+- Prior dashboard selected-state / vendor toggle work is complete (committed earlier).
+- Brain architecture tighten (Sellthru-style harness) landed; post-review consistency fixes may be in flight in this workspace.
+- Next work should replace this file at Intake.
 
 ## Reports
-- `REPORTS/TASK-cta-selected-state-brain-update.md`
+- (none active)

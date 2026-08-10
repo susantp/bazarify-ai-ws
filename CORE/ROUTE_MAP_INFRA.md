@@ -1,6 +1,6 @@
 # Route Map — Infra
 
-Sibling root (frozen): `/Users/apache/techbizz/bazzarify-docker`  
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify-docker`  )
 See `CORE/SOURCE_OF_TRUTH.md`. Infra only — never treat this repo as the Laravel backend.
 
 ## Load When

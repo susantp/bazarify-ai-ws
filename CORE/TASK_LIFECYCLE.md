@@ -10,7 +10,7 @@ Conflict hierarchy: `CORE/SOURCE_OF_TRUTH.md`. Binding rules: `CORE/DIRECTIVES.m
 
 Classify before executing. Load matching template from `TEMPLATES/`.
 
-- `ANALYZE_ONLY` — inspect only, produce findings
+- `ANALYZE_ONLY` — inspect only, produce findings (read-only audits may skip ACTIVE_CONTEXT / REPORTS; see template)
 - `PLAN_ONLY` — produce plan, no implementation
 - `APPLY` — implement the change
 - `CLOSE_TASK` — full cleanup, reconciliation, commit (after Verification Gate), disclosure
@@ -23,7 +23,7 @@ Classify before executing. Load matching template from `TEMPLATES/`.
 - Understand scope. Re-read the request.
 - Load mandatory kernel (`AGENTS.md` → `CORE/DIRECTIVES.md` → this file → `CORE/CONTEXT_ROUTER.md`).
 - Classify mode and route; load matching `TEMPLATES/` + route map.
-- Capture/update `MEMORY/ACTIVE_CONTEXT.md`.
+- Capture/update `MEMORY/ACTIVE_CONTEXT.md` unless mode is a read-only audit (`TEMPLATES/ANALYZE_ONLY.md` → Read-only audit exception).
 - Check route-relevant `MEMORY/DO_NOT_REPEAT.md` entries.
 - Check `MEMORY/.memory-baseline` for drift context.
 - Check `MEMORY/behavioral-inconsistencies/` when incident-shaped.

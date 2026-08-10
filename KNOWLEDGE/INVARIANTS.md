@@ -152,7 +152,7 @@ Cross-stack: vendor web sidebar, admin web sidebar, consumer web header, mobile 
 Pre-merge audit: `SKILLS/nextjs-best-practices/SKILL.md` -> Navigation Information Architecture.
 
 ## Deprecated API Discipline (2026-04-20)
-Cross-stack: every Bazarify sibling (`backend`, `bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, `bazzarify-docker`, any future sibling regardless of language or framework). See `GOVERNANCE.md` -> `Sibling Repository Layout` for canonical paths; `backend` is a peer sibling, not a subpath of `bazzarify-docker`.
+Cross-stack: every Bazarify sibling (`backend`, `bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, `bazzarify-docker`, any future sibling regardless of language or framework). See `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout` for canonical paths; `backend` is a peer sibling, not a subpath of `bazzarify-docker`.
 
 - Zero-tolerance for deprecated APIs in new or modified code. Any symbol whose language server / type checker / linter / runtime flags a deprecation is a merge blocker when the current stack exposes a supported replacement.
 - Deprecation warnings are structural correctness signals with the same priority as `any`, unhandled exceptions, and unused imports. The CI diagnostic class (TypeScript `TS6387`, ESLint `deprecation/deprecation`, PHPStan `deprecatedMethod`, PHP `E_USER_DEPRECATED`, Laravel framework deprecations, JSDoc / Swift / Kotlin `@deprecated`) is merge-blocking.
@@ -176,7 +176,7 @@ Pre-merge checklist: `SKILLS/residue-cleanup/SKILL.md`.
 ## API Contract Parity (2026-04-20)
 Cross-stack: every TypeScript sibling that parses the shared backend envelope.
 
-- Client-side Zod schemas for the envelope (`MetaDataSchema`, `ApiResponseSchema`, every payload schema composing into them) reflect the widest runtime shape the `backend` sibling can emit, including every path the global exception handler (`backend/bootstrap/app.php` — sibling-relative, absolute at `/Users/apache/techbizz/bazzarify-docker/src/backend/bootstrap/app.php` per `GOVERNANCE.md` -> `Sibling Repository Layout`) can produce. Happy-path-only schemas are a correctness defect.
+- Client-side Zod schemas for the envelope (`MetaDataSchema`, `ApiResponseSchema`, every payload schema composing into them) reflect the widest runtime shape the `backend` sibling can emit, including every path the global exception handler (`backend/bootstrap/app.php` — sibling-relative, absolute at `/Users/apache/techbizz/bazzarify-docker/src/backend/bootstrap/app.php` per `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`) can produce. Happy-path-only schemas are a correctness defect.
 - Source of truth lives in the `backend` sibling: `backend/app/DTOs/MetaDataDTO.php` (`$error` signature is `string|array|null`) and `backend/app/DTOs/ResponseDTO.php`. When the backend DTO signature widens, client schemas widen in the same PR; when it narrows, the same applies.
 - Payload-leaf parity: every leaf inside `data.payload` maps 1:1 to a Zod field whose shape derives from the backend serializer's runtime output (the PHP construction site `$var = ...`), not from author intent, field name, PHP type hint, or Eloquent cast.
 - PHP `array` is a dual-shape type: `$x = []` encodes as `[]`; `$x = ['k' => 'v']` encodes as `{"k":"v"}`. Fields that can be empty either accept both branches via `z.union([z.array(...), z.record(...)])` or are server-normalized.

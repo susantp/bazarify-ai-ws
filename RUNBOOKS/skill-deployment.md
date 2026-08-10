@@ -6,7 +6,7 @@ Date: 2026-04-06 (initial); updated 2026-04-24 (absorbed mirror metadata and der
 Governs deployment of brain-owned reusable skills into tool-local skill folders. Applies to shared ecosystem skills that work across Cursor and Codex.
 
 ## Canonical Authority
-- Canonical registry (id + scope + trigger table): `MEMORY/agent-skills-registry.md`.
+- Canonical registry (id + scope + trigger table): `INDEXES/skills.md`.
 - Canonical skill payloads: `SKILLS/<skill-id>/SKILL.md` (with `references/` where present).
 
 ## Deployment Rule
@@ -46,7 +46,7 @@ Skill ids currently deployed (registry is the source of truth; add to both this 
 
 ## Update Workflow
 1. Update the canonical brain copy under `SKILLS/<skill-id>/`.
-2. Update `MEMORY/agent-skills-registry.md` if scope or trigger changed.
+2. Update `INDEXES/skills.md` if scope or trigger changed.
 3. Update `RUNBOOKS/skill-deployment.md` (this file) if deployment targets or derivation notes changed.
 4. Mirror the updated files into `~/.cursor/skills/<skill-id>/` and `~/.codex/skills/<skill-id>/`.
 5. Verify mirror contents match the canonical copy byte-for-byte.
