@@ -3,7 +3,7 @@
 Use this checklist before structural or cross-repository changes.
 
 ## Required Checks
-- Confirm the change respects the invariants defined in `MEMORY/invariants.md`.
+- Confirm the change respects the invariants defined in `KNOWLEDGE/INVARIANTS.md`.
 - Confirm existing system contracts remain intact across mobile, consumer, vendor, and API boundaries.
 - Evaluate cross-module and cross-repository side effects before implementation.
 - Verify ownership boundaries remain consistent with the existing memory model.
@@ -17,4 +17,4 @@ Use this checklist before structural or cross-repository changes.
 - Prefer framework-light core logic when possible; keep framework coupling at the boundary unless it is the real owner of the behavior.
 
 ## Reference Rule
-- Reference `MEMORY/invariants.md` directly for architecture invariants. Do not restate or fork invariant content here.
+- Reference `KNOWLEDGE/INVARIANTS.md` directly for architecture invariants. Do not restate or fork invariant content here.

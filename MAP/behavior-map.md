@@ -88,7 +88,7 @@ Behavior to verify:
 Business failure semantics originate from domain / application-owned error types. Controllers, exception handlers, BFF route handlers, fetch helpers, and other framework edges translate those errors into transport-native responses only. Framework-native exceptions may still represent infrastructure / runtime faults but do not own business semantics.
 
 Anchor files:
-- `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+- `/Users/apache/techbizz/bazarify-ai-ws/KNOWLEDGE/INVARIANTS.md`
 - `/Users/apache/techbizz/bazarify-ai-ws/GOVERNANCE.md`
 
 ## Module-First Hierarchical Packaging (2026-04-09)
@@ -106,7 +106,7 @@ Preferred shape (language-appropriate equivalents in non-Java repos):
 
 Anchor files:
 - `/Users/apache/techbizz/bazarify-backend/src/main/java/com/techbizz/bazarify/modules/productmanagement/`
-- `/Users/apache/techbizz/bazarify-ai-ws/MEMORY/invariants.md`
+- `/Users/apache/techbizz/bazarify-ai-ws/KNOWLEDGE/INVARIANTS.md`
 
 ## Search-First Selection Surfaces (2026-04-09)
 

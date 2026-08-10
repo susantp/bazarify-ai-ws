@@ -1,0 +1,116 @@
+# DO NOT REPEAT
+
+Mistake ledger for agents. Check route-relevant entries during Intake. Incidents under `MEMORY/behavioral-inconsistencies/` remain immutable history; this file is the actionable rule surface.
+
+---
+
+## Index
+
+- M-01: Treating `bazzarify-docker` as the backend
+- M-02: Omitting `backend` from sibling enumerations
+- M-03: Inferring sibling paths from repo names
+- M-04: Treating `bazzarify-consumer` as the backend
+- M-05: Treating Spring Boot `bazarify-backend` as the live backend
+- M-06: Restating rule bodies in `AGENTS.md` or multiple files
+- M-07: Creating in-repo `.cursor/` / shadow planning systems
+- M-08: Skipping Verification Gate
+- M-09: Shipping brain cleanup before user sign-off while holding code commits
+- M-10: Direct `mobile → api` for governed consumer flows
+- M-11: Emitting bare non-envelope JSON at edge layers
+- M-12: Ignoring Octane/FrankenPHP reload after PHP edits
+
+---
+
+## M-01: Treating `bazzarify-docker` as the backend
+
+**Mistake:** Git/commits/hooks targeted `bazzarify-docker` for Laravel application work.
+
+**Rule:** Backend git root is `/Users/apache/techbizz/bazzarify-docker/src/backend`. Docker is infra only. See `CORE/SOURCE_OF_TRUTH.md`.
+
+---
+
+## M-02: Omitting `backend` from sibling enumerations
+
+**Mistake:** Lists of “all siblings” included vendor/consumer/app/docker but not `backend`.
+
+**Rule:** Every sibling enumeration MUST include `backend` as a peer.
+
+---
+
+## M-03: Inferring sibling paths from repo names
+
+**Mistake:** Guessed paths instead of consulting the sibling table.
+
+**Rule:** Never invent paths. Open `CORE/SOURCE_OF_TRUTH.md` → Sibling Repository Layout.
+
+---
+
+## M-04: Treating `bazzarify-consumer` as the backend
+
+**Mistake:** Consumer BFF confused with Laravel API authority.
+
+**Rule:** Consumer proxies to backend; it is NOT the backend.
+
+---
+
+## M-05: Treating Spring Boot `bazarify-backend` as the live backend
+
+**Mistake:** Migration-target Spring Boot path used as current API authority.
+
+**Rule:** Live backend is Laravel at the `backend` sibling path in `SOURCE_OF_TRUTH.md`.
+
+---
+
+## M-06: Restating rule bodies in multiple files
+
+**Mistake:** Parallel paragraphs of the same rule drifted across AGENTS / governance / distilled.
+
+**Rule:** Authorship home only; elsewhere one-line anchors. See `CORE/SOURCE_OF_TRUTH.md` → Authorship Home.
+
+---
+
+## M-07: Creating in-repo `.cursor/` / shadow planning systems
+
+**Mistake:** Tool-local plan dirs competed with `REPORTS/` and brain authority.
+
+**Rule:** No `.cursor/`, `.ai/`, `.tmp/` in this brain. Plans go to `REPORTS/`.
+
+---
+
+## M-08: Skipping Verification Gate
+
+**Mistake:** Agent self-advanced to cleanup/commit after Verification without same-session user affirmative.
+
+**Rule:** Present outcomes and stop. See `CORE/TASK_LIFECYCLE.md` → Verification Gate.
+
+---
+
+## M-09: Uneven gated closeout
+
+**Mistake:** Deleted plans / wrote brain while holding gated code commits (or reverse).
+
+**Rule:** Gate is symmetric across code, brain reconcile, and plan cleanup.
+
+---
+
+## M-10: Direct `mobile → api` for governed consumer flows
+
+**Mistake:** Mobile bypassed consumer BFF.
+
+**Rule:** `mobile → consumer → api` for consumer flows. See invariants Allowed Communication / Forbidden Patterns.
+
+---
+
+## M-11: Bare non-envelope JSON at edge layers
+
+**Mistake:** Middleware/edge returned non-envelope JSON for governed API responses.
+
+**Rule:** Edge-layer envelope parity — see `KNOWLEDGE/INVARIANTS.md` and `SKILLS/api-envelope-contract`.
+
+---
+
+## M-12: Ignoring Octane reload after PHP edits
+
+**Mistake:** Assumed file save was live under FrankenPHP/Octane.
+
+**Rule:** Reload workers per `RUNBOOKS/octane-reload.md` / Persistent-Worker Reload Parity.

@@ -1,5 +1,17 @@
 # Memory Change Log
 
+## 2026-08-10 — Brain architecture tighten (Sellthru-style harness)
+
+Reshaped brain into tight kernel without changing sibling absolute paths or introducing `.cursor/`.
+
+- Added `CORE/DIRECTIVES.md`, `CORE/SOURCE_OF_TRUTH.md` (sole sibling table), `CORE/CONTEXT_ROUTER.md`, `CORE/ROUTE_MAP_*`, `CORE/TASK_LIFECYCLE.md`, `CORE/DIGESTION_PROTOCOL.md`
+- Split former root `GOVERNANCE.md` into binding directives + `REFERENCE/GOVERNANCE.md` (explanations) + redirect stub
+- Moved `MEMORY/skills` → `SKILLS/`, `MEMORY/runbooks` → `RUNBOOKS/`, durable memory/docs → `KNOWLEDGE/`, `TASK.md` → `MEMORY/ACTIVE_CONTEXT.md`
+- Added `TEMPLATES/`, `MEMORY/DO_NOT_REPEAT.md`, `INDEX.md`, `HELP.md`
+- Preserved Verification Gate, authorship-home SSOT, immutable behavioral-inconsistencies, no tool-shadow dirs
+- REPORTS bulk archival not in this pass
+
+
 ## 2026-04-24 (Retire `last_commit.txt` as an authoritative brain component)
 - Trigger: `last_commit.txt` had accumulated nested self-diffs (the file echoed its own prior diff lines recursively) and no longer contributed drift context distinct from `MEMORY/.memory-baseline`. User directed removal as out of workspace intent.
 - Brain changes:

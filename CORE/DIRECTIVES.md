@@ -1,0 +1,82 @@
+# DIRECTIVES
+
+Binding rules for all agents. Single source of truth for obligations. When in doubt, this file wins.
+
+For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SOURCE_OF_TRUTH.md` only.
+
+## Structural Invariants (Meta-Rules)
+
+- New binding rules go ONLY in this file as one-liners. Never add obligations to REFERENCE/, TEMPLATES/, or route maps.
+- REFERENCE/ explains WHY. It never introduces new obligations.
+- TEMPLATES/ describe mode-specific BEHAVIOR and point here for rules.
+- Route maps point to docs and code anchors. They never embed new rules.
+- One rule = one location. If the same constraint appears twice, keep it here only.
+- Authorship homes: invariants detail in `KNOWLEDGE/INVARIANTS.md`, runbooks in `RUNBOOKS/`, skill checklists in `SKILLS/`. Do not restate those bodies in `AGENTS.md`.
+
+## Workspace & Brain
+
+- This repository is the governance and memory workspace for the Bazarify ecosystem; siblings hold application code.
+- Never invent sibling paths — consult `CORE/SOURCE_OF_TRUTH.md` → Sibling Repository Layout.
+- "Backend" always means the Laravel `backend` sibling, never `bazzarify-docker`, never `bazzarify-consumer`, never Spring Boot `bazarify-backend`.
+- Do not create tool-specific planning directories or shadow systems (`.cursor/`, `.cursor/plans/`, `.ai/`, `.tmp/`).
+- Prefer references to authoritative files over duplicating content into new documents.
+- Historical memory under `MEMORY/behavioral-inconsistencies/` is immutable; evolve by addendum or new versioned report only.
+- Distilled knowledge under `KNOWLEDGE/distilled/` must reference source reports; it is navigation, not evidence replacement.
+- Do not modify application code unless the task explicitly requires sibling code work.
+
+## Task Lifecycle
+
+- Analyze before implementing.
+- Non-trivial tasks require persisted reports in `REPORTS/`.
+- Follow `CORE/TASK_LIFECYCLE.md` seven phases; do not skip phases.
+- Classify mode and load matching `TEMPLATES/` file after the kernel.
+- Classify route via `CORE/CONTEXT_ROUTER.md` and load only the matching route map.
+- Check route-relevant `MEMORY/DO_NOT_REPEAT.md` entries during Intake.
+- Check `MEMORY/.memory-baseline` for sibling drift context during Intake.
+- Capture active task state in `MEMORY/ACTIVE_CONTEXT.md`.
+- Broad / risky work defaults to chunked slices with per-chunk lifecycles.
+- Verification Gate: after Verification, present outcomes and STOP until explicit same-session user affirmative before Cleanup, Commit, or Documentation Update. Symmetric across code, brain reconcile, and plan cleanup.
+- Cleanup before completion; no temporary artifacts left behind.
+- Architecture / contract / ownership changes require documentation updates in the same task.
+
+## Engineering Quality
+
+- Prefer battle-tested, industry-standard approaches that fit constraints.
+- Smallest effective durable change; avoid over-engineering and premature abstraction.
+- Prefer real modularity (responsibility boundaries) over folder-deep modularity.
+- Keep framework-specific concerns at system edges; domain logic stays framework-light when practical.
+- Visible separation: transport, UI, state coordination, domain, persistence must not casually mix.
+- Apply KISS, DRY (without premature abstraction), and SOLID when reshaping responsibilities.
+- Strict typing, meaningful names, intent-clear structure.
+- Verify framework/library/platform-sensitive work against current authoritative docs when drift risk exists.
+- Deprecated APIs/packages/features must not be introduced when a supported replacement exists — treat as migration work (`SKILLS/deprecation-migration`).
+- In `||` / `&&`, order conditions cheapest-to-most-expensive.
+- Inline comments encode non-obvious intent/trade-offs only; never narrate what code does.
+
+## Product & Domain Authority
+
+- Core business logic belongs at the backend boundary by default (pricing, totals, fees, attribution, inventory, fulfillment, authorization, sellability).
+- Consumer, vendor, and mobile may orchestrate, mirror, or present — not own — core domain rules.
+- Soft-delete language must match soft-delete reality (trash/archive, not irreversible delete wording).
+- Numeric form inputs may stay stringly at the UI boundary but must be normalized before frontend computation and again at backend request boundaries.
+- Preserve field-keyed validation errors across transport; wire into inline form feedback; clear per-field on repair.
+- Evaluate idempotency for retry-prone mutations; prefer natural domain identifiers before generic idempotency-key infrastructure.
+- Respect detailed invariants in `KNOWLEDGE/INVARIANTS.md` before, during, and after changes.
+
+## Contracts, Diagnostics, Delivery
+
+- Envelope + payload-leaf Zod parity across TypeScript siblings (`SKILLS/api-envelope-contract`).
+- Edge layers must never emit bare non-envelope JSON for governed API responses.
+- Client/server identifier format parity (UUID generators, idempotency keys).
+- Public/runtime failures must emit developer-visible diagnostics with stable markers; generic user messaging is OK, invisible failures are not.
+- When only a generic fallback is visible, add narrow logs at the true failure boundary before speculative fixes.
+- Backend code changes in `backend` require containerized Pint before closeout: `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp vendor/bin/pint --dirty --format agent` (docs-only slices exempt).
+- Persistent-worker (Octane/FrankenPHP) edits are not live until reload — follow `RUNBOOKS/octane-reload.md`.
+- Run Session Residue audit (`SKILLS/residue-cleanup/SKILL.md`) before closeout.
+
+## Git & Closeout
+
+- Non-trivial completed slices should be committed with meaningful messages when state allows a clean boundary.
+- Commit messages describe behavioral/architectural change, not file activity lists.
+- Cross-repo: run git operations from each sibling's own root (`CORE/SOURCE_OF_TRUTH.md`).
+- Never commit unless the user explicitly asks or signs off the Verification Gate (or says close task with commit intent).
