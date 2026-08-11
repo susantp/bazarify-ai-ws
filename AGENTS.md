@@ -8,7 +8,7 @@ This repository is the operational brain for the Bazarify ecosystem. Extend it i
 
 ```text
 bazarify-ai-ws/          ← AI bootstrap, governance, memory (THIS REPO)
-backend                  ← Laravel API  (/Users/apache/techbizz/bazzarify-docker/src/backend)
+backend                  ← Laravel API  (see CORE/SOURCE_OF_TRUTH.md)
 bazzarify-docker         ← Compose/infra
 bazzarify-vendor         ← Next.js vendor portal
 bazzarify-consumer       ← Next.js consumer BFF

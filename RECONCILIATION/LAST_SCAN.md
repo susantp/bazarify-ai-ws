@@ -1,8 +1,8 @@
 # LAST_SCAN
 
-- **timestamp:** 2026-08-10
-- **purpose:** Post brain-architecture tighten (Sellthru-style harness; sibling paths frozen) + authority cleanup
-- **brain structure:** **observed** on this checkout (`/Users/roblinguser/misc/bazarify-ai-ws`)
+- **timestamp:** 2026-08-11
+- **purpose:** Post brain-architecture tighten authority and path-consistency audit
+- **brain structure:** **observed** on this checkout
 
 ## Brain structure summary (observed)
 
@@ -27,23 +27,16 @@ REPORTS/    task artifacts (archival policy unchanged; no bulk archive this pass
 ## Sibling identity
 
 Authority: `CORE/SOURCE_OF_TRUTH.md`.
-Status on this machine: **carried-forward/unverified** — authored absolute paths under `/Users/apache/techbizz/...` are not present here; values below are cited from SOURCE_OF_TRUTH, not re-observed.
-
-| Sibling | Absolute path | Status |
-|---|---|---|
-| `backend` | `/Users/apache/techbizz/bazzarify-docker/src/backend` | carried-forward/unverified |
-| `bazzarify-docker` | `/Users/apache/techbizz/bazzarify-docker` | carried-forward/unverified |
-| `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify-vendor` | carried-forward/unverified |
-| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify-consumer` | carried-forward/unverified |
-| `bazzarify-app` | `/Users/apache/techbizz/bazzarify-app` | carried-forward/unverified |
+Status on this machine: **observed** — all five configured sibling roots resolve to independent git roots. The canonical paths, remotes, and roles remain authored only in `CORE/SOURCE_OF_TRUTH.md`.
 
 ## Languages / frameworks (siblings)
 
-Status: **carried-forward/unverified** (from authored SOURCE_OF_TRUTH / prior scans; not verified via live manifests on this machine).
+Status: **observed** from live manifests and repository structure on this machine.
 
-- Backend: PHP 8.4+, Laravel 12.x, Octane/FrankenPHP
-- Vendor/Consumer: Next.js 16.x, React 19.x, TypeScript, Zod, Tailwind
-- Mobile: Expo SDK 54.x, React Native 0.81.x
+- Backend: Laravel 12.x, Laravel Octane 2.x; PHP runtime remains governed by SOURCE_OF_TRUTH
+- Vendor: Next.js 16.2.4, React 19.2.5, TypeScript 6.0.2, Zod 4.3.6, Tailwind 4.2.2
+- Consumer: Next.js 16.3.0, React 19.2.8, TypeScript 6.0.3, Zod 4.3.6
+- Mobile: Expo SDK 54.0.36, React Native 0.81.5, React 19.1.0, TypeScript 5.9.3, Zod 4.3.6
 - Infra: Docker Compose + FrankenPHP service
 
 ## Notes
@@ -51,4 +44,4 @@ Status: **carried-forward/unverified** (from authored SOURCE_OF_TRUTH / prior sc
 - No in-repo `.cursor/` (preserved anti-shadow rule).
 - Historical `REPORTS/TASK-*` may still cite pre-tighten paths; redirects exist for key entrypoints.
 - Bulk REPORTS archival deferred to a future DIGEST task.
-- Do not rewrite sibling absolute paths for local portability; re-scan as `observed` only when those roots are reachable.
+- Do not rewrite sibling absolute paths for local portability; `CORE/SOURCE_OF_TRUTH.md` remains the sole path authority.

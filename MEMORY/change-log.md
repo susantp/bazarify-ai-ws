@@ -1,5 +1,12 @@
 # Memory Change Log
 
+## 2026-08-11 — Brain path and reconciliation tightening
+
+- Removed the duplicated backend absolute path from `AGENTS.md`; sibling path authority remains solely in `CORE/SOURCE_OF_TRUTH.md`.
+- Refreshed `RECONCILIATION/LAST_SCAN.md` against the current checkout and live sibling roots.
+- Confirmed all five configured siblings resolve to independent git roots and refreshed observed framework versions from live manifests.
+- Preserved historical report references and compatibility redirects unchanged.
+
 ## 2026-08-10 — Brain architecture tighten (Sellthru-style harness)
 
 Reshaped brain into tight kernel without changing sibling absolute paths or introducing `.cursor/`.
