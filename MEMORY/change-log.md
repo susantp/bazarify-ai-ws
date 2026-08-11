@@ -1,5 +1,12 @@
 # Memory Change Log
 
+## 2026-08-11 — Persist backend model table-name convention
+
+- Added durable backend knowledge for `HasStaticTableName::getTableName()` and the `User` model's explicit use of that shared trait.
+- Routed the convention through `CORE/ROUTE_MAP_BACKEND.md` and the distilled-knowledge index so backend work loads it during intake.
+- Added `M-13` to prevent replacing an established model table-name pattern before inspecting inheritance and traits.
+- Preserved the older contradictory incident record as immutable history and documented why it is superseded for current code.
+
 ## 2026-08-11 — Brain path and reconciliation tightening
 
 - Removed the duplicated backend absolute path from `AGENTS.md`; sibling path authority remains solely in `CORE/SOURCE_OF_TRUTH.md`.

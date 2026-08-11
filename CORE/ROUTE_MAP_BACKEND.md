@@ -36,6 +36,7 @@ Pint closeout: `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" 
 - `KNOWLEDGE/distilled/api-contracts-and-canonicalization.md`
 - `KNOWLEDGE/distilled/auth-and-session-lifecycle.md`
 - `KNOWLEDGE/distilled/verification-and-runtime-stability.md`
+- `KNOWLEDGE/distilled/backend-laravel-model-conventions.md`
 
 ## Subroutes
 

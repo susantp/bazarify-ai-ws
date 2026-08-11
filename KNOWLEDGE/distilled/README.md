@@ -24,3 +24,4 @@ This directory stores stable domain knowledge distilled from recurring findings 
 - `spring-boot-admin-vendor-migration.md`
 - `vendor-store-and-product-ownership.md`
 - `verification-and-runtime-stability.md`
+- `backend-laravel-model-conventions.md`

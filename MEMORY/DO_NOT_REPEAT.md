@@ -18,6 +18,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-10: Direct `mobile → api` for governed consumer flows
 - M-11: Emitting bare non-envelope JSON at edge layers
 - M-12: Ignoring Octane/FrankenPHP reload after PHP edits
+- M-13: Replacing the backend's shared model table-name convention without inspecting traits
 
 ---
 
@@ -114,3 +115,9 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 **Mistake:** Assumed file save was live under FrankenPHP/Octane.
 
 **Rule:** Reload workers per `RUNBOOKS/octane-reload.md` / Persistent-Worker Reload Parity.
+
+## M-13: Replacing the backend's shared model table-name convention without inspecting traits
+
+**Mistake:** Assumed `User::getTableName()` was unavailable and considered replacing it with a literal table name before checking the current `User` model and existing `HasStaticTableName` pattern.
+
+**Rule:** For backend migrations and queries, inspect model inheritance and traits first; reuse `HasStaticTableName::getTableName()` when present. See `KNOWLEDGE/distilled/backend-laravel-model-conventions.md`.

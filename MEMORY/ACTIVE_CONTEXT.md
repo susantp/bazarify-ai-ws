@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-None (idle)
+Persist backend model table-name convention
 
 ## Status
-Idle
+Complete
 
 ## Notes
-- Prior dashboard selected-state / vendor toggle work is complete (committed earlier).
-- Brain architecture tighten (Sellthru-style harness) landed; post-review consistency fixes may be in flight in this workspace.
-- Next work should replace this file at Intake.
+- Confirmed the backend already uses `HasStaticTableName::getTableName()` through `BaseModel` and explicitly on `User`.
+- Persisted the convention in durable backend knowledge, routed it from the backend map, and added a do-not-repeat pointer.
+- The historical incident mentioning a literal `users` table reference remains immutable and is explicitly marked as superseded for current code.
 
 ## Reports
-- (none active)
+- `REPORTS/TASK-backend-model-convention-persistence-verification.md`
