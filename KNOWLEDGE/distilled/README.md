@@ -25,3 +25,4 @@ This directory stores stable domain knowledge distilled from recurring findings 
 - `vendor-store-and-product-ownership.md`
 - `verification-and-runtime-stability.md`
 - `backend-laravel-model-conventions.md`
+- `vendor-onboarding-state-machine-roadmap.md`

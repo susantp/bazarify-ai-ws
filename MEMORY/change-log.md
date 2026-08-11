@@ -7,6 +7,13 @@
 - Added `M-13` to prevent replacing an established model table-name pattern before inspecting inheritance and traits.
 - Preserved the older contradictory incident record as immutable history and documented why it is superseded for current code.
 
+## 2026-08-11 — Persist vendor onboarding implementation roadmap
+
+- Added the durable `vendor-onboarding-state-machine-roadmap.md` continuation point.
+- Recorded the delivered foundation and current backend verification evidence.
+- Sequenced the remaining work into registration hardening, transactional readiness synchronization, canonical read/frontend migration, and deployment hardening phases.
+- Marked frontend migration as blocked until the current vendor checkout is inspected; preserved explicit non-goals and resume/verification gates.
+
 ## 2026-08-11 — Brain path and reconciliation tightening
 
 - Removed the duplicated backend absolute path from `AGENTS.md`; sibling path authority remains solely in `CORE/SOURCE_OF_TRUTH.md`.
