@@ -19,6 +19,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-11: Emitting bare non-envelope JSON at edge layers
 - M-12: Ignoring Octane/FrankenPHP reload after PHP edits
 - M-13: Replacing the backend's shared model table-name convention without inspecting traits
+- M-14: Leaving macOS `.DS_Store` noise in the workspace
 
 ---
 
@@ -121,3 +122,9 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 **Mistake:** Assumed `User::getTableName()` was unavailable and considered replacing it with a literal table name before checking the current `User` model and existing `HasStaticTableName` pattern.
 
 **Rule:** For backend migrations and queries, inspect model inheritance and traits first; reuse `HasStaticTableName::getTableName()` when present. See `KNOWLEDGE/distilled/backend-laravel-model-conventions.md`.
+
+## M-14: Leaving macOS `.DS_Store` noise in the workspace
+
+**Mistake:** Treating Finder-generated `.DS_Store` metadata as application or repository content, allowing it to repeatedly pollute status output.
+
+**Rule:** `.DS_Store` is disposable macOS filesystem noise. Ignore it globally for this brain, delete untracked instances during cleanup, and never commit it. See `CORE/DIRECTIVES.md` → Workspace & Brain.
