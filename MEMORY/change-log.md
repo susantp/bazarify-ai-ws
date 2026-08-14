@@ -14,6 +14,14 @@
 - Sequenced the remaining work into registration hardening, transactional readiness synchronization, canonical read/frontend migration, and deployment hardening phases.
 - Marked frontend migration as blocked until the current vendor checkout is inspected; preserved explicit non-goals and resume/verification gates.
 
+## 2026-08-14 — Complete vendor onboarding Phase 2
+
+- Recorded Phase 2 registration-boundary hardening as complete in the durable roadmap.
+- Backend commit `581256d` added resumable onboarding attempts, progress projections, row locking, explicit replay/conflict handling, invalid-OTP safety, token-failure rollback, and configuration-selected local six-digit OTP coverage for signup and password reset.
+- Applied migration `2026_08_10_120000_create_vendor_onboardings_table` in batch 16.
+- Verified with Pint, PHPStan, and 16 focused tests passing with 82 assertions.
+- Promoted Phase 3 transactional store completion and readiness synchronization as the next implementation phase.
+
 ## 2026-08-11 — Brain path and reconciliation tightening
 
 - Removed the duplicated backend absolute path from `AGENTS.md`; sibling path authority remains solely in `CORE/SOURCE_OF_TRUTH.md`.

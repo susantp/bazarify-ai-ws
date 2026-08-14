@@ -13,11 +13,14 @@ Completed backend commits:
 - `b573615 Add vendor onboarding state machine foundation`
 - `6208472 Wire vendor onboarding state machine into flows`
 - `b722ca6 test(vendor): validate onboarding state machine`
+- `581256d feat(vendor): complete phase two onboarding flow`
 
 Runtime verification completed with the rebuilt PHP 8.5 image:
 
 - 9 focused onboarding tests passed.
 - 35 assertions passed.
+- Phase 2 verification passed: Pint clean, PHPStan clean, and 16 focused tests passed with 82 assertions.
+- Development migration `2026_08_10_120000_create_vendor_onboardings_table` applied in batch 16.
 - The existing `HasStaticTableName::getTableName()` convention is used; no duplicate table-name helper is needed.
 
 ## Delivered Scope
@@ -38,7 +41,7 @@ Delivered state classes, migration, aggregate, invalid-transition error, backfil
 
 Exit evidence: foundation commits above and focused tests passing.
 
-### Phase 2 — Registration boundary hardening — NEXT
+### Phase 2 — Registration boundary hardening — COMPLETE
 
 Implement in the backend sibling:
 
@@ -59,7 +62,15 @@ Required tests:
 - existing vendor and ineligible identity paths do not create or mutate onboarding;
 - token failure behavior is explicit and safe.
 
-### Phase 3 — Transactional store completion and readiness synchronization — NEXT AFTER PHASE 2
+Exit evidence:
+
+- Signup creates or resumes one onboarding attempt before OTP delivery and returns its UUID/progress projection.
+- Verification locks onboarding and user rows, preserves the pending state on invalid OTP, and rejects replay/conflict paths explicitly.
+- Token-generation failure rolls back the identity/vendor transition.
+- Local six-digit OTP provider is configuration-selected and covers vendor signup and password reset without external calls.
+- Commit `581256d`; migration applied; 16 focused tests passed with 82 assertions.
+
+### Phase 3 — Transactional store completion and readiness synchronization — NEXT
 
 Refine the current coordinator integration into explicit application actions where needed:
 
