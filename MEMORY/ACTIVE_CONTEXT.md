@@ -1,17 +1,15 @@
 # Active Task
 
 ## Title
-Persist vendor onboarding implementation roadmap
+Persist feature semantics shorthand in the brain
 
 ## Status
 Complete
 
 ## Notes
-- Confirmed the backend already uses `HasStaticTableName::getTableName()` through `BaseModel` and explicitly on `User`.
-- Persisted the backend model convention in durable knowledge and routed it from the backend map.
-- Persisted the vendor onboarding phased continuation roadmap; Phase 1 is complete, Phase 2 is next, and Phase 4 awaits vendor checkout inspection.
-- The historical incident mentioning a literal `users` table reference remains immutable and is explicitly marked as superseded for current code.
+- Adding the shorthand to the always-loaded `AGENTS.md` instruction surface.
+- Keeping the binding behavior rule in `CORE/DIRECTIVES.md` and using the existing `MAP/behavior-map.md` as the only semantic destination.
 
 ## Reports
-- `REPORTS/TASK-backend-model-convention-persistence-verification.md`
-- `KNOWLEDGE/distilled/vendor-onboarding-state-machine-roadmap.md`
+- `REPORTS/TASK-persist-feature-semantics-shorthand-analysis.md`
+- `REPORTS/TASK-persist-feature-semantics-shorthand-implementation.md`

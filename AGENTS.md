@@ -49,6 +49,9 @@ Then: classify mode → load matching `TEMPLATES/` file → work.
 - `/help` or `help` → read only `HELP.md`, skip kernel
 - `close task` → `TEMPLATES/CLOSE_TASK.md` (after Verification Gate)
 - `digest` → `CORE/DIGESTION_PROTOCOL.md` + `TEMPLATES/DIGEST.md`
+- `Persist feature semantics: <feature>` → follow the feature-semantics rule in `CORE/DIRECTIVES.md` and persist the concise result in `MAP/behavior-map.md`.
+
+Before modifying existing behavior, follow the persisted-feature-semantics preservation rule in `CORE/DIRECTIVES.md`.
 
 ---
 

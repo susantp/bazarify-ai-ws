@@ -1,5 +1,11 @@
 # Memory Change Log
 
+## 2026-08-15 — Persisted feature-semantics shorthand
+
+- Added the always-loaded `Persist feature semantics: <feature>` shorthand to `AGENTS.md`.
+- Added the binding workflow to `CORE/DIRECTIVES.md`: inspect verified behavior, update the relevant existing `MAP/behavior-map.md` entry with concise `Intent`, `Must preserve`, `Implementation`, and `Proof` semantics, and avoid duplicates or temporary details.
+- Added the standing behavior-preservation check before modifying existing behavior.
+
 ## 2026-08-11 — Persist backend model table-name convention
 
 - Added durable backend knowledge for `HasStaticTableName::getTableName()` and the `User` model's explicit use of that shared trait.

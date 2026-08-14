@@ -39,6 +39,8 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 - Verification Gate: after Verification, present outcomes and STOP until explicit same-session user affirmative before Cleanup, Commit, or Documentation Update. Symmetric across code, brain reconcile, and plan cleanup.
 - Cleanup before completion; no temporary artifacts left behind.
 - Architecture / contract / ownership changes require documentation updates in the same task.
+- On `Persist feature semantics: <feature>`, inspect the completed feature and verified behavior, then add or update one concise `MAP/behavior-map.md` entry with `Intent`, `Must preserve`, `Implementation`, and `Proof`; update existing entries instead of duplicating them and omit temporary implementation details.
+- Before modifying existing behavior, search `MAP/behavior-map.md` for relevant persisted feature semantics and preserve the recorded `Must preserve` behavior unless the task explicitly requires changing it.
 
 ## Engineering Quality
 
