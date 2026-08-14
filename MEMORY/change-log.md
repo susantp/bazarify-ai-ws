@@ -28,6 +28,14 @@
 - Verified with Pint, PHPStan, and 16 focused tests passing with 82 assertions.
 - Promoted Phase 3 transactional store completion and readiness synchronization as the next implementation phase.
 
+## 2026-08-15 — Complete Phase 3 and start Phase 4 canonical read migration
+
+- Recorded Phase 3 as complete after commits `6ac6bb5` and `acee0c1`; store transaction/retry hardening, bulk readiness synchronization, remediation, and restoration coverage passed.
+- Inspected the vendor portal and confirmed there is no checkout/cart flow to migrate; the relevant frontend boundary is the session user/store payload and its product-authoring guards.
+- Backend commit `92125ad` now emits `store.onboarding` projection fields (`uuid`, `state`, `next_action`, `product_authoring_ready`) in vendor and admin user/store payloads.
+- Vendor commit `5d60cf9` adds the matching Zod projection and routes store guards/pages/sidebar through it, retaining legacy readiness fields as a compatibility fallback.
+- Phase 4 is unblocked and in progress; product-import target-store eligibility remains a separate contract by design.
+
 ## 2026-08-11 — Brain path and reconciliation tightening
 
 - Removed the duplicated backend absolute path from `AGENTS.md`; sibling path authority remains solely in `CORE/SOURCE_OF_TRUTH.md`.

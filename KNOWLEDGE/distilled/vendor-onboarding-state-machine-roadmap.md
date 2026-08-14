@@ -14,6 +14,10 @@ Completed backend commits:
 - `6208472 Wire vendor onboarding state machine into flows`
 - `b722ca6 test(vendor): validate onboarding state machine`
 - `581256d feat(vendor): complete phase two onboarding flow`
+- `6ac6bb5 feat(vendor): harden phase three store onboarding`
+- `acee0c1 test(vendor): cover onboarding readiness restoration`
+- `92125ad feat(auth): expose canonical onboarding projection`
+- `5d60cf9 feat(vendor): consume canonical onboarding readiness`
 
 Runtime verification completed with the rebuilt PHP 8.5 image:
 
@@ -21,6 +25,7 @@ Runtime verification completed with the rebuilt PHP 8.5 image:
 - 35 assertions passed.
 - Phase 2 verification passed: Pint clean, PHPStan clean, and 16 focused tests passed with 82 assertions.
 - Development migration `2026_08_10_120000_create_vendor_onboardings_table` applied in batch 16.
+- Phase 3 verification passed: 18 vendor/readiness tests passed with 57 assertions; the final remediation/restore coverage was committed separately.
 - The existing `HasStaticTableName::getTableName()` convention is used; no duplicate table-name helper is needed.
 
 ## Delivered Scope
@@ -70,7 +75,7 @@ Exit evidence:
 - Local six-digit OTP provider is configuration-selected and covers vendor signup and password reset without external calls.
 - Commit `581256d`; migration applied; 16 focused tests passed with 82 assertions.
 
-### Phase 3 — Transactional store completion and readiness synchronization — NEXT
+### Phase 3 — Transactional store completion and readiness synchronization — COMPLETE
 
 Refine the current coordinator integration into explicit application actions where needed:
 
@@ -91,7 +96,14 @@ Required tests:
 - removing the last sellable category requires remediation;
 - bulk apply is additive and synchronizes affected onboarding rows.
 
-### Phase 4 — Canonical read contract and frontend migration — BLOCKED ON VENDOR CHECKOUT INSPECTION
+Exit evidence:
+
+- Store creation serializes on the owner row, retries the existing store idempotently, and keeps category assignment plus onboarding transition inside one transaction.
+- Missing onboarding category sets fail before store creation; admin bulk apply synchronizes affected onboarding rows.
+- Zero-category stores transition to remediation-required and regain ready state when the first sellable category returns.
+- Commit sequence `6ac6bb5`, `acee0c1`; 18 focused vendor/readiness tests passed with 57 assertions.
+
+### Phase 4 — Canonical read contract and frontend migration — IN PROGRESS
 
 Expose a backend-owned onboarding projection containing at least:
 
@@ -101,7 +113,13 @@ Expose a backend-owned onboarding projection containing at least:
 
 Update vendor/admin payloads and mirrored vendor schemas together. Migrate frontend guards and onboarding screens to consume this projection rather than reconstructing lifecycle state from store existence and category counts. Keep backend policy checks against actual store/category authority.
 
-Dependency: inspect the current vendor checkout and route/schema ownership before editing frontend code.
+Inspection result: no vendor checkout/cart flow exists in the current portal; order/payment display is present, so the relevant ownership boundary is the vendor session user/store payload and its guards.
+
+Initial implementation:
+
+- Backend commits `92125ad` and vendor commit `5d60cf9` expose and consume `store.onboarding` with `state`, `next_action`, and `product_authoring_ready`.
+- Vendor store-required, store-created, remediation, sidebar, and product-authoring guard paths now use the canonical projection with legacy readiness fallback.
+- Product-import target-store eligibility remains a separate payload and was intentionally not conflated with session onboarding state.
 
 ### Phase 5 — Deployment hardening and closeout — AFTER PHASES 2–4
 
