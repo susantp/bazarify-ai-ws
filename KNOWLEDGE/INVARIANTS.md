@@ -33,6 +33,7 @@ Last slimmed: 2026-04-24. Triage recipes, curl/xxd diagnostics, PHP -> Zod mappi
 - Runtime failures that can surface publicly must leave a developer-trackable diagnostic trail.
 - Shared fetch helpers classify canonical envelope errors before payload parsing; never degrade error envelopes into `null` payload "success" states.
 - Shared fetch helpers log boundary failures with stable markers and stage context (`transport`, `envelope`, `schema`).
+- API producer/consumer rollout invariant: trace every changed backend payload field to all vendor, consumer, and mobile consumers; update their runtime schemas in the same slice, validate a real response from the running producer, and represent an older-producer compatibility window explicitly as `optional().nullable()` rather than hiding a deployment mismatch with a broad schema.
 - Large selection surfaces prefer selected-state + incremental discovery over eager preload; selected-state ownership is separate from discovery state.
 - Actor-owned history/preferences remain backend-owned; backend mints any required anonymous actor id, clients only replay.
 - When backend payload semantics change, every mirrored consumer/app schema updates in the same slice.
@@ -163,6 +164,23 @@ Cross-stack: vendor web sidebar, admin web sidebar, consumer web header, mobile 
 - Interactive control semantics stay visually distinct: primary call-to-action controls (submit, create, save, edit-entry, back-to-object, confirm-next-step) use the primary CTA tier (`bg-primary` / `text-primary-foreground` or the surface-equivalent semantic token), while persistent selected/toggled/filter-chip/segmented-control states use the selected tier (`*-selected` / `*-selected-foreground`). A currently active selection must not fall back to neutral outline styling when the surface already defines selected tokens.
 
 Pre-merge audit: `SKILLS/nextjs-best-practices/SKILL.md` -> Navigation Information Architecture.
+
+## UI Information Architecture (2026-08-15)
+Cross-stack: admin and product detail pages, dashboards, settings, and future multi-section UI surfaces.
+
+- Tabs are the default presentation for distinct, peer sections on one object-detail surface when they reduce scanning and preserve a clear mental model.
+- When tabs are not the best fit, choose the most intuitive accessible structure for the content hierarchy; the rule is about discoverability and separation, not adding tabs mechanically.
+- Keep the primary identity/status summary visible without requiring a tab switch; place secondary detail groups in labeled sections or tabs with stable, descriptive names.
+- Do not hide backend-owned status semantics behind vague styling: expose the canonical label, current state, and next action in the relevant UI context.
+- Consumer/vendor web pages constrain primary content with the shared responsive Tailwind `container` pattern (`mx-auto` plus breakpoint-aware horizontal insets); wide tables retain local horizontal scrolling inside that container. Mobile surfaces apply equivalent platform-native max-width/inset behavior, not web utility classes.
+
+## React Collection Identity (2026-08-15)
+Cross-stack: React/Next.js web surfaces, React Native lists, table column metadata, and any future mapped collection.
+
+- Every rendered sibling has a stable key unique within its immediate collection; keys identify rendered identity, not merely the source property.
+- Table columns require unique structural keys even when multiple columns read from the same record field; use semantic column identifiers such as `store_onboarding` and `store_next_action`.
+- Before verification, inspect every new or modified `.map(...)`, dynamic table column array, and repeated component collection for duplicate, index-based, or unstable keys.
+- Data tables show only decision-useful columns for the current task; secondary identity/details remain in the detail view. Long cell values use visual truncation with an accessible hover/focus tooltip containing the full value, and the underlying data remains unchanged. A long value must not determine the table/page width: constrain the table layout and the cell content, retaining local overflow only as a deliberate fallback.
 
 ## Deprecated API Discipline (2026-04-20)
 Cross-stack: every Bazarify sibling (`backend`, `bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, `bazzarify-docker`, any future sibling regardless of language or framework). See `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout` for canonical paths; `backend` is a peer sibling, not a subpath of `bazzarify-docker`.

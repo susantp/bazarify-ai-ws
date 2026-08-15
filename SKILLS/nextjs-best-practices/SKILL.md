@@ -124,6 +124,9 @@ Search terms for recall: `object-action IA`, `navigation flattening`, `nav group
 - Keep expensive work out of hot render paths.
 - Avoid unnecessary effects for derived state.
 - Prefer stable dependencies, functional state updates, and event-local logic.
+- Every mapped sibling and dynamic table column must use a stable key unique within its immediate collection. Structural column keys must be unique even when renderers read the same record property; never use array indexes or duplicate source-field names as keys.
+- Before closing a UI edit, scan modified `.map(...)` calls and column arrays for duplicate or unstable keys and verify the rendered collection's identity semantics.
+- Data tables should prefer a small set of decision-useful columns over dumping the full record. Truncate long values with CSS and expose the complete value through an accessible hover/focus tooltip; move secondary details to the detail surface. Constrain the table layout so long content cannot expand the viewport; retain local horizontal scrolling only as a deliberate fallback.
 - Extract expensive or static subtrees when it clearly reduces churn.
 
 ### Hydration And UX
@@ -131,6 +134,7 @@ Search terms for recall: `object-action IA`, `navigation flattening`, `nav group
 - Prevent avoidable hydration mismatches by keeping server and client output aligned.
 - Suppress mismatches only when the divergence is intentional and understood.
 - Prefer loading and transition patterns that preserve responsiveness.
+- Use the shared responsive page container for consumer/vendor web content (`container mx-auto` with breakpoint-aware insets) so primary pages do not stretch across large viewports. Keep wide data tables locally scrollable rather than removing the page constraint.
 
 ## Optimization Workflow
 

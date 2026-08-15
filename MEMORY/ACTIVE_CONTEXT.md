@@ -14,3 +14,8 @@ Backend implementation complete and documented; ClickUp sync pending connector r
 
 ## Reports
 - `REPORTS/TASK-clickup-vendor-onboarding-backfill-draft.md`
+
+## Current follow-up
+
+- Improving super-admin vendor detail UX with tabbed information architecture and exposing onboarding state before store creation.
+- Plan: `REPORTS/TASK-vendor-detail-tabbed-ui-plan.md`.

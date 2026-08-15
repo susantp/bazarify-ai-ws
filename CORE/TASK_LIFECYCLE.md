@@ -63,6 +63,7 @@ Classify before executing. Load matching template from `TEMPLATES/`.
 
 - Run relevant checks for affected repositories.
 - Verify behavior, contracts, and side effects — not just diffs.
+- For API or UI edits, run the producer/consumer contract-parity audit and the React identity-key audit before declaring verification complete.
 - Persist verification findings in `REPORTS/` for non-trivial tasks.
 - Present outcomes and **stop** (Verification Gate).
 

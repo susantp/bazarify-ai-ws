@@ -49,6 +49,8 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 - Prefer real modularity (responsibility boundaries) over folder-deep modularity.
 - Keep framework-specific concerns at system edges; domain logic stays framework-light when practical.
 - Visible separation: transport, UI, state coordination, domain, persistence must not casually mix.
+- For multi-section UI surfaces, choose tabs as the default organization when they improve task discovery; otherwise use the most intuitive accessible information architecture based on the content hierarchy.
+- Consumer and vendor web page surfaces use the shared responsive Tailwind container pattern by default; mobile uses platform-native width and inset conventions rather than inheriting the web container literally.
 - Apply KISS, DRY (without premature abstraction), and SOLID when reshaping responsibilities.
 - Strict typing, meaningful names, and intent-clear structure are binding; apply the cross-stack rules in `KNOWLEDGE/INVARIANTS.md` under `Strict Typing and Type Boundary Discipline`.
 - Verify framework/library/platform-sensitive work against current authoritative docs when drift risk exists.
@@ -69,6 +71,8 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 ## Contracts, Diagnostics, Delivery
 
 - Envelope + payload-leaf Zod parity across TypeScript siblings (`SKILLS/api-envelope-contract`).
+- Any backend API shape edit requires a same-slice producer/consumer audit across vendor, consumer, and mobile schemas; verify the live response before tightening a field, and use an explicit nullable/optional rollout shape only when an older producer can still be served.
+- Every React list, mapped collection, and table-column definition requires stable, unique structural keys; a repeated data-field key is not a valid substitute for a unique rendered-child identity.
 - Edge layers must never emit bare non-envelope JSON for governed API responses.
 - Client/server identifier format parity (UUID generators, idempotency keys).
 - Public/runtime failures must emit developer-visible diagnostics with stable markers; generic user messaging is OK, invisible failures are not.
