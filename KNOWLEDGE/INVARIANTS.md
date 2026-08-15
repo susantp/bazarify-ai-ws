@@ -44,6 +44,19 @@ Last slimmed: 2026-04-24. Triage recipes, curl/xxd diagnostics, PHP -> Zod mappi
 - Module-first hierarchical packaging across repos and languages: feature ownership first, layer second, responsibility cluster third; avoid flat technical dumping grounds (`services/`, `utils/`, single-folder `persistence/` buckets).
 - Within a module, separate transport adapters, application ports/use cases, domain types/errors, persistence entities/repositories/adapters, bootstrap/seed flows, and test fixtures.
 
+## Strict Typing and Type Boundary Discipline (2026-08-15)
+Cross-stack: every current and future Bazarify sibling, regardless of language or framework.
+
+- Use the strongest strict mode already supported by the stack and repository. Do not weaken compiler, type-checker, linter, or static-analysis settings to make a change pass.
+- New or modified code must not introduce implicit `any`, broad untyped public parameters/returns, unchecked casts, or vague `mixed`/`object` shapes. Use explicit types, generics, discriminated unions, enums, value objects, and typed result/error paths that express the domain.
+- Treat every external or dynamic value as untrusted until it is normalized and validated: request/query/header/cookie data, JSON, database records at an untrusted boundary, third-party SDK responses, environment variables, and persisted legacy payloads. Static annotations do not validate runtime data.
+- Type assertions are not validation. If an assertion is unavoidable at a proven framework boundary, keep it narrow, document the boundary assumption, and immediately convert the value into a validated domain/contract type. `as any`, `as unknown as T`, and equivalent escape hatches are merge-blocking unless the task report records the exact unavoidable boundary and a safer alternative was ruled out.
+- TypeScript siblings keep `strict: true`; prefer `unknown` plus narrowing over `any`, and validate transport responses with the established Zod contract before application logic consumes them. Do not widen a schema merely to silence a type or runtime error without tracing the actual producer shape.
+- PHP backend files that introduce or materially change domain/application/DTO/controller behavior use `declare(strict_types=1)` plus typed properties, parameters, and return values. Keep `mixed` and untyped framework seams at the edge; normalize them before domain logic. Existing untyped files are tightened at touched boundaries rather than used as a reason to spread weak types.
+- Type safety and runtime validation are complementary: a passing type-check does not replace boundary tests, and a runtime schema does not justify leaving internal values weakly typed. Verify both the static contract and the emitted/consumed runtime shape.
+- Before adding a new type, adapter, or schema, search for the existing sibling pattern and reuse it. A new parallel type system or duplicate normalization helper requires explicit architectural justification.
+- Verification for typed changes includes the owning stack's type-check/static analysis, focused behavior tests, and contract/schema tests when a boundary is involved. A type-check configuration change is itself an architecture/quality change and must be documented.
+
 ## Auth Invariants
 - Sanctum token remains authentication authority.
 - `x-api-token` only at mobile->consumer boundary.

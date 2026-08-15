@@ -50,7 +50,7 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 - Keep framework-specific concerns at system edges; domain logic stays framework-light when practical.
 - Visible separation: transport, UI, state coordination, domain, persistence must not casually mix.
 - Apply KISS, DRY (without premature abstraction), and SOLID when reshaping responsibilities.
-- Strict typing, meaningful names, intent-clear structure.
+- Strict typing, meaningful names, and intent-clear structure are binding; apply the cross-stack rules in `KNOWLEDGE/INVARIANTS.md` under `Strict Typing and Type Boundary Discipline`.
 - Verify framework/library/platform-sensitive work against current authoritative docs when drift risk exists.
 - Deprecated APIs/packages/features must not be introduced when a supported replacement exists — treat as migration work (`SKILLS/deprecation-migration`).
 - In `||` / `&&`, order conditions cheapest-to-most-expensive.

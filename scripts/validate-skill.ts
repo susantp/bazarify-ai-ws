@@ -7,6 +7,16 @@ const skillDir = resolve(process.argv[2] ?? "SKILLS/clickup-story");
 const skillPath = join(skillDir, "SKILL.md");
 const metadataPath = join(skillDir, "agents", "openai.yaml");
 
+type YamlMapping = Record<string, unknown>;
+
+function asYamlMapping(value: unknown, label: string): YamlMapping {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new Error(`${label} must be a YAML mapping`);
+  }
+
+  return value as YamlMapping;
+}
+
 if (!existsSync(skillPath) || !existsSync(metadataPath)) {
   throw new Error(`Missing SKILL.md or agents/openai.yaml in ${skillDir}`);
 }
@@ -18,12 +28,10 @@ if (!frontmatterMatch) {
   throw new Error("SKILL.md must begin with YAML frontmatter");
 }
 
-const frontmatter = Bun.YAML.parse(frontmatterMatch[1]);
-if (typeof frontmatter !== "object" || frontmatter === null) {
-  throw new Error("SKILL.md frontmatter must be a YAML mapping");
-}
+const frontmatter = asYamlMapping(Bun.YAML.parse(frontmatterMatch[1]), "SKILL.md frontmatter");
+const skillName = skillDir.split("/").pop();
 
-if (frontmatter.name !== skillDir.split("/").pop()) {
+if (typeof skillName !== "string" || frontmatter.name !== skillName) {
   throw new Error("Frontmatter name must match the skill directory name");
 }
 
@@ -31,11 +39,8 @@ if (typeof frontmatter.description !== "string" || frontmatter.description.lengt
   throw new Error("Frontmatter description is required");
 }
 
-const metadata = Bun.YAML.parse(readFileSync(metadataPath, "utf8"));
-const interfaceConfig = metadata?.interface;
-if (!interfaceConfig || typeof interfaceConfig !== "object") {
-  throw new Error("agents/openai.yaml must define interface");
-}
+const metadata = asYamlMapping(Bun.YAML.parse(readFileSync(metadataPath, "utf8")), "agents/openai.yaml");
+const interfaceConfig = asYamlMapping(metadata.interface, "agents/openai.yaml interface");
 
 const shortDescription = interfaceConfig.short_description;
 if (typeof shortDescription !== "string" || shortDescription.length < 25 || shortDescription.length > 64) {

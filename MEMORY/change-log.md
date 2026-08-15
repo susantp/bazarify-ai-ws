@@ -12,6 +12,16 @@
 - Added a ClickUp-ready parent story, five completed phase work-item bodies, acceptance criteria, verification evidence, and comment drafts to `REPORTS/TASK-clickup-vendor-onboarding-backfill-draft.md`.
 - Recorded the pending sync in `MEMORY/ACTIVE_CONTEXT.md`; live ClickUp IDs and hierarchy remain unresolved until connector rate limiting clears.
 
+## 2026-08-15 — Tightened global strict-typing principle
+
+- Promoted the existing one-line strict-typing quality rule into a cross-stack invariant covering PHP, TypeScript, runtime boundary validation, type assertions, pattern reuse, and verification.
+- Confirmed existing backend `declare(strict_types=1)`, TypeScript `strict: true`, and Zod contract-validation patterns before documenting the rule.
+
+## 2026-08-15 — Added Bun type-checking for brain tools
+
+- Added `@types/bun`, TypeScript, `tsconfig.json`, and a `typecheck` script so Bun globals are editor- and compiler-typed.
+- Tightened `scripts/validate-skill.ts` to narrow Bun YAML output from `unknown` mappings instead of relying on unsafe property access.
+
 ## 2026-08-15 — Persisted feature-semantics shorthand
 
 - Added the always-loaded `Persist feature semantics: <feature>` shorthand to `AGENTS.md`.
