@@ -615,3 +615,7 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   - confirmed legacy category/readiness fields still have active consumers in remediation, admin detail, and product-import payloads
   - preserved those fields with explicit removal gates instead of deleting live compatibility behavior
   - added RUNBOOKS/vendor-onboarding-state-machine.md for dry-run/apply/replay, anomaly review, constraints, and Octane reload
+- Phase 5 compatibility migration completed:
+  - removed legacy category_count and top-level product_authoring_ready from vendor session and admin user-detail payloads
+  - removed corresponding vendor schema fields, guard fallbacks, and UI consumers
+  - preserved product-import target-store readiness fields as a separate contract

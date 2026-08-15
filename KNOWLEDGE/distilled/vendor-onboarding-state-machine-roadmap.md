@@ -150,7 +150,8 @@ Progress evidence:
 - Local development apply created 3 rows, and the committed rerun produced 0 creates, 0 updates, and 3 unchanged rows.
 - PostgreSQL inspection confirmed primary-key, unique-phone, unique-user, status-index, and user/store foreign-key constraints; the migration is applied in batch 16.
 - No new schema constraints were needed in this slice. Remaining Phase 5 work is compatibility cleanup and operational runbook reconciliation.
-- Compatibility audit completed: legacy category/readiness fields still have active remediation, admin-detail, and product-import consumers, so they remain intentionally preserved with documented removal gates.
+- Compatibility migration completed for vendor session and admin user-detail payloads: legacy category/readiness fields were removed after their consumers and fallback logic migrated.
+- Product-import target-store readiness fields remain intentionally separate and were not changed.
 - Added RUNBOOKS/vendor-onboarding-state-machine.md covering dry-run/apply/replay, anomaly ownership, constraints, compatibility fields, and Octane reload.
 
 ## Explicit Non-Goals

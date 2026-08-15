@@ -43,17 +43,15 @@ Before adding non-null or additional unique constraints:
 
 The current onboarding table already enforces primary-key, unique-phone, unique-user, and user/store foreign-key constraints. The nullable user/store links are intentional for pre-association onboarding states and must not be tightened without a product/data decision.
 
-## Compatibility fields
+## Compatibility contract boundaries
 
 The canonical lifecycle projection is store.onboarding with state, next_action, and product_authoring_ready.
 
-Do not remove legacy fields yet:
+The vendor session and admin user-detail payloads no longer emit the legacy category_count or top-level product_authoring_ready fields. Their consumers and fallback logic were removed after onboarding backfill verification.
 
-- category_count remains displayed in remediation and admin detail surfaces;
-- product_authoring_ready remains part of the separate product-import target-store contract;
-- store guards retain a fallback for stores created before onboarding rows existed.
+The product-import target-store contract still intentionally emits sellable_category_count and product_authoring_ready because it is a separate store-selection/readiness contract, not the vendor session lifecycle projection.
 
-Remove each compatibility field only after its consumers and fallback tests are migrated in a separate slice.
+If that product-import contract is migrated later, treat it as a separate API change with its own consumer migration and tests.
 
 ## Octane reload
 
