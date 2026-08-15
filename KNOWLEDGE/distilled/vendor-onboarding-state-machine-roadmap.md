@@ -146,7 +146,10 @@ Progress evidence:
 
 - Backend commit 394b132 adds committed-rerun idempotence coverage.
 - Pint passed, Octane reload completed, and 7 focused backfill/onboarding tests passed with 45 assertions.
-- The next gate is production-like dry-run anomaly review and PostgreSQL-specific constraint verification; no production data or new constraints were changed in this slice.
+- Production-like dry-run scanned 3 vendor users, proposed 3 rows, and found 0 anomalies; the transaction rolled back.
+- Local development apply created 3 rows, and the committed rerun produced 0 creates, 0 updates, and 3 unchanged rows.
+- PostgreSQL inspection confirmed primary-key, unique-phone, unique-user, status-index, and user/store foreign-key constraints; the migration is applied in batch 16.
+- No new schema constraints were needed in this slice. Remaining Phase 5 work is compatibility cleanup and operational runbook reconciliation.
 
 ## Explicit Non-Goals
 

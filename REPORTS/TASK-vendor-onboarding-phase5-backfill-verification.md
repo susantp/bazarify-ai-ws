@@ -35,3 +35,8 @@ No production-like backfill or schema migration was executed.
 - vendor/bin/pint: passed.
 - Octane reload: passed.
 - Focused Laravel tests: 7 passed, 45 assertions.
+- Production-like dry-run: 3 vendor users scanned, 3 rows would be created, 0 anomalies, transaction rolled back.
+- Local development apply: 3 rows created, 0 anomalies.
+- Committed rerun: 0 rows created, 0 updated, 3 unchanged, 0 anomalies.
+- PostgreSQL inspection: primary key, unique phone, unique user UUID, status index, and user/store foreign keys are present; the onboarding migration is applied in batch 16.
+- Persisted local onboarding row count after apply: 3.

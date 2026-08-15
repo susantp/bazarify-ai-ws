@@ -606,3 +606,8 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   - backend commit 394b132
   - Pint passed; Octane reload completed; 7 focused tests passed with 45 assertions
   - production-like anomaly review and PostgreSQL constraint verification remain next
+- Phase 5 backfill verification completed:
+  - dry-run scanned 3 vendor users with 0 anomalies and rolled back 3 proposed creates
+  - local apply created 3 onboarding rows; committed rerun returned 3 unchanged
+  - PostgreSQL primary key, unique phone/user, status index, and foreign keys verified; migration is in batch 16
+  - remaining Phase 5 work is compatibility cleanup and operational runbook reconciliation
