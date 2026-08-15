@@ -17,7 +17,8 @@ Story: Implement vendor onboarding state machine
 ├── Work Item: Registration boundary hardening — COMPLETE
 ├── Work Item: Transactional store completion and readiness synchronization — COMPLETE
 ├── Work Item: Canonical read contract and frontend migration — COMPLETE
-└── Work Item: Deployment hardening and closeout — COMPLETE
+├── Work Item: Deployment hardening and closeout — COMPLETE
+└── Work Item: Purge abandoned onboarding attempts — COMPLETE
 ```
 
 The eventual ClickUp List, parent task ID, child task IDs, valid completion status, and due dates must be resolved from the live workspace after rate limiting clears. The implementation branch/release boundary remains governed by the brain and sibling repositories.
@@ -39,6 +40,7 @@ Persist and expose vendor onboarding as an explicit, transactional state machine
 - Exposed the backend-owned `store.onboarding` projection with `uuid`, `state`, `next_action`, and `product_authoring_ready`.
 - Migrated vendor/admin payloads and vendor guards to the projection, then removed obsolete session/admin compatibility fields after consumers migrated.
 - Added operational backfill/replay/constraint/Octane guidance and verified PostgreSQL-specific constraints.
+- Added bounded retention cleanup for abandoned, unverified, unassociated attempts: `vendor:purge-abandoned-onboarding`, 30-day default, dry-run support, permanent deletion to release the unique phone key, and daily overlap-safe scheduling.
 
 ### Acceptance criteria
 
@@ -59,6 +61,7 @@ Persist and expose vendor onboarding as an explicit, transactional state machine
 - Phase 3: 18 focused vendor/readiness tests passed with 57 assertions.
 - Phase 4: 8 admin/readiness feature tests passed with 59 assertions; vendor ESLint, TypeScript, and diff checks passed.
 - Phase 5: 11 focused backend tests passed with 85 assertions; backfill dry-run found zero anomalies, local apply created three rows, and committed rerun left three unchanged.
+- Retention follow-up: 2 purge tests passed with 9 assertions; related onboarding regression slice passed with 9 tests and 42 assertions; command and scheduler registration verified.
 - PostgreSQL primary-key, unique-phone, unique-user, status-index, and user/store foreign-key constraints were verified.
 - Existing `HasStaticTableName::getTableName()` was reused; no duplicate table-name helper was introduced.
 
@@ -108,6 +111,12 @@ Verify production-like dry-run/apply/rerun behavior, PostgreSQL constraints, com
 
 **Exit evidence:** commit `394b132` and compatibility cleanup commits `a97a34` plus vendor `7e46ca6`; zero dry-run anomalies; three created then three unchanged on rerun; 11 focused backend tests passed with 85 assertions; formatting, static analysis, frontend checks, and diff checks passed.
 
+### Purge abandoned onboarding attempts — COMPLETE
+
+Add a bounded cleanup command for onboarding rows that remain `identity_verification_pending`, are older than the retention cutoff, and have no user or store association. Provide `--dry-run` and an operator-overridable `--days` window. Permanently remove eligible rows because soft deletion would retain the unique phone key. Schedule the command daily with overlap and multi-server protection.
+
+**Exit evidence:** 2 purge tests passed with 9 assertions; 9 related onboarding regression tests passed with 42 assertions; Pint and PHPStan passed; Artisan command and `15 3 * * *` scheduler registration verified.
+
 ## Comment drafts
 
 ### Parent Story comment
@@ -134,6 +143,32 @@ Canonical read migration completed: backend, vendor, and admin consumers now use
 
 Deployment hardening completed: dry-run found zero anomalies, local apply created three rows, committed rerun left three unchanged, PostgreSQL constraints were verified, compatibility cleanup completed, and 11 focused tests passed with 85 assertions.
 
+### Purge retention comment
+
+Retention follow-up completed: `vendor:purge-abandoned-onboarding` now safely previews and purges only old, unverified, unassociated attempts, with a 30-day default and daily overlap-safe scheduling. Two purge tests passed with 9 assertions; related onboarding regression tests passed with 42 assertions; Pint and PHPStan passed.
+
+## Standalone follow-up ticket draft
+
+### Title
+
+Purge abandoned vendor onboarding attempts
+
+### Body
+
+Implement bounded retention cleanup for vendor onboarding attempts that remain in `identity_verification_pending` beyond the retention window without a user or store association. Add `vendor:purge-abandoned-onboarding` with a 30-day default, `--days` override, and `--dry-run` preview. Permanently remove only eligible rows because the unique phone constraint prevents a later registration from reusing a soft-deleted phone. Register the command in the Vendor module and schedule it daily with overlap and multi-server protection.
+
+### Acceptance criteria
+
+1. Dry-run reports eligible rows without deleting them.
+2. Purge removes only old pending rows with null user and store links.
+3. Fresh, associated, verified/non-pending, and store-linked rows remain unchanged.
+4. The command is registered and scheduled daily with `withoutOverlapping()` and `onOneServer()`.
+5. Focused tests cover eligibility, dry-run safety, deletion, and exclusion cases.
+
+### Verification evidence
+
+Implemented in backend commit `4b2924a` on the state-machine branch. Two purge tests passed with 9 assertions; nine related onboarding regression tests passed with 42 assertions; Pint, PHPStan, Artisan registration, and scheduler registration passed.
+
 ## Pending ClickUp sync checklist
 
 - Wait for ClickUp connector rate limit to clear.
@@ -142,6 +177,7 @@ Deployment hardening completed: dry-run found zero anomalies, local apply create
 - Add the parent and child comments if the live connector exposes a working comment operation.
 - Verify each ID, URL, List, parent, status, due date, body, child status, and dependency after writing.
 - Do not close a parent or child based only on this draft; use the verified completion evidence above.
+- When syncing the standalone follow-up, create it as a real ClickUp Work Item under the resolved vendor-onboarding Story if that Story/List relationship exists; do not duplicate it as a generic user-facing Task.
 
 ## Connector limitation at draft time
 

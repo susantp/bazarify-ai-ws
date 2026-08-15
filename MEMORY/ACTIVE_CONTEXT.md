@@ -4,12 +4,13 @@
 Prepare ClickUp vendor-onboarding state-machine backfill
 
 ## Status
-Drafted in brain; ClickUp sync pending connector rate-limit recovery.
+Backend implementation complete and documented; ClickUp sync pending connector rate-limit recovery.
 
 ## Notes
 - The ClickUp story and phase child-work-item bodies/comments are drafted from the verified vendor-onboarding roadmap and repository evidence.
 - No ClickUp IDs, parent relationships, Lists, statuses, or due dates were invented while live task reads are rate-limited.
 - The draft preserves the distinction between implementation completion and production release, and preserves runtime `store_categories` as product-authorization authority.
+- The abandoned-attempt retention follow-up is implemented, verified, documented in the backend runbook, and included as a completed Work Item plus standalone ticket draft.
 
 ## Reports
 - `REPORTS/TASK-clickup-vendor-onboarding-backfill-draft.md`

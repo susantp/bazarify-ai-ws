@@ -153,6 +153,8 @@ Progress evidence:
 - Compatibility migration completed for vendor session and admin user-detail payloads: legacy category/readiness fields were removed after their consumers and fallback logic migrated.
 - Product-import target-store readiness fields remain intentionally separate and were not changed.
 - Added RUNBOOKS/vendor-onboarding-state-machine.md covering dry-run/apply/replay, anomaly ownership, constraints, compatibility fields, and Octane reload.
+- Added `vendor:purge-abandoned-onboarding` with a 30-day default retention window, dry-run mode, strict pending/unassociated eligibility, permanent deletion to release the unique phone key, and daily overlap-safe scheduling.
+- Retention follow-up backend commit: `4b2924a`.
 
 Exit evidence:
 
@@ -160,6 +162,7 @@ Exit evidence:
 - PostgreSQL primary key, unique phone/user, status index, and user/store foreign-key constraints were verified.
 - Legacy session/admin projections were removed in backend commit a97a34e and vendor commit 7e46ca6.
 - Focused verification passed: 11 backend tests with 85 assertions, Pint, vendor ESLint, vendor TypeScript, and diff checks.
+- Retention follow-up verification passed: 2 purge tests with 9 assertions, 9 related onboarding regression tests with 42 assertions, Pint, PHPStan, command registration, and scheduler registration.
 - Brain documentation and operational runbook are current.
 
 ## Explicit Non-Goals

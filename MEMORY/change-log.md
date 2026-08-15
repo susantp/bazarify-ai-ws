@@ -22,6 +22,12 @@
 - Added `@types/bun`, TypeScript, `tsconfig.json`, and a `typecheck` script so Bun globals are editor- and compiler-typed.
 - Tightened `scripts/validate-skill.ts` to narrow Bun YAML output from `unknown` mappings instead of relying on unsafe property access.
 
+## 2026-08-15 — Completed vendor onboarding retention follow-up
+
+- Added the backend `vendor:purge-abandoned-onboarding` command with dry-run, configurable retention, strict eligibility, and daily overlap-safe scheduling.
+- Updated the vendor onboarding roadmap and operational runbook with the purge procedure and verification evidence.
+- Added the completed purge Work Item and standalone ClickUp ticket draft to the queued backfill package for connector recovery.
+
 ## 2026-08-15 — Persisted feature-semantics shorthand
 
 - Added the always-loaded `Persist feature semantics: <feature>` shorthand to `AGENTS.md`.
