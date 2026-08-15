@@ -611,3 +611,7 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   - local apply created 3 onboarding rows; committed rerun returned 3 unchanged
   - PostgreSQL primary key, unique phone/user, status index, and foreign keys verified; migration is in batch 16
   - remaining Phase 5 work is compatibility cleanup and operational runbook reconciliation
+- Phase 5 compatibility audit and operations guidance:
+  - confirmed legacy category/readiness fields still have active consumers in remediation, admin detail, and product-import payloads
+  - preserved those fields with explicit removal gates instead of deleting live compatibility behavior
+  - added RUNBOOKS/vendor-onboarding-state-machine.md for dry-run/apply/replay, anomaly review, constraints, and Octane reload
