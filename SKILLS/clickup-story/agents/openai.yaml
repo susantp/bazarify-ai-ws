@@ -1,0 +1,7 @@
+interface:
+  display_name: "ClickUp Story Creator"
+  short_description: "Create ClickUp stories with acceptance criteria."
+  default_prompt: "Use $clickup-story to create a repository-aware ClickUp story from these requirements."
+
+policy:
+  allow_implicit_invocation: true

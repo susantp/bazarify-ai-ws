@@ -9,3 +9,4 @@ This directory stores the canonical reusable skill payloads owned by this brain 
 - Tool-local copies in Cursor or Codex are mirrors only.
 - Canonical registry and provenance live in `INDEXES/skills.md`.
 - Deployment and re-sync steps live in `RUNBOOKS/skill-deployment.md`.
+- Brain-local skill metadata validation runs with `bun run validate:skill -- SKILLS/<skill-id>` and uses Bun's built-in YAML parser; Python/PyYAML is not required.

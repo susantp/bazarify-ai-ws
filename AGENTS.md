@@ -59,6 +59,8 @@ Before modifying existing behavior, follow the persisted-feature-semantics prese
 
 Skills apply proactively. Canonical copies in `SKILLS/`; Cursor/Codex mirrors are not authority. Registry: `INDEXES/skills.md`. Full trigger table: `CORE/CONTEXT_ROUTER.md`.
 
+- ClickUp story/task/ticket/user-story creation or lifecycle updates → `SKILLS/clickup-story/SKILL.md`.
+
 ---
 
 ## Bootstrap Intent

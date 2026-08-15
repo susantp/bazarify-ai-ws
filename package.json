@@ -1,0 +1,8 @@
+{
+  "name": "bazarify-brain-tools",
+  "private": true,
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "validate:skill": "bun scripts/validate-skill.ts"
+  }
+}

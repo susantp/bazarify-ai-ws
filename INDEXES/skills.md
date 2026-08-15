@@ -7,6 +7,7 @@ Canonical registry for reusable cross-tool skills owned by this brain workspace.
 - Cursor and Codex copies are mirrors, never authority.
 - `AGENTS.md` routes to the canonical brain copy, not a tool-local path.
 - Provenance, derivation notes, mirror paths, and mirror verification dates live in `RUNBOOKS/skill-deployment.md`.
+- Older reports and change-log entries may mention retired `MEMORY/...` paths; those are historical records, not active skill authority or routing.
 
 ## Update Rule
 When a brain-owned skill is added, changed, renamed, or re-routed: update `SKILLS/<id>/SKILL.md`, this registry, `RUNBOOKS/skill-deployment.md`, `AGENTS.md` routing (if task-routing behavior changed), and record in `MEMORY/change-log.md`.
@@ -35,3 +36,4 @@ When a brain-owned skill is added, changed, renamed, or re-routed: update `SKILL
 | `native-data-fetching` | Fetch / React Query / SWR / error handling / caching / offline / Expo Router data loaders. | `SKILLS/native-data-fetching/SKILL.md` | Any network request / API call / data fetching in a sibling Expo repo. |
 | `upgrading-expo` | Expo SDK version upgrades and dependency remediation. | `SKILLS/upgrading-expo/SKILL.md` | Expo SDK upgrades in a sibling Expo repo. |
 | `use-dom` | Expo DOM components (run web code in a webview on native; as-is on web). | `SKILLS/use-dom/SKILL.md` | Incremental web -> native migration / DOM component usage in a sibling Expo repo. |
+| `clickup-story` | Repository-aware ClickUp story, work-item, bug, and lifecycle management with acceptance criteria, hierarchy, metadata, due dates, and completion evidence. | `SKILLS/clickup-story/SKILL.md` | Creating or updating ClickUp stories, tasks, tickets, bugs, user stories, child work items, due dates, statuses, bodies, comments, or closure. |

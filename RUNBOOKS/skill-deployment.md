@@ -43,6 +43,7 @@ Skill ids currently deployed (registry is the source of truth; add to both this 
 - `native-data-fetching`
 - `upgrading-expo`
 - `use-dom`
+- `clickup-story`
 
 ## Update Workflow
 1. Update the canonical brain copy under `SKILLS/<skill-id>/`.
@@ -72,3 +73,4 @@ Compact provenance per skill — mirror install / verification dates follow the 
 | `shadcn-ui` | `ui.shadcn.com/docs/skills`, `ui.shadcn.com/docs/cli`, `ui.shadcn.com/docs/mcp` | Locally authored distillation of shadcn/ui's official CLI-first workflow and skills/MCP integration guidance, normalized into the portable `SKILL.md` format used by sibling repos. | Cursor + Codex: 2026-04-20. |
 | `solid` | `github.com/ramziddin/solid-skills/tree/main/skills/solid` | Exact upstream package mirror with supporting reference docs retained under each skill directory's `references/`. | Cursor + Codex: 2026-04-04. |
 | `building-native-ui`, `expo-api-routes`, `expo-cicd-workflows`, `expo-deployment`, `expo-dev-client`, `expo-module`, `expo-tailwind-setup`, `expo-ui-jetpack-compose`, `expo-ui-swift-ui`, `native-data-fetching`, `upgrading-expo`, `use-dom` | `github.com/expo/skills/tree/main/plugins/expo/skills` (plugin readme: `github.com/expo/skills/tree/main/plugins/expo`) | Near-exact upstream package mirror copied from Expo's `plugins/expo/skills/` tree with supporting `references/` and `scripts/` directories retained where present; frontmatter minimally normalized for local skill validation compatibility. | Cursor + Codex: 2026-04-06. |
+| `clickup-story` | User-provided ClickUp story skill content | Adapted into the brain-owned canonical format and paired with `KNOWLEDGE/CLICKUP_WORKFLOW.md`; active ClickUp MCP descriptors remain authoritative for tool details. | Cursor + Codex: 2026-08-15. |

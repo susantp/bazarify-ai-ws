@@ -1,5 +1,12 @@
 # Memory Change Log
 
+## 2026-08-15 — Added ClickUp story skill
+
+- Added the canonical repository-aware ClickUp story skill under `SKILLS/clickup-story/`.
+- Added `KNOWLEDGE/CLICKUP_WORKFLOW.md` for hierarchy, List ownership, reconciliation, closure, and MCP safety semantics.
+- Registered the skill in `INDEXES/skills.md`, `AGENTS.md`, and `CORE/CONTEXT_ROUTER.md`; added deployment provenance to `RUNBOOKS/skill-deployment.md`.
+- Cursor and Codex mirrors were deployed and verified byte-for-byte on 2026-08-15.
+
 ## 2026-08-15 — Persisted feature-semantics shorthand
 
 - Added the always-loaded `Persist feature semantics: <feature>` shorthand to `AGENTS.md`.

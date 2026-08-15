@@ -56,3 +56,4 @@ Skills apply without waiting for an explicit user request. Canonical copies in `
 | Envelope Zod schemas | `SKILLS/api-envelope-contract/SKILL.md` |
 | Deprecations | `SKILLS/deprecation-migration/SKILL.md` |
 | Task close residue | `SKILLS/residue-cleanup/SKILL.md` |
+| ClickUp story/task lifecycle | `SKILLS/clickup-story/SKILL.md` + `KNOWLEDGE/CLICKUP_WORKFLOW.md` |
