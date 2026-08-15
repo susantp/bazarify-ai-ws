@@ -49,6 +49,33 @@ Behavior to verify:
 - RBAC / auth middleware constraints.
 - Data management semantics for products / categories / orders / sliders / store.
 
+## Vendor Onboarding State Machine
+
+Intent:
+- Make vendor onboarding lifecycle explicit, persisted, transactional, and configuration-independent across registration, verification, store setup, category readiness, and admin visibility.
+
+Must preserve:
+- The four canonical states are identity verification pending, store setup pending, remediation required, and ready.
+- Replays remain idempotent: one onboarding attempt per phone/user, repeated store creation does not duplicate stores or transitions, and backfill reruns leave reconciled rows unchanged.
+- Invalid or expired OTP attempts do not advance identity or onboarding state.
+- Product authorization remains owned by runtime store-category assignments; onboarding readiness gates access but does not replace category authority.
+- The canonical read projection is store.onboarding with uuid, state, next_action, and product_authoring_ready.
+- Vendor session and admin user-detail payloads do not reintroduce removed category_count or top-level product_authoring_ready compatibility fields. Product-import target-store readiness is a separate contract.
+
+Implementation:
+- Backend state and transitions: /Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Models/VendorOnboarding.php and Modules/Vendor/app/Onboarding/Domain/States/*
+- Coordination and projection: /Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Services/VendorOnboardingCoordinator.php
+- Backfill: /Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Console/BackfillVendorOnboarding.php
+- Vendor guards and schemas: /Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/storeRequirementNavigation.ts and src/modules/vendor/domain/schemas/store.ts
+- Operational procedure: /Users/apache/techbizz/bazarify-ai-ws/RUNBOOKS/vendor-onboarding-state-machine.md
+
+Proof:
+- Backend branch commits a97a34e and 394b132; vendor branch commits 7e46ca6 and 65f011e.
+- Focused backend verification passed: 11 tests and 85 assertions after compatibility removal.
+- Backfill dry-run found zero anomalies; local apply created three rows and committed rerun reported three unchanged.
+- PostgreSQL primary key, unique phone/user, status index, and user/store foreign-key constraints were verified.
+- Phase roadmap and implementation/verification reports: KNOWLEDGE/distilled/vendor-onboarding-state-machine-roadmap.md and REPORTS/TASK-vendor-onboarding-phase5-backfill-verification.md.
+
 ## Route Namespace Contracts
 
 Backend namespaces:
