@@ -27,6 +27,7 @@
 - Added the backend `vendor:purge-abandoned-onboarding` command with dry-run, configurable retention, strict eligibility, and daily overlap-safe scheduling.
 - Updated the vendor onboarding roadmap and operational runbook with the purge procedure and verification evidence.
 - Added the completed purge Work Item and standalone ClickUp ticket draft to the queued backfill package for connector recovery.
+- Added a maintained backend-local `runbook/` directory and vendor onboarding runbook, linked from the brain runbook and roadmap.
 
 ## 2026-08-15 — Persisted feature-semantics shorthand
 

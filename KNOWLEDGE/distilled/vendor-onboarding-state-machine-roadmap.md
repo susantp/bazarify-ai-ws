@@ -155,6 +155,7 @@ Progress evidence:
 - Added RUNBOOKS/vendor-onboarding-state-machine.md covering dry-run/apply/replay, anomaly ownership, constraints, compatibility fields, and Octane reload.
 - Added `vendor:purge-abandoned-onboarding` with a 30-day default retention window, dry-run mode, strict pending/unassociated eligibility, permanent deletion to release the unique phone key, and daily overlap-safe scheduling.
 - Retention follow-up backend commit: `4b2924a`.
+- Added the backend-local operator documentation at `backend/runbook/vendor-onboarding-state-machine.md` with a runbook index at `backend/runbook/README.md`; backend documentation commit `90a6128`.
 
 Exit evidence:
 

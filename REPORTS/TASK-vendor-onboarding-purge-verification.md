@@ -42,6 +42,7 @@ The state-machine implementation persisted pending attempts for replay safety bu
 ## Verification steps and outcomes
 
 - Backend commit: `4b2924a` (`Purge abandoned vendor onboarding attempts`).
+- Backend-local runbook commit: `90a6128` (`Add backend onboarding runbook`).
 - Pint: passed.
 - PHPStan: passed with the repository configuration.
 - Focused purge tests: 2 passed, 9 assertions.

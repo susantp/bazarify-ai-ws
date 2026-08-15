@@ -1,5 +1,7 @@
 # Vendor Onboarding State-Machine Operations
 
+The backend repository also carries the operator-facing copy at `backend/runbook/vendor-onboarding-state-machine.md` (relative to the backend sibling root). Keep both copies aligned when command behavior or runtime procedure changes.
+
 ## Scope
 
 This runbook covers the explicit vendor onboarding state machine, its legacy-data backfill, persistent-worker reload requirements, and safe replay expectations.

@@ -77,6 +77,7 @@ Persist and expose vendor onboarding as an explicit, transactional state machine
 - Brain roadmap: `KNOWLEDGE/distilled/vendor-onboarding-state-machine-roadmap.md`
 - Behavior semantics: `MAP/behavior-map.md`
 - Operational runbook: `RUNBOOKS/vendor-onboarding-state-machine.md`
+- Backend-local operational runbook: `backend/runbook/vendor-onboarding-state-machine.md`
 - Main backend/vendor commit sequence: `b573615`, `6208472`, `b722ca6`, `581256d`, `6ac6bb5`, `acee0c1`, `92125ad`, `a9a3700`, `2f1833a`, `f6d8716`, `65f011e`, `394b132`, and `a97a34`.
 
 ## Child Work Item body drafts
