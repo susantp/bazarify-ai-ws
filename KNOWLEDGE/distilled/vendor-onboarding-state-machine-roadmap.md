@@ -133,7 +133,7 @@ Exit evidence:
 - Admin index and vendor readiness feature tests passed: 8 tests, 59 assertions.
 - Vendor ESLint and TypeScript checks passed; both repositories passed `git diff --check`.
 
-### Phase 5 — Deployment hardening and closeout — IN PROGRESS
+### Phase 5 — Deployment hardening and closeout — COMPLETE
 
 - Run production-like dry-run backfill and resolve anomalies.
 - Verify backfill idempotence and PostgreSQL-specific constraints.
@@ -153,6 +153,14 @@ Progress evidence:
 - Compatibility migration completed for vendor session and admin user-detail payloads: legacy category/readiness fields were removed after their consumers and fallback logic migrated.
 - Product-import target-store readiness fields remain intentionally separate and were not changed.
 - Added RUNBOOKS/vendor-onboarding-state-machine.md covering dry-run/apply/replay, anomaly ownership, constraints, compatibility fields, and Octane reload.
+
+Exit evidence:
+
+- Backfill dry-run found 0 anomalies; local apply created 3 rows and the committed rerun left 3 unchanged.
+- PostgreSQL primary key, unique phone/user, status index, and user/store foreign-key constraints were verified.
+- Legacy session/admin projections were removed in backend commit a97a34e and vendor commit 7e46ca6.
+- Focused verification passed: 11 backend tests with 85 assertions, Pint, vendor ESLint, vendor TypeScript, and diff checks.
+- Brain documentation and operational runbook are current.
 
 ## Explicit Non-Goals
 

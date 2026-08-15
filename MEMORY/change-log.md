@@ -619,3 +619,6 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   - removed legacy category_count and top-level product_authoring_ready from vendor session and admin user-detail payloads
   - removed corresponding vendor schema fields, guard fallbacks, and UI consumers
   - preserved product-import target-store readiness fields as a separate contract
+- Vendor onboarding state-machine Phase 5 is complete:
+  - backfill, PostgreSQL constraints, compatibility migration, and operational runbook are reconciled
+  - backend commit a97a34e; vendor commit 7e46ca6
