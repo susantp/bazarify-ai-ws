@@ -593,3 +593,11 @@ Reshaped brain into tight kernel without changing sibling absolute paths or intr
 ---
 
 Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/change-log-archive/2026.md`.
+## 2026-08-15
+- Completed Phase 4 of the vendor-onboarding state-machine migration:
+  - migrated admin user-list readiness output and `store_status` filters to prefer canonical onboarding state, preserving category-count fallback for legacy stores
+  - added the user-to-onboarding relationship and focused filter/projection coverage
+  - exposed onboarding state and next action in the vendor admin user table
+  - backend commit `f6d8716`; vendor commit `65f011e`
+  - verification: Pint passed; 8 focused backend tests passed with 59 assertions; vendor ESLint and TypeScript passed
+- Phase 5 is now the active handoff: production-like backfill dry-run/idempotence, PostgreSQL constraint verification, compatibility cleanup, and operational runbook reconciliation.

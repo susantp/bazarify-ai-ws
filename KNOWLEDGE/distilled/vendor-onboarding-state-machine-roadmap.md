@@ -19,6 +19,8 @@ Completed backend commits:
 - `92125ad feat(auth): expose canonical onboarding projection`
 - `a9a3700 feat(vendor): consume canonical onboarding readiness`
 - `2f1833a feat(vendor): show onboarding progress in admin detail`
+- `f6d8716 feat(auth): migrate admin users to onboarding readiness`
+- `65f011e feat(admin): display onboarding progress in user list`
 
 Runtime verification completed with the rebuilt PHP 8.5 image:
 
@@ -104,7 +106,7 @@ Exit evidence:
 - Zero-category stores transition to remediation-required and regain ready state when the first sellable category returns.
 - Commit sequence `6ac6bb5`, `acee0c1`; 18 focused vendor/readiness tests passed with 57 assertions.
 
-### Phase 4 — Canonical read contract and frontend migration — IN PROGRESS
+### Phase 4 — Canonical read contract and frontend migration — COMPLETE
 
 Expose a backend-owned onboarding projection containing at least:
 
@@ -121,6 +123,15 @@ Initial implementation:
 - Backend commit `92125ad` and vendor commits `a9a3700`, `2f1833a` expose and consume `store.onboarding` with `state`, `next_action`, and `product_authoring_ready`.
 - Vendor store-required, store-created, remediation, sidebar, and product-authoring guard paths now use the canonical projection with legacy readiness fallback.
 - Product-import target-store eligibility remains a separate payload and was intentionally not conflated with session onboarding state.
+- Admin user-list filters and serialized readiness now prefer the canonical onboarding state, while legacy stores without an onboarding row retain category-count fallback behavior.
+- Vendor admin user tables display onboarding state and next action, labeling stores without a projection as legacy.
+
+Exit evidence:
+
+- Backend commit `f6d8716` and vendor commit `65f011e`.
+- Pint passed on the changed backend files.
+- Admin index and vendor readiness feature tests passed: 8 tests, 59 assertions.
+- Vendor ESLint and TypeScript checks passed; both repositories passed `git diff --check`.
 
 ### Phase 5 — Deployment hardening and closeout — AFTER PHASES 2–4
 
