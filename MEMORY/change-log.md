@@ -33,7 +33,7 @@
 - Recorded Phase 3 as complete after commits `6ac6bb5` and `acee0c1`; store transaction/retry hardening, bulk readiness synchronization, remediation, and restoration coverage passed.
 - Inspected the vendor portal and confirmed there is no checkout/cart flow to migrate; the relevant frontend boundary is the session user/store payload and its product-authoring guards.
 - Backend commit `92125ad` now emits `store.onboarding` projection fields (`uuid`, `state`, `next_action`, `product_authoring_ready`) in vendor and admin user/store payloads.
-- Vendor commit `5d60cf9` adds the matching Zod projection and routes store guards/pages/sidebar through it, retaining legacy readiness fields as a compatibility fallback.
+- Vendor commits `a9a3700` and `2f1833a` add the matching Zod projection, route store guards/pages/sidebar through it, and expose onboarding progress in admin detail, retaining legacy readiness fields as a compatibility fallback.
 - Phase 4 is unblocked and in progress; product-import target-store eligibility remains a separate contract by design.
 
 ## 2026-08-11 — Brain path and reconciliation tightening

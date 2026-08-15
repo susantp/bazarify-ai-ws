@@ -17,7 +17,8 @@ Completed backend commits:
 - `6ac6bb5 feat(vendor): harden phase three store onboarding`
 - `acee0c1 test(vendor): cover onboarding readiness restoration`
 - `92125ad feat(auth): expose canonical onboarding projection`
-- `5d60cf9 feat(vendor): consume canonical onboarding readiness`
+- `a9a3700 feat(vendor): consume canonical onboarding readiness`
+- `2f1833a feat(vendor): show onboarding progress in admin detail`
 
 Runtime verification completed with the rebuilt PHP 8.5 image:
 
@@ -117,7 +118,7 @@ Inspection result: no vendor checkout/cart flow exists in the current portal; or
 
 Initial implementation:
 
-- Backend commits `92125ad` and vendor commit `5d60cf9` expose and consume `store.onboarding` with `state`, `next_action`, and `product_authoring_ready`.
+- Backend commit `92125ad` and vendor commits `a9a3700`, `2f1833a` expose and consume `store.onboarding` with `state`, `next_action`, and `product_authoring_ready`.
 - Vendor store-required, store-created, remediation, sidebar, and product-authoring guard paths now use the canonical projection with legacy readiness fallback.
 - Product-import target-store eligibility remains a separate payload and was intentionally not conflated with session onboarding state.
 
