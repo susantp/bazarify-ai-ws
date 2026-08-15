@@ -19,3 +19,8 @@ Backend implementation complete and documented; ClickUp sync pending connector r
 
 - Improving super-admin vendor detail UX with tabbed information architecture and exposing onboarding state before store creation.
 - Plan: `REPORTS/TASK-vendor-detail-tabbed-ui-plan.md`.
+
+## Current follow-up
+
+- Standardizing vendor portal page containers and reducing list tables to decision-useful columns.
+- Plan: `REPORTS/TASK-vendor-portal-list-and-container-ux-plan.md`.
