@@ -1,15 +1,15 @@
 # Active Task
 
 ## Title
-Persist feature semantics shorthand in the brain
+Prepare ClickUp vendor-onboarding state-machine backfill
 
 ## Status
-Complete
+Drafted in brain; ClickUp sync pending connector rate-limit recovery.
 
 ## Notes
-- Adding the shorthand to the always-loaded `AGENTS.md` instruction surface.
-- Keeping the binding behavior rule in `CORE/DIRECTIVES.md` and using the existing `MAP/behavior-map.md` as the only semantic destination.
+- The ClickUp story and phase child-work-item bodies/comments are drafted from the verified vendor-onboarding roadmap and repository evidence.
+- No ClickUp IDs, parent relationships, Lists, statuses, or due dates were invented while live task reads are rate-limited.
+- The draft preserves the distinction between implementation completion and production release, and preserves runtime `store_categories` as product-authorization authority.
 
 ## Reports
-- `REPORTS/TASK-persist-feature-semantics-shorthand-analysis.md`
-- `REPORTS/TASK-persist-feature-semantics-shorthand-implementation.md`
+- `REPORTS/TASK-clickup-vendor-onboarding-backfill-draft.md`

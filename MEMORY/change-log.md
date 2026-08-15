@@ -7,6 +7,11 @@
 - Registered the skill in `INDEXES/skills.md`, `AGENTS.md`, and `CORE/CONTEXT_ROUTER.md`; added deployment provenance to `RUNBOOKS/skill-deployment.md`.
 - Cursor and Codex mirrors were deployed and verified byte-for-byte on 2026-08-15.
 
+## 2026-08-15 — Drafted vendor onboarding ClickUp backfill
+
+- Added a ClickUp-ready parent story, five completed phase work-item bodies, acceptance criteria, verification evidence, and comment drafts to `REPORTS/TASK-clickup-vendor-onboarding-backfill-draft.md`.
+- Recorded the pending sync in `MEMORY/ACTIVE_CONTEXT.md`; live ClickUp IDs and hierarchy remain unresolved until connector rate limiting clears.
+
 ## 2026-08-15 — Persisted feature-semantics shorthand
 
 - Added the always-loaded `Persist feature semantics: <feature>` shorthand to `AGENTS.md`.
