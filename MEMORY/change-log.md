@@ -601,3 +601,8 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   - backend commit `f6d8716`; vendor commit `65f011e`
   - verification: Pint passed; 8 focused backend tests passed with 59 assertions; vendor ESLint and TypeScript passed
 - Phase 5 is now the active handoff: production-like backfill dry-run/idempotence, PostgreSQL constraint verification, compatibility cleanup, and operational runbook reconciliation.
+- Phase 5 backfill slice completed:
+  - added committed-rerun idempotence coverage for vendor:backfill-onboarding
+  - backend commit 394b132
+  - Pint passed; Octane reload completed; 7 focused tests passed with 45 assertions
+  - production-like anomaly review and PostgreSQL constraint verification remain next

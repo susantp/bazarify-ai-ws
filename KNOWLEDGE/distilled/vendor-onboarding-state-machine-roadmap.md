@@ -133,7 +133,7 @@ Exit evidence:
 - Admin index and vendor readiness feature tests passed: 8 tests, 59 assertions.
 - Vendor ESLint and TypeScript checks passed; both repositories passed `git diff --check`.
 
-### Phase 5 — Deployment hardening and closeout — AFTER PHASES 2–4
+### Phase 5 — Deployment hardening and closeout — IN PROGRESS
 
 - Run production-like dry-run backfill and resolve anomalies.
 - Verify backfill idempotence and PostgreSQL-specific constraints.
@@ -141,6 +141,12 @@ Exit evidence:
 - Remove compatibility projections only after all consumers migrate.
 - Add operational runbook guidance for backfill, retention, replay, and Octane reload.
 - Reconcile invariants/behavior map and create implementation/verification reports.
+
+Progress evidence:
+
+- Backend commit 394b132 adds committed-rerun idempotence coverage.
+- Pint passed, Octane reload completed, and 7 focused backfill/onboarding tests passed with 45 assertions.
+- The next gate is production-like dry-run anomaly review and PostgreSQL-specific constraint verification; no production data or new constraints were changed in this slice.
 
 ## Explicit Non-Goals
 
