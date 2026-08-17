@@ -174,6 +174,17 @@ Cross-stack: admin and product detail pages, dashboards, settings, and future mu
 - Do not hide backend-owned status semantics behind vague styling: expose the canonical label, current state, and next action in the relevant UI context.
 - Consumer/vendor web pages constrain primary content with the shared responsive Tailwind `container` pattern (`mx-auto` plus breakpoint-aware horizontal insets); wide tables retain local horizontal scrolling inside that container. Mobile surfaces apply equivalent platform-native max-width/inset behavior, not web utility classes.
 
+## Vendor Dashboard Lifecycle UX (2026-08-17)
+Scope: vendor web dashboard and any future authenticated vendor landing surface.
+
+- The dashboard is lifecycle-aware: vendors without a store or with incomplete onboarding see guided next-step UX instead of generic zero-value analytics.
+- The canonical onboarding projection (`store.onboarding.state`, `next_action`, and `product_authoring_ready`) remains the state authority; the client may derive only presentation modes and must not create a second onboarding state machine.
+- Every incomplete lifecycle mode exposes one clear primary action that routes to the existing recoverable flow (`/store-required`, `/store-remediation`, or the canonical next-step route); blocked states must never end in a dashboard with no actionable path.
+- Analytics cards are progressive: render them when they help an established vendor make a decision, otherwise replace them with a meaningful activation or empty state. Never use static zero-value cards as filler.
+- A ready vendor with no products receives activation guidance (create/import the first product) before full performance reporting; an active vendor receives the established analytics dashboard.
+- Dashboard mode resolution stays server-first and typed; interactive client components receive serializable, already-resolved presentation data and remain responsible only for interaction and display.
+- Lifecycle hero/checklist, primary CTA, status label, and next action must be accessible, responsive, containerized, and visually consistent with the shared vendor UI tokens.
+
 ## React Collection Identity (2026-08-15)
 Cross-stack: React/Next.js web surfaces, React Native lists, table column metadata, and any future mapped collection.
 
