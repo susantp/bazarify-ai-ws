@@ -16,10 +16,10 @@ The backend is its own sibling git repository — it is NOT a subpath of `bazzar
 
 | Sibling (git root) | Absolute path | Remote | Role |
 | --- | --- | --- | --- |
-| `backend` | `/Users/apache/techbizz/bazzarify-docker/src/backend` | `git@github.com:susantp/ecommerce.git` | Laravel/PHP backend serving both vendor and admin API surfaces. Stack: PHP 8.4+, Laravel 12.x, Laravel Octane 2.x on FrankenPHP. Modules under `Modules/*`, DTOs under `app/DTOs/*`, bootstrap at `bootstrap/app.php`. This is THE backend repo; no other sibling is the backend. |
+| `backend` | `/Users/apache/techbizz/bazzarify-docker/src/backend` | `git@github.com:susantp/ecommerce.git` | Laravel/PHP backend serving both vendor and admin API surfaces. Stack: PHP 8.5+, Laravel 13.x, Laravel Octane 2.x on FrankenPHP. Modules under `Modules/*`, DTOs under `app/DTOs/*`, bootstrap at `bootstrap/app.php`. This is THE backend repo; no other sibling is the backend. |
 | `bazzarify-docker` | `/Users/apache/techbizz/bazzarify-docker` | (docker infra repo) | Docker orchestration / compose repo. Owns `docker-compose-dev.yaml`, infra configs, and nests the `backend` repo at `src/backend/` purely as a working-tree co-location. Touching `bazzarify-docker` is infra work, never backend application work. |
 | `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify-vendor` | — | Vendor portal. Stack: Next.js 16.x (App Router) / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x. |
-| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify-consumer` | — | Consumer storefront. Stack: Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x. Proxies to `backend`; it is NOT the backend. |
+| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify-consumer` | — | Consumer storefront. Stack: Next.js 16.3.1 / React 19.2.8 / TypeScript 7.0.2 / Zod 4.4.3 / Tailwind 4.3.3. Proxies to `backend`; it is NOT the backend. |
 | `bazzarify-app` | `/Users/apache/techbizz/bazzarify-app` | — | Consumer mobile app. Stack: Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x + native Kotlin/Swift modules. |
 
 Rules for use:

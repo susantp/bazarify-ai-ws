@@ -35,6 +35,14 @@
 - Added the binding workflow to `CORE/DIRECTIVES.md`: inspect verified behavior, update the relevant existing `MAP/behavior-map.md` entry with concise `Intent`, `Must preserve`, `Implementation`, and `Proof` semantics, and avoid duplicates or temporary details.
 - Added the standing behavior-preservation check before modifying existing behavior.
 
+## 2026-08-17 — Refresh sibling repositories and reconcile brain baseline
+
+- Fetched remote refs for all five configured siblings from `CORE/SOURCE_OF_TRUTH.md`.
+- Fast-forwarded the clean consumer `cosmetic` checkout to `c4424d7`.
+- Confirmed backend, Docker, vendor, and mobile `cosmetic`/`bazzarify-config` checkouts were already current and clean.
+- Reconciled `MEMORY/.memory-baseline`, `RECONCILIATION/LAST_SCAN.md`, and stack notes after observing the backend Laravel 13/PHP 8.5 and consumer dependency updates.
+- Preserved the fetched vendor-onboarding work as `origin/codex/vendor-onboarding-state-machine` without switching active branches.
+
 ## 2026-08-11 — Persist backend model table-name convention
 
 - Added durable backend knowledge for `HasStaticTableName::getTableName()` and the `User` model's explicit use of that shared trait.
