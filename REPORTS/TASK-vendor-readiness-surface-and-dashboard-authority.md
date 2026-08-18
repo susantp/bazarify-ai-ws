@@ -1,0 +1,58 @@
+# Vendor Readiness Surface and Dashboard Authority
+
+## Problem statement
+
+The current vendor portal can show the KPI dashboard to a newly registered or incomplete vendor. It also renders a “Needs your attention” card even when there are no actionable items. The product decision is to separate onboarding work from operational KPI reporting and make the content backend-composed.
+
+## Confirmed facts
+
+- The vendor dashboard entry is `/Users/apache/techbizz/bazarify-vendor/src/app/(auth)/page.tsx` and currently renders `DashboardContainer` directly.
+- `DashboardContainer` loads the dashboard summary but does not gate the page on onboarding readiness.
+- `DashboardAttentionList` always renders its card and only changes the inner content when the item list is empty.
+- Existing vendor readiness projection and guard paths already exist under `src/modules/vendor`, including `/store-required` and `/store-remediation`.
+- Existing backend dashboard aggregation is under `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Dashboard/**`.
+- The registration OTP Back button is a separate UI bug and is not part of this decision.
+
+## Assumptions
+
+- `/onboarding` is the desired canonical route name; existing onboarding routes may be migrated or temporarily serve as compatibility redirects.
+- “Ready/onboarded” is derived from the existing backend onboarding projection and readiness authority, not from client state or dashboard KPI values.
+- The first SDUI slice will use a finite typed card/component registry rather than arbitrary server-provided markup.
+
+## Root cause analysis
+
+The dashboard route is currently treated as the authenticated landing surface without applying the existing vendor readiness boundary. The attention component owns layout visibility instead of receiving a backend-composed page model that can omit the section entirely. This allows lifecycle and presentation concerns to drift apart.
+
+## Affected modules
+
+- Backend dashboard and vendor onboarding/readiness authorization.
+- Vendor dashboard route, onboarding routes, navigation guards, API action, response schema, and card renderers.
+- Brain behavior map, onboarding roadmap, active context, and change log.
+
+## Solution strategy
+
+- Resolve vendor readiness at the backend boundary and deny or redirect dashboard access for incomplete vendors.
+- Provide an action-oriented onboarding response/page model containing progress, estimated remaining steps, next action, status timeline, tasks, and recent activity.
+- Evolve dashboard/onboarding payloads into a typed, serializable API-composed card model containing approved component type, content, severity, visibility, ordering, CTA, and destination metadata.
+- Keep the frontend as a renderer with a finite component registry; it must not reimplement readiness or lifecycle rules.
+- Omit “Needs your attention” when the backend returns no actionable cards.
+- Test no-store, incomplete-store, ready-store, multi-category, empty-attention, actionable-attention, unauthorized-dashboard, and API-failure states.
+
+## Side effects
+
+- Existing incomplete-vendor navigation may change from the dashboard to onboarding.
+- KPI dashboard APIs must reject unauthorized/incomplete vendor access rather than merely returning zero-valued KPIs.
+- Existing store-required and remediation routes need a migration/redirect decision before `/onboarding` becomes canonical.
+- The OTP Back button remains an independent follow-up bug.
+
+## Verification steps
+
+- Add backend authorization tests proving incomplete vendors cannot retrieve operational KPI data.
+- Add vendor contract/schema tests for onboarding and dashboard card metadata.
+- Add vendor rendering tests proving empty attention omits the card and actionable attention renders the returned metadata.
+- Browser-verify no-store, incomplete-store, ready-store, multi-category, actionable-attention, empty-attention, unauthorized-dashboard, and API-error personas.
+- Verify the browser console and network panel for intentional redirects/4xx responses and no unexpected 5xx failures.
+
+## Status
+
+Product/business rule locked on 2026-08-18. Code implementation and browser verification are pending.

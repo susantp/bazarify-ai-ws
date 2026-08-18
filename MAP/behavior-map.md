@@ -500,6 +500,35 @@ Implementation: categories carry one server-owned active authoring profile; the 
 
 Proof: migration and in-container health checks pass; profile/bootstrap focused tests pass with 13 tests and 46 assertions; client type-conflict and disabled-capability cases are covered; consumer/mobile public category projections remain unchanged. Full static/browser verification caveats are recorded in `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`.
 
+## Vendor Readiness Surface And Dashboard Authority (2026-08-18)
+
+Intent: keep incomplete vendors in an action-oriented onboarding surface and reserve KPI dashboards for vendors who are fully onboarded and operational.
+
+Must preserve:
+
+- A vendor whose onboarding is not ready must be routed to `/onboarding` (or the canonical existing onboarding route during migration), not shown an empty KPI dashboard.
+- KPI dashboard access is readiness-gated in both frontend navigation and backend authorization; frontend routing alone is not the authority.
+- The onboarding surface is organized around progress, estimated remaining work, the next required action, lifecycle status, vendor tasks, and recent activity.
+- The KPI dashboard represents an onboarded vendor and may expose business KPIs only after readiness is satisfied.
+- “Needs your attention” is conditional. The section/card is omitted when the API returns no actionable attention items; an empty placeholder card is not required.
+- Onboarding and dashboard cards are backend-computed and API-driven. The backend decides readiness, visibility, ordering, severity, copy, actions, and destinations; the vendor UI renders only an approved typed component/card schema.
+- SDUI remains controlled and serializable: the client uses a finite component registry and does not execute arbitrary backend markup or reimplement onboarding business rules.
+- The OTP Back button on `/register` is a separate bug and is explicitly outside this business-rule decision.
+
+Implementation:
+
+- Current dashboard surface: `/Users/apache/techbizz/bazarify-vendor/src/app/(auth)/page.tsx` and `src/modules/dashboard/components/server/DashboardContainer.tsx`.
+- Current attention renderer: `/Users/apache/techbizz/bazarify-vendor/src/modules/dashboard/components/client/DashboardAttentionList.tsx`.
+- Existing onboarding projection and readiness guards: `/Users/apache/techbizz/bazarify-vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`, `src/modules/vendor/domain/schemas/store.ts`, and `/Users/apache/techbizz/bazarify-vendor/src/app/(auth)/store-required/page.tsx` / `store-remediation/page.tsx`.
+- Existing backend dashboard authority: `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Dashboard/**`.
+- Target change: add the readiness-gated onboarding route/surface, protect the dashboard boundary, and evolve the dashboard response into a typed backend-composed card model without creating a second readiness authority.
+
+Proof:
+
+- Product decision recorded in `REPORTS/TASK-vendor-readiness-surface-and-dashboard-authority.md`.
+- Current inspection confirms the gap: `DashboardContainer` does not gate the dashboard by onboarding readiness and `DashboardAttentionList` renders a card even when `items` is empty.
+- Implementation and browser proof are pending; do not describe this target behavior as code-complete until its backend, vendor, and browser verification evidence is added here.
+
 ## Container Command Runbook (2026-02-16)
 
 Backend PHP commands execute inside the infra container, not the host shell.

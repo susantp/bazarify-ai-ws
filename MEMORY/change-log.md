@@ -1,5 +1,12 @@
 # Memory Change Log
 
+## 2026-08-18 — Locked vendor readiness surface and dashboard authority
+
+- Persisted the product decision that incomplete vendors belong on an action-oriented onboarding surface and must not see KPI dashboards.
+- Defined backend readiness gating, conditional omission of empty “Needs your attention” content, and controlled API-composed card metadata as the target architecture.
+- Explicitly kept the registration OTP Back button as a separate bug and outside this business-rule decision.
+- Recorded the current implementation gap and future verification boundary in `REPORTS/TASK-vendor-readiness-surface-and-dashboard-authority.md`, with concise preservation semantics in `MAP/behavior-map.md`.
+
 ## 2026-08-15 — Added ClickUp story skill
 
 - Added the canonical repository-aware ClickUp story skill under `SKILLS/clickup-story/`.

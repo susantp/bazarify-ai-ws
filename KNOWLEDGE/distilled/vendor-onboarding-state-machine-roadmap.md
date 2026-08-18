@@ -166,6 +166,10 @@ Exit evidence:
 - Retention follow-up verification passed: 2 purge tests with 9 assertions, 9 related onboarding regression tests with 42 assertions, Pint, PHPStan, command registration, and scheduler registration.
 - Brain documentation and operational runbook are current.
 
+## Locked Direction — Readiness Surface and KPI Dashboard Separation
+
+The product decision is now explicit: incomplete vendors belong on an action-oriented onboarding surface, while KPI dashboards are reserved for ready/onboarded vendors. The dashboard boundary must be readiness-gated in the backend and reflected in vendor navigation. Dashboard and onboarding cards are API-composed from backend-calculated state and rendered by a controlled typed component registry; the vendor UI must not recreate onboarding business rules. The “Needs your attention” card is optional and is omitted when there are no actionable items. Implementation and browser verification remain pending; see `REPORTS/TASK-vendor-readiness-surface-and-dashboard-authority.md` and `MAP/behavior-map.md`.
+
 ## Explicit Non-Goals
 
 Do not add approval, rejection, suspension, payout, KYC, or manual-review states without a separate product decision. Do not move product authorization from runtime `store_categories` into onboarding state. Do not create a transition-history table in this roadmap unless audit requirements are confirmed.
