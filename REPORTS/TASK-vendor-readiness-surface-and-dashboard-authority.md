@@ -53,6 +53,27 @@ The dashboard route is currently treated as the authenticated landing surface wi
 - Browser-verify no-store, incomplete-store, ready-store, multi-category, actionable-attention, empty-attention, unauthorized-dashboard, and API-error personas.
 - Verify the browser console and network panel for intentional redirects/4xx responses and no unexpected 5xx failures.
 
+## Implementation evidence — 2026-08-18
+
+The first vertical implementation slice is complete locally:
+
+- Backend `DashboardAccess` now keeps global/admin access unchanged while rejecting vendor dashboard summaries unless the owned store is ready through `VendorOnboardingReadiness`.
+- Backend `VendorOnboardingSurfaceService` and `VendorOnboardingSurfaceController` expose `GET /api/v1/vendor/onboarding/surface` using the existing four-state onboarding enum and a finite payload containing progress, next action, status steps, tasks, and recent activity.
+- The vendor portal now has `/onboarding`, renders only the typed surface modes returned by the API, redirects a ready response back to `/`, and redirects a readiness-denied dashboard response to `/onboarding`.
+- Vendor navigation labels the landing entry as `Onboarding` for the known incomplete/no-store session projection; the backend remains the authority when that session projection is stale.
+- `DashboardAttentionList` and its server layout omit the entire attention card when the API returns no actionable items.
+- The registration OTP Back button remains intentionally untouched.
+
+The current API contract is controlled rather than arbitrary SDUI: the backend returns finite onboarding/action/status values, and the vendor renderer maps those values to fixed components and links. No tax/compliance/contract tasks or lifecycle states were invented because the current backend has no authoritative domain records for them; recent activity is therefore empty until an existing activity source is connected.
+
+Verification evidence:
+
+- Backend focused Pest tests: 9 tests, 54 assertions passed in the Dockerized FrankenPHP runtime.
+- Focused Larastan/PHPStan: no errors.
+- Focused Pint: 7 files passed.
+- Vendor TypeScript, ESLint, and production Next.js build passed; `/onboarding` compiled as a dynamic route.
+- Browser persona verification remains pending and is the next user-facing validation step.
+
 ## Status
 
-Product/business rule locked on 2026-08-18. Code implementation and browser verification are pending.
+Business rule and first backend/vendor implementation slice are complete locally. Browser verification, cross-repository contract checks, and final commit/push of the code repositories remain pending.

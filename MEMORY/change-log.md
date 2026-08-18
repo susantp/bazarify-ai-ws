@@ -1,5 +1,11 @@
 # Memory Change Log
 
+## 2026-08-18 — Implemented vendor readiness surface and dashboard gate
+
+- Added backend readiness authorization for vendor KPI dashboard summaries and a controlled onboarding-surface API using the existing onboarding state machine.
+- Added the vendor `/onboarding` renderer, readiness-aware landing navigation, dashboard denial redirect, and conditional omission of the empty “Needs your attention” card.
+- Verified the first slice with 9 backend tests/54 assertions, focused PHPStan and Pint, vendor ESLint/TypeScript, and a production Next.js build. Browser validation and final code-repository publication remain pending.
+
 ## 2026-08-18 — Locked vendor readiness surface and dashboard authority
 
 - Persisted the product decision that incomplete vendors belong on an action-oriented onboarding surface and must not see KPI dashboards.

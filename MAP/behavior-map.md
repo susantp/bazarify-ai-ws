@@ -521,13 +521,14 @@ Implementation:
 - Current attention renderer: `/Users/apache/techbizz/bazarify-vendor/src/modules/dashboard/components/client/DashboardAttentionList.tsx`.
 - Existing onboarding projection and readiness guards: `/Users/apache/techbizz/bazarify-vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`, `src/modules/vendor/domain/schemas/store.ts`, and `/Users/apache/techbizz/bazarify-vendor/src/app/(auth)/store-required/page.tsx` / `store-remediation/page.tsx`.
 - Existing backend dashboard authority: `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Dashboard/**`.
-- Target change: add the readiness-gated onboarding route/surface, protect the dashboard boundary, and evolve the dashboard response into a typed backend-composed card model without creating a second readiness authority.
+- Implemented first slice: backend `DashboardAccess` gates vendor KPI summaries; `VendorOnboardingSurfaceService` and `VendorOnboardingSurfaceController` expose `GET /api/v1/vendor/onboarding/surface`; vendor `/onboarding` renders the controlled response; incomplete navigation points to onboarding; dashboard denial redirects to onboarding; empty attention omits the whole card.
+- The response uses only the existing four onboarding states and existing next-action values. The finite vendor schema and fixed renderer are the controlled component registry; arbitrary backend markup is not accepted.
 
 Proof:
 
 - Product decision recorded in `REPORTS/TASK-vendor-readiness-surface-and-dashboard-authority.md`.
-- Current inspection confirms the gap: `DashboardContainer` does not gate the dashboard by onboarding readiness and `DashboardAttentionList` renders a card even when `items` is empty.
-- Implementation and browser proof are pending; do not describe this target behavior as code-complete until its backend, vendor, and browser verification evidence is added here.
+- Backend/vendor focused implementation verification is recorded in the report: 9 backend tests and 54 assertions, focused PHPStan/Pint, vendor ESLint/TypeScript, and production build all pass.
+- Browser persona verification and final code-repository commit/push remain pending; do not describe production release as complete.
 
 ## Container Command Runbook (2026-02-16)
 
