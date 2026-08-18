@@ -630,6 +630,15 @@ Reshaped brain into tight kernel without changing sibling absolute paths or intr
 ---
 
 Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/change-log-archive/2026.md`.
+
+## 2026-08-18
+- Persisted the research roadmap for future category-driven product authoring abstraction:
+  - confirmed the backend `ProductType` / strategy seam is retail-only in implementation, despite declared `wholesale` and `virtual` values
+  - established store-category authorization as the preferred vendor selection boundary
+  - recorded universal product SKU and capability-conditional variant SKU guidance
+  - mapped backend, vendor, consumer, mobile, import, contract, migration, and verification touchpoints
+  - detailed evidence: `REPORTS/TASK-product-authoring-abstraction-analysis.md`
+  - durable roadmap: `KNOWLEDGE/distilled/product-authoring-abstraction-roadmap.md`
 ## 2026-08-15
 - Completed Phase 4 of the vendor-onboarding state-machine migration:
   - migrated admin user-list readiness output and `store_status` filters to prefer canonical onboarding state, preserving category-count fallback for legacy stores
@@ -659,3 +668,9 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
 - Vendor onboarding state-machine Phase 5 is complete:
   - backfill, PostgreSQL constraints, compatibility migration, and operational runbook are reconciled
   - backend commit a97a34e; vendor commit 7e46ca6
+
+## 2026-08-18
+- Extended the product-authoring abstraction roadmap with a vendor capability profile:
+  - the future profile explains vendor/store identity, selling readiness, assigned categories, resolved product profiles, capabilities, and blocked reasons
+  - the profile is a read model of backend authority, reachable from the account menu and onboarding-aware dashboard
+  - the detailed analysis and durable roadmap remain in `REPORTS/TASK-product-authoring-abstraction-analysis.md` and `KNOWLEDGE/distilled/product-authoring-abstraction-roadmap.md`

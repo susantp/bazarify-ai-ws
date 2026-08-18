@@ -184,6 +184,7 @@ Scope: vendor web dashboard and any future authenticated vendor landing surface.
 - A ready vendor with no products receives activation guidance (create/import the first product) before full performance reporting; an active vendor receives the established analytics dashboard.
 - Dashboard mode resolution stays server-first and typed; interactive client components receive serializable, already-resolved presentation data and remain responsible only for interaction and display.
 - Lifecycle hero/checklist, primary CTA, status label, and next action must be accessible, responsive, containerized, and visually consistent with the shared vendor UI tokens.
+- A future vendor capability profile must explain identity, selling readiness, assigned categories, resolved product capabilities, and unavailable/blocked reasons; it is a read model of backend authority, not a second authorization system.
 
 ## React Collection Identity (2026-08-15)
 Cross-stack: React/Next.js web surfaces, React Native lists, table column metadata, and any future mapped collection.
