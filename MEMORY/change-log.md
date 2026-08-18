@@ -1,5 +1,11 @@
 # Memory Change Log
 
+## 2026-08-18 — Scoped local image serving automation
+
+- Diagnosed the vendor edit preview failure: the database image row and local file existed, but the local FrankenPHP public root lacked `public/storage`, so the URL returned a JSON 404.
+- Added a local Docker-only one-shot `storage-link` helper before FrankenPHP and queue startup.
+- Explicitly kept production Compose and production asset-serving assumptions unchanged.
+
 ## 2026-08-18 — Corrected onboarding bootstrap deployment ownership
 
 - Rejected embedding `vendor:ensure-onboarding-bootstrap` in the FrankenPHP serving entrypoint because backend domain/readiness initialization must not be coupled to Docker or repeated on worker restart.

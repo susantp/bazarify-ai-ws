@@ -49,6 +49,19 @@ Behavior to verify:
 - RBAC / auth middleware constraints.
 - Data management semantics for products / categories / orders / sliders / store.
 
+## Product Image Storage and Serving
+
+Mapped files / patterns:
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/config/filesystems.php`
+- `/Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml`
+- `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/ui/ImageUploader.tsx`
+
+Behavior to verify:
+- `IMAGE_DRIVER` selects local versus remote image storage; local development uses local storage and production asset serving remains deployment-specific.
+- Local Docker creates Laravel's `public/storage` link through a one-shot helper before FrankenPHP and queue startup.
+- The serving process must not perform deployment-only initialization on every restart.
+- Vendor “Image unavailable” indicates the preview request failed; verify the database image row, storage object, public URL, and HTTP content type separately.
+
 ## Vendor Onboarding State Machine
 
 Intent:
