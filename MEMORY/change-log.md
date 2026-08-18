@@ -1,5 +1,11 @@
 # Memory Change Log
 
+## 2026-08-18 — Corrected onboarding bootstrap deployment ownership
+
+- Rejected embedding `vendor:ensure-onboarding-bootstrap` in the FrankenPHP serving entrypoint because backend domain/readiness initialization must not be coupled to Docker or repeated on worker restart.
+- Established the platform-independent release/init contract: run the backend command after migrations and require success before API exposure.
+- Added the cross-repository ownership review checklist, backend deployment runbook reference, invariant, and mistake-prevention rule.
+
 ## 2026-08-18 — Made vendor onboarding bootstrap deployment-safe
 
 - Persisted the business rule that store-type onboarding defaults are required runtime configuration because they establish initial category authority and readiness.

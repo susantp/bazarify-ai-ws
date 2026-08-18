@@ -16,5 +16,12 @@ Use this checklist before structural or cross-repository changes.
 - Confirm module boundaries remain meaningful and responsibilities are not leaking across UI, transport, domain, and persistence layers.
 - Prefer framework-light core logic when possible; keep framework coupling at the boundary unless it is the real owner of the behavior.
 
+## Cross-Repository Ownership Review
+
+- Identify whether the behavior is domain logic, deployment orchestration, or serving-process behavior.
+- Place the implementation in the repository that owns that responsibility.
+- Keep infrastructure-specific invocation separate from backend business implementation.
+- Verify the design remains valid if Docker is replaced by CI/CD, Kubernetes, a VM, or another deployment platform.
+
 ## Reference Rule
 - Reference `KNOWLEDGE/INVARIANTS.md` directly for architecture invariants. Do not restate or fork invariant content here.

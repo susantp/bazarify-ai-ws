@@ -7,6 +7,13 @@ Last slimmed: 2026-04-24. Triage recipes, curl/xxd diagnostics, PHP -> Zod mappi
 - `api` owns business-critical mutation logic, RBAC, validation, persistence, pricing/totals, status transitions, and token issuance.
 - `consumer`, `vendor`, and `mobile` orchestrate and validate at boundaries only.
 
+## Deployment And Bootstrap Ownership (2026-08-18)
+- Backend domain rules, database readiness checks, and seed/bootstrap commands belong to the backend repository.
+- Docker/infra may orchestrate when a backend command runs, but must not own or embed backend business logic.
+- Deployment must complete required backend bootstrap commands successfully before exposing the API.
+- Serving containers must start the application only; deployment-only initialization must not run on every container or persistent-worker restart.
+- Bootstrap contracts must remain valid when Docker is replaced by CI/CD, Kubernetes, a VM, or another deployment platform.
+
 ## Allowed Communication
 - `mobile -> consumer`
 - `consumer -> api`

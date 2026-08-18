@@ -523,7 +523,7 @@ Implementation:
 - Existing backend dashboard authority: `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Dashboard/**`.
 - Implemented first slice: backend `DashboardAccess` gates vendor KPI summaries; `VendorOnboardingSurfaceService` and `VendorOnboardingSurfaceController` expose `GET /api/v1/vendor/onboarding/surface`; vendor `/onboarding` renders the controlled response; incomplete navigation points to onboarding; dashboard denial redirects to onboarding; empty attention omits the whole card.
 - The response uses only the existing four onboarding states and existing next-action values. The finite vendor schema and fixed renderer are the controlled component registry; arbitrary backend markup is not accepted.
-- Store-type onboarding defaults are required runtime bootstrap data: API startup validates that every active store type has a usable sellable onboarding set; it seeds only a completely absent bootstrap, validates an already-ready bootstrap without writes, and fails closed on partial configuration rather than overwriting admin-managed data.
+- Store-type onboarding defaults are required deployment bootstrap data: the backend command validates every active store type against a usable sellable onboarding set, seeds only a completely absent bootstrap, validates already-ready data without writes, and fails closed on partial configuration. A release/init job must complete it before API exposure; Docker/infra must not embed it in the serving-process entrypoint.
 
 Proof:
 
@@ -531,6 +531,7 @@ Proof:
 - Backend/vendor focused implementation verification is recorded in the report: 9 backend tests and 54 assertions, focused PHPStan/Pint, vendor ESLint/TypeScript, and production build all pass.
 - Browser persona verification and final code-repository commit/push remain pending; do not describe production release as complete.
 - Startup bootstrap evidence is recorded in `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`.
+- Deployment ownership and invocation evidence is recorded in the backend runbook `runbook/vendor-onboarding-bootstrap-deployment.md`.
 
 ## Container Command Runbook (2026-02-16)
 

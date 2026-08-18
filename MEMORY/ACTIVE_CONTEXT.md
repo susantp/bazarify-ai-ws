@@ -1,19 +1,20 @@
 # Active Task
 
 ## Title
-Fix optional retail variant-image validation
+Correct backend onboarding bootstrap deployment ownership
 
 ## Status
-Backend validation correction implemented and regression-verified; browser retry pending.
+Infra revert prepared without commit; backend deployment contract and durable ownership corrections verified; commit/push approval pending at the Verification Gate.
 
 ## Notes
-- Vendor retail authoring UI and TypeScript contract say variant/internal-SKU images are optional when product images exist.
-- Backend `CreateProductRequest` now treats `variants.*.images` as optional, correcting the observed `variants.0.images` validation error before persistence.
-- Product-level images remain required; backend persistence already skips absent variant images.
-- This is a narrow contract correction; no new product family or image capability is activated.
+- Docker/infra commit `c423912` incorrectly embedded `vendor:ensure-onboarding-bootstrap` in the FrankenPHP serving entrypoint.
+- The correction restores serving-only FrankenPHP/Octane startup; the backend command, readiness service, seeders, and tests remain backend-owned.
+- A platform-independent release/init contract now requires the backend bootstrap command to succeed after migrations and before API exposure.
+- First-install idempotence, already-ready no-write behavior, and partial administrator-managed configuration fail-closed behavior remain unchanged.
+- The prior optional retail variant-image correction is already committed and pushed; this task is the architecture correction that supersedes its stale active-task wording.
 
 ## Reports
-- `REPORTS/TASK-product-variant-images-optional-implementation.md`
+- `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`
 
 ## Current follow-ups
 

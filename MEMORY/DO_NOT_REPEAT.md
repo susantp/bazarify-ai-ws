@@ -20,6 +20,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-12: Ignoring Octane/FrankenPHP reload after PHP edits
 - M-13: Replacing the backend's shared model table-name convention without inspecting traits
 - M-14: Leaving macOS `.DS_Store` noise in the workspace
+- M-15: Embedding backend bootstrap logic in serving-container infrastructure
 
 ---
 
@@ -128,3 +129,9 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 **Mistake:** Treating Finder-generated `.DS_Store` metadata as application or repository content, allowing it to repeatedly pollute status output.
 
 **Rule:** `.DS_Store` is disposable macOS filesystem noise. Ignore it globally for this brain, delete untracked instances during cleanup, and never commit it. See `CORE/DIRECTIVES.md` → Workspace & Brain.
+
+## M-15: Embedding backend bootstrap logic in serving-container infrastructure
+
+**Mistake:** Docker/infra commit `c423912` embedded `php artisan vendor:ensure-onboarding-bootstrap` in the FrankenPHP entrypoint, coupling backend business-data initialization to one deployment platform and repeating it on every serving-process restart.
+
+**Rule:** Domain rules, database readiness checks, and seed/bootstrap commands belong to the backend. Infrastructure may invoke the backend command through a release/init/pre-deploy step, but serving entrypoints must only start the application. Require successful bootstrap completion before exposing the API, and verify the design against a non-Docker deployment target.
