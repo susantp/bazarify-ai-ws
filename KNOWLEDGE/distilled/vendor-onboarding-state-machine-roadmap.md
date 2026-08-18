@@ -170,6 +170,20 @@ Exit evidence:
 
 The product decision is now explicit and its first vertical implementation slice is complete locally: incomplete vendors belong on an action-oriented onboarding surface, while KPI dashboards are reserved for ready/onboarded vendors. The dashboard boundary is readiness-gated in the backend and reflected in vendor navigation. Dashboard and onboarding cards are API-composed from backend-calculated state and rendered by a controlled typed component registry; the vendor UI must not recreate onboarding business rules. The “Needs your attention” card is optional and is omitted when there are no actionable items. Browser verification, cross-repository checks, and final code publication remain pending; see `REPORTS/TASK-vendor-readiness-surface-and-dashboard-authority.md` and `MAP/behavior-map.md`.
 
+Operational invariant: store-type onboarding defaults are required before the API can serve store creation. FrankenPHP startup runs `vendor:ensure-onboarding-bootstrap`, which validates every active store type against a sellable onboarding set, seeds only when the bootstrap is completely absent, and fails closed on partial configuration. This preserves administrator-managed category authority and makes first deployment self-initializing without making repeated startup destructive. Evidence: `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`.
+
+## Future backlog — onboarding state notifications
+
+On every onboarding state entry, send a vendor notification using the existing backend-owned state machine as the only event authority. This is backlog scope; no notification channel, template, recipient policy, or queue behavior is implemented yet.
+
+Preserve these constraints when implementing it:
+
+- Emit only after the state write succeeds; never notify for a rejected or rolled-back transition.
+- Cover the initial `identity_verification_pending` state and subsequent entries into `store_setup_pending`, `remediation_required`, and `ready`.
+- Emit once per persisted state entry, with idempotent delivery/retry semantics so transaction retries do not duplicate notifications.
+- Keep notification delivery separate from lifecycle transition logic through an event/outbox or equivalent boundary; do not create a second onboarding state machine.
+- Define channel, recipient, localization, preference, quiet-hours, failure, and operator-observability rules in the implementation task before coding.
+
 ## Explicit Non-Goals
 
 Do not add approval, rejection, suspension, payout, KYC, or manual-review states without a separate product decision. Do not move product authorization from runtime `store_categories` into onboarding state. Do not create a transition-history table in this roadmap unless audit requirements are confirmed.

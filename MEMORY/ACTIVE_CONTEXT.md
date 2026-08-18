@@ -1,19 +1,19 @@
 # Active Task
 
 ## Title
-Prepare ClickUp vendor-onboarding state-machine backfill
+Fix optional retail variant-image validation
 
 ## Status
-Backend implementation complete and documented; ClickUp sync pending connector rate-limit recovery.
+Backend validation correction implemented and regression-verified; browser retry pending.
 
 ## Notes
-- The ClickUp story and phase child-work-item bodies/comments are drafted from the verified vendor-onboarding roadmap and repository evidence.
-- No ClickUp IDs, parent relationships, Lists, statuses, or due dates were invented while live task reads are rate-limited.
-- The draft preserves the distinction between implementation completion and production release, and preserves runtime `store_categories` as product-authorization authority.
-- The abandoned-attempt retention follow-up is implemented, verified, documented in the backend runbook, and included as a completed Work Item plus standalone ticket draft.
+- Vendor retail authoring UI and TypeScript contract say variant/internal-SKU images are optional when product images exist.
+- Backend `CreateProductRequest` now treats `variants.*.images` as optional, correcting the observed `variants.0.images` validation error before persistence.
+- Product-level images remain required; backend persistence already skips absent variant images.
+- This is a narrow contract correction; no new product family or image capability is activated.
 
 ## Reports
-- `REPORTS/TASK-clickup-vendor-onboarding-backfill-draft.md`
+- `REPORTS/TASK-product-variant-images-optional-implementation.md`
 
 ## Current follow-ups
 
@@ -29,3 +29,5 @@ Backend implementation complete and documented; ClickUp sync pending connector r
 - Researching a future category-driven product authoring abstraction for retail, farm, virtual, service, and other product families. Analysis: `REPORTS/TASK-product-authoring-abstraction-analysis.md`; roadmap: `KNOWLEDGE/distilled/product-authoring-abstraction-roadmap.md`.
 - The roadmap now includes a vendor capability profile that explains assigned categories, product profiles, selling readiness, available capabilities, and blocked reasons.
 - Locked and implemented first slice: incomplete vendors use an action-oriented `/onboarding` surface; KPI dashboards are reserved for ready/onboarded vendors through backend readiness gating; “Needs your attention” is omitted when empty; onboarding/dashboard cards are backend-computed and rendered through a controlled typed API-driven schema. Browser personas, cross-repository checks, and final code commit/push remain pending. Evidence: `REPORTS/TASK-vendor-readiness-surface-and-dashboard-authority.md`.
+- Vendor store creation now has a startup bootstrap invariant: `vendor:ensure-onboarding-bootstrap` validates active store types and usable sellable onboarding sets, seeds only a completely absent bootstrap idempotently, and fails closed on partial configuration. The active FrankenPHP restart seeded 5 types, 5 sets, and 60 category links; repeat validation performed no writes. Evidence: `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`.
+- Backlog persisted: send a notification on every onboarding state entry, including initial `identity_verification_pending`, using the existing state machine as event authority. Delivery, channel, recipient, localization, preferences, retries, and deduplication remain an implementation task; no notification code exists yet.

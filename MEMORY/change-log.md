@@ -1,5 +1,16 @@
 # Memory Change Log
 
+## 2026-08-18 — Made vendor onboarding bootstrap deployment-safe
+
+- Persisted the business rule that store-type onboarding defaults are required runtime configuration because they establish initial category authority and readiness.
+- Added startup validation/seeding with idempotent first-install behavior, PostgreSQL startup locking, and fail-closed handling for partial admin configuration.
+- Recreated FrankenPHP locally; startup seeded 5 store types, 5 onboarding sets, and 60 category links, then passed a no-write readiness recheck.
+
+## 2026-08-18 — Recorded onboarding state notification backlog
+
+- Added a future task to notify vendors on every persisted onboarding state entry through the existing state machine authority.
+- Explicitly deferred channel, template, recipient, preference, retry, idempotency, and outbox implementation decisions.
+
 ## 2026-08-18 — Implemented vendor readiness surface and dashboard gate
 
 - Added backend readiness authorization for vendor KPI dashboard summaries and a controlled onboarding-surface API using the existing onboarding state machine.

@@ -80,6 +80,29 @@ Verification scope still pending:
 
 - Live browser persona verification and the full cross-repository contract suite were not run in this pass. No consumer or mobile behavior was activated or changed.
 
+## Browser validation checklist
+
+Run these checks against the ready and non-ready vendor personas before release. The vendor onboarding surface is now separately validated; this checklist resumes product-authoring verification.
+
+### Happy paths
+
+- Ready vendor with one authorized leaf category opens `/products/create`, receives the backend profile, and sees common retail fields plus only enabled capabilities.
+- Product SKU is visible and distinct from variant SKU; a normal retail product can be created successfully.
+- Existing retail product opens in edit mode with its values, category profile, variants, inventory, images, and specifications preserved; a compatible update succeeds.
+- Ready vendor with multiple authorized categories can switch categories and receives the corresponding backend-authorized authoring metadata; no unauthorized category appears.
+- Vendor capability profile and product-create bootstrap agree on assigned categories, resolved profile, available capabilities, and blocked reasons.
+- Retail import template/catalog/preflight/processing remains usable for valid grouped rows, images, variants, duplicate retries, and SKU allocation.
+
+### Unhappy paths
+
+- No-store vendor entering `/products/create` is routed to `/store-required`; store-type options are available after startup bootstrap and store creation remains blocked until a valid type is selected.
+- Incomplete or zero-category vendor is routed to `/store-remediation` or `/onboarding` as appropriate and cannot access product authoring or KPI dashboard data.
+- Unauthorized category selection, direct URL manipulation, forged product type, forged authoring profile, or disabled capability input is rejected by the backend; client metadata is not authoritative.
+- Duplicate product SKU and duplicate variant SKU produce field-level or actionable backend validation feedback without partial persistence.
+- Retail import with unauthorized categories, malformed rows, invalid grouped-row structure, duplicate SKUs, or invalid images fails with visible preflight/processing feedback and preserves idempotency.
+- Empty attention data omits the “Needs your attention” card; an actionable item renders with its backend-provided severity, copy, and destination.
+- API schema/4xx/5xx failures show a useful user-facing error, emit a developer-visible diagnostic, and do not leave the form in a false-success state.
+
 ## Remaining follow-up
 
 Run live browser persona verification and the full cross-repository contract suite before release. Do not activate a non-retail profile until its commerce semantics are specified and verified.
