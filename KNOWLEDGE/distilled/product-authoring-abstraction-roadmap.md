@@ -1,6 +1,6 @@
 # Product authoring abstraction roadmap
 
-Status: research complete; not implemented.
+Status: implementation complete for the retail-only rollout; live browser and cross-repository verification remain before release.
 
 Detailed evidence: `REPORTS/TASK-product-authoring-abstraction-analysis.md`.
 
@@ -47,6 +47,19 @@ Avoid a bulky product-to-type relationship unless evidence shows categories cann
 5. Split bulk import into explicit profile contracts while preserving the existing retail import.
 6. Align vendor, consumer, and mobile product schemas and commerce behavior for each actually supported family.
 7. Backfill/validate existing data, activate one profile at a time, and verify with cross-repository tests and runtime personas.
+
+Implementation status:
+
+- Phase 0 — complete: Dockerized Boost/PHP runtime and Codex MCP bootstrap.
+- Phase 1 — complete: category-owned retail authoring profile authority and bootstrap contract.
+- Phase 2 — implemented: profile-aware backend request boundary and capability rejection with retail strategy compatibility.
+- Phase 3 — implemented: vendor profile metadata and capability-aware authoring surfaces.
+- Phase 3A — implemented: vendor capability profile reachable from the account menu.
+- Phase 4 — implemented: import preflight and processing use the canonical profile resolver.
+- Phase 5 — audited: consumer/mobile retail compatibility preserved; no new family exposed.
+- Phase 6 — locally verified; live browser personas and the full cross-repository contract suite remain before release, documented in `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`.
+
+Manual sibling maintenance retained in scope: backend `modules_statuses.json` no longer contains the irrelevant `Enum` entry.
 
 Implementation must preserve existing retail products, store-category authorization, global product SKU uniqueness, and backend-owned sellability/fulfillment rules.
 

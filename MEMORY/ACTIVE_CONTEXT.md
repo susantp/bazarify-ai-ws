@@ -17,6 +17,10 @@ Backend implementation complete and documented; ClickUp sync pending connector r
 
 ## Current follow-ups
 
+- Product authoring abstraction retail rollout is implemented and locally verified: Dockerized Laravel Boost bootstrap, deterministic category-owned retail profile, backend profile-aware request/import boundaries, vendor contract/UI metadata, and the vendor capability profile. Consumer/mobile retail compatibility was audited; local migration, FrankenPHP health, backend PHPStan/Pint, backend focused tests, vendor formatting/lint/type/build gates pass. Queue-worker was started only for bulk-import verification and is stopped in the base runtime. Live browser personas and the full cross-repository contract suite remain before release. Evidence: `REPORTS/TASK-product-authoring-abstraction-implementation-phase0.md`, `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`, and `KNOWLEDGE/distilled/product-authoring-abstraction-roadmap.md`.
+
+- Manual backend maintenance retained intentionally: `modules_statuses.json` had the irrelevant `Enum` entry removed by the user and must remain removed.
+
 - Improving super-admin vendor detail UX with tabbed information architecture and exposing onboarding state before store creation. Plan: `REPORTS/TASK-vendor-detail-tabbed-ui-plan.md`.
 - Standardizing vendor portal page containers and reducing list tables to decision-useful columns. Plan: `REPORTS/TASK-vendor-portal-list-and-container-ux-plan.md`.
 - Reworking the vendor dashboard into lifecycle-aware onboarding, activation, and active-business modes. Plan: `REPORTS/TASK-vendor-dashboard-onboarding-ux-plan.md`.

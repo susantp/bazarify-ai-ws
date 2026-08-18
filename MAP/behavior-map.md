@@ -485,6 +485,21 @@ External transport data is converted into domain-safe structures before entering
 - Core provider mount policy: always mount public; mount private only when authenticated; mount guest only when guest.
 - Resolver guest default landing points to public home, not guest account entry.
 
+### Product Authoring Profile Authority (2026-08-18)
+
+Intent: preserve retail product authoring while making category-owned capability resolution the backend boundary for future product families.
+
+Must preserve:
+
+- `store_categories` remains category authorization authority.
+- Product SKU remains universal, allocator-backed, and globally unique.
+- Existing retail create, edit, import, and commerce behavior remains compatible.
+- Client product type/profile data never selects backend strategy authority.
+
+Implementation: categories carry one server-owned active authoring profile; the existing category authoring bootstrap, product edit payload, product create/update boundary, import preflight, import processor, and vendor capability profile consume the same resolver. Unsupported product types fail closed.
+
+Proof: migration and in-container health checks pass; profile/bootstrap focused tests pass with 13 tests and 46 assertions; client type-conflict and disabled-capability cases are covered; consumer/mobile public category projections remain unchanged. Full static/browser verification caveats are recorded in `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`.
+
 ## Container Command Runbook (2026-02-16)
 
 Backend PHP commands execute inside the infra container, not the host shell.
