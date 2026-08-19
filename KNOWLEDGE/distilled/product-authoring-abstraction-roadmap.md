@@ -30,6 +30,8 @@ store_categories authorization
 
 The next architecture must replace the static strategy switch with an injected registry/resolver. Avoid a nullable product-family mega-table and do not overload the existing category taxonomy `type` field. One deterministic profile per authorized leaf category remains the first-version rule.
 
+Authoring profiles are versioned contracts. New products use the category's active profile; each product retains an immutable reference to the profile version used during authoring. Existing products are never silently reinterpreted when a category profile changes. Profile changes require a new version and, where necessary, an explicit product migration.
+
 ## Capability model to validate
 
 - product SKU required;
@@ -45,9 +47,9 @@ The next architecture must replace the static strategy switch with an injected r
 
 The detailed continuation plan is `REPORTS/TASK-product-authoring-pluggable-families-plan.md`. It is the implementation source for the following phases:
 
-1. **P0 — Approval and contract freeze:** confirm the common product aggregate, family extension boundary, profile cardinality, universal product SKU, capability-dependent variant SKU, and the no-new-family constraint.
+1. **P0 — Approval and contract freeze:** confirm the common product aggregate, family extension boundary, profile cardinality and immutable product profile references, universal product SKU, capability-dependent variant SKU, and the no-new-family constraint.
 2. **P1 — Family registry seam, no new family:** define separable family contracts, register retail through an injected registry, prove test-only family extension, and preserve fail-closed unsupported values.
-3. **P2 — Common aggregate and family extension schema:** document universal columns, decide profile versioning/normalization, enforce extension ownership/cardinality, and preserve retail tables and constraints.
+3. **P2 — Common aggregate and family extension schema:** create/version profile records, capture the immutable profile reference on products, backfill existing products, enforce extension ownership/cardinality, and preserve retail tables and constraints.
 4. **P3 — Common/family validation and persistence:** separate common and family validation, move family-owned fields/operations behind handlers, and preserve backend SKU and category authorization.
 5. **P4 — Backend authoring schema contract:** provide versioned serializable common/family metadata with stable field keys, requiredness, capabilities, and unavailable reasons.
 6. **P5 — Vendor dynamic authoring renderer:** render common fields plus approved family components from backend metadata while retaining server-first boundaries and retail equivalence.

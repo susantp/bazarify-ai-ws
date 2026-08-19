@@ -6,6 +6,7 @@
 - Confirmed that the current retail strategy seam is partial; the static resolver, retail-shaped commerce assumptions, and unsupported enum values must not be treated as completed pluggability.
 - Sequenced implementation into P0-P8 with registry-first work, schema/validation separation, backend authoring contracts, vendor rendering, one fully specified non-retail vertical slice, consumer commerce gates, and operational activation.
 - Explicitly deferred new family activation until pricing, availability, cart/order, fulfillment, cancellation/refund, import, and cross-repository contracts are complete. Evidence: `REPORTS/TASK-product-authoring-pluggable-families-plan.md`.
+- Locked the profile-version rule: products retain an immutable authoring-profile reference; category/profile changes require explicit versioning and migration rather than silently changing existing product meaning.
 
 ## 2026-08-18 — Scoped local image serving automation
 

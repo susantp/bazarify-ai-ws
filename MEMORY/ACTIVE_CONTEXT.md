@@ -10,6 +10,7 @@ PLAN_ONLY persisted; the retail-only rollout is implemented and pushed, live bro
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.
 - The durable target is `store_categories → category authoring profile → registered family definition → common authoring contract + family handler → family extension storage + commerce contract`.
 - The common product aggregate owns universal identity, authorization scope, and product SKU. Family-owned extensions own variants, inventory, service details, and other non-universal behavior.
+- Authoring profiles are immutable versioned contracts: new products use the category's active profile, while each product retains the profile version used during authoring; profile changes require explicit migration and must not silently reinterpret existing data.
 - The existing retail family remains the compatibility authority. `wholesale` and `virtual` are declared but unsupported; no service/consultancy family is active.
 - The detailed phased plan is `REPORTS/TASK-product-authoring-pluggable-families-plan.md`; the next APPLY slice is P1 only, with no new family activation.
 - The prior onboarding-bootstrap deployment correction is complete and remains documented in its historical report; it is not the active task.

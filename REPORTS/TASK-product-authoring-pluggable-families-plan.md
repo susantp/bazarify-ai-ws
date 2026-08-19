@@ -107,6 +107,21 @@ Recommended authority split:
 - Product-family extension tables own persisted product data.
 - Vendor UI renders backend metadata but never becomes an authorization or sellability authority.
 
+### Immutable authoring contract for products
+
+The resolved authoring profile is part of the product's authoring history, not only a current category setting. Profile revisions must be immutable and versioned:
+
+- each category has one active profile version for new authoring;
+- a product stores a foreign-key reference to the immutable profile version used to author it;
+- product edits continue to validate against that captured profile unless an explicit migration is requested;
+- changing a category's active profile never silently reinterprets existing product data;
+- changing a product's category requires compatibility validation or an explicit migration workflow;
+- old profile versions are deprecated, not overwritten or deleted while products reference them;
+- the authoring API returns the family key, profile identifier/version, capabilities, and field schema;
+- existing products are backfilled to the initial retail profile version only after validation reports no incompatibility.
+
+The preferred normalized shape is a versioned `category_authoring_profiles` record containing the category, family key, version, immutable schema, and lifecycle status; the category points to its active profile, and `products.authoring_profile_uuid` points to the profile captured at authoring time. The current JSONB category profile may be retained as a compatibility projection while this boundary is introduced. Do not duplicate the entire schema on every product unless an audit requirement proves that necessary.
+
 ## Target code architecture
 
 ### Common orchestration
@@ -160,6 +175,7 @@ Deliverables:
 - approve universal product SKU semantics;
 - approve variant SKU as capability-dependent rather than universal;
 - confirm that no new family is activated during retail browser verification;
+- lock the immutable authoring-contract rule: products retain the profile version used to author them, and profile changes require explicit versioning/migration;
 - record the initial service-family non-goals: no booking, fulfillment, payout, or KYC changes in this product-family slice.
 
 Exit gate:
@@ -196,6 +212,7 @@ Tasks:
 - document the universal product columns and mark family-specific columns;
 - decide whether the current `categories.authoring_profile` JSONB is sufficient or migrate to versioned normalized profile/configuration tables;
 - if normalized profiles are approved, create an additive migration with one profile assignment per leaf category and preserve a compatibility projection during rollout;
+- add immutable profile-version references for products, backfill existing products to the initial retail profile version, and prevent silent reinterpretation after category/profile changes;
 - define family extension ownership and foreign-key/cardinality constraints;
 - keep existing retail variants, variant attributes, imageables, SKU uniqueness, and inventory reservations compatible;
 - add a service extension table only after service fields are approved; do not create speculative columns.
