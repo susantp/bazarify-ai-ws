@@ -1,18 +1,20 @@
 # Product authoring abstraction roadmap
 
-Status: implementation complete for the retail-only rollout; live browser and cross-repository verification remain before release.
+Status: retail-only foundation implemented; pluggable product-family architecture is planned; live browser and cross-repository verification remain before retail release.
 
-Detailed evidence: `REPORTS/TASK-product-authoring-abstraction-analysis.md`.
+Detailed evidence: `REPORTS/TASK-product-authoring-abstraction-analysis.md`, `REPORTS/TASK-product-authoring-pluggable-families-plan.md`.
 
 ## Current position
 
 - The backend already has a product `type` field, `ProductType` enum, `ProductPersistenceStrategy` contract, and `ProductStrategyResolver`.
 - Only the retail strategy is implemented. `wholesale` and `virtual` are declared but unsupported at the resolver boundary; farm and service are not declared.
 - Store category assignment and `ProductPolicy::assignCategory()` already provide a strong authorization boundary.
-- Categories already carry specifications and attributes used by product authoring, but no product authoring profile/capability contract.
+- Categories carry specifications and attributes used by product authoring, and now have a JSONB authoring profile with type, status, capabilities, and unavailable reasons. The profile is resolved by the backend for authorized leaf categories.
 - Product SKU is globally unique and allocator-backed. Product-level SKU should remain universal; variant SKU should be conditional on variant capability.
-- Vendor forms, backend requests, imports, and client schemas are retail-shaped.
-- The vendor portal has no dedicated capability/profile page; the current account menu exposes identity and store setup status but not assigned categories or product-authoring scope.
+- Vendor forms, backend requests, imports, and client schemas remain retail-shaped even though their current bootstrap/profile boundaries are capability-aware.
+- The vendor portal now has a read-oriented capability/profile surface, but it does not create a second authorization authority.
+- The current strategy seam is only partially pluggable: `ProductStrategyResolver` is still a static retail switch and there is no family registry or family-owned commerce contract.
+- `wholesale` and `virtual` remain declared-but-unsupported; no service or consultancy family is active.
 
 ## Target direction
 
@@ -21,11 +23,12 @@ Use the authorized category as the vendor's product-authoring entry point:
 ```text
 store_categories authorization
         → category authoring profile
-        → product type + capabilities
-        → authoring contract + persistence strategy
+        → registered product-family definition
+        → common authoring contract + family handler
+        → family extension storage + commerce contract
 ```
 
-Avoid a bulky product-to-type relationship unless evidence shows categories cannot resolve one deterministic profile. Do not overload the existing category taxonomy `type` field.
+The next architecture must replace the static strategy switch with an injected registry/resolver. Avoid a nullable product-family mega-table and do not overload the existing category taxonomy `type` field. One deterministic profile per authorized leaf category remains the first-version rule.
 
 ## Capability model to validate
 
@@ -40,13 +43,17 @@ Avoid a bulky product-to-type relationship unless evidence shows categories cann
 
 ## Roadmap
 
-1. Decide category-to-profile cardinality, universal SKU semantics, product-vs-variant SKU semantics, and initial supported families.
-2. Add a lightweight category-owned authoring profile and expose it through authorized-category/bootstrap contracts.
-3. Move backend validation and persistence behind profile/strategy resolution; conditionally validate variants, inventory, and variant SKUs.
-4. Make vendor create/edit UI render common fields plus profile capabilities; keep server-side authorization authoritative.
-5. Split bulk import into explicit profile contracts while preserving the existing retail import.
-6. Align vendor, consumer, and mobile product schemas and commerce behavior for each actually supported family.
-7. Backfill/validate existing data, activate one profile at a time, and verify with cross-repository tests and runtime personas.
+The detailed continuation plan is `REPORTS/TASK-product-authoring-pluggable-families-plan.md`. It is the implementation source for the following phases:
+
+1. **P0 — Approval and contract freeze:** confirm the common product aggregate, family extension boundary, profile cardinality, universal product SKU, capability-dependent variant SKU, and the no-new-family constraint.
+2. **P1 — Family registry seam, no new family:** define separable family contracts, register retail through an injected registry, prove test-only family extension, and preserve fail-closed unsupported values.
+3. **P2 — Common aggregate and family extension schema:** document universal columns, decide profile versioning/normalization, enforce extension ownership/cardinality, and preserve retail tables and constraints.
+4. **P3 — Common/family validation and persistence:** separate common and family validation, move family-owned fields/operations behind handlers, and preserve backend SKU and category authorization.
+5. **P4 — Backend authoring schema contract:** provide versioned serializable common/family metadata with stable field keys, requiredness, capabilities, and unavailable reasons.
+6. **P5 — Vendor dynamic authoring renderer:** render common fields plus approved family components from backend metadata while retaining server-first boundaries and retail equivalence.
+7. **P6 — One non-retail vertical slice:** define and implement one real family only after its pricing, availability, purchase, fulfillment, cancellation/refund, and vendor semantics are approved.
+8. **P7 — Consumer/cart/order/fulfillment gate:** verify every cross-repository commerce contract before consumer activation; do not widen schemas because an enum value exists.
+9. **P8 — Import and operational activation:** add non-retail import only if its contract is complete, validate data, and activate categories one profile at a time.
 
 Implementation status:
 
@@ -58,6 +65,7 @@ Implementation status:
 - Phase 4 — implemented: import preflight and processing use the canonical profile resolver.
 - Phase 5 — audited: consumer/mobile retail compatibility preserved; no new family exposed.
 - Phase 6 — locally verified; live browser personas and the full cross-repository contract suite remain before release, documented in `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`.
+- Pluggable-family plan — persisted, not implemented: next implementation starts at P1 after approval. No new product family is activated by the plan.
 
 Manual sibling maintenance retained in scope: backend `modules_statuses.json` no longer contains the irrelevant `Enum` entry.
 
@@ -65,7 +73,7 @@ Implementation must preserve existing retail products, store-category authorizat
 
 ## Vendor capability profile
 
-The future vendor profile is a read-oriented capability snapshot answering:
+The implemented vendor profile is a read-oriented capability snapshot answering:
 
 - vendor/store identity and readiness;
 - assigned categories;

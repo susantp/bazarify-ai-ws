@@ -1,20 +1,22 @@
 # Active Task
 
 ## Title
-Correct backend onboarding bootstrap deployment ownership
+Product authoring pluggable product-family architecture plan
 
 ## Status
-Infra revert prepared without commit; backend deployment contract and durable ownership corrections verified; commit/push approval pending at the Verification Gate.
+PLAN_ONLY persisted; the retail-only rollout is implemented and pushed, live browser/cross-repository verification remains, and the next implementation starts at Phase P1 after plan approval.
 
 ## Notes
-- Docker/infra commit `c423912` incorrectly embedded `vendor:ensure-onboarding-bootstrap` in the FrankenPHP serving entrypoint.
-- The correction restores serving-only FrankenPHP/Octane startup; the backend command, readiness service, seeders, and tests remain backend-owned.
-- A platform-independent release/init contract now requires the backend bootstrap command to succeed after migrations and before API exposure.
-- First-install idempotence, already-ready no-write behavior, and partial administrator-managed configuration fail-closed behavior remain unchanged.
-- The prior optional retail variant-image correction is already committed and pushed; this task is the architecture correction that supersedes its stale active-task wording.
+- The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.
+- The durable target is `store_categories → category authoring profile → registered family definition → common authoring contract + family handler → family extension storage + commerce contract`.
+- The common product aggregate owns universal identity, authorization scope, and product SKU. Family-owned extensions own variants, inventory, service details, and other non-universal behavior.
+- The existing retail family remains the compatibility authority. `wholesale` and `virtual` are declared but unsupported; no service/consultancy family is active.
+- The detailed phased plan is `REPORTS/TASK-product-authoring-pluggable-families-plan.md`; the next APPLY slice is P1 only, with no new family activation.
+- The prior onboarding-bootstrap deployment correction is complete and remains documented in its historical report; it is not the active task.
 
 ## Reports
 - `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`
+- `REPORTS/TASK-product-authoring-pluggable-families-plan.md`
 
 ## Current follow-ups
 
