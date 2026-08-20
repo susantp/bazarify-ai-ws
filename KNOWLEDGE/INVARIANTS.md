@@ -49,8 +49,8 @@ Last slimmed: 2026-04-24. Triage recipes, curl/xxd diagnostics, PHP -> Zod mappi
 - Order destination canonicalized in core API; persisted both as operational relational address and immutable snapshot.
 - Evolve existing Laravel domain models/tables rather than creating parallel entities unless the domain truly does not exist.
 - Eloquent physical columns and appended/derived attributes stay distinct at query time; accessors never appear in SQL `select(...)` lists without a real column or explicit alias.
-- Module-first hierarchical packaging across repos and languages: feature ownership first, layer second, responsibility cluster third; avoid flat technical dumping grounds (`services/`, `utils/`, single-folder `persistence/` buckets).
-- Within a module, separate transport adapters, application ports/use cases, domain types/errors, persistence entities/repositories/adapters, bootstrap/seed flows, and test fixtures.
+- Module-first hierarchical packaging applies to every code edit across repos and languages: feature ownership first, layer second, responsibility cluster third; avoid flat technical dumping grounds (`services/`, `utils/`, single-folder `persistence/` buckets).
+- Within a module, separate transport adapters, application ports/use cases, domain types/errors, persistence entities/repositories/adapters, bootstrap/seed flows, and test fixtures. Module-owned migrations, tests, factories, seeders, fixtures, and application code must remain under that module's corresponding directories; before commit, audit every touched path against the owning module's provider and existing conventions.
 
 ## Strict Typing and Type Boundary Discipline (2026-08-15)
 Cross-stack: every current and future Bazarify sibling, regardless of language or framework.

@@ -69,7 +69,7 @@ Implementation status:
 - Phase 6 — locally verified; live browser personas and the full cross-repository contract suite remain before release, documented in `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`.
 - Pluggable-family P1 — complete: injected registry/resolver seam, retail registration, fail-closed unsupported values, duplicate-registration protection, and focused verification.
 - Pluggable-family P2 — complete: normalized versioned category profiles, active category pointers, product profile references/backfill, immutable definitions, compatibility fallback, and explicit category-change migration protection. P3 remains next; no new product family is activated by the plan.
-- P2 module-colocation correction — complete on backend commit `2c94af5`: the authoring-profile migration and P0/P1/P2 tests are colocated under `Modules/ProductManagement/`; the corrective branch is pushed and awaits explicit merge approval.
+- P2 module-colocation correction — complete on backend commit `2c94af5`, merged into story commit `21cf1e0`: the authoring-profile migration and P0/P1/P2 tests are colocated under `Modules/ProductManagement/`. This records application of the global module-first invariant, not a ProductManagement-only rule.
 
 Manual sibling maintenance retained in scope: backend `modules_statuses.json` no longer contains the irrelevant `Enum` entry.
 

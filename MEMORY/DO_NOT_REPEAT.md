@@ -148,4 +148,4 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 
 **Mistake:** ProductManagement authoring migrations and tests were added to the backend-level `database/migrations/` and `tests/Unit/` directories even though the module already owns its migration loader and test suites.
 
-**Rule:** Backend feature artifacts belong to the owning module first: migrations under `Modules/<Module>/database/migrations/`, tests under `Modules/<Module>/tests/`, and application code under that module's responsibility/layer directories. Before committing a module feature, audit every touched path against the module's existing provider, test, and migration conventions. The module-first invariant remains canonical in `KNOWLEDGE/INVARIANTS.md`.
+**Rule:** Apply the global module-first packaging invariant from `KNOWLEDGE/INVARIANTS.md` to every backend code edit. This incident is one example; do not treat the correction as ProductManagement-only.

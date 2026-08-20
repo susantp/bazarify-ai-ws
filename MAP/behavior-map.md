@@ -537,9 +537,8 @@ Must preserve:
 - JSONB category profile remains a compatibility projection; normalized resolution is authoritative when available.
 - Product edits use the captured profile; changing category requires explicit migration.
 - Definitions cannot be rewritten or deleted; prior versions are deprecated when a new version becomes active.
-- ProductManagement migrations and tests remain colocated under `Modules/ProductManagement/`; root backend migration/test directories must not become feature ownership homes.
 
-Implementation: `CategoryAuthoringProfile`, `CategoryAuthoringProfileVersionCreator`, the normalized profile migration, product profile capture, resolver fallback, and category-change protection are owned by `Modules/ProductManagement`. The colocation correction is on backend commit `2c94af5` at `product-authoring-pluggable-families/p2-module-colocation-correction`.
+Implementation: `CategoryAuthoringProfile`, `CategoryAuthoringProfileVersionCreator`, the normalized profile migration, product profile capture, resolver fallback, and category-change protection are owned by `Modules/ProductManagement`. The global module-first packaging invariant was applied in backend commit `2c94af5`, merged into story commit `21cf1e0`.
 
 Proof: the relocated migration is discovered and reported `Ran`; 17 focused tests and 47 assertions passed; PHPStan passed with no errors; explicit-file Pint passed; and `git diff --check` passed. Evidence is recorded in the product-authoring verification workstream.
 

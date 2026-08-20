@@ -410,7 +410,7 @@ The corrective branch `product-authoring-pluggable-families/p2-module-colocation
 - `tests/Unit/ProductStrategyRegistryTest.php` to `Modules/ProductManagement/tests/Unit/`;
 - `tests/Unit/VersionedCategoryAuthoringProfileTest.php` to `Modules/ProductManagement/tests/Unit/`.
 
-Verification passed after relocation: 17 focused tests and 47 assertions, module migration discovery with the migration reported `Ran`, PHPStan with no errors, explicit-file Pint, and `git diff --check`. The correction branch is pushed and awaits the separately approved phase-merge gate; `product-authoring-pluggable-families/main` and `release-next` remain unchanged.
+Verification passed after relocation: 17 focused tests and 47 assertions, module migration discovery with the migration reported `Ran`, PHPStan with no errors, explicit-file Pint, and `git diff --check`. The correction branch was merged into story commit `21cf1e0` and pushed; `release-next` remains unchanged.
 
 Prevention: module-owned migrations, tests, fixtures, and application code must be checked against the owning module's provider and existing directory conventions before a phase is committed. The actionable mistake entry is `MEMORY/DO_NOT_REPEAT.md` M-17; the canonical architecture invariant remains in `KNOWLEDGE/INVARIANTS.md`.
 
