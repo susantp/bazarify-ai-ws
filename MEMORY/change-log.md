@@ -1,5 +1,11 @@
 # Memory Change Log
 
+## 2026-08-20 — Correct ProductManagement readiness test fixtures
+
+- Fixed the three residual ProductManagement authorization failures using test fixtures only: the broader-category test now assigns a sellable descendant, and vendor index tests use stores with valid assigned sellable categories.
+- Verified 34 focused ProductManagement tests and 111 assertions, PHPStan/Larastan, containerized Pint, and `git diff --check`; no production authorization/readiness files changed.
+- Committed backend `f96b078`, merged into story commit `f16a91e`, and pushed. `release-next` remains untouched.
+
 ## 2026-08-20 — Correct ProductManagement module colocation
 
 - Corrected the P0 authoring-profile migration and P1/P2 authoring tests that had been placed in backend-level migration/test directories.
