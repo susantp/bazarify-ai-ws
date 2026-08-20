@@ -1,5 +1,12 @@
 # Memory Change Log
 
+## 2026-08-20 — Adopt hierarchical product-authoring branch names
+
+- Renamed the story branch to `product-authoring-pluggable-families/main` because Git cannot keep a branch named `product-authoring-pluggable-families` alongside child refs under that path.
+- Renamed and pushed the phase branches as `product-authoring-pluggable-families/p1-family-registry` and `product-authoring-pluggable-families/p2-common-aggregate`.
+- Deleted the old story and blunt phase refs after their hierarchical replacements were pushed; no commit history was rewritten and `release-next` was untouched.
+- Updated the product-authoring plan and workflow touchpoints to use the hierarchical convention for all future phases and corrective branches.
+
 ## 2026-08-20 — Complete product-family registry P1
 
 - Implemented the backend-owned `ProductStrategyRegistry` and changed `ProductStrategyResolver` from a static retail switch to an injected registry boundary.

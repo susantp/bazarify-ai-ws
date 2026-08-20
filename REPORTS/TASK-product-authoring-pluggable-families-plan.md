@@ -410,22 +410,22 @@ The implementation is coordinated independently in the backend and vendor reposi
 ```text
 cosmetic
   → release-next
-  → product-authoring-pluggable-families
-  → product-authoring-pluggable-families-p{N}-<phase-name>
-  → product-authoring-pluggable-families
+  → product-authoring-pluggable-families/main
+  → product-authoring-pluggable-families/p{N}-<phase-name>
+  → product-authoring-pluggable-families/main
   → validation on the story branch
   → release-next
 ```
 
-The main story branch is `product-authoring-pluggable-families`. Phase branches are:
+Git requires the story branch to use a `/main` leaf because a branch cannot be both a ref and the parent path of child refs. The main story branch is `product-authoring-pluggable-families/main`. Phase branches are:
 
-- `product-authoring-pluggable-families-p1-family-registry`
-- `product-authoring-pluggable-families-p2-profile-versioning-schema`
-- `product-authoring-pluggable-families-p3-validation-persistence`
-- `product-authoring-pluggable-families-p4-authoring-schema-contract`
-- `product-authoring-pluggable-families-p5-vendor-dynamic-renderer`
-- `product-authoring-pluggable-families-p6-non-retail-vertical-slice`
-- `product-authoring-pluggable-families-p7-commerce-contract-gate`
-- `product-authoring-pluggable-families-p8-import-operational-activation`
+- `product-authoring-pluggable-families/p1-family-registry`
+- `product-authoring-pluggable-families/p2-common-aggregate`
+- `product-authoring-pluggable-families/p3-validation-persistence`
+- `product-authoring-pluggable-families/p4-authoring-schema-contract`
+- `product-authoring-pluggable-families/p5-vendor-dynamic-renderer`
+- `product-authoring-pluggable-families/p6-non-retail-vertical-slice`
+- `product-authoring-pluggable-families/p7-commerce-contract-gate`
+- `product-authoring-pluggable-families/p8-import-operational-activation`
 
-P0 is already documented and does not require a code branch unless its contract changes. Each phase branch is created from the current story branch, and its commits are merged back only after that phase's verification gate. Validation then runs on the story branch. A failed validation creates a related corrective phase branch, for example `product-authoring-pluggable-families-p3-fix-capability-validation`, and merges it back only after verification. No phase merge or story-to-`release-next` merge is automatic; each merge requires explicit user approval after presenting touched files, verification outcomes, and residual risk.
+P0 is already documented and does not require a code branch unless its contract changes. Each phase branch is created from the current story branch, and its commits are merged back only after that phase's verification gate. Validation then runs on the story branch. A failed validation creates a related corrective phase branch, for example `product-authoring-pluggable-families/p3-fix-capability-validation`, and merges it back only after verification. After an approved phase merge, push the updated story branch. No phase merge or story-to-`release-next` merge is automatic; each merge requires explicit user approval after presenting touched files, verification outcomes, and residual risk.
