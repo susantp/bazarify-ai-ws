@@ -1,6 +1,6 @@
 # Product authoring abstraction roadmap
 
-Status: retail-only foundation implemented; pluggable product-family P1 registry seam is implemented and merged into the story branch; live browser and cross-repository verification remain before retail release.
+Status: retail-only foundation implemented; pluggable product-family P1 registry seam and P2 versioned profile foundation are implemented and merged into the story branch; live browser and cross-repository verification remain before retail release.
 
 Detailed evidence: `REPORTS/TASK-product-authoring-abstraction-analysis.md`, `REPORTS/TASK-product-authoring-pluggable-families-plan.md`.
 
@@ -67,7 +67,9 @@ Implementation status:
 - Phase 4 — implemented: import preflight and processing use the canonical profile resolver.
 - Phase 5 — audited: consumer/mobile retail compatibility preserved; no new family exposed.
 - Phase 6 — locally verified; live browser personas and the full cross-repository contract suite remain before release, documented in `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`.
-- Pluggable-family P1 — complete: injected registry/resolver seam, retail registration, fail-closed unsupported values, duplicate-registration protection, and focused verification. P2 remains next; no new product family is activated by the plan.
+- Pluggable-family P1 — complete: injected registry/resolver seam, retail registration, fail-closed unsupported values, duplicate-registration protection, and focused verification.
+- Pluggable-family P2 — complete: normalized versioned category profiles, active category pointers, product profile references/backfill, immutable definitions, compatibility fallback, and explicit category-change migration protection. P3 remains next; no new product family is activated by the plan.
+- P2 module-colocation correction — complete on backend commit `2c94af5`: the authoring-profile migration and P0/P1/P2 tests are colocated under `Modules/ProductManagement/`; the corrective branch is pushed and awaits explicit merge approval.
 
 Manual sibling maintenance retained in scope: backend `modules_statuses.json` no longer contains the irrelevant `Enum` entry.
 

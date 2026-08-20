@@ -1,5 +1,12 @@
 # Memory Change Log
 
+## 2026-08-20 — Correct ProductManagement module colocation
+
+- Corrected the P0 authoring-profile migration and P1/P2 authoring tests that had been placed in backend-level migration/test directories.
+- Relocated them into `Modules/ProductManagement/database/migrations/` and `Modules/ProductManagement/tests/Unit/` without changing file contents or migration identity.
+- Committed as backend `2c94af5` on `product-authoring-pluggable-families/p2-module-colocation-correction` and pushed; story `.../main` and `release-next` remain unchanged pending explicit merge approval.
+- Added M-17 to `MEMORY/DO_NOT_REPEAT.md`, updated the Product Authoring behavior map and plan, and retained `KNOWLEDGE/INVARIANTS.md` as the canonical module-first rule.
+
 ## 2026-08-20 — Adopt hierarchical product-authoring branch names
 
 - Renamed the story branch to `product-authoring-pluggable-families/main` because Git cannot keep a branch named `product-authoring-pluggable-families` alongside child refs under that path.

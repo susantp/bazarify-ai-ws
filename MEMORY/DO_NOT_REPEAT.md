@@ -22,6 +22,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-14: Leaving macOS `.DS_Store` noise in the workspace
 - M-15: Embedding backend bootstrap logic in serving-container infrastructure
 - M-16: Using GitHub publishing tooling for a plain commit-and-push request
+- M-17: Placing module-owned backend artifacts outside their owning module
 
 ---
 
@@ -142,3 +143,9 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 **Mistake:** A plain user request to commit and push was treated as a request for GitHub publishing workflow, including searching for a publishing skill or attempting `gh`, instead of directly running normal Git commands.
 
 **Rule:** “Commit and push” means `git add`, `git commit`, and `git push` from the correct repository root. GitHub connectors, `gh`, PR creation, or publishing workflows require an explicit GitHub/PR request. Phase merges also require an explicit user approval after the verification gate. Authoritative workflow rules: `CORE/DIRECTIVES.md`; product-specific execution: `REPORTS/TASK-product-authoring-pluggable-families-plan.md`.
+
+## M-17: Placing module-owned backend artifacts outside their owning module
+
+**Mistake:** ProductManagement authoring migrations and tests were added to the backend-level `database/migrations/` and `tests/Unit/` directories even though the module already owns its migration loader and test suites.
+
+**Rule:** Backend feature artifacts belong to the owning module first: migrations under `Modules/<Module>/database/migrations/`, tests under `Modules/<Module>/tests/`, and application code under that module's responsibility/layer directories. Before committing a module feature, audit every touched path against the module's existing provider, test, and migration conventions. The module-first invariant remains canonical in `KNOWLEDGE/INVARIANTS.md`.

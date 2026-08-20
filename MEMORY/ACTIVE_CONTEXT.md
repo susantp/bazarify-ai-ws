@@ -4,7 +4,7 @@
 Product authoring phased implementation and merge workflow
 
 ## Status
-Implementation intake is persisted; the retail-only rollout is implemented and pushed, live browser/cross-repository verification remains, and the pluggable-family story branch has completed and pushed P1. The story branch is ready for the next approved phase; no phase or story merge is automatic.
+Implementation intake is persisted; the retail-only rollout is implemented and pushed, live browser/cross-repository verification remains, and the pluggable-family story branch has completed and pushed P1 and P2. The story branch is ready for the next approved phase; no phase or story merge is automatic.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.
@@ -13,7 +13,8 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Authoring profiles are immutable versioned contracts: new products use the category's active profile, while each product retains the profile version used during authoring; profile changes require explicit migration and must not silently reinterpret existing data.
 - The existing retail family remains the compatibility authority. `wholesale` and `virtual` are declared but unsupported; no service/consultancy family is active.
 - P1 is complete on backend commit `1cb74aa`, merged into story-branch commit `9ee1826`, and pushed to `product-authoring-pluggable-families/main`. The injected `ProductStrategyRegistry` is the extension seam; retail is the only registered family and unsupported types still fail closed.
-- The detailed phased plan is `REPORTS/TASK-product-authoring-pluggable-families-plan.md`; P1 is complete and the next APPLY slice is P2, with no new family activation.
+- P2 is complete on backend commit `7df0a4f`, merged into story-branch commit `b2d0696`, and pushed to `product-authoring-pluggable-families/main`. Versioned category authoring profiles, product profile capture, compatibility fallback, and category-change protection are implemented; no new family is activated. A corrective branch `product-authoring-pluggable-families/p2-module-colocation-correction` now carries commit `2c94af5`, moving the authoring migration and tests into `Modules/ProductManagement/`; it awaits explicit phase-merge approval.
+- The detailed phased plan is `REPORTS/TASK-product-authoring-pluggable-families-plan.md`; P1 and P2 are complete and the next APPLY slice is P3, with no new family activation.
 - Normal “commit and push” requests use Git commands only. GitHub/PR tooling requires an explicit GitHub/PR request. The story branch is `product-authoring-pluggable-families/main`; phase branches use `product-authoring-pluggable-families/<phase-name>`. After an approved phase merge, push the story branch; story-to-release merges still wait for separate explicit user approval after verification.
 - New engineering design, investigation, triage, plan, and verification artifacts must be organized under the connected Drive root [`ecommerce`](https://drive.google.com/drive/folders/1Z0UV82Tmz298aO6jqlBv473t7V7iyxbH); the product-authoring workstream now has `design`, `investigations`, `triage`, `plans`, and `verification` subfolders. Brain governance and state files remain local authoritative records.
 - The active plan is uploaded to the Drive `plans` folder: [product-authoring-pluggable-families-plan.md](https://drive.google.com/file/d/1XWcFRBfjWjhwyPZX_onZ1m1eS-46WMG-/view?usp=drivesdk).

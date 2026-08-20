@@ -526,6 +526,23 @@ Must preserve:
 
 Proof: backend commit `1cb74aa` merged into story commit `9ee182`; 26 focused tests and 86 assertions passed, PHPStan/Larastan passed, explicit-file Pint formatting passed, and `git diff --check` passed. Evidence is stored in the Drive product-authoring verification folder.
 
+### Versioned Category Authoring Profile Authority (2026-08-20)
+
+Intent: preserve the authoring contract used by an existing product when administrator-managed category configuration changes.
+
+Must preserve:
+
+- `category_authoring_profiles` stores immutable definition/version data; category points to one active profile version.
+- `products.authoring_profile_uuid` captures the profile used to author it and is backfilled for existing categorized products where valid.
+- JSONB category profile remains a compatibility projection; normalized resolution is authoritative when available.
+- Product edits use the captured profile; changing category requires explicit migration.
+- Definitions cannot be rewritten or deleted; prior versions are deprecated when a new version becomes active.
+- ProductManagement migrations and tests remain colocated under `Modules/ProductManagement/`; root backend migration/test directories must not become feature ownership homes.
+
+Implementation: `CategoryAuthoringProfile`, `CategoryAuthoringProfileVersionCreator`, the normalized profile migration, product profile capture, resolver fallback, and category-change protection are owned by `Modules/ProductManagement`. The colocation correction is on backend commit `2c94af5` at `product-authoring-pluggable-families/p2-module-colocation-correction`.
+
+Proof: the relocated migration is discovered and reported `Ran`; 17 focused tests and 47 assertions passed; PHPStan passed with no errors; explicit-file Pint passed; and `git diff --check` passed. Evidence is recorded in the product-authoring verification workstream.
+
 ## Vendor Readiness Surface And Dashboard Authority (2026-08-18)
 
 Intent: keep incomplete vendors in an action-oriented onboarding surface and reserve KPI dashboards for vendors who are fully onboarded and operational.

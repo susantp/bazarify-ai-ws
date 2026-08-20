@@ -399,9 +399,24 @@ Every implementation phase must update:
 - `MAP/behavior-map.md` when verified behavior or preservation semantics change;
 - backend/vendor/consumer runbooks and contract fixtures when their boundaries change.
 
+## Corrective phase — ProductManagement module colocation
+
+The P0 authoring-profile migration and the P1/P2 authoring tests were initially placed in backend-level directories. This violated the existing module-first backend convention: `ProductManagementServiceProvider` loads module migrations, and ProductManagement already owns colocated Feature/Unit test suites.
+
+The corrective branch `product-authoring-pluggable-families/p2-module-colocation-correction` was created from `product-authoring-pluggable-families/main`. Commit `2c94af5` relocates, without content changes:
+
+- `database/migrations/2026_08_18_101058_add_authoring_profile_to_categories_table.php` to `Modules/ProductManagement/database/migrations/`;
+- `tests/Unit/CategoryAuthoringProfileTest.php` to `Modules/ProductManagement/tests/Unit/`;
+- `tests/Unit/ProductStrategyRegistryTest.php` to `Modules/ProductManagement/tests/Unit/`;
+- `tests/Unit/VersionedCategoryAuthoringProfileTest.php` to `Modules/ProductManagement/tests/Unit/`.
+
+Verification passed after relocation: 17 focused tests and 47 assertions, module migration discovery with the migration reported `Ran`, PHPStan with no errors, explicit-file Pint, and `git diff --check`. The correction branch is pushed and awaits the separately approved phase-merge gate; `product-authoring-pluggable-families/main` and `release-next` remain unchanged.
+
+Prevention: module-owned migrations, tests, fixtures, and application code must be checked against the owning module's provider and existing directory conventions before a phase is committed. The actionable mistake entry is `MEMORY/DO_NOT_REPEAT.md` M-17; the canonical architecture invariant remains in `KNOWLEDGE/INVARIANTS.md`.
+
 ## Recommended next mode
 
-`APPLY` should begin with Phase P1 only after explicit approval of this plan. Phase P1 must not activate a new product family; it should prove the registry seam using the existing retail implementation and a test-only fake family.
+`APPLY` should continue with Phase P3 after explicit approval of the P2 verification gate. P1 and P2 are complete; P3 must preserve the retail-only constraint and must not activate a new product family.
 
 ## Branch and merge execution policy
 
