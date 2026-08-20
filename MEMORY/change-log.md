@@ -72,6 +72,16 @@
 - Persisted the exact resume procedure in
   `REPORTS/TASK-product-authoring-p3-phase-checkpoint.md`.
 
+## 2026-08-20 — Tracked vendor Next.js agent guidance
+
+- Inspected and confirmed vendor `AGENTS.md` and `CLAUDE.md` are generated
+  Next.js guidance files; staged no other vendor files.
+- Committed them as vendor `5f4209d` on
+  `product-authoring-pluggable-families-p3-vendor-authoring-verification` and
+  pushed normally.
+- Marked them intentionally tracked so another machine receives the same
+  Next.js guidance after checking out the P3 branch.
+
 ## 2026-08-20 — Correct ProductManagement readiness test fixtures
 
 - Fixed the three residual ProductManagement authorization failures using test fixtures only: the broader-category test now assigns a sellable descendant, and vendor index tests use stores with valid assigned sellable categories.
