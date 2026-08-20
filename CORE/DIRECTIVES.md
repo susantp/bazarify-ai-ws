@@ -19,6 +19,7 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 - Never invent sibling paths — consult `CORE/SOURCE_OF_TRUTH.md` → Sibling Repository Layout.
 - "Backend" always means the Laravel `backend` sibling, never `bazzarify-docker`, never `bazzarify-consumer`, never Spring Boot `bazarify-backend`.
 - Do not create tool-specific planning directories or shadow systems (`.cursor/`, `.cursor/plans/`, `.ai/`, `.tmp/`).
+- New engineering design, investigation, triage, plan, and verification artifacts belong under the connected Drive root folder named `ecommerce`, organized by related work; do not create new artifacts of those types outside that root. Brain governance, active-context, change-log, invariant, and workflow files remain in their authoritative brain locations.
 - macOS `.DS_Store` files are disposable workspace metadata: ignore them, delete untracked instances during cleanup, and never commit them.
 - Prefer references to authoritative files over duplicating content into new documents.
 - Historical memory under `MEMORY/behavioral-inconsistencies/` is immutable; evolve by addendum or new versioned report only.

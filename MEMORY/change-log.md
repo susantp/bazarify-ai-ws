@@ -1,10 +1,27 @@
 # Memory Change Log
 
+## 2026-08-20 — Complete product-family registry P1
+
+- Implemented the backend-owned `ProductStrategyRegistry` and changed `ProductStrategyResolver` from a static retail switch to an injected registry boundary.
+- Registered only `RetailProductStrategy`; unsupported declared types remain rejected, duplicate registrations fail closed, and a test proves the registry can resolve a future family without activating one.
+- Injected the resolver into category authoring and product create/update boundaries while preserving the existing retail persistence strategy and import path.
+- Verified with 26 focused tests and 86 assertions, PHPStan/Larastan with no errors, explicit-file Pint formatting, and `git diff --check`.
+- Committed backend phase branch as `1cb74aa`, merged into story branch as `9ee1826`, and pushed `product-authoring-pluggable-families`. `release-next` remains untouched.
+- Phase evidence is persisted in the Drive `ecommerce/product-authoring-pluggable-families/verification` folder.
+
 ## 2026-08-20 — Tightened Git commit/push and phase-merge workflow
 
 - Clarified that a plain “commit and push” request means normal `git add`, `git commit`, and `git push` from the correct repository root; GitHub connectors, `gh`, and PR publishing require explicit GitHub/PR intent.
 - Locked the product-authoring branch flow: cosmetic branches integrate into `release-next`, the story branch is `product-authoring-pluggable-families`, phase branches merge back only after verification, and every merge waits for explicit user approval.
 - Recorded the prior tooling confusion in `MEMORY/DO_NOT_REPEAT.md` and linked the product-specific branch names and recovery flow from the implementation plan.
+
+## 2026-08-20 — Established engineering-document Drive root
+
+- Established the connected Drive folder `ecommerce` as the required root for new engineering design, investigation, triage, plan, and verification artifacts, organized with related work co-located.
+- Kept brain governance and state files in their authoritative local locations; no new engineering artifact is to be created outside the Drive root.
+- Verified the Drive root and created the product-authoring workstream structure: `design`, `investigations`, `triage`, `plans`, and `verification`. Folder: https://drive.google.com/drive/folders/1nqhntB1t11lM6ibjYH8nEbxOizdg_yBp.
+- Uploaded the active product-authoring plan into the Drive `plans` folder: https://drive.google.com/file/d/1XWcFRBfjWjhwyPZX_onZ1m1eS-46WMG-/view?usp=drivesdk.
+- Synchronized local `main` and `release-next` branches with origin in backend and vendor, then created and pushed `product-authoring-pluggable-families` from `release-next` in both repositories.
 
 ## 2026-08-19 — Persisted pluggable product-family architecture plan
 

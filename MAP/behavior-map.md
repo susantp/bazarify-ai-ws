@@ -513,6 +513,19 @@ Implementation: categories carry one server-owned active authoring profile; the 
 
 Proof: migration and in-container health checks pass; profile/bootstrap focused tests pass with 13 tests and 46 assertions; client type-conflict and disabled-capability cases are covered; consumer/mobile public category projections remain unchanged. Full static/browser verification caveats are recorded in `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`.
 
+### Product Family Registry Extension Boundary (2026-08-20)
+
+Intent: keep product-family selection backend-owned while creating a replaceable strategy seam for future family implementations.
+
+Must preserve:
+
+- `ProductStrategyRegistry` is the only strategy lookup authority; controllers and category authoring resolve through the injected `ProductStrategyResolver`.
+- Each registered strategy declares exactly one `ProductType`; duplicate registrations fail closed.
+- Retail remains the only registered family in this phase. Declared-but-unimplemented product types remain rejected.
+- The client cannot activate a family by submitting a type value; category profile support and backend registration remain authoritative.
+
+Proof: backend commit `1cb74aa` merged into story commit `9ee182`; 26 focused tests and 86 assertions passed, PHPStan/Larastan passed, explicit-file Pint formatting passed, and `git diff --check` passed. Evidence is stored in the Drive product-authoring verification folder.
+
 ## Vendor Readiness Surface And Dashboard Authority (2026-08-18)
 
 Intent: keep incomplete vendors in an action-oriented onboarding surface and reserve KPI dashboards for vendors who are fully onboarded and operational.

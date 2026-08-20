@@ -1,6 +1,6 @@
 # Product authoring abstraction roadmap
 
-Status: retail-only foundation implemented; pluggable product-family architecture is planned; live browser and cross-repository verification remain before retail release.
+Status: retail-only foundation implemented; pluggable product-family P1 registry seam is implemented and merged into the story branch; live browser and cross-repository verification remain before retail release.
 
 Detailed evidence: `REPORTS/TASK-product-authoring-abstraction-analysis.md`, `REPORTS/TASK-product-authoring-pluggable-families-plan.md`.
 
@@ -13,7 +13,7 @@ Detailed evidence: `REPORTS/TASK-product-authoring-abstraction-analysis.md`, `RE
 - Product SKU is globally unique and allocator-backed. Product-level SKU should remain universal; variant SKU should be conditional on variant capability.
 - Vendor forms, backend requests, imports, and client schemas remain retail-shaped even though their current bootstrap/profile boundaries are capability-aware.
 - The vendor portal now has a read-oriented capability/profile surface, but it does not create a second authorization authority.
-- The current strategy seam is only partially pluggable: `ProductStrategyResolver` is still a static retail switch and there is no family registry or family-owned commerce contract.
+- P1 replaced the static retail switch with an injected `ProductStrategyRegistry`; retail is registered through the backend service provider, while no family-owned commerce contract or non-retail family is active yet.
 - `wholesale` and `virtual` remain declared-but-unsupported; no service or consultancy family is active.
 
 ## Target direction
@@ -67,7 +67,7 @@ Implementation status:
 - Phase 4 — implemented: import preflight and processing use the canonical profile resolver.
 - Phase 5 — audited: consumer/mobile retail compatibility preserved; no new family exposed.
 - Phase 6 — locally verified; live browser personas and the full cross-repository contract suite remain before release, documented in `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`.
-- Pluggable-family plan — persisted, not implemented: next implementation starts at P1 after approval. No new product family is activated by the plan.
+- Pluggable-family P1 — complete: injected registry/resolver seam, retail registration, fail-closed unsupported values, duplicate-registration protection, and focused verification. P2 remains next; no new product family is activated by the plan.
 
 Manual sibling maintenance retained in scope: backend `modules_statuses.json` no longer contains the irrelevant `Enum` entry.
 
