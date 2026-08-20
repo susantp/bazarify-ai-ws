@@ -1,5 +1,11 @@
 # Memory Change Log
 
+## 2026-08-20 — Tightened Git commit/push and phase-merge workflow
+
+- Clarified that a plain “commit and push” request means normal `git add`, `git commit`, and `git push` from the correct repository root; GitHub connectors, `gh`, and PR publishing require explicit GitHub/PR intent.
+- Locked the product-authoring branch flow: cosmetic branches integrate into `release-next`, the story branch is `product-authoring-pluggable-families`, phase branches merge back only after verification, and every merge waits for explicit user approval.
+- Recorded the prior tooling confusion in `MEMORY/DO_NOT_REPEAT.md` and linked the product-specific branch names and recovery flow from the implementation plan.
+
 ## 2026-08-19 — Persisted pluggable product-family architecture plan
 
 - Recorded the architecture continuation from the retail-only authoring rollout: a common product aggregate, family-owned extension structures, category/profile authority, and an injected family registry.

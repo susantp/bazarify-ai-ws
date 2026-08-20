@@ -1,10 +1,10 @@
 # Active Task
 
 ## Title
-Product authoring pluggable product-family architecture plan
+Product authoring phased implementation and merge workflow
 
 ## Status
-PLAN_ONLY persisted; the retail-only rollout is implemented and pushed, live browser/cross-repository verification remains, and the next implementation starts at Phase P1 after plan approval.
+Implementation intake is persisted; the retail-only rollout is implemented and pushed, live browser/cross-repository verification remains, and branch preparation starts after the cosmetic-to-`release-next` integration step. No phase or story merge is automatic.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.
@@ -13,6 +13,7 @@ PLAN_ONLY persisted; the retail-only rollout is implemented and pushed, live bro
 - Authoring profiles are immutable versioned contracts: new products use the category's active profile, while each product retains the profile version used during authoring; profile changes require explicit migration and must not silently reinterpret existing data.
 - The existing retail family remains the compatibility authority. `wholesale` and `virtual` are declared but unsupported; no service/consultancy family is active.
 - The detailed phased plan is `REPORTS/TASK-product-authoring-pluggable-families-plan.md`; the next APPLY slice is P1 only, with no new family activation.
+- Normal “commit and push” requests use Git commands only. GitHub/PR tooling requires an explicit GitHub/PR request. Phase branches merge into `product-authoring-pluggable-families`, and story/release merges wait for explicit user approval after verification.
 - The prior onboarding-bootstrap deployment correction is complete and remains documented in its historical report; it is not the active task.
 
 ## Reports

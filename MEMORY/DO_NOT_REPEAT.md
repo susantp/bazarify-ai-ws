@@ -21,6 +21,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-13: Replacing the backend's shared model table-name convention without inspecting traits
 - M-14: Leaving macOS `.DS_Store` noise in the workspace
 - M-15: Embedding backend bootstrap logic in serving-container infrastructure
+- M-16: Using GitHub publishing tooling for a plain commit-and-push request
 
 ---
 
@@ -135,3 +136,9 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 **Mistake:** Docker/infra commit `c423912` embedded `php artisan vendor:ensure-onboarding-bootstrap` in the FrankenPHP entrypoint, coupling backend business-data initialization to one deployment platform and repeating it on every serving-process restart.
 
 **Rule:** Domain rules, database readiness checks, and seed/bootstrap commands belong to the backend. Infrastructure may invoke the backend command through a release/init/pre-deploy step, but serving entrypoints must only start the application. Require successful bootstrap completion before exposing the API, and verify the design against a non-Docker deployment target.
+
+## M-16: Using GitHub publishing tooling for a plain commit-and-push request
+
+**Mistake:** A plain user request to commit and push was treated as a request for GitHub publishing workflow, including searching for a publishing skill or attempting `gh`, instead of directly running normal Git commands.
+
+**Rule:** “Commit and push” means `git add`, `git commit`, and `git push` from the correct repository root. GitHub connectors, `gh`, PR creation, or publishing workflows require an explicit GitHub/PR request. Phase merges also require an explicit user approval after the verification gate. Authoritative workflow rules: `CORE/DIRECTIVES.md`; product-specific execution: `REPORTS/TASK-product-authoring-pluggable-families-plan.md`.

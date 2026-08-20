@@ -402,3 +402,30 @@ Every implementation phase must update:
 ## Recommended next mode
 
 `APPLY` should begin with Phase P1 only after explicit approval of this plan. Phase P1 must not activate a new product family; it should prove the registry seam using the existing retail implementation and a test-only fake family.
+
+## Branch and merge execution policy
+
+The implementation is coordinated independently in the backend and vendor repositories, using the same descriptive branch names in each repository:
+
+```text
+cosmetic
+  → release-next
+  → product-authoring-pluggable-families
+  → product-authoring-pluggable-families-p{N}-<phase-name>
+  → product-authoring-pluggable-families
+  → validation on the story branch
+  → release-next
+```
+
+The main story branch is `product-authoring-pluggable-families`. Phase branches are:
+
+- `product-authoring-pluggable-families-p1-family-registry`
+- `product-authoring-pluggable-families-p2-profile-versioning-schema`
+- `product-authoring-pluggable-families-p3-validation-persistence`
+- `product-authoring-pluggable-families-p4-authoring-schema-contract`
+- `product-authoring-pluggable-families-p5-vendor-dynamic-renderer`
+- `product-authoring-pluggable-families-p6-non-retail-vertical-slice`
+- `product-authoring-pluggable-families-p7-commerce-contract-gate`
+- `product-authoring-pluggable-families-p8-import-operational-activation`
+
+P0 is already documented and does not require a code branch unless its contract changes. Each phase branch is created from the current story branch, and its commits are merged back only after that phase's verification gate. Validation then runs on the story branch. A failed validation creates a related corrective phase branch, for example `product-authoring-pluggable-families-p3-fix-capability-validation`, and merges it back only after verification. No phase merge or story-to-`release-next` merge is automatic; each merge requires explicit user approval after presenting touched files, verification outcomes, and residual risk.
