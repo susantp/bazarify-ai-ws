@@ -1,12 +1,68 @@
 # Vendor Runtime Verification Runbook
 
-Date: 2026-03-11
+Date: 2026-08-20
+
+This runbook is the repeatable local procedure for vendor browser validation. It
+is intentionally local-only: seeded personas and login shortcuts must never be
+enabled or copied into a production environment.
+
+## Local Preconditions
+
+1. Confirm the local hostnames resolve before starting UI validation:
+
+   ```bash
+   grep -nE 'local-ne\.larashops\.local|test-ne\.larashops\.local|vendor\.larashops\.local' /etc/hosts
+   ```
+
+   If the entries are absent, ask the user to add the approved local mapping;
+   do not edit `/etc/hosts` autonomously. The expected local mapping is:
+
+   ```text
+   127.0.0.1 local-ne.larashops.local test-ne.larashops.local larashops.local vendor.larashops.local consumer.larashops.local admin.larashops.local
+   ```
+
+2. Start only the local backend dependencies required for the current check:
+
+   ```bash
+   cd /Users/apache/techbizz/bazzarify-docker
+   docker compose -f docker-compose-dev.yaml up -d frankenphp postgres pgbouncer redis
+   ```
+
+   Start the queue service only when validating queued work such as bulk
+   import. It is not required for ordinary login, onboarding, dashboard, or
+   product create/edit checks.
+
+3. Ensure backend schema and required onboarding defaults are ready. On a new
+   local database, migrations precede the checks:
+
+   ```bash
+   docker compose -f docker-compose-dev.yaml exec -T frankenphp php artisan migrate --force
+   docker compose -f docker-compose-dev.yaml exec -T frankenphp php artisan vendor:ensure-onboarding-bootstrap
+   docker compose -f docker-compose-dev.yaml exec -T frankenphp php artisan db:seed --class='Modules\Vendor\Database\Seeders\VendorVerificationPersonaSeeder' --force
+   ```
+
+   The onboarding bootstrap command is deployment data validation, not a
+   serving-process hook. It must succeed before the API is exposed. The
+   verification-persona seeder is idempotent and establishes the local users,
+   stores, onboarding states, sellable categories, and retail profiles needed
+   by browser checks.
+
+4. Start the vendor portal from its source-of-truth repository:
+
+   ```bash
+   cd /Users/apache/techbizz/bazzarify-vendor
+   bun run dev -- --port 3001
+   ```
+
+   Validate at `http://vendor.larashops.local:3001`. The vendor API target is
+   normally `http://local-ne.larashops.local:8081/api/v1`; use the repository's
+   environment files as the configuration authority.
 
 ## Canonical Command
 From `/Users/apache/techbizz/bazzarify-vendor` run:
 
 ```bash
-bun dev --port 3001
+bun run dev -- --port 3001
 ```
 
 ## Operational Rule
@@ -21,22 +77,29 @@ bun dev --port 3001
 
 ## Typical Use
 1. `cd /Users/apache/techbizz/bazzarify-vendor`
-2. `bun dev --port 3001`
+2. `bun run dev -- --port 3001`
 3. Open the relevant vendor flow in the browser.
 4. Verify the actual runtime behavior, not just static correctness.
 
 ## Authenticated Runtime Shortcut
-- The local vendor app still exposes a `Dev Login` button on `/login` when `NEXT_PUBLIC_ENVIRONMENT="development"` is active.
-- Treat that as a convenience path, not the primary verification contract.
-- Prefer the persona-backed CLI and browser helpers below for repeatable verification because they do not depend on whichever single account the button currently targets.
+- The local vendor app exposes local-only persona buttons on `/login` when
+  `NEXT_PUBLIC_ENVIRONMENT` is `development`, `local`, or `dev`.
+- The buttons call the same authentication boundary as ordinary login. They
+  are a convenience for browser interaction, not a production authentication
+  contract.
+- If a click establishes the session but leaves the page at `/login`, navigate
+  to `/` or reload once; then verify the resulting route and authenticated UI.
+- Prefer the persona-backed CLI and browser helpers below for repeatable
+  setup, and use the buttons when the scenario requires real click/submit
+  behavior.
 
 ## CLI Auth Shortcut
 - For authenticated HTTP and SSR verification without browser interaction, use:
 
 ```bash
 bun run auth:session -- --persona vendor_no_store
-bun run auth:session -- --persona vendor_with_store_no_categories
-bun run auth:session -- --persona vendor_with_store_with_categories
+bun run auth:session -- --persona vendor_incomplete
+bun run auth:session -- --persona vendor_ready
 ```
 
 - This helper lives at `/Users/apache/techbizz/bazzarify-vendor/scripts/vendor-auth-session.ts`.
@@ -53,7 +116,7 @@ bun run auth:session -- --persona vendor_with_store_with_categories
 
 ```bash
 bun run verify:browser:auth
-bun run verify:browser:auth -- --persona vendor_with_store_with_categories --visit /products/create --no-expect-path
+bun run verify:browser:auth -- --persona vendor_ready --visit /products/create --no-expect-path
 ```
 
 - This helper lives at `/Users/apache/techbizz/bazzarify-vendor/scripts/vendor-browser-auth-check.ts`.
@@ -63,18 +126,38 @@ bun run verify:browser:auth -- --persona vendor_with_store_with_categories --vis
   - client-side redirects
   - hydration-sensitive rendering
   - visible UI state after authentication
-- Default verification path:
-  - `vendor_no_store` visiting `/products/create` expects `/store-required`
-- Store-backed verification can target other personas and paths explicitly.
+- Default verification paths:
+  - `vendor_no_store` visiting `/products/create` expects `/store-required`.
+  - `vendor_incomplete` visiting `/products/create` expects the remediation or
+    onboarding route and must not expose product authoring or KPI data.
+  - `vendor_ready` visiting `/products/create` remains on product authoring and
+    receives the canonical retail profile.
+- Store-backed verification can target other paths explicitly.
 
 ## Verification Personas
 - Prefer deterministic seeded verification personas for recurring vendor states.
 - Canonical persona set:
+  - `vendor_admin`: `techbizznepal@gmail.com`; vendor plus super-admin, no owned
+    store. Use for administrative access checks only; it is not an ordinary
+    vendor-readiness persona.
   - `vendor_no_store`
-  - `vendor_with_store_no_categories`
-  - `vendor_with_store_with_categories`
+    - regular vendor, no store, identity verification pending; expected to use
+      the store-required recovery flow.
+  - `vendor_incomplete`
+    - regular vendor with a store but no sellable assigned category; expected to
+      use onboarding/remediation and remain blocked from authoring/KPI surfaces.
+  - `vendor_ready`
+    - regular vendor with assigned sellable verification categories, an active
+      retail authoring profile, and ready onboarding; expected to reach the
+      dashboard, product authoring, and capability profile.
+- Backward-compatible helper aliases remain accepted:
+  - `vendor_with_store_no_categories` → `vendor_incomplete`
+  - `vendor_with_store_with_categories` → `vendor_ready`
 - Use these personas for repeatable local verification before inventing temporary data.
 - Persona seed authority lives in backend seeding, not ad hoc local records.
+- The seeder's local verification password is intentionally not repeated in
+  brain documentation; use the local-only login buttons or the repository
+  helper, which is the credential source for this environment.
 
 ## Local Auth Throttle Bypass
 - Vendor auth throttling remains enabled by default.
@@ -94,6 +177,47 @@ docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yam
 - Use ephemeral test data only when a scenario is too specific for the canonical seeded personas.
 - Ephemeral fixtures must be created programmatically and cleaned up after verification.
 - Do not leave ad hoc fake records behind in shared local development state unless they are intentionally promoted into seeded verification personas.
+
+## Browser Validation Sequence
+
+Run the personas in this order so each prerequisite boundary is tested:
+
+1. `vendor_no_store`: open `/products/create`; verify the user reaches
+   `/store-required`, cannot author products, and receives a usable store
+   recovery action.
+2. `vendor_incomplete`: open `/`, `/onboarding`, `/products/create`, and the
+   dashboard route; verify onboarding/remediation is action-oriented, product
+   authoring is blocked, KPI data is not exposed, and the empty/conditional
+   attention card follows the API response.
+3. `vendor_ready`: verify the ready dashboard, `/vendor-capabilities`, product
+   category bootstrap, profile-driven fields, distinct product/variant SKU
+   behavior, image/variant interactions, and the happy-path retail create/edit
+   flow.
+4. `vendor_admin`: verify only the administrative route or permission scenario
+   under test. Do not use its elevated role to claim that ordinary vendor
+   readiness works.
+
+For every persona, record the URL reached, visible readiness state, expected
+redirect or rendered surface, and any browser-console/network error. Switch
+personas with a fresh session or explicit logout; do not infer a persona change
+from a stale tab.
+
+## Recovery Checklist
+
+- `Unauthorized` or missing persona: rerun the idempotent
+  `VendorVerificationPersonaSeeder`, then retry authentication.
+- Store-type selector says defaults are being configured: run
+  `vendor:ensure-onboarding-bootstrap`; do not bypass the fail-closed rule or
+  insert ad hoc store types from the browser.
+- Hostname does not resolve: stop and ask the user to add the approved
+  `/etc/hosts` mapping; do not silently substitute an IP or a different domain.
+- Vendor page is unavailable: verify the vendor dev server on port 3001 and the
+  FrankenPHP API on port 8081 before changing application code.
+- A queued import never progresses: start the queue service, then repeat the
+  import-specific check; ordinary browser validation does not require it.
+- A previous Next dev process owns `.next` files: treat stale generated output
+  as an environment issue, not as proof of a product regression; use the
+  generated-cache recovery guidance below.
 
 ## Selection Rule
 - Use seeded personas for common flows:

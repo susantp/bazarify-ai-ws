@@ -7,9 +7,12 @@ Vendor verification personas seed implementation
 - Extended role seeding so local verification personas can reliably receive `super-admin`, `admin`, `vendor`, and `consumer`.
 - Added `VendorVerificationPersonaSeeder` and wired it through `VendorDatabaseSeeder`.
 - Seeded deterministic personas:
+  - `vendor_admin` (the existing elevated admin/vendor control)
   - `vendor_no_store`
-  - `vendor_with_store_no_categories`
-  - `vendor_with_store_with_categories`
+  - `vendor_incomplete`
+  - `vendor_ready`
+- The historical store-backed helper names remain compatibility aliases for
+  `vendor_incomplete` and `vendor_ready`.
 - Seeded a minimal verification category tree and attached it only to the category-authorized persona.
 - Made reruns idempotent:
   - no-store persona has any owned store removed

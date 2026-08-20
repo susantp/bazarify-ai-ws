@@ -571,7 +571,17 @@ Proof:
 
 - Product decision recorded in `REPORTS/TASK-vendor-readiness-surface-and-dashboard-authority.md`.
 - Backend/vendor focused implementation verification is recorded in the report: 9 backend tests and 54 assertions, focused PHPStan/Pint, vendor ESLint/TypeScript, and production build all pass.
-- Browser persona verification and final code-repository commit/push remain pending; do not describe production release as complete.
+- Browser verification is complete for the exercised no-store, ready, and
+  incomplete personas, and ready-vendor create/edit persistence was verified
+  and cleaned up. Retail-import browser verification and a clean vendor
+  production-build rerun are explicitly deferred as `TD-PA-001` and
+  `TD-PA-002`; the full cross-repository contract suite and final
+  code-repository commit/push remain pending. Use
+  `RUNBOOKS/vendor-runtime-verification.md` for the deterministic local host,
+  container, bootstrap, seed, and persona procedure. Do not describe the
+  production release as complete.
+- Deferred verification details and resume criteria are recorded in
+  `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md`.
 - Startup bootstrap evidence is recorded in `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`.
 - Deployment ownership and invocation evidence is recorded in the backend runbook `runbook/vendor-onboarding-bootstrap-deployment.md`.
 

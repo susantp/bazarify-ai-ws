@@ -1,5 +1,77 @@
 # Memory Change Log
 
+## 2026-08-20 — Persisted deterministic vendor browser-validation personas
+
+- Extended `RUNBOOKS/vendor-runtime-verification.md` as the single repeatable
+  local browser-validation procedure instead of creating a duplicate runbook.
+- Documented the approved local hostname check and the rule that a missing
+  `/etc/hosts` mapping must be requested from the user, not edited silently.
+- Documented the local container boundary: FrankenPHP, Postgres, PgBouncer, and
+  Redis for ordinary checks; queue only for queued bulk-import verification.
+- Documented the required order of migrations, idempotent onboarding bootstrap,
+  idempotent verification-persona seeding, and browser validation.
+- Canonical personas are now `vendor_admin`, `vendor_no_store`,
+  `vendor_incomplete`, and `vendor_ready`; historical store-backed aliases are
+  retained for helper compatibility. The elevated admin is explicitly not a
+  substitute for ordinary vendor readiness.
+- Recorded the initial evidence state: ready and incomplete browser paths were
+  exercised; the no-store browser pass and cross-repository contract suite were
+  still pending at that point. The no-store pass was completed later in this
+  same workstream; see the entry below.
+
+## 2026-08-20 — Exercised all ordinary vendor browser personas
+
+- Verified the no-store persona through the local-only login button: it reaches
+  `/store-required`, exposes the seeded store-type options, and remains outside
+  product authoring until a store exists.
+- Verified the ready persona reaches the KPI dashboard, category-driven product
+  authoring, and `/vendor-capabilities` with the backend retail profile and
+  available capabilities.
+- Verified product authoring with a selected retail attribute: leaving variant
+  images empty produces only the expected missing product-image validation; no
+  `variants.0.images` required error was reproduced.
+- The incomplete persona's remediation redirect was already verified. A fresh
+  successful product-create/edit walkthrough and cross-repository contract
+  suite remain before release.
+
+## 2026-08-20 — Verified and removed temporary browser product data
+
+- Created one uniquely identified ready-vendor retail product with a local
+  image, confirmed the PostgreSQL product/media/variant records, and confirmed
+  the image existed at the product-specific local storage path.
+- Edited the product name and confirmed the update persisted while product
+  image data remained available and the variant image collection stayed empty.
+- Removed the exact temporary product, variant, pivots, and image file; the
+  four seeded persona users remained present.
+- The cleanup-only force-delete path exposed an existing
+  `Imageable::withTrashed()` model-event assumption; scoped cleanup completed
+  through direct transactionally bounded row removal. No production code was
+  changed for that unrelated maintenance issue.
+
+## 2026-08-20 — Deferred lower-priority product-authoring verification
+
+- Per explicit user direction, deferred the retail-import browser walkthrough
+  and clean vendor production-build rerun rather than interrupting the active
+  local development session.
+- Recorded them as `TD-PA-001` and `TD-PA-002` in
+  `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md` with
+  resume criteria and the queue-only-for-import rule.
+- Kept the full cross-repository contract suite visible as an open release
+  verification item; deferred checks are not treated as passed.
+
+## 2026-08-20 — Paused product-authoring P3 on pushed phase branches
+
+- Created and pushed backend phase branch
+  `product-authoring-pluggable-families/p3-vendor-authoring-verification`
+  at commit `01aa4ab`.
+- Created and pushed vendor phase branch
+  `product-authoring-pluggable-families-p3-vendor-authoring-verification`
+  at commit `fa54f6d`; the flat name is required because the existing vendor
+  story branch occupies the hierarchical ref prefix.
+- Left both story branches untouched and performed no phase merge.
+- Persisted the exact resume procedure in
+  `REPORTS/TASK-product-authoring-p3-phase-checkpoint.md`.
+
 ## 2026-08-20 — Correct ProductManagement readiness test fixtures
 
 - Fixed the three residual ProductManagement authorization failures using test fixtures only: the broader-category test now assigns a sellable descendant, and vendor index tests use stores with valid assigned sellable categories.

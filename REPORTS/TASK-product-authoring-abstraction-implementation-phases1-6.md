@@ -76,13 +76,54 @@ Passed:
 - Vendor TypeScript check: passed.
 - Vendor production build: passed, including `/vendor-capabilities`.
 
-Verification scope still pending:
+Verification scope:
 
-- Live browser persona verification and the full cross-repository contract suite were not run in this pass. No consumer or mobile behavior was activated or changed.
+- Live browser verification is now exercised with the deterministic local
+  personas. The no-store persona reached `/store-required` with store-type
+  options available; the ready persona reached the dashboard,
+  product-create bootstrap, category-owned retail capabilities, and
+  `/vendor-capabilities`; the incomplete persona was redirected from product
+  authoring to remediation. A temporary retail product was created with a
+  product image, verified in PostgreSQL and on the local product-images disk,
+  edited successfully, and then completely removed; its variant image
+  collection remained empty as intended. The full cross-repository contract
+  suite remains pending. No consumer or mobile behavior was activated or
+  changed.
+
+The cleanup-only force-delete path exposed an existing `Image` model event
+assumption (`Imageable::withTrashed()` is unavailable). The scoped validation
+cleanup completed through direct transactionally bounded row removal, and no
+seeded persona data was touched. This is recorded as a residual maintenance
+issue, not a product-authoring validation failure; no production code was
+changed for it in this phase.
+
+## Durable Local Browser Persona Procedure (2026-08-20)
+
+The repeatable setup and persona contract lives in
+`RUNBOOKS/vendor-runtime-verification.md`. Future browser validation must use
+that runbook rather than inventing local accounts or silently changing hosts.
+The essential order is:
+
+1. Confirm `vendor.larashops.local`, `local-ne.larashops.local`, and the other
+   approved local names exist in `/etc/hosts`; ask the user to add the mapping
+   if it is missing.
+2. Start only FrankenPHP, Postgres, PgBouncer, and Redis for ordinary checks;
+   start the queue service only for queued bulk-import verification.
+3. Run migrations when the database is new, then require
+   `vendor:ensure-onboarding-bootstrap` to succeed before using the API.
+4. Run the idempotent `VendorVerificationPersonaSeeder` before browser login.
+5. Validate `vendor_no_store`, `vendor_incomplete`, `vendor_ready`, and
+   `vendor_admin` in that order, treating the elevated admin as an admin-only
+   control and not as proof of ordinary vendor readiness.
+
+The canonical local-only login controls are environment-gated and the seeded
+password is not persisted in brain documentation. A browser login that remains
+on `/login` after establishing the session should be followed by one navigation
+to `/` or a reload before judging the route result.
 
 ## Browser validation checklist
 
-Run these checks against the ready and non-ready vendor personas before release. The vendor onboarding surface is now separately validated; this checklist resumes product-authoring verification.
+Run these checks against the ready and non-ready vendor personas before release. The vendor onboarding surface is now separately validated; this checklist resumes product-authoring verification. Use the setup and recovery steps in `RUNBOOKS/vendor-runtime-verification.md` first.
 
 ### Happy paths
 
@@ -103,6 +144,30 @@ Run these checks against the ready and non-ready vendor personas before release.
 - Empty attention data omits the “Needs your attention” card; an actionable item renders with its backend-provided severity, copy, and destination.
 - API schema/4xx/5xx failures show a useful user-facing error, emit a developer-visible diagnostic, and do not leave the form in a false-success state.
 
-## Remaining follow-up
+## Remaining follow-up and deferred technical debt
 
-Run live browser persona verification and the full cross-repository contract suite before release. Do not activate a non-retail profile until its commerce semantics are specified and verified.
+The user explicitly deferred two lower-priority checks:
+
+- `TD-PA-001`: retail import browser walkthrough. The backend import boundary
+  remains covered by focused regression tests, but the browser walkthrough,
+  queue-enabled runtime path, and temporary-data cleanup still need to be
+  exercised.
+- `TD-PA-002`: clean vendor production-build rerun. The existing production
+  build result passed; a clean rerun is deferred until it can be performed
+  without interrupting the active local development session.
+
+These are recorded in
+`REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md` and must
+not be reported as passed. The full cross-repository contract suite remains an
+open release verification item. Do not activate a non-retail profile until its
+commerce semantics are specified and verified.
+
+## Pause checkpoint
+
+The current P3 verification implementation is isolated and pushed without a
+story merge. Backend commit `01aa4ab` is on
+`product-authoring-pluggable-families/p3-vendor-authoring-verification`; vendor
+commit `fa54f6d` is on
+`product-authoring-pluggable-families-p3-vendor-authoring-verification`.
+Resume instructions and the vendor branch naming exception are recorded in
+`REPORTS/TASK-product-authoring-p3-phase-checkpoint.md`.

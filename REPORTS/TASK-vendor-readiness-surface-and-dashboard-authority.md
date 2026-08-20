@@ -72,8 +72,14 @@ Verification evidence:
 - Focused Larastan/PHPStan: no errors.
 - Focused Pint: 7 files passed.
 - Vendor TypeScript, ESLint, and production Next.js build passed; `/onboarding` compiled as a dynamic route.
-- Browser persona verification remains pending and is the next user-facing validation step.
+- Browser persona verification is complete for the exercised paths: no-store
+  reaches `/store-required`, incomplete reaches remediation, ready reaches the
+  KPI dashboard and capability-aware product authoring, and ready-vendor
+  create/edit persistence was verified and cleaned up. Retail-import browser
+  verification and a clean vendor production-build rerun are deferred as
+  `TD-PA-001` and `TD-PA-002`; the deterministic setup is maintained in
+  `RUNBOOKS/vendor-runtime-verification.md`.
 
 ## Status
 
-Business rule and first backend/vendor implementation slice are complete locally. Browser verification, cross-repository contract checks, and final commit/push of the code repositories remain pending.
+Business rule and first backend/vendor implementation slice are complete locally. The ordinary readiness personas and a ready-vendor product create/edit persistence walkthrough are verified. Retail-import browser verification and a clean vendor production-build rerun are explicitly deferred as `TD-PA-001` and `TD-PA-002`; cross-repository contract checks and final commit/push of the code repositories remain pending. See `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md` for resume criteria.
