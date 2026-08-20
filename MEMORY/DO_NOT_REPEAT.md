@@ -148,4 +148,4 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 
 **Mistake:** ProductManagement authoring migrations and tests were added to the backend-level `database/migrations/` and `tests/Unit/` directories even though the module already owns its migration loader and test suites.
 
-**Rule:** Apply the global module-first packaging invariant from `KNOWLEDGE/INVARIANTS.md` to every backend code edit. This incident is one example; do not treat the correction as ProductManagement-only.
+**Rule:** Apply the global module-first packaging invariant from `KNOWLEDGE/INVARIANTS.md` to every code edit in every sibling repository. This incident is one backend example; do not treat the correction as ProductManagement-only or backend-only.
