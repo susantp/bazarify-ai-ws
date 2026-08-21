@@ -542,6 +542,22 @@ Implementation: `CategoryAuthoringProfile`, `CategoryAuthoringProfileVersionCrea
 
 Proof: the relocated migration is discovered and reported `Ran`; 17 focused tests and 47 assertions passed; PHPStan passed with no errors; explicit-file Pint passed; and `git diff --check` passed. Evidence is recorded in the product-authoring verification workstream.
 
+### Product Family Validation Boundary (2026-08-21)
+
+Intent: keep common authoring/profile resolution separate from family-specific semantic validation while preserving the existing retail persistence path.
+
+Must preserve:
+
+- `ProductStrategyRegistry` remains the only product-family strategy lookup authority.
+- Common category/profile resolution and client type-conflict checks remain backend-owned.
+- Family-specific capability checks remain fail-closed and retain field-keyed validation errors.
+- Retail remains the only registered family; `wholesale` and `virtual` remain unsupported.
+- Product SKU allocation, policy authorization, `store_categories` authority, and retail persistence behavior remain unchanged.
+
+Implementation: `ProductAuthoringValidator` defines the family validation boundary; `RetailProductAuthoringValidator` owns retail capability checks; `RetailProductStrategy` exposes that validator through `validateAuthoring`; `ProductAuthoringRequestResolver` invokes the resolved strategy after common profile/type checks. All artifacts are colocated under `Modules/ProductManagement`.
+
+Proof: backend phase commit `5659f3b`; 83 ProductManagement tests and 343 assertions passed, PHPStan/Larastan passed, explicit-file containerized Pint passed, and `git diff --check` passed. The phase branch is `product-authoring-pluggable-families/p3-validation-persistence`; it awaits remote authentication recovery and separate story-merge approval.
+
 ## Vendor Readiness Surface And Dashboard Authority (2026-08-18)
 
 Intent: keep incomplete vendors in an action-oriented onboarding surface and reserve KPI dashboards for vendors who are fully onboarded and operational.

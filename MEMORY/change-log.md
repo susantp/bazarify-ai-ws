@@ -1,5 +1,20 @@
 # Memory Change Log
 
+## 2026-08-21 — Implemented pluggable-family backend P3 validation boundary
+
+- Implemented the first pluggable-family backend P3 validation/persistence slice
+  on `product-authoring-pluggable-families/p3-validation-persistence`:
+  - added the family-owned `ProductAuthoringValidator` contract and retail
+    validator;
+  - routed capability validation through the existing strategy registry;
+  - preserved retail-only activation, product SKU behavior, authorization, and
+    unsupported-family rejection;
+  - backend commit `5659f3b` was created after 83 ProductManagement tests /
+    343 assertions, PHPStan, explicit-file Pint, `git diff --check`, and
+    residue audit passed;
+  - normal push is pending SSH public-key authentication recovery; no story
+    merge occurred.
+
 ## 2026-08-20 — Persisted deterministic vendor browser-validation personas
 
 - Extended `RUNBOOKS/vendor-runtime-verification.md` as the single repeatable
