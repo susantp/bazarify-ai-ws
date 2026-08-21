@@ -1,5 +1,15 @@
 # Memory Change Log
 
+## 2026-08-21 — Reconciled Drive artifact persistence for product-authoring P3
+
+- Verified the connected `ecommerce/product-authoring-pluggable-families`
+  folders and found the new P3 report missing from Drive.
+- Uploaded the completed plan/verification report to the existing
+  `verification` folder: [TASK-product-authoring-p3-validation-persistence-verification.md](https://drive.google.com/file/d/1VNadF1DYDhUZDkQEYljWxv90fJcbZikF/view?usp=drivesdk).
+- Reaffirmed the contract: engineering design, investigation, triage, plan,
+  and verification artifacts belong under Drive `ecommerce`; brain state and
+  governance files remain in their local authoritative homes.
+
 ## 2026-08-21 — Implemented pluggable-family backend P3 validation boundary
 
 - Implemented the first pluggable-family backend P3 validation/persistence slice
