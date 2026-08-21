@@ -49,8 +49,12 @@ order/SKU semantics.
   patch mismatches plus package metadata warnings. Full findings and the
   deferred remediation sequence are recorded in
   `REPORTS/TASK-mobile-expo-health-remediation.md`.
-- The retail import browser walkthrough and clean vendor production-build
-  rerun remain deferred as `TD-PA-001` and `TD-PA-002`.
+- The canonical retail import browser walkthrough is complete under
+  `TD-PA-001`; its backend fix and evidence are recorded in
+  `REPORTS/TASK-product-authoring-td-pa-001-retail-import-verification.md`.
+- A clean vendor production-build rerun remains deferred as `TD-PA-002`, and
+  the ProductManagement PHPStan baseline remains separately tracked as
+  `TD-PA-004`.
 - Final release verification remains open until the mobile checks are repaired
   or formally accepted. These remediations should be handled as a separate
   mobile dependency/type/formatting slice, not silently folded into the

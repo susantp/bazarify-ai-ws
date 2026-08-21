@@ -558,6 +558,41 @@ Implementation: `ProductAuthoringValidator` defines the family validation bounda
 
 Proof: backend phase commit `5659f3b` was merged into story commit `236e891` and pushed. Story-branch verification passed with 83 ProductManagement tests and 343 assertions, PHPStan/Larastan, explicit-file containerized Pint, and `git diff --check`; no ProductPolicy or VendorOnboardingReadiness behavior changed.
 
+### Retail Import Specification Optionality (2026-08-21)
+
+Intent: keep the retail import contract aligned with the live category-owned
+taxonomy when a sellable category has no linked specifications.
+
+Must preserve:
+
+- `specifications_json` remains required as a JSON object at the CSV boundary;
+  a blank field or malformed JSON fails validation.
+- `{}` is valid only when the selected authorized category has no linked
+  specifications.
+- A category that declares specifications still requires at least one linked
+  specification and rejects unknown specification keys.
+- Category authorization, authoring-profile support, attribute-value
+  validation, image references, variant SKU rules, queue processing, and
+  idempotent replay remain unchanged.
+- Product SKU remains universal and globally unique; imports remain retail-only
+  in this rollout.
+
+Implementation:
+
+- `ProductImportPreflightValidator::decodeJsonObject()` preserves the JSON
+  object/list distinction using `stdClass` decoding.
+- The preflight specification rule is category-aware instead of applying an
+  unconditional non-empty-array requirement.
+- The live import guide and validator now agree for categories with no linked
+  specifications.
+
+Proof: backend commit `9319fec` is pushed on the isolated TD-PA-001 branch;
+the browser valid/invalid walkthrough passed, the ProductImportController
+suite passed with 33 tests and 181 assertions, the idempotency regression
+passed, explicit-file Pint passed, and `git diff --check` passed. Detailed
+evidence and residual risks are in
+`REPORTS/TASK-product-authoring-td-pa-001-retail-import-verification.md`.
+
 ### Versioned Product Authoring Schema Contract (2026-08-21)
 
 Intent: give the vendor authoring surface one backend-owned, versioned,
@@ -656,11 +691,11 @@ Proof:
 - Product decision recorded in `REPORTS/TASK-vendor-readiness-surface-and-dashboard-authority.md`.
 - Backend/vendor focused implementation verification is recorded in the report: 9 backend tests and 54 assertions, focused PHPStan/Pint, vendor ESLint/TypeScript, and production build all pass.
 - Browser verification is complete for the exercised no-store, ready, and
-  incomplete personas, and ready-vendor create/edit persistence was verified
-  and cleaned up. Retail-import browser verification and a clean vendor
-  production-build rerun are explicitly deferred as `TD-PA-001` and
-  `TD-PA-002`; the full cross-repository contract suite and final
-  code-repository commit/push remain pending. Use
+  incomplete personas, ready-vendor create/edit persistence, and the
+  canonical ready-vendor retail-import valid/invalid walkthrough. A clean
+  vendor production-build rerun remains deferred as `TD-PA-002`; the
+  ProductManagement PHPStan baseline is separately tracked as `TD-PA-004`,
+  and the full cross-repository contract suite remains open. Use
   `RUNBOOKS/vendor-runtime-verification.md` for the deterministic local host,
   container, bootstrap, seed, and persona procedure. Do not describe the
   production release as complete.

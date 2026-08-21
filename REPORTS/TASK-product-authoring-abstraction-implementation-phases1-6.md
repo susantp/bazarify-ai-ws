@@ -146,21 +146,26 @@ Run these checks against the ready and non-ready vendor personas before release.
 
 ## Remaining follow-up and deferred technical debt
 
-The user explicitly deferred two lower-priority checks:
+`TD-PA-001` is resolved. The canonical ready-vendor browser walkthrough
+covered valid and invalid retail imports, queue-enabled processing,
+image/variant persistence, idempotent replay coverage, and exact temporary-data
+cleanup. The discovered empty-specification contract mismatch was corrected in
+backend commit `9319fec`; detailed evidence is in
+`REPORTS/TASK-product-authoring-td-pa-001-retail-import-verification.md`.
 
-- `TD-PA-001`: retail import browser walkthrough. The backend import boundary
-  remains covered by focused regression tests, but the browser walkthrough,
-  queue-enabled runtime path, and temporary-data cleanup still need to be
-  exercised.
+Remaining work is explicitly tracked:
+
 - `TD-PA-002`: clean vendor production-build rerun. The existing production
   build result passed; a clean rerun is deferred until it can be performed
   without interrupting the active local development session.
+- `TD-PA-004`: ProductManagement PHPStan/Larastan baseline cleanup. The full
+  analysis currently reports 368 existing findings; this must be handled as a
+  separate bounded quality slice without weakening the static-analysis rules.
 
-These are recorded in
-`REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md` and must
-not be reported as passed. The full cross-repository contract suite remains an
-open release verification item. Do not activate a non-retail profile until its
-commerce semantics are specified and verified.
+The full cross-repository contract suite remains an open release verification
+item, and mobile health remediation remains separately documented. Do not
+activate a non-retail profile until its commerce semantics are specified and
+verified.
 
 ## Pause checkpoint
 

@@ -47,7 +47,12 @@ the same Next.js authoring guidance after checkout.
 ## What remains open
 
 - P3/3A closeout: clean vendor production-build rerun, deferred as `TD-PA-002`.
-- Phase 4: retail-import browser walkthrough, deferred as `TD-PA-001`.
+- Phase 4: retail-import browser walkthrough is resolved as `TD-PA-001` on
+  backend commit `9319fec`; evidence is in
+  `REPORTS/TASK-product-authoring-td-pa-001-retail-import-verification.md`.
+- Remaining technical debt: clean vendor build (`TD-PA-002`),
+  ProductManagement PHPStan baseline (`TD-PA-004`), and the final
+  cross-repository contract audit.
 - Phase 5/6: full cross-repository retail contract and release verification.
 - Static cross-repository retail contract audit: no authoring-profile leakage or
   product/cart/order/SKU incompatibility found; evidence is in

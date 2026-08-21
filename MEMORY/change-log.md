@@ -1,5 +1,26 @@
 # Memory Change Log
 
+## 2026-08-21 — Completed TD-PA-001 retail import browser verification
+
+- Reproduced and corrected the mismatch where the live import guide emitted
+  `{}` for specification-free categories but preflight rejected it as a list
+  and required a non-empty specification array.
+- Preserved fail-closed behavior for blank/malformed JSON and for categories
+  that declare linked specifications. Added a focused regression test.
+- Browser verification passed for the ready vendor's valid upload, validation,
+  queued processing, image/variant persistence, and invalid attribute-value
+  feedback. Exact temporary product/import/image data was removed; seeded
+  persona data was not changed.
+- ProductImportController suite passed with 33 tests / 181 assertions; the
+  idempotency regression passed; explicit-file Pint and `git diff --check`
+  passed.
+- Backend commit `9319fec` was pushed to the isolated branch
+  `product-authoring-pluggable-families/td-pa-001-retail-import-verification`.
+- Residuals are intentionally visible as TD-PA-002 (clean vendor build),
+  TD-PA-004 (368-finding ProductManagement PHPStan baseline), and the final
+  cross-repository contract audit. Detailed evidence is in
+  `REPORTS/TASK-product-authoring-td-pa-001-retail-import-verification.md`.
+
 ## 2026-08-21 — Resolved TD-PA-003 product delete UUID route binding
 
 - Reproduced the vendor product DELETE HTTP 500 with a focused test and
