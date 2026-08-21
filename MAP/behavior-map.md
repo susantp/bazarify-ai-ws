@@ -558,6 +558,46 @@ Implementation: `ProductAuthoringValidator` defines the family validation bounda
 
 Proof: backend phase commit `5659f3b` was merged into story commit `236e891` and pushed. Story-branch verification passed with 83 ProductManagement tests and 343 assertions, PHPStan/Larastan, explicit-file containerized Pint, and `git diff --check`; no ProductPolicy or VendorOnboardingReadiness behavior changed.
 
+### Versioned Product Authoring Schema Contract (2026-08-21)
+
+Intent: give the vendor authoring surface one backend-owned, versioned,
+serializable field contract without allowing the client to select a product
+family or taxonomy authority.
+
+Must preserve:
+
+- The existing authorized category/profile resolver remains the only source for
+  profile identity, product type, capability state, and category taxonomy.
+- `product-authoring.v1` is explicit; clients must reject unknown versions
+  rather than infer a shape.
+- `fields` contains only renderable available fields. Disabled capability-backed
+  fields are omitted from renderable metadata and listed in
+  `unavailable_fields` with human-readable backend reasons.
+- Field keys are stable request/domain keys; the backend never sends arbitrary
+  executable frontend component names.
+- Retail remains the only registered family. Variant SKU stays nested under the
+  existing `variants` capability so historical profiles remain compatible.
+- Product SKU remains globally unique and allocator-backed; category authority,
+  policy authorization, readiness gating, import behavior, and retail
+  persistence are unchanged.
+
+Implementation anchors:
+
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Data/Product/ProductAuthoringFieldData.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Data/Product/ProductAuthoringSchemaData.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/ProductAuthoringSchemaBuilder.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Services/CategoryAuthoringContextBuilder.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/tests/Unit/ProductAuthoringSchemaBuilderTest.php`
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/tests/Feature/Http/Controllers/Product/ProductAuthoringBootstrapTest.php`
+
+Proof: the P4 phase passed with 121 ProductManagement tests and 510 assertions,
+PHPStan/Larastan, explicit-file containerized Pint, and `git diff --check`.
+Backend commit `8293840` is pushed to the phase branch; it is not merged into
+the story branch yet. The local implementation report is
+`REPORTS/TASK-product-authoring-p4-authoring-schema-contract-implementation.md`;
+the plan and verification artifacts are synced to the Drive `ecommerce`
+workstream.
+
 ## Vendor Readiness Surface And Dashboard Authority (2026-08-18)
 
 Intent: keep incomplete vendors in an action-oriented onboarding surface and reserve KPI dashboards for vendors who are fully onboarded and operational.

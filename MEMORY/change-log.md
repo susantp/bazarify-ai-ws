@@ -1,5 +1,25 @@
 # Memory Change Log
 
+## 2026-08-21 — Implemented pluggable-family backend P4 schema contract
+
+- Started backend phase branch `product-authoring-pluggable-families/p4-authoring-schema-contract` from story commit `236e891`.
+- Added the additive `product-authoring.v1` schema DTOs and builder under the
+  colocated ProductManagement module; the existing authorized category/profile
+  context now supplies common, family, and live taxonomy metadata to both
+  create bootstrap and product edit bootstrap.
+- Disabled capabilities are omitted from renderable field metadata and exposed
+  in `unavailable_fields` with backend-owned reasons. Variant SKU remains under
+  the existing `variants` capability so historical retail profiles remain
+  compatible.
+- P4 verification is green: 121 ProductManagement tests / 510
+  assertions, PHPStan/Larastan, explicit-file containerized Pint, and
+  `git diff --check`. ProductPolicy and VendorOnboardingReadiness were not
+  changed. Backend commit `8293840` was pushed to the phase branch; story-branch
+  merge remains separately gated.
+- Added local plan/implementation reports and uploaded the P4 plan to the
+  Drive `ecommerce` product-authoring `plans` folder:
+  `https://drive.google.com/file/d/1vvzbFr0_346nMCaADQJV08QMxVTgQVd7/view?usp=drivesdk`.
+
 ## 2026-08-21 — Reconciled Drive artifact persistence for product-authoring P3
 
 - Verified the connected `ecommerce/product-authoring-pluggable-families`
