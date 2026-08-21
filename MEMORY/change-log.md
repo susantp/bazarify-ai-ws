@@ -82,6 +82,36 @@
 - Marked them intentionally tracked so another machine receives the same
   Next.js guidance after checking out the P3 branch.
 
+## 2026-08-21 — Audited retail contracts across siblings
+
+- Audited backend authoring/import/product responses against vendor,
+  consumer, and mobile retail schemas. No authoring-profile leakage or
+  product/cart/order/SKU incompatibility was found.
+- Backend focused authoring/import/product regression passed 39 tests and 213
+  assertions; consumer formatting, lint, and TypeScript passed.
+- Recorded the mobile executable-toolchain gap and remaining release risks in
+  `REPORTS/TASK-product-authoring-cross-repo-contract-verification.md`.
+
+## 2026-08-21 — Restored mobile verification dependencies
+
+- Installed the mobile repository dependencies from its existing `bun.lock`
+  with `bun install --frozen-lockfile`; no tracked files changed.
+- Confirmed the original missing-tooling problem is solved. Remaining mobile
+  failures are separate remediation work: 35-file formatting drift, ESLint 10
+  incompatibility with `eslint-plugin-react@7.37.5`, existing TypeScript
+  errors, and Expo SDK patch/package warnings.
+- Kept those changes out of the product-authoring phase pending a dedicated
+  mobile remediation decision.
+
+## 2026-08-21 — Deferred mobile Expo health remediation
+
+- Persisted the mobile formatting, ESLint, TypeScript, Expo Doctor, and
+  package-warning findings in `REPORTS/TASK-mobile-expo-health-remediation.md`.
+- Kept mobile remediation separate from product-authoring P3/P4/P5; no mobile
+  application code or dependency manifest was changed.
+- Returned the active continuation point to the product-authoring P3
+  checkpoint and remaining Verification Gate.
+
 ## 2026-08-20 — Correct ProductManagement readiness test fixtures
 
 - Fixed the three residual ProductManagement authorization failures using test fixtures only: the broader-category test now assigns a sellable descendant, and vendor index tests use stores with valid assigned sellable categories.

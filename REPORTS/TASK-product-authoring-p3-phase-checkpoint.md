@@ -44,6 +44,13 @@ the same Next.js authoring guidance after checkout.
 - P3/3A closeout: clean vendor production-build rerun, deferred as `TD-PA-002`.
 - Phase 4: retail-import browser walkthrough, deferred as `TD-PA-001`.
 - Phase 5/6: full cross-repository retail contract and release verification.
+- Static cross-repository retail contract audit: no authoring-profile leakage or
+  product/cart/order/SKU incompatibility found; evidence is in
+  `REPORTS/TASK-product-authoring-cross-repo-contract-verification.md`.
+- Mobile dependencies are restored from `bun.lock`, but formatting, ESLint,
+  TypeScript, and Expo Doctor failures remain as separate deferred remediation
+  documented in `REPORTS/TASK-mobile-expo-health-remediation.md`; this is not a
+  detected product-authoring contract mismatch.
 - No phase branch may merge into a story branch until a separate Verification
   Gate is presented and the user explicitly approves the merge.
 

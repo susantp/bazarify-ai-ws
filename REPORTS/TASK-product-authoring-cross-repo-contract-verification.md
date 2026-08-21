@@ -1,0 +1,64 @@
+# Product Authoring — Cross-Repository Retail Contract Verification
+
+Date: 2026-08-21
+Status: static contract audit passed; release verification remains open
+
+## Problem statement
+
+Resume the product-authoring checkpoint by checking that the retail-only
+authoring-profile rollout did not widen consumer or mobile commerce contracts,
+leak vendor authoring metadata into public payloads, or change product/cart/
+order/SKU semantics.
+
+## Confirmed facts
+
+- Backend category authoring context is vendor-facing and category-authorized.
+  Backend product create/update resolves the category profile and strategy;
+  client-supplied type/profile values do not select persistence authority.
+- Backend focused authoring, import, and product regression tests passed: 39
+  tests and 213 assertions.
+- Vendor schemas and bootstrap types consume the category-owned retail profile
+  and capability metadata. Product SKU remains distinct from variant SKU.
+- Consumer product/category schemas do not consume `authoring_profile` or
+  authoring capabilities. Consumer cart/order schemas preserve product SKU and
+  variant SKU identity.
+- Mobile product, cart, and order types remain retail-shaped and do not consume
+  authoring-profile metadata. No mobile source changes were made.
+- Existing `retail | wholesale` client type unions are compatibility residue;
+  the backend still rejects unsupported `wholesale`, and no new family is
+  activated by this rollout. Do not treat those enum members as activation.
+
+## Verification evidence
+
+- Backend focused suite: 39 passed, 213 assertions.
+- Consumer Biome formatting: passed.
+- Consumer ESLint: passed.
+- Consumer TypeScript with incremental output disabled: passed.
+- Backend and vendor P3 worktrees remained clean and aligned with origin.
+- Consumer and mobile worktrees remained clean; no contract edits were needed.
+
+## Residual risk
+
+- Mobile dependencies are now installed successfully from `bun.lock` with
+  `bun install --frozen-lockfile`; Expo, Prettier, and
+  `prettier-plugin-tailwindcss` are available and no tracked files changed.
+- Mobile executable verification still has separate pre-existing failures:
+  Prettier reports 35 files with formatting drift; ESLint 10 crashes because
+  `eslint-plugin-react@7.37.5` supports ESLint only through 9.7; TypeScript
+  reports existing app/test typing errors; and Expo Doctor reports four SDK
+  patch mismatches plus package metadata warnings. Full findings and the
+  deferred remediation sequence are recorded in
+  `REPORTS/TASK-mobile-expo-health-remediation.md`.
+- The retail import browser walkthrough and clean vendor production-build
+  rerun remain deferred as `TD-PA-001` and `TD-PA-002`.
+- Final release verification remains open until the mobile checks are repaired
+  or formally accepted. These remediations should be handled as a separate
+  mobile dependency/type/formatting slice, not silently folded into the
+  product-authoring phase.
+
+## Decision
+
+No backend, vendor, consumer, or mobile contract code changes are required from
+this audit. The pluggable-family story remains retail-only. Do not merge the
+P3 phase branches until the remaining Verification Gate risks are reviewed and
+the user explicitly approves the phase merge.
