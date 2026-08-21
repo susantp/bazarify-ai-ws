@@ -1,6 +1,6 @@
 # Product Authoring P4 — Authoring Schema Contract Plan
 
-Status: implementation committed and pushed; awaiting story-branch merge approval
+Status: merged into the story branch
 Date: 2026-08-21
 
 ## Scope
@@ -48,5 +48,5 @@ the client.
 The phase passed focused ProductManagement tests, the broader ProductManagement
 regression suite, PHPStan/Larastan, containerized Pint, `git diff --check`, and
 an explicit check that ProductPolicy and VendorOnboardingReadiness were not
-changed. Backend commit `8293840` was pushed to the phase branch. The phase is
-not merged into the story branch until separately approved.
+changed. Backend commit `8293840` was pushed to the phase branch and merged into
+the story branch at `8b5d11a`. The story branch was pushed normally.

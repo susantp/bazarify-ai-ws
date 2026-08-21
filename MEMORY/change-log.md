@@ -14,8 +14,8 @@
 - P4 verification is green: 121 ProductManagement tests / 510
   assertions, PHPStan/Larastan, explicit-file containerized Pint, and
   `git diff --check`. ProductPolicy and VendorOnboardingReadiness were not
-  changed. Backend commit `8293840` was pushed to the phase branch; story-branch
-  merge remains separately gated.
+  changed. Backend commit `8293840` was pushed to the phase branch, merged into
+  story commit `8b5d11a`, and the story branch was pushed normally.
 - Added local plan/implementation reports and uploaded the P4 plan to the
   Drive `ecommerce` product-authoring `plans` folder:
   `https://drive.google.com/file/d/1vvzbFr0_346nMCaADQJV08QMxVTgQVd7/view?usp=drivesdk`.

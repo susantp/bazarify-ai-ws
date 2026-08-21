@@ -592,8 +592,8 @@ Implementation anchors:
 
 Proof: the P4 phase passed with 121 ProductManagement tests and 510 assertions,
 PHPStan/Larastan, explicit-file containerized Pint, and `git diff --check`.
-Backend commit `8293840` is pushed to the phase branch; it is not merged into
-the story branch yet. The local implementation report is
+Backend commit `8293840` is pushed to the phase branch and merged into story
+commit `8b5d11a`, which is pushed. The local implementation report is
 `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-implementation.md`;
 the plan and verification artifacts are synced to the Drive `ecommerce`
 workstream.

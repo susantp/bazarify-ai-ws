@@ -1,6 +1,6 @@
 # Product Authoring P4 — Authoring Schema Contract Implementation
 
-Status: committed and pushed on the phase branch; awaiting story-branch merge approval
+Status: committed, pushed, and merged into the story branch
 Date: 2026-08-21
 Backend phase branch: `product-authoring-pluggable-families/p4-authoring-schema-contract`
 Base: `product-authoring-pluggable-families/main` at `236e8914b238ef1a97a7baa138f99cea133e43ee`
@@ -48,11 +48,12 @@ Base: `product-authoring-pluggable-families/main` at `236e8914b238ef1a97a7baa138
 - The vendor dynamic renderer and client-side schema parser are P5 work; this
   phase only publishes the backend contract.
 - No non-retail family is activated.
-- The phase commit and push are complete; the story-branch merge remains
-  pending explicit approval at the merge gate.
+- The phase commit and push are complete. The approved non-fast-forward merge
+  is `8b5d11a` on the story branch, and the story branch was pushed normally.
 
 ## Git state
 
 - Backend commit: `8293840` (`feat(product): publish authoring schema contract`).
 - Backend phase branch was pushed normally to origin.
-- The phase branch is not merged into `product-authoring-pluggable-families/main`.
+- Story branch merge commit: `8b5d11a`.
+- `product-authoring-pluggable-families/main` now contains the P4 phase.
