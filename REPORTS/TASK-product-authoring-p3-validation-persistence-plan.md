@@ -85,5 +85,6 @@ HTTP FormRequest transport rules remain retail-shaped until Phase P4 defines the
 ## Closeout state
 
 - Backend commit: `5659f3b` (`feat(product): route authoring validation through family strategies`).
-- Backend push: blocked by `git@github.com: Permission denied (publickey)`; no force-push or alternate publishing workflow was used.
-- Story merge: not performed; requires a separate explicit approval after the phase remote is pushed.
+- Backend phase push: completed normally to `product-authoring-pluggable-families/p3-validation-persistence`.
+- Story merge: completed normally at `236e891` on `product-authoring-pluggable-families/main` and pushed; `release-next` was not changed.
+- Story-branch verification: 83 ProductManagement tests / 343 assertions, PHPStan/Larastan, explicit-file Pint, and `git diff --check` passed. No ProductPolicy or VendorOnboardingReadiness behavior changed.

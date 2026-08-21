@@ -556,7 +556,7 @@ Must preserve:
 
 Implementation: `ProductAuthoringValidator` defines the family validation boundary; `RetailProductAuthoringValidator` owns retail capability checks; `RetailProductStrategy` exposes that validator through `validateAuthoring`; `ProductAuthoringRequestResolver` invokes the resolved strategy after common profile/type checks. All artifacts are colocated under `Modules/ProductManagement`.
 
-Proof: backend phase commit `5659f3b`; 83 ProductManagement tests and 343 assertions passed, PHPStan/Larastan passed, explicit-file containerized Pint passed, and `git diff --check` passed. The phase branch is `product-authoring-pluggable-families/p3-validation-persistence`; it awaits remote authentication recovery and separate story-merge approval.
+Proof: backend phase commit `5659f3b` was merged into story commit `236e891` and pushed. Story-branch verification passed with 83 ProductManagement tests and 343 assertions, PHPStan/Larastan, explicit-file containerized Pint, and `git diff --check`; no ProductPolicy or VendorOnboardingReadiness behavior changed.
 
 ## Vendor Readiness Surface And Dashboard Authority (2026-08-18)
 

@@ -12,8 +12,10 @@
   - backend commit `5659f3b` was created after 83 ProductManagement tests /
     343 assertions, PHPStan, explicit-file Pint, `git diff --check`, and
     residue audit passed;
-  - normal push is pending SSH public-key authentication recovery; no story
-    merge occurred.
+  - the phase was pushed normally, merged into story commit `236e891`, and
+    story-branch verification passed with 83 ProductManagement tests / 343
+    assertions, PHPStan, Pint, and `git diff --check`; `release-next` remained
+    untouched.
 
 ## 2026-08-20 — Persisted deterministic vendor browser-validation personas
 
