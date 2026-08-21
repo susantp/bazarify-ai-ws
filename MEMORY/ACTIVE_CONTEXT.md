@@ -21,6 +21,7 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - New engineering design, investigation, triage, plan, and verification artifacts must be organized under the connected Drive root [`ecommerce`](https://drive.google.com/drive/folders/1Z0UV82Tmz298aO6jqlBv473t7V7iyxbH); the product-authoring workstream now has `design`, `investigations`, `triage`, `plans`, and `verification` subfolders. Brain governance and state files remain local authoritative records.
 - The active plan is uploaded to the Drive `plans` folder: [product-authoring-pluggable-families-plan.md](https://drive.google.com/file/d/1XWcFRBfjWjhwyPZX_onZ1m1eS-46WMG-/view?usp=drivesdk).
 - The completed P3 plan/verification report is now synced to the Drive `verification` folder: [TASK-product-authoring-p3-validation-persistence-verification.md](https://drive.google.com/file/d/1VNadF1DYDhUZDkQEYljWxv90fJcbZikF/view?usp=drivesdk). Local brain governance/state remains authoritative for continuation metadata; Drive is the organized engineering-artifact home.
+- Drive audit/refill completed on 2026-08-21: the product-authoring workstream now contains the roadmap plus all 27 previously missing local engineering reports across `design`, `investigations`, `plans`, `triage`, and `verification`. Existing Drive artifacts were preserved without duplication; the folder inventory was verified after upload.
 - The prior onboarding-bootstrap deployment correction is complete and remains documented in its historical report; it is not the active task.
 
 ## Reports
