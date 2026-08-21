@@ -1,7 +1,7 @@
 # Product Authoring — Deferred Verification Technical Debt
 
-Date: 2026-08-20
-Status: explicitly deferred by user; not a product-authoring failure
+Date: 2026-08-21
+Status: TD-PA-001 and TD-PA-002 remain explicitly deferred; TD-PA-003 is resolved
 
 ## Problem statement
 
@@ -41,15 +41,20 @@ record the result independently from the already-passed static checks. Do not
 change application code merely to avoid interrupting a user's active local
 session.
 
-### TD-PA-003 — Product delete route model binding
+### TD-PA-003 — Product delete route model binding — resolved
 
-The vendor product delete endpoint currently returns HTTP 500 for a UUID path:
-`ProductController::destroy(Product $product)` receives the raw string because
-the route parameter is named `uuid` instead of the implicit-binding name
-`product`. Correct the route/controller contract in a separate backend/vendor
-maintenance slice and add an authorization-aware regression test. P5 cleanup
-used the exact confirmed temporary UUID through the local backend model; no
-seeded persona data was changed.
+The defect was the omitted domain argument in
+`ProductController::destroy(Product $product)`, not a missing UUID binding. The
+domain-scoped route supplies `{subdomain}` before `{product}`; Laravel had
+already resolved the UUID to a `Product`, but PHP assigned the domain string to
+`$product`. The isolated backend branch
+`product-authoring-pluggable-families/td-pa-003-product-delete-route-binding`
+now declares `destroy(string $subdomain, Product $product)` and adds focused
+success, 403, and 404 tests. Backend commit `2ef0c4a` is pushed normally. Full
+evidence is in
+`REPORTS/TASK-product-delete-route-binding-td-pa-003-implementation.md`.
+
+No policy, readiness, P5, story-branch, or `release-next` behavior changed.
 
 ## Open release verification
 

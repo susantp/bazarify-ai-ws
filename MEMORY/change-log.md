@@ -1,5 +1,21 @@
 # Memory Change Log
 
+## 2026-08-21 — Resolved TD-PA-003 product delete UUID route binding
+
+- Reproduced the vendor product DELETE HTTP 500 with a focused test and
+  confirmed Laravel had already model-bound the UUID to `Product`; the failure
+  was the omitted `{subdomain}` domain argument in `destroy()`.
+- Added `destroy(string $subdomain, Product $product)` and focused same-store
+  success, foreign-store 403, and unknown-UUID 404 tests.
+- Verification passed: 3 focused tests / 6 assertions, 81 ProductManagement
+  feature tests / 371 assertions, Dockerized PHPStan/Larastan, explicit-file
+  containerized Pint, and `git diff --check`.
+- Backend commit `2ef0c4a` was pushed to the isolated branch
+  `product-authoring-pluggable-families/td-pa-003-product-delete-route-binding`.
+  No P5, story-branch, or `release-next` changes were made; merging remains a
+  separate approval boundary.
+- Evidence: `REPORTS/TASK-product-delete-route-binding-td-pa-003-implementation.md`.
+
 ## 2026-08-21 — Implemented pluggable-family backend P4 schema contract
 
 - Started backend phase branch `product-authoring-pluggable-families/p4-authoring-schema-contract` from story commit `236e891`.

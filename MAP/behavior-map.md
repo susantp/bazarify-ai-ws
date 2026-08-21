@@ -598,6 +598,33 @@ commit `8b5d11a`, which is pushed. The local implementation report is
 the plan and verification artifacts are synced to the Drive `ecommerce`
 workstream.
 
+### Product Delete UUID Route Contract (2026-08-21)
+
+Intent: preserve the existing product-delete authorization boundary while
+ensuring a domain-scoped DELETE route passes its UUID-bound `Product` to the
+controller correctly.
+
+Must preserve:
+
+- The route remains `DELETE /api/v1/product-management/products/{product}`
+  under the `{subdomain}.larashops.local` domain.
+- Laravel implicit binding resolves the UUID using the Product model's UUID
+  primary key; the controller must consume the domain argument before the
+  bound model.
+- `ProductPolicy::delete()` remains the authorization authority and still
+  delegates to the existing same-store ownership check.
+- Same-store delete succeeds, a foreign-store vendor receives 403, and an
+  unknown UUID receives 404.
+
+Implementation anchor:
+
+- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
+
+Proof: backend commit `2ef0c4a` passed 3 focused delete tests / 6 assertions,
+the 81-test ProductManagement feature suite / 371 assertions, PHPStan/Larastan,
+explicit-file containerized Pint, and `git diff --check`. Evidence is recorded
+in `REPORTS/TASK-product-delete-route-binding-td-pa-003-implementation.md`.
+
 ## Vendor Readiness Surface And Dashboard Authority (2026-08-18)
 
 Intent: keep incomplete vendors in an action-oriented onboarding surface and reserve KPI dashboards for vendors who are fully onboarded and operational.
