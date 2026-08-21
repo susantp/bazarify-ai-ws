@@ -1,0 +1,57 @@
+# Product Authoring P5 — Continuation Checkpoint
+
+## Checkpoint state
+
+Recorded 2026-08-21 after the P5 vendor dynamic-authoring implementation and
+local verification. Work is intentionally paused on the phase branch; it has
+not been merged into the vendor story branch or `release-next`.
+
+- Vendor repository: `/Users/apache/techbizz/bazzarify-vendor`
+- Phase branch: `product-authoring-pluggable-families-p5-vendor-dynamic-authoring-renderer`
+- Pushed vendor checkpoint commit: `b3f4602`
+- Story branch: `product-authoring-pluggable-families`
+- Brain repository: `/Users/apache/techbizz/bazarify-ai-ws`
+- Backend and infrastructure repositories have no P5 changes.
+
+## Completed
+
+- Strict `product-authoring.v1` schema validation and finite renderer registry.
+- Schema-driven create and edit field visibility for the vendor portal.
+- Backend-owned unavailable-field explanations and fail-closed missing-contract
+  handling.
+- Product SKU remains common and distinct from variant SKU.
+- Vendor static checks are green: Bun tests, TypeScript, lint, format check,
+  production build, and `git diff --check`.
+- Authenticated browser verification is green at
+  `http://vendor.larashops.local:3001` for no-store, incomplete-store, and
+  ready-store personas. Ready category selection rendered Product Images and
+  Customer Options from the backend authoring schema.
+- The existing multi-category helper is currently an alias of the ready
+  persona, not an independent fixture.
+- The P5 plan and implementation report are synced to the Drive
+  `ecommerce/plans` and `ecommerce/verification` folders.
+
+## Resume actions
+
+1. Create one temporary product for the ready vendor persona.
+2. Open the existing-product edit page and verify schema-driven edit fields.
+3. Delete the temporary product without modifying seeded persona data.
+4. Re-run the focused static checks and present the final Verification Gate.
+5. Only after explicit approval, merge this phase into
+   `product-authoring-pluggable-families`; do not merge into `release-next`.
+
+## Safety and ownership
+
+- Do not weaken readiness, policy, authorization, or backend contract rules to
+  make the browser check pass.
+- Do not create a second category/profile resolver.
+- Keep all ProductManagement code colocated under its owning module.
+- Use normal Git commands for commit and push; no GitHub CLI or force-push.
+- The current phase branch may be committed and pushed as a checkpoint, but the
+  story-branch merge remains a separate approval boundary.
+
+## Evidence
+
+- Implementation report: `REPORTS/TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-implementation.md`
+- Drive implementation report: https://drive.google.com/file/d/1u6HXosS7l79zEHIEiwhCe3N3zK49FGA6/view?usp=drivesdk
+- P5 plan: `REPORTS/TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-plan.md`
