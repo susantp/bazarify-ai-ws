@@ -622,8 +622,9 @@ Implementation anchor:
 
 Proof: backend commit `2ef0c4a` passed 3 focused delete tests / 6 assertions,
 the 81-test ProductManagement feature suite / 371 assertions, PHPStan/Larastan,
-explicit-file containerized Pint, and `git diff --check`. Evidence is recorded
-in `REPORTS/TASK-product-delete-route-binding-td-pa-003-implementation.md`.
+explicit-file containerized Pint, and `git diff --check`; it was merged into
+story commit `c8eb7f5`. Evidence is recorded in
+`REPORTS/TASK-product-delete-route-binding-td-pa-003-implementation.md`.
 
 ## Vendor Readiness Surface And Dashboard Authority (2026-08-18)
 

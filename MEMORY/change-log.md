@@ -12,8 +12,8 @@
   containerized Pint, and `git diff --check`.
 - Backend commit `2ef0c4a` was pushed to the isolated branch
   `product-authoring-pluggable-families/td-pa-003-product-delete-route-binding`.
-  No P5, story-branch, or `release-next` changes were made; merging remains a
-  separate approval boundary.
+  After explicit approval, it was merged into story commit `c8eb7f5` and
+  pushed. No P5 or `release-next` changes were made.
 - Evidence: `REPORTS/TASK-product-delete-route-binding-td-pa-003-implementation.md`.
 
 ## 2026-08-21 — Implemented pluggable-family backend P4 schema contract

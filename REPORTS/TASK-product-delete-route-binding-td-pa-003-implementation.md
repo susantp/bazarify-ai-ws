@@ -58,10 +58,9 @@ P5, vendor, infrastructure, story-branch, or `release-next` files changed.
 
 ## Continuation boundary
 
-The branch is pushed normally. It is not merged into
-`product-authoring-pluggable-families/main` and nothing was merged into
-`release-next`. Merging this corrective branch remains a separate approval
-boundary under the phase workflow.
+The branch was pushed normally and, after explicit approval, merged into
+`product-authoring-pluggable-families/main` as story commit `c8eb7f5`. Nothing
+was merged into `release-next`; P5 remains untouched.
 
 ## Remaining product-authoring verification debt
 
