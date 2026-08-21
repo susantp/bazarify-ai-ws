@@ -58,7 +58,8 @@ order/SKU semantics.
 
 ## Decision
 
-No backend, vendor, consumer, or mobile contract code changes are required from
-this audit. The pluggable-family story remains retail-only. Do not merge the
-P3 phase branches until the remaining Verification Gate risks are reviewed and
-the user explicitly approves the phase merge.
+No backend, vendor, consumer, or mobile contract code changes were required
+from this audit. The pluggable-family story remains retail-only. The accepted
+retail vendor P3/3A phase was merged into the backend story as `e64189c` and
+the vendor story as `7dfba44`; `release-next` remains untouched. Deferred
+import/build/mobile remediation remains separately documented.

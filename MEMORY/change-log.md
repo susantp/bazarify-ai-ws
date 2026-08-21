@@ -112,6 +112,17 @@
 - Returned the active continuation point to the product-authoring P3
   checkpoint and remaining Verification Gate.
 
+## 2026-08-21 — Completed and merged retail vendor P3/3A verification
+
+- Approved the accepted P3/3A scope after backend regression, vendor checks,
+  browser personas, and the static cross-repository retail contract audit.
+- Merged backend phase `01aa4ab` into story commit `e64189c` and pushed
+  `product-authoring-pluggable-families/main`.
+- Merged vendor phase `5f4209d` into story commit `7dfba44` and pushed
+  `product-authoring-pluggable-families`.
+- Left `release-next` untouched. Import browser verification, clean vendor
+  build, and mobile Expo health remain separately documented debt.
+
 ## 2026-08-20 — Correct ProductManagement readiness test fixtures
 
 - Fixed the three residual ProductManagement authorization failures using test fixtures only: the broader-category test now assigns a sellable descendant, and vendor index tests use stores with valid assigned sellable categories.

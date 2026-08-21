@@ -1,7 +1,7 @@
 # Product Authoring — P3 Phase Checkpoint
 
-Date: 2026-08-20
-Status: paused intentionally after commit and push; no phase merge performed
+Date: 2026-08-21
+Status: P3 verification complete and merged into both story branches
 
 ## Current branches and commits
 
@@ -16,8 +16,13 @@ The current P3 verification work is isolated on phase branches:
   `fa54f6d`.
 
 The backend story branch `product-authoring-pluggable-families/main` and the
-vendor story branch `product-authoring-pluggable-families` were not merged or
-modified by this checkpoint.
+vendor story branch `product-authoring-pluggable-families` now contain the
+approved P3 merges:
+
+- Backend story merge: `e64189c`.
+- Vendor story merge: `7dfba44`.
+
+`release-next` was not modified.
 
 The vendor phase branch uses the flat equivalent name because Git cannot create
 `product-authoring-pluggable-families/<child>` while the existing flat vendor
@@ -51,17 +56,17 @@ the same Next.js authoring guidance after checkout.
   TypeScript, and Expo Doctor failures remain as separate deferred remediation
   documented in `REPORTS/TASK-mobile-expo-health-remediation.md`; this is not a
   detected product-authoring contract mismatch.
-- No phase branch may merge into a story branch until a separate Verification
-  Gate is presented and the user explicitly approves the merge.
+- P3 is complete for the accepted scope. The clean vendor build and retail
+  import browser walkthrough remain documented technical debt, not hidden
+  failures.
 
 ## Resume procedure
 
 1. Read `MEMORY/ACTIVE_CONTEXT.md` and this checkpoint.
 2. Confirm the two pushed phase branches and their exact commits above.
-3. Continue verification on the P3 phase branches; do not merge them
-   automatically.
-4. When verification is complete, present changed files, test evidence, and
-   residual risk, then wait for explicit merge approval.
-5. If approved, merge the phase branch into the appropriate story branch and
-   push the story branch. Do not merge to `release-next` without separate
+3. Resume the next approved product-authoring story phase from the story
+   branches. The pluggable-family implementation plan's backend P3 is still a
+   separate next phase; this checkpoint was the retail vendor P3/3A
+   verification slice.
+4. Do not merge the story branches into `release-next` without separate
    approval.
