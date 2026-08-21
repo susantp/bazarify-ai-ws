@@ -41,6 +41,16 @@ record the result independently from the already-passed static checks. Do not
 change application code merely to avoid interrupting a user's active local
 session.
 
+### TD-PA-003 — Product delete route model binding
+
+The vendor product delete endpoint currently returns HTTP 500 for a UUID path:
+`ProductController::destroy(Product $product)` receives the raw string because
+the route parameter is named `uuid` instead of the implicit-binding name
+`product`. Correct the route/controller contract in a separate backend/vendor
+maintenance slice and add an authorization-aware regression test. P5 cleanup
+used the exact confirmed temporary UUID through the local backend model; no
+seeded persona data was changed.
+
 ## Open release verification
 
 - Complete the full cross-repository contract audit before calling the retail

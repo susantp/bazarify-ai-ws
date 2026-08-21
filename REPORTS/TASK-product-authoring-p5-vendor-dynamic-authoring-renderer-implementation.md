@@ -86,10 +86,20 @@ healthy on port 8081 and the vendor portal was served at
 - `vendor_with_store_with_categories`: PASS for the same ready surface, but
   the existing local helper maps this persona to the same credential as
   `vendor_ready`; it is not independent multi-category coverage.
-- Existing-product edit browser coverage: not executable in the seeded local
-  data because the ready store has no products. Static type/build checks and
-  the shared edit action contract remain green; a future seeded product is
-  needed for an independent edit-page browser assertion.
+- Existing-product edit browser coverage: PASS. A temporary ready-vendor
+  retail product was created with the existing valid local scooter asset,
+  opened at `/products/01a02435-b2b1-70bc-9467-4dca1ce1aed5/edit`, and verified
+  for schema-driven Product Images, Customer Options, common product SKU, and
+  optionless variant SKU/stock/price hydration.
+- Cleanup: PASS. The temporary product, linked image record, and exact local
+  image file were permanently removed. The seeded persona accounts, stores,
+  categories, and onboarding data were not modified.
+- Cleanup note: the canonical `DELETE /product-management/products/{uuid}`
+  endpoint returned HTTP 500 because its `{uuid}` route parameter did not bind
+  to the controller's `Product $product` argument. Cleanup therefore used the
+  exact confirmed UUID through the backend model in the local container. This
+  endpoint/model-binding defect is separate technical debt and was not changed
+  in P5.
 - The browser runner used the installed system Chrome executable because the
   Playwright headless-shell package was unavailable locally. This is a test
   harness limitation, not an application failure.
@@ -110,6 +120,8 @@ the organized continuation copy.
 
 This report records the P5 Verification Gate evidence and checkpoint. The
 phase branch checkpoint is committed and pushed as vendor commit `b3f4602`.
-It must not be merged into the story branch until the independent
-seeded-product edit check is completed and explicitly approved. The remaining
-verification item is that future edit check.
+It must not be merged into the story branch until the final Verification Gate
+is explicitly approved. P5 browser coverage is now complete for the exercised
+personas and create/edit flow. Remaining release verification debt is tracked
+as `TD-PA-001`, `TD-PA-002`, and the delete-route issue `TD-PA-003`; none was
+changed in this phase.

@@ -28,16 +28,20 @@ not been merged into the vendor story branch or `release-next`.
   Customer Options from the backend authoring schema.
 - The existing multi-category helper is currently an alias of the ready
   persona, not an independent fixture.
+- Existing-product edit browser coverage is complete: a temporary ready-vendor
+  product was created, its schema-driven edit page was verified, and the
+  product, linked image record, and exact local image file were removed.
+- The canonical product DELETE endpoint returned HTTP 500 because its UUID
+  route parameter did not bind to `Product $product`; exact cleanup was
+  completed through the local backend model. Track this separately as
+  `TD-PA-003`; do not alter P5 for it.
 - The P5 plan and implementation report are synced to the Drive
   `ecommerce/plans` and `ecommerce/verification` folders.
 
 ## Resume actions
 
-1. Create one temporary product for the ready vendor persona.
-2. Open the existing-product edit page and verify schema-driven edit fields.
-3. Delete the temporary product without modifying seeded persona data.
-4. Re-run the focused static checks and present the final Verification Gate.
-5. Only after explicit approval, merge this phase into
+1. Re-run the focused static checks and present the final Verification Gate.
+2. Only after explicit approval, merge this phase into
    `product-authoring-pluggable-families`; do not merge into `release-next`.
 
 ## Safety and ownership
