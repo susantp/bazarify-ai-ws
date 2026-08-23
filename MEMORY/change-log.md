@@ -1,5 +1,23 @@
 # Memory Change Log
 
+## 2026-08-23 — Reconciled vendor onboarding branch with product-authoring P5
+
+- Verified vendor source branch `codex/vendor-onboarding-state-machine` at
+  `e9dc9e5` matches `origin/codex/vendor-onboarding-state-machine` exactly;
+  it is clean and has no unpushed commits, so no source push was required.
+- Confirmed vendor self-onboarding is already covered by the active story/P5
+  tree: `/onboarding`, progress/status, next action, tasks, recent activity,
+  and dashboard readiness redirect.
+- Isolated the old branch's remaining admin-only behavior: vendor-list
+  onboarding state/next action and vendor-detail onboarding tab/state/readiness.
+- Recorded that dependency, slider/table, product-page, styling, and tooling
+  changes on the old branch must not be merged wholesale.
+- Locked the continuation sequence: finish P5 verification, explicitly merge
+  P5 into the vendor story only after approval, then create a focused admin
+  visibility branch and port only the missing admin behavior. Preserve the old
+  source branch until semantic reconciliation and verification pass.
+- Evidence: `REPORTS/TASK-vendor-onboarding-product-authoring-reconciliation.md`.
+
 ## 2026-08-21 — Completed TD-PA-001 retail import browser verification
 
 - Reproduced and corrected the mismatch where the live import guide emitted

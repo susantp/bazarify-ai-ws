@@ -28,6 +28,28 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Drive audit/refill completed on 2026-08-21: the product-authoring workstream now contains the roadmap plus all 27 previously missing local engineering reports across `design`, `investigations`, `plans`, `triage`, and `verification`. Existing Drive artifacts were preserved without duplication; the folder inventory was verified after upload.
 - The prior onboarding-bootstrap deployment correction is complete and remains documented in its historical report; it is not the active task.
 
+## Vendor onboarding reconciliation checkpoint (2026-08-23)
+
+- Preserved source branch: `/Users/apache/techbizz/bazzarify-vendor` branch
+  `codex/vendor-onboarding-state-machine`, HEAD and remote HEAD `e9dc9e5`;
+  upstream is `origin/codex/vendor-onboarding-state-machine`, with `0/0`
+  ahead/behind and no unpushed commits.
+- Active vendor story remains `product-authoring-pluggable-families` at
+  `7dfba44`; active vendor P5 remains
+  `product-authoring-pluggable-families-p5-vendor-dynamic-authoring-renderer`
+  at `b3f4602`. P5 has not been merged into the story or `release-next`.
+- Story/P5 already covers vendor `/onboarding`, progress/status, next action,
+  tasks, recent activity, and dashboard readiness redirect.
+- The old branch uniquely contains admin vendor-list onboarding state/next
+  action and the admin vendor-detail onboarding tab/state/readiness. It also
+  contains unrelated dependency, slider/table, product-page, styling, and
+  tooling changes that must not be merged wholesale.
+- Next safe sequence: finish P5 verification, obtain explicit approval for the
+  P5-to-story merge, then create a focused admin visibility branch from the
+  updated story and port only the missing admin behavior. Keep the old source
+  branch until semantic reconciliation and verification pass.
+- Evidence: `REPORTS/TASK-vendor-onboarding-product-authoring-reconciliation.md`.
+
 ## Reports
 - `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`
 - `REPORTS/TASK-product-authoring-pluggable-families-plan.md`

@@ -72,6 +72,34 @@ Implementation status:
 - P2 module-colocation correction — complete on backend commit `2c94af5`, merged into story commit `21cf1e0`: the authoring-profile migration and P0/P1/P2 tests are colocated under `Modules/ProductManagement/`. This records application of the global module-first invariant, not a ProductManagement-only rule.
 - Pluggable-family P4 — complete: phase commit `8293840` was pushed on backend branch `product-authoring-pluggable-families/p4-authoring-schema-contract`, merged into story commit `8b5d11a`, and pushed to `product-authoring-pluggable-families/main`. The additive `product-authoring.v1` schema is emitted by the existing authorized category/profile bootstrap and product edit `categoryContext`; it publishes stable field keys, capability-gated fields, requiredness, validation hints, and live category specifications/attribute options. The vendor dynamic renderer is P5. Evidence: `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-implementation.md`.
 
+## Vendor onboarding branch reconciliation
+
+The vendor onboarding source branch is preserved and synchronized while P5
+continues independently:
+
+- Source: `/Users/apache/techbizz/bazzarify-vendor`,
+  `codex/vendor-onboarding-state-machine`, HEAD `e9dc9e5`.
+- Remote: `origin/codex/vendor-onboarding-state-machine`, HEAD `e9dc9e5`;
+  source branch is `0/0` ahead/behind and has no unpushed commits.
+- Vendor story: `product-authoring-pluggable-families` at `7dfba44`.
+- Vendor P5: `product-authoring-pluggable-families-p5-vendor-dynamic-authoring-renderer`
+  at `b3f4602`.
+
+The story/P5 tree already owns vendor self-onboarding: `/onboarding`, progress
+and status, next action, tasks, recent activity, and the dashboard readiness
+redirect. The old branch uniquely carries admin vendor-list state/next action
+and the admin vendor-detail onboarding tab/state/readiness. It also contains
+unrelated dependency, slider/table, product-page, styling, and tooling changes.
+
+Do not merge or cherry-pick the old branch wholesale. Complete the P5 gate,
+obtain explicit approval to merge P5 into the vendor story, then create a
+focused admin-onboarding-visibility branch from the updated story and port only
+the missing admin behavior. Preserve the backend-owned onboarding projection,
+API/Zod contracts, stable table keys, category/profile authority, and P5
+renderer. The source branch must remain available until semantic reconciliation
+and verification pass. Full evidence and the exact verification checklist are
+in `REPORTS/TASK-vendor-onboarding-product-authoring-reconciliation.md`.
+
 Manual sibling maintenance retained in scope: backend `modules_statuses.json` no longer contains the irrelevant `Enum` entry.
 
 Implementation must preserve existing retail products, store-category authorization, global product SKU uniqueness, and backend-owned sellability/fulfillment rules.
