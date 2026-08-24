@@ -633,6 +633,16 @@ commit `8b5d11a`, which is pushed. The local implementation report is
 the plan and verification artifacts are synced to the Drive `ecommerce`
 workstream.
 
+P5 proof: the vendor dynamic renderer validates the same versioned contract,
+uses a finite renderer registry, and was verified with no-store, incomplete,
+ready, and an independent multi-category persona. The backend/vendor/consumer/
+mobile audit confirmed this authoring schema is vendor-only; consumer and
+mobile public retail schemas remain unchanged. P5 remains checkpointed at
+vendor commit `b3f4602` pending its explicit Verification Gate and story merge.
+Residual verification debt is recorded in
+`REPORTS/TASK-product-authoring-p5-residual-verification.md` and
+`REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md`.
+
 ### Product Delete UUID Route Contract (2026-08-21)
 
 Intent: preserve the existing product-delete authorization boundary while

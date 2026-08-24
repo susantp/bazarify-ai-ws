@@ -1,7 +1,7 @@
 # Product Authoring — Deferred Verification Technical Debt
 
-Date: 2026-08-21
-Status: TD-PA-001 and TD-PA-003 are resolved; TD-PA-002 and TD-PA-004 remain open
+Date: 2026-08-24
+Status: TD-PA-001 and TD-PA-003 are resolved; TD-PA-002, TD-PA-004, and TD-PA-005 remain open
 
 ## Problem statement
 
@@ -46,11 +46,19 @@ The backend fix is pushed as commit `9319fec` on
 
 ### TD-PA-002 — Clean vendor production-build rerun
 
-Stop the active local vendor development process at a safe time, remove only
-stale generated build residue if present, rerun the production build, and
-record the result independently from the already-passed static checks. Do not
-change application code merely to avoid interrupting a user's active local
-session.
+Owner: Vendor developer-experience/verification maintainers.
+
+Scope: an independently reproducible production build with the active local
+development process stopped and stale generated output handled deliberately.
+The build passed during this P5 continuation, but the dev server was kept
+running for browser verification, so the clean-isolation criterion is not yet
+closed.
+
+Resume criteria: stop the active local vendor development process at a safe
+time, remove only stale generated build residue if present, rerun the
+production build, and record the result independently from the already-passed
+static checks. Do not change application code merely to avoid interrupting a
+user's active local session.
 
 ### TD-PA-003 — Product delete route model binding — resolved
 
@@ -69,12 +77,37 @@ No policy, readiness, P5, story-branch, or `release-next` behavior changed.
 
 ### TD-PA-004 — ProductManagement PHPStan/Larastan baseline cleanup
 
-The full ProductManagement analysis currently reports 368 existing findings.
-The touched import validator reports 7 existing findings at unrelated lines;
-none were introduced by TD-PA-001. This is a separate quality-remediation
-slice: classify the baseline, fix it in bounded module groups, and require a
-zero-new-finding policy before calling the module statically clean. Do not
-weaken PHPStan configuration or hide the baseline to close a product phase.
+Owner: Backend/ProductManagement maintainers.
+
+Scope: the existing ProductManagement module baseline, including application
+and test findings that predate this P5 verification slice. The current story
+baseline reports 363 findings; this is not a P5 authoring-contract failure.
+
+Decision: formally separate this as a bounded backend quality-remediation
+slice. Do not weaken PHPStan configuration, baseline away findings, or hide
+new findings to close a product phase.
+
+Resume criteria: classify the 363 findings by module and rule, fix them in
+bounded commits, require zero new findings per slice, and only close TD-PA-004
+when the full ProductManagement analysis reports zero findings under the
+unchanged PHPStan/Larastan configuration.
+
+### TD-PA-005 — Playwright bundled Chromium runtime health
+
+Owner: Vendor developer-experience/verification maintainers.
+
+Scope: the local Playwright browser cache. The bundled Chromium executable is
+present but aborts because its matching framework binary is missing. The
+browser helper now accepts `PLAYWRIGHT_EXECUTABLE_PATH`, and the relevant P5
+checks passed through Playwright using the complete local Chrome executable.
+
+Decision: formally separate the cache repair from product-authoring behavior;
+the system-Chrome run remains a Playwright-controlled verification, not an
+uncontrolled browser fallback.
+
+Resume criteria: repair or reinstall the matching Playwright Chromium runtime,
+run the same persona suite without `PLAYWRIGHT_EXECUTABLE_PATH`, and retain
+the explicit executable override as a documented recovery path.
 
 ## Open release verification
 
@@ -82,6 +115,9 @@ weaken PHPStan configuration or hide the baseline to close a product phase.
   release verification complete.
 - Complete TD-PA-002 and TD-PA-004 before treating the product-authoring
   verification set as fully green.
+- Complete TD-PA-005 before claiming the bundled Playwright Chromium runtime
+  is healthy; it does not block the P5 product behavior evidence because the
+  same checks passed under Playwright with a complete local executable.
 - Do not activate a non-retail product family until its commerce contracts and
   consumer/mobile behavior are explicitly specified and verified.
 

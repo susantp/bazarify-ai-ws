@@ -1,5 +1,23 @@
 # Memory Change Log
 
+## 2026-08-24 — Continued P5 residual verification without merge
+
+- Added an independent seeded `vendor_multi_category` persona with its own
+  vendor/store and both sellable verification categories; the seeder remains
+  idempotent and the focused test passed with 15 assertions.
+- Updated the vendor auth/session and Playwright helpers so the multi-category
+  alias is no longer the ready persona, category choices can be asserted, the
+  current no-store inline guarded surface is checked correctly, and a complete
+  browser executable can be supplied through `PLAYWRIGHT_EXECUTABLE_PATH`.
+- Completed the backend/vendor/consumer/mobile authoring-schema audit: the
+  `product-authoring.v1` contract is backend-producer/vendor-consumer only;
+  consumer and mobile require no schema changes.
+- Formally separated TD-PA-004 (Backend/ProductManagement PHPStan baseline,
+  363 current findings) and TD-PA-005 (incomplete bundled Playwright Chromium
+  cache), with owners and resume criteria in the deferred debt report.
+- P5 remains unmerged and the Verification Gate remains open. No commit,
+  push, cleanup, or `release-next` merge was performed.
+
 ## 2026-08-23 — Reconciled vendor onboarding branch with product-authoring P5
 
 - Verified vendor source branch `codex/vendor-onboarding-state-machine` at

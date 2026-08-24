@@ -50,6 +50,34 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
   branch until semantic reconciliation and verification pass.
 - Evidence: `REPORTS/TASK-vendor-onboarding-product-authoring-reconciliation.md`.
 
+## P5 residual verification checkpoint (2026-08-24)
+
+- P5 remains unmerged at vendor commit `b3f4602` on
+  `product-authoring-pluggable-families-p5-vendor-dynamic-authoring-renderer`.
+- Backend support work is isolated on
+  `product-authoring-pluggable-families/p5-multi-category-persona`, based on
+  the backend story branch; no backend story or `release-next` merge occurred.
+- Added a distinct seeded `vendor_multi_category` identity/store with both
+  sellable verification categories. The backend seeder test passed with 15
+  assertions, the idempotent local seeder completed, and the browser helper
+  verified both categories through Playwright using the complete local Chrome
+  executable.
+- Vendor no-store, incomplete, ready, and independent multi-category browser
+  checks passed. No-store correctly remains on `/products/create` and renders
+  `Vendor store is required.`; it is not a `/store-required` redirect.
+- Cross-repository audit confirmed `product-authoring.v1` is backend-producer /
+  vendor-consumer only; consumer and mobile have no matching authoring-schema
+  symbols and need no contract change.
+- TD-PA-004 is formally separate with 363 current ProductManagement findings;
+  TD-PA-005 tracks the incomplete bundled Playwright Chromium cache. Owners,
+  scope, and resume criteria are in the deferred technical-debt report.
+- Vendor static checks, production build, focused backend checks, browser
+  personas, and `git diff --check` are complete. Remaining before merge is the
+  Verification Gate itself; no commit, push, cleanup, or merge has been
+  performed.
+- Evidence: `REPORTS/TASK-product-authoring-p5-residual-verification.md`, synced
+  to Drive [P5 residual verification](https://drive.google.com/file/d/1acZwIHnlKfe50s44XFWQ9xw8VsHagze_/view?usp=drivesdk).
+
 ## Reports
 - `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`
 - `REPORTS/TASK-product-authoring-pluggable-families-plan.md`
@@ -57,6 +85,7 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-plan.md`
 - `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-implementation.md`
 - `REPORTS/TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-implementation.md`
+- `REPORTS/TASK-product-authoring-p5-residual-verification.md`
 - `REPORTS/TASK-product-authoring-p5-phase-checkpoint.md`
 - `REPORTS/TASK-product-delete-route-binding-td-pa-003-implementation.md`
 - `REPORTS/TASK-product-authoring-td-pa-001-retail-import-verification.md`

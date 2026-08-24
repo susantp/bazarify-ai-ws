@@ -1,0 +1,117 @@
+# Product Authoring P5 — Residual Verification
+
+## Problem statement
+
+The P5 vendor dynamic-authoring phase is checkpointed at vendor commit
+`b3f4602`, but its Verification Gate remains open. The original checkpoint
+used the ready persona as a multi-category alias, recorded a static
+cross-repository audit without current evidence, carried a known
+ProductManagement PHPStan baseline, and used a browser fallback because the
+bundled Playwright runtime was incomplete. These items must be completed or
+formally separated before P5 can be approved for merge into the vendor story.
+
+## Confirmed facts
+
+- Vendor P5 remains on
+  `product-authoring-pluggable-families-p5-vendor-dynamic-authoring-renderer`
+  at `b3f4602`; it has not been merged into the vendor story or
+  `release-next`.
+- The backend support work is isolated on
+  `product-authoring-pluggable-families/p5-multi-category-persona`, created
+  from the backend story branch. No backend story merge has occurred.
+- The existing verification seeder had two sellable categories but only one
+  ready vendor account. The old `vendor_with_store_with_categories` helper
+  pointed to the same credential as `vendor_ready`.
+- The backend producer owns `product-authoring.v1`. The vendor P5 schema and
+  actions are its consumers. Repository searches found no authoring-schema
+  symbols in consumer or mobile source; no consumer/mobile contract change is
+  required for this vendor-only rollout.
+- ProductManagement PHPStan/Larastan on the current backend story baseline
+  reports 363 findings under the unchanged configuration. This is a separate
+  quality slice, not a P5 failure caused by the new persona.
+- Playwright's browser API can run the checks with the complete local Chrome
+  executable. The bundled Chromium executable aborts because its matching
+  framework binary is missing.
+
+## Solution strategy
+
+1. Seed a distinct `vendor_multi_category` account and store with both
+   `Verification Beauty` and `Verification Electronics` assigned, ready
+   onboarding, and idempotent rerun behavior.
+2. Update the vendor CLI, local dev login route, and Playwright helper to use
+   the distinct persona. Add explicit category assertions and correct the
+   no-store assertion to the current inline guarded surface.
+3. Record the backend/vendor/consumer/mobile contract audit and live vendor
+   boundary evidence.
+4. Keep TD-PA-004 formally separate under the Backend/ProductManagement owner
+   with a zero-new-finding policy and zero-finding closure criteria.
+5. Track the incomplete bundled Playwright cache as TD-PA-005 while using the
+   explicit Playwright executable override as a reproducible recovery path.
+
+## Affected modules and files
+
+- Backend Vendor verification seeder and seeder feature test on the isolated
+  P5 support branch.
+- Vendor local auth-session helper, browser verification helper, and
+  development auth bootstrap route on the P5 phase branch.
+- Brain vendor runtime runbook, cross-repository contract report, deferred
+  technical-debt report, and this P5 residual report.
+
+## Side effects and safeguards
+
+- The seeder is idempotent and creates/updates only deterministic local
+  verification data. No temporary product or image data is created by this
+  slice.
+- No ProductPolicy, VendorOnboardingReadiness, consumer schema, mobile schema,
+  release-next branch, or P5 story merge is changed.
+- The local mobile `package.json`/`bun.lock` edits remain unrelated and are not
+  touched.
+- No commit, push, cleanup, or branch merge is authorized until the
+  Verification Gate is explicitly approved.
+
+## Verification evidence
+
+- Focused backend seeder test: passed, 1 test and 15 assertions.
+- Idempotent seeder command: passed in the local FrankenPHP container.
+- Browser persona checks through Playwright with the complete local Chrome
+  executable: no-store, incomplete, ready, and independent multi-category
+  passed. The multi-category check rendered both assigned verification
+  categories on `/products/create`.
+- Full ProductManagement PHPStan/Larastan baseline: 363 existing findings;
+  configuration was not weakened.
+- Vendor tests, TypeScript, ESLint, Prettier, production build, and
+  `git diff --check` passed after the helper changes. TD-PA-002 remains open
+  only because the build was run while the dev server stayed available for
+  browser verification rather than under the separately required clean-process
+  isolation.
+
+## Explicit technical-debt decisions
+
+### TD-PA-004 — ProductManagement PHPStan/Larastan baseline
+
+- Owner: Backend/ProductManagement maintainers.
+- Scope: existing ProductManagement application and test findings.
+- Resume: classify 363 findings, fix bounded module groups, require zero new
+  findings per slice, and close only when unchanged-configuration analysis is
+  clean.
+
+### TD-PA-005 — Bundled Playwright Chromium runtime
+
+- Owner: Vendor developer-experience/verification maintainers.
+- Scope: local Playwright browser cache/framework installation.
+- Resume: repair/reinstall the matching Chromium runtime and rerun the same
+  persona suite without `PLAYWRIGHT_EXECUTABLE_PATH`.
+
+## Verification gate state
+
+The phase remains unapproved for merge. Static checks and browser verification
+are complete; the next action is to inspect all worktrees and diffs and present
+the Verification Gate with changed files, results, and residual risks. Stop
+there for explicit approval; do not commit or merge automatically.
+
+## Drive artifact
+
+The continuation copy is synced to the Drive
+`ecommerce/product-authoring-pluggable-families/verification` folder:
+
+https://drive.google.com/file/d/1acZwIHnlKfe50s44XFWQ9xw8VsHagze_/view?usp=drivesdk

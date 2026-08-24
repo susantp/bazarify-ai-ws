@@ -38,6 +38,25 @@ not been merged into the vendor story branch or `release-next`.
 - The P5 plan and implementation report are synced to the Drive
   `ecommerce/plans` and `ecommerce/verification` folders.
 
+## Residual verification continuation (2026-08-24)
+
+The Verification Gate remains open. A distinct seeded
+`vendor_multi_category` account/store now owns both sellable verification
+categories, and the vendor helper asserts both category choices rather than
+aliasing `vendor_ready`. No-store verification reflects the current inline
+guarded `/products/create` surface and its `Vendor store is required.` message.
+
+The backend/vendor/consumer/mobile contract audit confirms the
+`product-authoring.v1` schema is backend-producer/vendor-consumer only; no
+consumer or mobile schema change is required. TD-PA-004 is formally separate
+with the current 363-finding ProductManagement baseline. TD-PA-005 separately
+tracks the incomplete bundled Playwright Chromium cache; the same persona
+checks pass through Playwright using the complete local Chrome executable.
+
+Evidence and owner/resume criteria are in
+`REPORTS/TASK-product-authoring-p5-residual-verification.md` and
+`REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md`.
+
 ## Resume actions
 
 1. Re-run the focused static checks and present the final Verification Gate.

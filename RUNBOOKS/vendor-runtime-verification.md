@@ -126,8 +126,22 @@ bun run verify:browser:auth -- --persona vendor_ready --visit /products/create -
   - client-side redirects
   - hydration-sensitive rendering
   - visible UI state after authentication
+- The helper runs through Playwright. If the local Playwright browser cache is
+  incomplete, provide a complete executable explicitly:
+
+```bash
+PLAYWRIGHT_EXECUTABLE_PATH='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+VENDOR_BASE_URL=http://vendor.larashops.local:3001 \
+bun run verify:browser:auth -- --persona vendor_multi_category \
+  --visit /products/create --no-expect-path \
+  --expect-categories 'Verification Beauty,Verification Electronics'
+```
+
+This remains Playwright-controlled. A missing bundled Chromium framework is a
+verification-environment debt item, not a product failure.
 - Default verification paths:
-  - `vendor_no_store` visiting `/products/create` expects `/store-required`.
+  - `vendor_no_store` visiting `/products/create` stays on that route and
+    renders `Vendor store is required.` with a recovery action.
   - `vendor_incomplete` visiting `/products/create` expects the remediation or
     onboarding route and must not expose product authoring or KPI data.
   - `vendor_ready` visiting `/products/create` remains on product authoring and
@@ -150,9 +164,13 @@ bun run verify:browser:auth -- --persona vendor_ready --visit /products/create -
     - regular vendor with assigned sellable verification categories, an active
       retail authoring profile, and ready onboarding; expected to reach the
       dashboard, product authoring, and capability profile.
+  - `vendor_multi_category`
+    - distinct regular vendor with its own store and both seeded sellable
+      verification categories; expected to expose both category choices in the
+      product-create selector.
 - Backward-compatible helper aliases remain accepted:
   - `vendor_with_store_no_categories` → `vendor_incomplete`
-  - `vendor_with_store_with_categories` → `vendor_ready`
+  - `vendor_with_store_with_categories` → `vendor_multi_category`
 - Use these personas for repeatable local verification before inventing temporary data.
 - Persona seed authority lives in backend seeding, not ad hoc local records.
 - The seeder's local verification password is intentionally not repeated in
@@ -182,9 +200,9 @@ docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yam
 
 Run the personas in this order so each prerequisite boundary is tested:
 
-1. `vendor_no_store`: open `/products/create`; verify the user reaches
-   `/store-required`, cannot author products, and receives a usable store
-   recovery action.
+1. `vendor_no_store`: open `/products/create`; verify the guarded surface stays
+   on that route, renders `Vendor store is required.`, cannot author products,
+   and provides the store recovery action.
 2. `vendor_incomplete`: open `/`, `/onboarding`, `/products/create`, and the
    dashboard route; verify onboarding/remediation is action-oriented, product
    authoring is blocked, KPI data is not exposed, and the empty/conditional
@@ -193,7 +211,10 @@ Run the personas in this order so each prerequisite boundary is tested:
    category bootstrap, profile-driven fields, distinct product/variant SKU
    behavior, image/variant interactions, and the happy-path retail create/edit
    flow.
-4. `vendor_admin`: verify only the administrative route or permission scenario
+4. `vendor_multi_category`: open `/products/create`, expand `Verification Root`,
+   and verify both `Verification Beauty` and `Verification Electronics` are
+   rendered. This is independent coverage, not an alias of `vendor_ready`.
+5. `vendor_admin`: verify only the administrative route or permission scenario
    under test. Do not use its elevated role to claim that ordinary vendor
    readiness works.
 

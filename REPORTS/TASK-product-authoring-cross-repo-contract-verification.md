@@ -1,7 +1,7 @@
 # Product Authoring — Cross-Repository Retail Contract Verification
 
-Date: 2026-08-21
-Status: static contract audit passed; release verification remains open
+Date: 2026-08-24
+Status: static and live-boundary contract audit passed; release verification remains open
 
 ## Problem statement
 
@@ -24,18 +24,32 @@ order/SKU semantics.
   variant SKU identity.
 - Mobile product, cart, and order types remain retail-shaped and do not consume
   authoring-profile metadata. No mobile source changes were made.
+- A repository-wide search of the current backend story producer, vendor P5
+  consumer, consumer BFF, and mobile source found `product-authoring.v1`,
+  `ProductAuthoringSchema`, `authoringSchema`, and `authoring_profile` only in
+  the backend producer/tests and vendor authoring boundary. Consumer and mobile
+  returned no matches and therefore require no schema update for this
+  vendor-only contract.
+- The live vendor boundary was exercised with the independent multi-category
+  persona against the authorized category context: the vendor page reached
+  `/products/create` and rendered both assigned verification categories. This
+  confirms the producer-backed category authority is consumed by vendor only;
+  it does not widen consumer/mobile public catalog contracts.
 - Existing `retail | wholesale` client type unions are compatibility residue;
   the backend still rejects unsupported `wholesale`, and no new family is
   activated by this rollout. Do not treat those enum members as activation.
 
 ## Verification evidence
 
-- Backend focused suite: 39 passed, 213 assertions.
+- Backend focused suite: 39 passed, 213 assertions (existing checkpoint
+  evidence), plus the independent persona seeder test passed with 15
+  assertions on the P5 support branch.
 - Consumer Biome formatting: passed.
 - Consumer ESLint: passed.
 - Consumer TypeScript with incremental output disabled: passed.
-- Backend and vendor P3 worktrees remained clean and aligned with origin.
-- Consumer and mobile worktrees remained clean; no contract edits were needed.
+- Vendor P5 browser checks passed for no-store, incomplete, ready, and the
+  independent multi-category persona through the Playwright API. No consumer or
+  mobile contract edits were needed.
 
 ## Residual risk
 
@@ -53,8 +67,12 @@ order/SKU semantics.
   `TD-PA-001`; its backend fix and evidence are recorded in
   `REPORTS/TASK-product-authoring-td-pa-001-retail-import-verification.md`.
 - A clean vendor production-build rerun remains deferred as `TD-PA-002`, and
-  the ProductManagement PHPStan baseline remains separately tracked as
-  `TD-PA-004`.
+  the current ProductManagement PHPStan baseline is separately tracked as
+  `TD-PA-004` with 363 findings on the current backend story baseline.
+- The bundled Playwright Chromium cache is incomplete on this machine; the
+  relevant browser checks passed through Playwright using the complete local
+  Chrome executable via `PLAYWRIGHT_EXECUTABLE_PATH`. This is tracked as
+  browser-runtime debt, not a product-contract failure.
 - Final release verification remains open until the mobile checks are repaired
   or formally accepted. These remediations should be handled as a separate
   mobile dependency/type/formatting slice, not silently folded into the
