@@ -71,7 +71,7 @@ Implementation status:
 - Pluggable-family P2 — complete: normalized versioned category profiles, active category pointers, product profile references/backfill, immutable definitions, compatibility fallback, and explicit category-change migration protection. Pluggable-family P3 is also complete on the story branch; no new product family is activated by the plan.
 - P2 module-colocation correction — complete on backend commit `2c94af5`, merged into story commit `21cf1e0`: the authoring-profile migration and P0/P1/P2 tests are colocated under `Modules/ProductManagement/`. This records application of the global module-first invariant, not a ProductManagement-only rule.
 - Pluggable-family P4 — complete: phase commit `8293840` was pushed on backend branch `product-authoring-pluggable-families/p4-authoring-schema-contract`, merged into story commit `8b5d11a`, and pushed to `product-authoring-pluggable-families/main`. The additive `product-authoring.v1` schema is emitted by the existing authorized category/profile bootstrap and product edit `categoryContext`; it publishes stable field keys, capability-gated fields, requiredness, validation hints, and live category specifications/attribute options. The vendor dynamic renderer is P5. Evidence: `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-implementation.md`.
-- Pluggable-family P5 — implementation remains checkpointed at vendor commit `b3f4602` and is not merged. Residual verification added an independent multi-category seeded persona, completed the backend/vendor/consumer/mobile authoring-schema audit, formally separated TD-PA-004, and recorded TD-PA-005 for the incomplete bundled Playwright runtime. The Verification Gate remains open; evidence is in `REPORTS/TASK-product-authoring-p5-residual-verification.md`.
+- Pluggable-family P5 — vendor implementation commit `b3f4602` plus reproducibility commit `d070117` are merged into the vendor story by merge commit `e9096f8`. Backend multi-category support commit `815c343` is merged into the backend story by merge commit `ef48eb5`. The vendor-only authoring-schema audit and independent multi-category evidence cover the merged commits. Neither story has been merged into `release-next`; remaining debt is TD-PA-002, TD-PA-004, and TD-PA-005. The original checkpoint/residual reports retain their pre-merge gate wording and are reconciled by their 2026-08-25 addenda.
 
 ## Vendor onboarding branch reconciliation
 
@@ -82,9 +82,9 @@ continues independently:
   `codex/vendor-onboarding-state-machine`, HEAD `e9dc9e5`.
 - Remote: `origin/codex/vendor-onboarding-state-machine`, HEAD `e9dc9e5`;
   source branch is `0/0` ahead/behind and has no unpushed commits.
-- Vendor story: `product-authoring-pluggable-families` at `7dfba44`.
+- Vendor story: `product-authoring-pluggable-families` at `e9096f8` (P5 merge commit).
 - Vendor P5: `product-authoring-pluggable-families-p5-vendor-dynamic-authoring-renderer`
-  at `b3f4602`.
+  at `d070117`, merged into the story.
 
 The story/P5 tree already owns vendor self-onboarding: `/onboarding`, progress
 and status, next action, tasks, recent activity, and the dashboard readiness
@@ -92,14 +92,14 @@ redirect. The old branch uniquely carries admin vendor-list state/next action
 and the admin vendor-detail onboarding tab/state/readiness. It also contains
 unrelated dependency, slider/table, product-page, styling, and tooling changes.
 
-Do not merge or cherry-pick the old branch wholesale. Complete the P5 gate,
-obtain explicit approval to merge P5 into the vendor story, then create a
-focused admin-onboarding-visibility branch from the updated story and port only
-the missing admin behavior. Preserve the backend-owned onboarding projection,
+Do not merge or cherry-pick the old branch wholesale. P5 is already merged into
+the vendor story, while `release-next` remains untouched. Create a focused
+admin-onboarding-visibility branch from story commit `e9096f8` and port only the
+missing admin behavior. Preserve the backend-owned onboarding projection,
 API/Zod contracts, stable table keys, category/profile authority, and P5
-renderer. The source branch must remain available until semantic reconciliation
-and verification pass. Full evidence and the exact verification checklist are
-in `REPORTS/TASK-vendor-onboarding-product-authoring-reconciliation.md`.
+renderer. The source branch must remain available until admin semantic
+reconciliation and verification pass. Full evidence and the exact verification
+checklist are in `REPORTS/TASK-vendor-onboarding-product-authoring-reconciliation.md`.
 
 Manual sibling maintenance retained in scope: backend `modules_statuses.json` no longer contains the irrelevant `Enum` entry.
 

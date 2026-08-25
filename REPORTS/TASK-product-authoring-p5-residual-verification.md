@@ -1,5 +1,8 @@
 # Product Authoring P5 — Residual Verification
 
+This report records the residual-verification state before the later story
+merges. See the 2026-08-25 reconciliation addendum for current refs.
+
 ## Problem statement
 
 The P5 vendor dynamic-authoring phase is checkpointed at vendor commit
@@ -102,7 +105,7 @@ formally separated before P5 can be approved for merge into the vendor story.
 - Resume: repair/reinstall the matching Chromium runtime and rerun the same
   persona suite without `PLAYWRIGHT_EXECUTABLE_PATH`.
 
-## Verification gate state
+## Verification gate state at report time
 
 The phase remains unapproved for merge. Static checks and browser verification
 are complete; the next action is to inspect all worktrees and diffs and present
@@ -115,3 +118,13 @@ The continuation copy is synced to the Drive
 `ecommerce/product-authoring-pluggable-families/verification` folder:
 
 https://drive.google.com/file/d/1acZwIHnlKfe50s44XFWQ9xw8VsHagze_/view?usp=drivesdk
+
+## Git/Brain reconciliation addendum (2026-08-25)
+
+This report’s verification evidence predates the subsequent story merges. The
+evidence itself covers the merged code: vendor helper/browser changes are in
+`d070117`, backend independent-persona changes are in `815c343`, and those
+commits are the second parents of vendor story merge `e9096f8` and backend
+story merge `ef48eb5`, respectively. Vendor and backend `release-next` refs
+remain untouched. The earlier “unmerged” and “gate remains open” wording is
+historical checkpoint state, not the current Git topology.

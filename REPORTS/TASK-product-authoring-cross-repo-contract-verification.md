@@ -80,8 +80,19 @@ order/SKU semantics.
 
 ## Decision
 
+The following decision reflects the report-time topology; the 2026-08-25
+reconciliation addendum records the later story merges.
+
 No backend, vendor, consumer, or mobile contract code changes were required
 from this audit. The pluggable-family story remains retail-only. The accepted
 retail vendor P3/3A phase was merged into the backend story as `e64189c` and
 the vendor story as `7dfba44`; `release-next` remains untouched. Deferred
 import/build/mobile remediation remains separately documented.
+
+## Git/Brain reconciliation addendum (2026-08-25)
+
+The current refs supersede the earlier checkpoint wording: vendor P5
+`d070117` is merged into vendor story `e9096f8`, and backend multi-category
+support `815c343` is merged into backend story `ef48eb5`. The evidence in this
+report covers those merged commits. Vendor `release-next` (`ba17fba`) and
+backend `release-next` (`df7fa7f`) remain untouched.

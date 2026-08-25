@@ -1,5 +1,22 @@
 # Memory Change Log
 
+## 2026-08-25 — Reconciled P5 story merges with Brain records
+
+- Verified from Git parentage that vendor P5 commit `d070117` is merged into
+  vendor story commit `e9096f8`.
+- Verified that backend multi-category support commit `815c343` is merged into
+  backend story commit `ef48eb5`.
+- Confirmed vendor `release-next` (`ba17fba`) and backend `release-next`
+  (`df7fa7f`) remain untouched; both are ancestors of their story branches.
+- Confirmed P5 renderer evidence maps to `b3f4602`, reproducibility/persona
+  evidence maps to `d070117` and `815c343`, and the merged story commits
+  contain those changes.
+- Reconciled the roadmap, active context, P5 checkpoint, residual-verification
+  report, and cross-repository report. Their earlier “unmerged” statements are
+  now explicitly marked as historical pre-merge observations.
+- The legacy vendor onboarding branch remains preserved at `e9dc9e5`; focused
+  admin onboarding integration remains separate future work.
+
 ## 2026-08-24 — Continued P5 residual verification without merge
 
 - Added an independent seeded `vendor_multi_category` persona with its own

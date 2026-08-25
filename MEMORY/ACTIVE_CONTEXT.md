@@ -4,7 +4,7 @@
 Product authoring phased implementation and merge workflow
 
 ## Status
-Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story branch has completed and pushed P1 through P4. TD-PA-001 retail-import verification is complete on isolated backend commit `9319fec`, which is pushed to `product-authoring-pluggable-families/td-pa-001-retail-import-verification`; no phase or story merge was performed. `release-next` remains untouched. No story-to-release merge is automatic.
+Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 is merged into the vendor story at `e9096f8`. TD-PA-001 retail-import verification remains complete on isolated backend commit `9319fec`; neither story branch has been merged into `release-next`, and no story-to-release merge is automatic.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.
@@ -18,8 +18,8 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - The detailed phased plan is `REPORTS/TASK-product-authoring-pluggable-families-plan.md`; P1 through P4 are complete on the story branch, with no new family activation. The next implementation phase is P5, the vendor dynamic authoring renderer.
 - P4 implementation is complete: backend phase commit `8293840` was pushed on `product-authoring-pluggable-families/p4-authoring-schema-contract`, merged into story commit `8b5d11a`, and pushed to `product-authoring-pluggable-families/main`. It adds the additive `product-authoring.v1` schema to the existing authorized category/profile context and product edit bootstrap, with stable field keys, taxonomy metadata, requiredness, validation hints, and fail-closed unavailable fields. P5 vendor dynamic rendering is next. Evidence and residual scope are in `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-implementation.md`; the plan is in `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-plan.md` and synced to Drive.
 - The P4 plan is synced to Drive [`plans`](https://drive.google.com/file/d/1vvzbFr0_346nMCaADQJV08QMxVTgQVd7/view?usp=drivesdk), and the implementation evidence is synced to Drive [`verification`](https://drive.google.com/file/d/1jEyh8LOAwAUjDbU19ELAmrJEHQBXzICr/view?usp=drivesdk).
-- P5 is checkpointed and pushed on vendor branch `product-authoring-pluggable-families-p5-vendor-dynamic-authoring-renderer` at commit `b3f4602`, based on the pushed vendor story branch `product-authoring-pluggable-families`. The plan is `REPORTS/TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-plan.md` and the continuation checkpoint is `REPORTS/TASK-product-authoring-p5-phase-checkpoint.md`; there has been no story-branch or `release-next` merge. Static verification is green. Authenticated browser verification is green for no-store, incomplete-store, ready-store, the existing ready-persona alias, and a temporary ready-vendor create/edit flow; the ready flow selected `Verification Root > Verification Beauty` and rendered schema-driven Product Images and Customer Options. The temporary product, linked image record, and exact local image file were removed without touching persona data. The canonical delete endpoint returned a UUID model-binding 500 during cleanup; this is separately documented as `TD-PA-003`. The implementation report is synced to the Drive verification folder at [TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-implementation.md](https://drive.google.com/file/d/1u6HXosS7l79zEHIEiwhCe3N3zK49FGA6/view?usp=drivesdk).
-- Remote phase-branch verification is complete: backend P1, P2, P2 module-colocation, P2 readiness-fixture, P3 validation, P3 vendor-authoring, and P4 refs are present; the vendor P3 phase ref is also present under its required flat name `product-authoring-pluggable-families-p3-vendor-authoring-verification`. Backend story `product-authoring-pluggable-families/main` is at `8b5d11a`; backend `release-next` remains `df7fa7f` and untouched.
+- P5 implementation commit `b3f4602` and reproducibility commit `d070117` are merged into vendor story commit `e9096f8`; backend multi-category support `815c343` is merged into backend story commit `ef48eb5`. The plan is `REPORTS/TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-plan.md`, and the original checkpoint/residual reports are reconciled by their 2026-08-25 addenda. Static and browser evidence covers the merged P5/persona code; TD-PA-002, TD-PA-004, and TD-PA-005 remain separate debt. No story branch has been merged into `release-next`. The canonical delete endpoint’s UUID model-binding 500 remains separately documented as `TD-PA-003`.
+- Remote phase-branch verification is complete: backend P1, P2, P2 module-colocation, P2 readiness-fixture, P3 validation, P3 vendor-authoring, P4, and multi-category support refs are present; the vendor P3 and P5 phase refs are present under their required flat names. Backend story `product-authoring-pluggable-families/main` is at `ef48eb5`; backend `release-next` remains `df7fa7f` and untouched. Vendor story is `e9096f8`; vendor `release-next` remains `ba17fba` and untouched.
 - P3 validation/persistence is documented in `REPORTS/TASK-product-authoring-p3-validation-persistence-plan.md`: family-owned retail capability validation routes through the existing strategy registry; phase commit `5659f3b` merged into story commit `236e891`, and 83 ProductManagement tests / 343 assertions, PHPStan, explicit-file Pint, and `git diff --check` pass.
 - Normal “commit and push” requests use Git commands only. GitHub/PR tooling requires an explicit GitHub/PR request. The story branch is `product-authoring-pluggable-families/main`; phase branches use `product-authoring-pluggable-families/<phase-name>`. After an approved phase merge, push the story branch; story-to-release merges still wait for separate explicit user approval after verification.
 - New engineering design, investigation, triage, plan, and verification artifacts must be organized under the connected Drive root [`ecommerce`](https://drive.google.com/drive/folders/1Z0UV82Tmz298aO6jqlBv473t7V7iyxbH); the product-authoring workstream now has `design`, `investigations`, `triage`, `plans`, and `verification` subfolders. Brain governance and state files remain local authoritative records.
@@ -34,29 +34,29 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
   `codex/vendor-onboarding-state-machine`, HEAD and remote HEAD `e9dc9e5`;
   upstream is `origin/codex/vendor-onboarding-state-machine`, with `0/0`
   ahead/behind and no unpushed commits.
-- Active vendor story remains `product-authoring-pluggable-families` at
-  `7dfba44`; active vendor P5 remains
+- Active vendor story is now `product-authoring-pluggable-families` at
+  `e9096f8`, which merges P5 commit `d070117`; the vendor phase ref remains
   `product-authoring-pluggable-families-p5-vendor-dynamic-authoring-renderer`
-  at `b3f4602`. P5 has not been merged into the story or `release-next`.
+  at `d070117`. Vendor `release-next` remains `ba17fba` and does not contain
+  the story merge.
 - Story/P5 already covers vendor `/onboarding`, progress/status, next action,
   tasks, recent activity, and dashboard readiness redirect.
 - The old branch uniquely contains admin vendor-list onboarding state/next
   action and the admin vendor-detail onboarding tab/state/readiness. It also
   contains unrelated dependency, slider/table, product-page, styling, and
   tooling changes that must not be merged wholesale.
-- Next safe sequence: finish P5 verification, obtain explicit approval for the
-  P5-to-story merge, then create a focused admin visibility branch from the
-  updated story and port only the missing admin behavior. Keep the old source
-  branch until semantic reconciliation and verification pass.
+- Next safe sequence: create a focused admin visibility branch from vendor
+  story commit `e9096f8` and port only the missing admin behavior. Keep the old
+  source branch until semantic reconciliation and verification pass; do not
+  merge either story into `release-next` without separate approval.
 - Evidence: `REPORTS/TASK-vendor-onboarding-product-authoring-reconciliation.md`.
 
 ## P5 residual verification checkpoint (2026-08-24)
 
-- P5 remains unmerged at vendor commit `b3f4602` on
-  `product-authoring-pluggable-families-p5-vendor-dynamic-authoring-renderer`.
-- Backend support work is isolated on
-  `product-authoring-pluggable-families/p5-multi-category-persona`, based on
-  the backend story branch; no backend story or `release-next` merge occurred.
+- The original residual report was written before the later vendor merge. Git
+  now confirms vendor P5 commit `d070117` is the second parent of story merge
+  `e9096f8`, and backend support commit `815c343` is the second parent of story
+  merge `ef48eb5`.
 - Added a distinct seeded `vendor_multi_category` identity/store with both
   sellable verification categories. The backend seeder test passed with 15
   assertions, the idempotent local seeder completed, and the browser helper
@@ -72,11 +72,21 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
   TD-PA-005 tracks the incomplete bundled Playwright Chromium cache. Owners,
   scope, and resume criteria are in the deferred technical-debt report.
 - Vendor static checks, production build, focused backend checks, browser
-  personas, and `git diff --check` are complete. Remaining before merge is the
-  Verification Gate itself; no commit, push, cleanup, or merge has been
-  performed.
+  personas, and `git diff --check` were already recorded for the changes now
+  contained in those story merges. The remaining technical debt is TD-PA-002,
+  TD-PA-004, and TD-PA-005; no `release-next` merge occurred.
 - Evidence: `REPORTS/TASK-product-authoring-p5-residual-verification.md`, synced
   to Drive [P5 residual verification](https://drive.google.com/file/d/1acZwIHnlKfe50s44XFWQ9xw8VsHagze_/view?usp=drivesdk).
+
+## Git/Brain reconciliation addendum (2026-08-25)
+
+- Vendor P5 `d070117` is merged into vendor story `e9096f8`.
+- Backend support `815c343` is merged into backend story `ef48eb5`.
+- Vendor `release-next` (`ba17fba`) and backend `release-next` (`df7fa7f`)
+  remain ancestors of their stories and do not contain the story merges.
+- The old vendor onboarding branch remains preserved at `e9dc9e5`.
+- The prior “unmerged” statements in this checkpoint are historical pre-merge
+  observations; the current topology above is authoritative.
 
 ## Reports
 - `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`

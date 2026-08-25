@@ -1,10 +1,10 @@
 # Product Authoring P5 — Continuation Checkpoint
 
-## Checkpoint state
+## Checkpoint state at report time
 
 Recorded 2026-08-21 after the P5 vendor dynamic-authoring implementation and
-local verification. Work is intentionally paused on the phase branch; it has
-not been merged into the vendor story branch or `release-next`.
+local verification. This section records the pre-merge checkpoint state; the
+2026-08-25 addendum records the current Git topology.
 
 - Vendor repository: `/Users/apache/techbizz/bazzarify-vendor`
 - Phase branch: `product-authoring-pluggable-families-p5-vendor-dynamic-authoring-renderer`
@@ -57,11 +57,28 @@ Evidence and owner/resume criteria are in
 `REPORTS/TASK-product-authoring-p5-residual-verification.md` and
 `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md`.
 
-## Resume actions
+## Historical resume actions (before story merge)
 
 1. Re-run the focused static checks and present the final Verification Gate.
 2. Only after explicit approval, merge this phase into
    `product-authoring-pluggable-families`; do not merge into `release-next`.
+
+## Git/Brain reconciliation addendum (2026-08-25)
+
+This checkpoint was written before the later story merge. The current Git
+topology is authoritative:
+
+- Vendor P5 implementation `b3f4602` and reproducibility commit `d070117` are
+  merged into vendor story commit `e9096f8`.
+- Backend multi-category support `815c343` is merged into backend story commit
+  `ef48eb5`.
+- Vendor `release-next` remains `ba17fba`; backend `release-next` remains
+  `df7fa7f`; neither contains its story merge.
+- Existing P5 and residual-verification evidence maps to the merged commits:
+  the renderer evidence covers `b3f4602`, persona/helper evidence covers
+  `d070117` and `815c343`, and the merge commits contain those parents.
+- The old “not merged” checkpoint wording is historical and does not describe
+  the current refs.
 
 ## Safety and ownership
 
