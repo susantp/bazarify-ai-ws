@@ -4,7 +4,7 @@
 Product authoring phased implementation and merge workflow
 
 ## Status
-Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 is merged into the vendor story at `e9096f8`. TD-PA-001 retail-import verification remains complete on isolated backend commit `9319fec`; neither story branch has been merged into `release-next`, and no story-to-release merge is automatic.
+Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 and focused admin onboarding visibility are merged into the vendor story at `6e4dd18`. TD-PA-001 retail-import verification remains complete on isolated backend commit `9319fec`; neither story branch has been merged into `release-next`, and no story-to-release merge is automatic.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.
@@ -19,7 +19,7 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - P4 implementation is complete: backend phase commit `8293840` was pushed on `product-authoring-pluggable-families/p4-authoring-schema-contract`, merged into story commit `8b5d11a`, and pushed to `product-authoring-pluggable-families/main`. It adds the additive `product-authoring.v1` schema to the existing authorized category/profile context and product edit bootstrap, with stable field keys, taxonomy metadata, requiredness, validation hints, and fail-closed unavailable fields. P5 vendor dynamic rendering is next. Evidence and residual scope are in `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-implementation.md`; the plan is in `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-plan.md` and synced to Drive.
 - The P4 plan is synced to Drive [`plans`](https://drive.google.com/file/d/1vvzbFr0_346nMCaADQJV08QMxVTgQVd7/view?usp=drivesdk), and the implementation evidence is synced to Drive [`verification`](https://drive.google.com/file/d/1jEyh8LOAwAUjDbU19ELAmrJEHQBXzICr/view?usp=drivesdk).
 - P5 implementation commit `b3f4602` and reproducibility commit `d070117` are merged into vendor story commit `e9096f8`; backend multi-category support `815c343` is merged into backend story commit `ef48eb5`. The plan is `REPORTS/TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-plan.md`, and the original checkpoint/residual reports are reconciled by their 2026-08-25 addenda. Static and browser evidence covers the merged P5/persona code; TD-PA-002, TD-PA-004, and TD-PA-005 remain separate debt. No story branch has been merged into `release-next`. The canonical delete endpoint’s UUID model-binding 500 remains separately documented as `TD-PA-003`.
-- Remote phase-branch verification is complete: backend P1, P2, P2 module-colocation, P2 readiness-fixture, P3 validation, P3 vendor-authoring, P4, and multi-category support refs are present; the vendor P3 and P5 phase refs are present under their required flat names. Backend story `product-authoring-pluggable-families/main` is at `ef48eb5`; backend `release-next` remains `df7fa7f` and untouched. Vendor story is `e9096f8`; vendor `release-next` remains `ba17fba` and untouched.
+- Remote phase-branch verification is complete: backend P1, P2, P2 module-colocation, P2 readiness-fixture, P3 validation, P3 vendor-authoring, P4, and multi-category support refs are present; the vendor P3 and P5 phase refs are present under their required flat names. Backend story `product-authoring-pluggable-families/main` is at `ef48eb5`; backend `release-next` remains `df7fa7f` and untouched. Vendor story is at `6e4dd18` after the focused admin visibility merge; vendor `release-next` remains `ba17fba` and untouched.
 - P3 validation/persistence is documented in `REPORTS/TASK-product-authoring-p3-validation-persistence-plan.md`: family-owned retail capability validation routes through the existing strategy registry; phase commit `5659f3b` merged into story commit `236e891`, and 83 ProductManagement tests / 343 assertions, PHPStan, explicit-file Pint, and `git diff --check` pass.
 - Normal “commit and push” requests use Git commands only. GitHub/PR tooling requires an explicit GitHub/PR request. The story branch is `product-authoring-pluggable-families/main`; phase branches use `product-authoring-pluggable-families/<phase-name>`. After an approved phase merge, push the story branch; story-to-release merges still wait for separate explicit user approval after verification.
 - New engineering design, investigation, triage, plan, and verification artifacts must be organized under the connected Drive root [`ecommerce`](https://drive.google.com/drive/folders/1Z0UV82Tmz298aO6jqlBv473t7V7iyxbH); the product-authoring workstream now has `design`, `investigations`, `triage`, `plans`, and `verification` subfolders. Brain governance and state files remain local authoritative records.
@@ -100,10 +100,12 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Admin index/detail Zod schemas now accept the nullable onboarding projection;
   no backend, consumer, or mobile contract change was required.
 - TypeScript, ESLint, formatting, `git diff --check`, vendor checks, and the
-  production build with `NODE_ENV=production` passed. Browser smoke is pending
-  only because the local Playwright Chromium executable is unavailable.
-- The legacy onboarding branch remains preserved; no story or `release-next`
-  merge occurred.
+  production build with `NODE_ENV=production` passed. Admin list/detail browser
+  smoke and seeded no-store onboarding/product-guard browser smoke passed with
+  no browser console errors.
+- Focused branch commit `3105157` was merged into vendor story commit
+  `6e4dd18` and pushed. The legacy onboarding branch remains preserved;
+  `release-next` remains untouched.
 
 ## Verification persona seed reconciliation (2026-08-26)
 

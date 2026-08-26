@@ -1,5 +1,14 @@
 # Memory Change Log
 
+## 2026-08-26 — Merged focused admin onboarding visibility
+
+- Merged verified vendor branch `codex/vendor-admin-onboarding-visibility` at
+  `3105157` into the vendor story with merge commit `6e4dd18`.
+- Pushed `origin/product-authoring-pluggable-families`; vendor `release-next`
+  and the legacy onboarding source branch remain untouched and preserved.
+- Updated the product-authoring roadmap and reconciliation report so the
+  current vendor story topology no longer points at pre-merge commit `e9096f8`.
+
 ## 2026-08-26 — Tightened seeded-persona browser verification preflight
 
 - Confirmed that the deterministic vendor verification seeder exists in the

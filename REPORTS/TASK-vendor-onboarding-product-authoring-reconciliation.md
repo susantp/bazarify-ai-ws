@@ -208,7 +208,26 @@ Changed vendor files:
 Verification: TypeScript, ESLint, formatting, production build with
 `NODE_ENV=production`, `git diff --check`, API producer/schema alignment, and
 the changed-surface React/table key audit passed. The vendor test command exited
-successfully but discovered zero executable test cases. Browser smoke remains
-blocked by the missing local Playwright Chromium executable. The legacy source
-branch remains preserved until browser verification is restored and semantic
-reconciliation passes.
+successfully but discovered zero executable test cases. At the implementation
+checkpoint, browser smoke was blocked by the missing local Playwright Chromium
+executable. The legacy source branch remained preserved until browser
+verification was restored and semantic reconciliation passed.
+
+## Focused branch merge and runtime reconciliation addendum (2026-08-26)
+
+- The approved focused branch `codex/vendor-admin-onboarding-visibility` at
+  `3105157` was merged into the vendor story branch by merge commit `6e4dd18`
+  and pushed to `origin/product-authoring-pluggable-families`.
+- Browser verification was restored through the running local vendor app after
+  applying the two pending authoring migrations and rerunning the approved
+  `VendorVerificationPersonaSeeder`.
+- Admin `/vendors` rendered onboarding state and next action for the no-store
+  vendor. Admin vendor detail rendered the Overview, Onboarding, Store, and
+  Access tabs; the Onboarding tab showed `store setup pending`, `create store`,
+  and Product Authoring `Blocked`.
+- The seeded no-store persona successfully logged in, `/onboarding` rendered
+  identity verification as the next action, and `/products/create` rendered
+  the `Store Required` guard. No browser console errors or duplicate React-key
+  warnings were recorded.
+- The legacy onboarding source branch remains preserved. Vendor and backend
+  `release-next` branches remain untouched.
