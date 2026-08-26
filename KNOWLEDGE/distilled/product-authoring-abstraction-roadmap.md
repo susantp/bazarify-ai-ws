@@ -101,6 +101,12 @@ renderer. The source branch must remain available until admin semantic
 reconciliation and verification pass. Full evidence and the exact verification
 checklist are in `REPORTS/TASK-vendor-onboarding-product-authoring-reconciliation.md`.
 
+The focused branch is now `codex/vendor-admin-onboarding-visibility`, based on
+story commit `e9096f8`. Its implementation is complete and verified through
+static checks and a production build; browser smoke remains pending because
+the local Playwright Chromium executable is unavailable. No story or
+`release-next` merge has occurred.
+
 Manual sibling maintenance retained in scope: backend `modules_statuses.json` no longer contains the irrelevant `Enum` entry.
 
 Implementation must preserve existing retail products, store-category authorization, global product SKU uniqueness, and backend-owned sellability/fulfillment rules.

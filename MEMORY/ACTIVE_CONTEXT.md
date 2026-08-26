@@ -88,6 +88,23 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - The prior “unmerged” statements in this checkpoint are historical pre-merge
   observations; the current topology above is authoritative.
 
+## Admin onboarding visibility implementation (2026-08-26)
+
+- Focused vendor branch `codex/vendor-admin-onboarding-visibility` was created
+  from vendor story commit `e9096f8`.
+- Admin vendor list now consumes and renders canonical onboarding state and
+  next action with unique table-column keys.
+- Admin vendor detail now exposes Overview, Onboarding, Store, and Access tabs;
+  onboarding state, next action, onboarding UUID, and product-authoring
+  readiness come from the backend-owned projection.
+- Admin index/detail Zod schemas now accept the nullable onboarding projection;
+  no backend, consumer, or mobile contract change was required.
+- TypeScript, ESLint, formatting, `git diff --check`, vendor checks, and the
+  production build with `NODE_ENV=production` passed. Browser smoke is pending
+  only because the local Playwright Chromium executable is unavailable.
+- The legacy onboarding branch remains preserved; no story or `release-next`
+  merge occurred.
+
 ## Reports
 - `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`
 - `REPORTS/TASK-product-authoring-pluggable-families-plan.md`

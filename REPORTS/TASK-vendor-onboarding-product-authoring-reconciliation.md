@@ -177,3 +177,38 @@ Before the focused admin branch is considered reconciled, verify:
 - Roadmap: `KNOWLEDGE/distilled/product-authoring-abstraction-roadmap.md`
 - Product-authoring plan: `REPORTS/TASK-product-authoring-pluggable-families-plan.md`
 - P5 checkpoint: `REPORTS/TASK-product-authoring-p5-phase-checkpoint.md`
+
+## Focused admin visibility implementation addendum (2026-08-26)
+
+The focused branch was created from vendor story commit `e9096f8`:
+`codex/vendor-admin-onboarding-visibility`. Only the missing admin onboarding
+consumer behavior was implemented; the legacy branch was not merged or
+cherry-picked wholesale.
+
+Implemented:
+
+- Admin vendor list now renders canonical onboarding state and next action with
+  unique structural column keys.
+- Admin index and detail Zod payload schemas now accept the backend's nullable
+  onboarding projection, including the no-store compatibility shape.
+- Admin vendor detail now has Overview, Onboarding, Store, and Access tabs.
+- Onboarding state, next action, onboarding UUID, and product-authoring
+  readiness are displayed from the backend-owned projection.
+- Store readiness falls back to `store.onboarding.product_authoring_ready`,
+  matching the current backend serializer instead of treating the optional
+  legacy store field as authoritative.
+
+Changed vendor files:
+
+- `src/modules/admin/users/components/client/UsersServerTable.tsx`
+- `src/modules/admin/users/components/server/UserDetailView.tsx`
+- `src/modules/auth/domain/schemas/payloads/AdminUserIndexPayloadSchema.ts`
+- `src/modules/auth/domain/schemas/payloads/AdminUserDetailPayloadSchema.ts`
+
+Verification: TypeScript, ESLint, formatting, production build with
+`NODE_ENV=production`, `git diff --check`, API producer/schema alignment, and
+the changed-surface React/table key audit passed. The vendor test command exited
+successfully but discovered zero executable test cases. Browser smoke remains
+blocked by the missing local Playwright Chromium executable. The legacy source
+branch remains preserved until browser verification is restored and semantic
+reconciliation passes.
