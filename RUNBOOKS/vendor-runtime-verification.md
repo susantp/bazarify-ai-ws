@@ -47,6 +47,22 @@ enabled or copied into a production environment.
    stores, onboarding states, sellable categories, and retail profiles needed
    by browser checks.
 
+   Before using any local login shortcut, reconcile the live database with the
+   backend seeder. The backend source and wiring are authoritative for persona
+   identities and credentials; frontend button labels and previously observed
+   rows are not evidence that the current database is seeded. Confirm that
+   `VendorVerificationPersonaSeeder` is still included by
+   `VendorDatabaseSeeder`, run the seeder when the persona is absent or stale,
+   and verify the expected user/store/onboarding state before opening the
+   browser. An `Unauthorized` response from a canonical persona is therefore
+   a seed-state recovery signal first, not proof that the persona is invalid.
+
+   The persona seeder is idempotent but is not non-destructive: it intentionally
+   removes stores owned by the admin/no-store fixture owners and resets the
+   canonical store-backed fixture state. Obtain explicit approval before
+   running it against a shared local database, even when the command is being
+   used only for verification.
+
 4. Start the vendor portal from its source-of-truth repository:
 
    ```bash
@@ -225,8 +241,11 @@ from a stale tab.
 
 ## Recovery Checklist
 
-- `Unauthorized` or missing persona: rerun the idempotent
-  `VendorVerificationPersonaSeeder`, then retry authentication.
+- `Unauthorized` or missing persona: inspect the backend
+  `VendorVerificationPersonaSeeder` and `VendorDatabaseSeeder` wiring, rerun
+  the idempotent persona seeder, verify the expected database state, and only
+  then retry authentication. Do not conclude that a canonical persona is
+  unavailable from the frontend response alone.
 - Store-type selector says defaults are being configured: run
   `vendor:ensure-onboarding-bootstrap`; do not bypass the fail-closed rule or
   insert ad hoc store types from the browser.

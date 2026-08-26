@@ -105,6 +105,25 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - The legacy onboarding branch remains preserved; no story or `release-next`
   merge occurred.
 
+## Verification persona seed reconciliation (2026-08-26)
+
+- A live browser check initially attempted the vendor `Dev Login` shortcut
+  before reconciling the current backend database with the authoritative
+  `VendorVerificationPersonaSeeder`, which is wired through
+  `VendorDatabaseSeeder` and documented in `RUNBOOKS/vendor-runtime-verification.md`.
+- The seeder exists and defines the canonical no-store, incomplete, ready, and
+  multi-category personas. The live database currently shows older fixture
+  records, so the canonical `vendor.no-store@bazarify.local` shortcut returned
+  `Unauthorized`; this is not evidence that the persona or seeder is absent.
+- After explicit approval, the two pending authoring migrations were applied
+  and the local persona seeder completed successfully. Read-only verification
+  now confirms the canonical no-store, incomplete, ready, and multi-category
+  identities and readiness states. The seeded no-store browser login now
+  succeeds: `/onboarding` shows identity verification pending, and
+  `/products/create` reaches the `Store Required` guard with no browser console
+  errors. The preflight ordering is now a durable runbook rule and
+  mistake-ledger entry.
+
 ## Reports
 - `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`
 - `REPORTS/TASK-product-authoring-pluggable-families-plan.md`

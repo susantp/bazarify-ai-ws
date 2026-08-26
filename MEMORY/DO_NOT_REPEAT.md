@@ -23,6 +23,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-15: Embedding backend bootstrap logic in serving-container infrastructure
 - M-16: Using GitHub publishing tooling for a plain commit-and-push request
 - M-17: Placing module-owned backend artifacts outside their owning module
+- M-18: Attempting persona browser login before reconciling seeded database state
 
 ---
 
@@ -149,3 +150,20 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 **Mistake:** ProductManagement authoring migrations and tests were added to the backend-level `database/migrations/` and `tests/Unit/` directories even though the module already owns its migration loader and test suites.
 
 **Rule:** Apply the global module-first packaging invariant from `KNOWLEDGE/INVARIANTS.md` to every code edit in every sibling repository. This incident is one backend example; do not treat the correction as ProductManagement-only or backend-only.
+
+## M-18: Attempting persona browser login before reconciling seeded database state
+
+**Mistake:** Tested a local vendor verification persona from the frontend
+login shortcuts before checking whether the live backend database had been
+seeded from the current `VendorVerificationPersonaSeeder`. An `Unauthorized`
+response was treated as a missing/invalid fixture even though the seeder was
+present, wired through `VendorDatabaseSeeder`, and documented in the runtime
+runbook.
+
+**Rule:** Before any seeded-persona browser login, inspect the backend seeder
+source and wiring, run the idempotent persona seeder when the live state is
+absent or stale, and verify the expected user/store/onboarding state. Treat
+`Unauthorized` for a canonical persona as a seed-state reconciliation signal
+until that preflight is complete. Follow `RUNBOOKS/vendor-runtime-verification.md`.
+“Idempotent” does not mean non-destructive: obtain approval before running the
+seeder because it resets stores owned by fixture users.

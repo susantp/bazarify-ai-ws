@@ -1,5 +1,21 @@
 # Memory Change Log
 
+## 2026-08-26 — Tightened seeded-persona browser verification preflight
+
+- Confirmed that the deterministic vendor verification seeder exists in the
+  backend and is wired through `VendorDatabaseSeeder`; the earlier `Unauthorized`
+  result came from testing against stale live fixture data before seeding.
+- Tightened `RUNBOOKS/vendor-runtime-verification.md` so agents must inspect
+  seeder source/wiring and reconcile the live database before using local login
+  shortcuts. `Unauthorized` for a canonical persona is now treated as a
+  seed-state recovery signal until that preflight is complete. The runbook now
+  also makes explicit that the idempotent seeder resets fixture-owned stores
+  and requires approval against a shared local database.
+- Added the durable mistake-ledger entry M-18 and recorded the current
+  continuation state in `MEMORY/ACTIVE_CONTEXT.md`. After approval, the two
+  pending authoring migrations and persona seeding completed, and the seeded
+  no-store login/onboarding/product guard smoke passed without console errors.
+
 ## 2026-08-25 — Reconciled P5 story merges with Brain records
 
 - Verified from Git parentage that vendor P5 commit `d070117` is merged into
