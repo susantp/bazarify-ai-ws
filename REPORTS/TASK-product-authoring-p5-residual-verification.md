@@ -138,10 +138,10 @@ build uncertainty without changing the residual-debt decisions:
   action. These were not reproduced in the isolated admin list/detail smoke;
   they remain visible development-runtime follow-up signals.
 
-TD-PA-002 remains open only because the build was not isolated from the active
-development process; the production build itself is now verified. TD-PA-004
-and TD-PA-005 remain unchanged. No code, branch topology, or `release-next`
-ref changed during this verification.
+TD-PA-002 is resolved: the development process was stopped, generated `.next`
+residue was removed, and the production build passed independently before the
+development server was restored. TD-PA-004 and TD-PA-005 remain unchanged. No
+code, branch topology, or `release-next` ref changed during this verification.
 
 ## Git/Brain reconciliation addendum (2026-08-25)
 

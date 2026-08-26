@@ -120,7 +120,6 @@ Checks completed against the updated vendor story:
 
 Residual signals remain explicit: mixed development navigation logged React
 negative-timestamp performance diagnostics and a `NEXT_REDIRECT` from the
-onboarding action; the isolated admin routes were clean. TD-PA-002 therefore
-remains open only for an independently isolated build process, while
-TD-PA-004 and TD-PA-005 remain separate documented debt. This evidence does
-not authorize a `release-next` merge.
+onboarding action; the isolated admin routes were clean. TD-PA-002 is resolved
+by the isolated build recorded above. TD-PA-004 and TD-PA-005 remain separate
+documented debt. This evidence does not authorize a `release-next` merge.

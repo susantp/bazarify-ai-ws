@@ -183,9 +183,11 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
   performance diagnostics and a logged onboarding `NEXT_REDIRECT`; preserve
   these as follow-up signals rather than calling the browser console globally
   clean.
-- TD-PA-002 remains open only for clean-process build isolation. TD-PA-004
-  (363 ProductManagement PHPStan findings) and TD-PA-005 (bundled Chromium
-  health) remain open. No story-to-`release-next` merge is authorized or done.
+- TD-PA-002 is resolved: the dev process was stopped, generated `.next` residue
+  was removed, and `NODE_ENV=production bun run build` passed before the dev
+  server was restored on port 3000. TD-PA-004 (363 ProductManagement PHPStan
+  findings) and TD-PA-005 (bundled Chromium health) remain open. No
+  story-to-`release-next` merge is authorized or done.
 - Resume from `REPORTS/TASK-product-authoring-p5-phase-checkpoint.md` and
   `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md` before
   any release decision.

@@ -1075,3 +1075,8 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
 - Evidence is recorded in `REPORTS/TASK-product-authoring-p5-phase-checkpoint.md`,
   `REPORTS/TASK-product-authoring-p5-residual-verification.md`, and
   `KNOWLEDGE/distilled/product-authoring-abstraction-roadmap.md`.
+- Resolved `TD-PA-002` through an isolated vendor build: stopped the dev
+  server, removed only generated `.next` residue, passed
+  `NODE_ENV=production bun run build`, restored the server on port 3000, and
+  updated the deferred-debt and P5 records. `TD-PA-004` and `TD-PA-005` remain
+  open.

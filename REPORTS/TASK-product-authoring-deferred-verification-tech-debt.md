@@ -1,7 +1,7 @@
 # Product Authoring — Deferred Verification Technical Debt
 
-Date: 2026-08-24
-Status: TD-PA-001 and TD-PA-003 are resolved; TD-PA-002, TD-PA-004, and TD-PA-005 remain open
+Date: 2026-08-24 (updated 2026-08-26)
+Status: TD-PA-001, TD-PA-002, and TD-PA-003 are resolved; TD-PA-004 and TD-PA-005 remain open
 
 ## Problem statement
 
@@ -44,7 +44,7 @@ implementation and evidence are in
 The backend fix is pushed as commit `9319fec` on
 `product-authoring-pluggable-families/td-pa-001-retail-import-verification`.
 
-### TD-PA-002 — Clean vendor production-build rerun
+### TD-PA-002 — Clean vendor production-build rerun — resolved
 
 Owner: Vendor developer-experience/verification maintainers.
 
@@ -54,11 +54,12 @@ The build passed during this P5 continuation, but the dev server was kept
 running for browser verification, so the clean-isolation criterion is not yet
 closed.
 
-Resume criteria: stop the active local vendor development process at a safe
-time, remove only stale generated build residue if present, rerun the
-production build, and record the result independently from the already-passed
-static checks. Do not change application code merely to avoid interrupting a
-user's active local session.
+Resolution: stopped the vendor development process, removed only the generated
+`/Users/apache/techbizz/bazzarify-vendor/.next` cache, and ran
+`NODE_ENV=production bun run build` successfully on story commit `6e4dd18`.
+TypeScript completed, all eight static pages generated, and the full route
+manifest was finalized. The vendor development server was then restored on
+port 3000. No application code changed.
 
 ### TD-PA-003 — Product delete route model binding — resolved
 
@@ -113,7 +114,7 @@ the explicit executable override as a documented recovery path.
 
 - Complete the full cross-repository contract audit before calling the retail
   release verification complete.
-- Complete TD-PA-002 and TD-PA-004 before treating the product-authoring
+- Complete TD-PA-004 before treating the product-authoring
   verification set as fully green.
 - Complete TD-PA-005 before claiming the bundled Playwright Chromium runtime
   is healthy; it does not block the P5 product behavior evidence because the
