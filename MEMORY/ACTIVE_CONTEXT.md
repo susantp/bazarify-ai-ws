@@ -191,3 +191,7 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Resume from `REPORTS/TASK-product-authoring-p5-phase-checkpoint.md` and
   `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md` before
   any release decision.
+- TD-PA-004 first slice is scoped to the ten deprecated `Request::get()` calls
+  in five ProductManagement controllers; migrate to `$request->input()` with
+  keys/defaults unchanged, then verify. Keep the four test-only
+  `imagedestroy()` findings as a separate slice.

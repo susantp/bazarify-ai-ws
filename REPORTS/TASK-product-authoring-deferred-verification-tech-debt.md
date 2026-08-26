@@ -34,6 +34,18 @@ authoring regression.
 
 ## Deferred technical debt
 
+### TD-PA-004 first bounded slice — controller request accessor migration
+
+The first remediation slice is limited to the ten deprecated
+`Illuminate\Http\Request::get()` calls reported in these ProductManagement
+controllers: `AttributeController`, `SpecificationController`,
+`CategoryController`, `ViewSpecificationsController`, and `ProductController`.
+Replace them with Laravel's supported `$request->input()` API while preserving
+the existing keys and defaults. Verify the affected focused tests, Pint,
+PHPStan, and the changed-file deprecation scan. The four deprecated
+`imagedestroy()` calls in `CategorySchemaManagementTest` remain a separate
+test-only slice and must not be mixed into this controller change.
+
 ### TD-PA-001 — Retail import browser walkthrough — resolved
 
 The valid and invalid retail import flows were run against the ready persona

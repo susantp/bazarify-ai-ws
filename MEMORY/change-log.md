@@ -1080,3 +1080,6 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   `NODE_ENV=production bun run build`, restored the server on port 3000, and
   updated the deferred-debt and P5 records. `TD-PA-004` and `TD-PA-005` remain
   open.
+- Scoped the first `TD-PA-004` remediation slice to the ten deprecated Laravel
+  request accessors in five ProductManagement controllers; test-only
+  `imagedestroy()` findings remain separate.
