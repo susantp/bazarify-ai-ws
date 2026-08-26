@@ -4,7 +4,7 @@
 Product authoring phased implementation and merge workflow
 
 ## Status
-Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 and focused admin onboarding visibility are merged into the vendor story at `6e4dd18`. TD-PA-001 retail-import verification remains complete on isolated backend commit `9319fec`; neither story branch has been merged into `release-next`, and no story-to-release merge is automatic.
+Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 and focused admin onboarding visibility are merged into the vendor story at `6e4dd18`. TD-PA-001 retail-import verification is merged into the backend story at `6f06f20`; backend deprecation cleanup is pushed through the same story merge, with PHPStan now at 349 non-deprecation findings and zero deprecated diagnostics. Neither story branch has been merged into `release-next`, and no story-to-release merge is automatic.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.
@@ -18,8 +18,8 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - The detailed phased plan is `REPORTS/TASK-product-authoring-pluggable-families-plan.md`; P1 through P4 are complete on the story branch, with no new family activation. The next implementation phase is P5, the vendor dynamic authoring renderer.
 - P4 implementation is complete: backend phase commit `8293840` was pushed on `product-authoring-pluggable-families/p4-authoring-schema-contract`, merged into story commit `8b5d11a`, and pushed to `product-authoring-pluggable-families/main`. It adds the additive `product-authoring.v1` schema to the existing authorized category/profile context and product edit bootstrap, with stable field keys, taxonomy metadata, requiredness, validation hints, and fail-closed unavailable fields. P5 vendor dynamic rendering is next. Evidence and residual scope are in `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-implementation.md`; the plan is in `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-plan.md` and synced to Drive.
 - The P4 plan is synced to Drive [`plans`](https://drive.google.com/file/d/1vvzbFr0_346nMCaADQJV08QMxVTgQVd7/view?usp=drivesdk), and the implementation evidence is synced to Drive [`verification`](https://drive.google.com/file/d/1jEyh8LOAwAUjDbU19ELAmrJEHQBXzICr/view?usp=drivesdk).
-- P5 implementation commit `b3f4602` and reproducibility commit `d070117` are merged into vendor story commit `e9096f8`; backend multi-category support `815c343` is merged into backend story commit `ef48eb5`. The plan is `REPORTS/TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-plan.md`, and the original checkpoint/residual reports are reconciled by their 2026-08-25 addenda. Static and browser evidence covers the merged P5/persona code; TD-PA-002, TD-PA-004, and TD-PA-005 remain separate debt. No story branch has been merged into `release-next`. The canonical delete endpoint’s UUID model-binding 500 remains separately documented as `TD-PA-003`.
-- Remote phase-branch verification is complete: backend P1, P2, P2 module-colocation, P2 readiness-fixture, P3 validation, P3 vendor-authoring, P4, and multi-category support refs are present; the vendor P3 and P5 phase refs are present under their required flat names. Backend story `product-authoring-pluggable-families/main` is at `ef48eb5`; backend `release-next` remains `df7fa7f` and untouched. Vendor story is at `6e4dd18` after the focused admin visibility merge; vendor `release-next` remains `ba17fba` and untouched.
+- P5 implementation commit `b3f4602` and reproducibility commit `d070117` are merged into vendor story commit `e9096f8`; backend multi-category support `815c343` is merged into backend story commit `ef48eb5`. The verified TD-PA-001 fix `9319fec` is merged into backend story commit `6f06f20`, whose first parent includes backend deprecation cleanup commits `72b94a6` and `9f45027`. The plan is `REPORTS/TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-plan.md`, and the original checkpoint/residual reports are reconciled by their 2026-08-25 addenda. Static and browser evidence covers the merged P5/persona code; TD-PA-002 is resolved, TD-PA-004 retains 349 non-deprecation findings with zero deprecated diagnostics, and TD-PA-005 remains separate debt. No story branch has been merged into `release-next`. The canonical delete endpoint’s UUID model-binding 500 remains separately documented as `TD-PA-003`.
+- Remote phase-branch verification is complete: backend P1, P2, P2 module-colocation, P2 readiness-fixture, P3 validation, P3 vendor-authoring, P4, multi-category support, and TD-PA-001 refs are present; the vendor P3 and P5 phase refs are present under their required flat names. Backend story `product-authoring-pluggable-families/main` is at `6f06f20`; backend `release-next` remains `df7fa7f` and untouched. Vendor story is at `6e4dd18` after the focused admin visibility merge; vendor `release-next` remains `ba17fba` and untouched.
 - P3 validation/persistence is documented in `REPORTS/TASK-product-authoring-p3-validation-persistence-plan.md`: family-owned retail capability validation routes through the existing strategy registry; phase commit `5659f3b` merged into story commit `236e891`, and 83 ProductManagement tests / 343 assertions, PHPStan, explicit-file Pint, and `git diff --check` pass.
 - Normal “commit and push” requests use Git commands only. GitHub/PR tooling requires an explicit GitHub/PR request. The story branch is `product-authoring-pluggable-families/main`; phase branches use `product-authoring-pluggable-families/<phase-name>`. After an approved phase merge, push the story branch; story-to-release merges still wait for separate explicit user approval after verification.
 - New engineering design, investigation, triage, plan, and verification artifacts must be organized under the connected Drive root [`ecommerce`](https://drive.google.com/drive/folders/1Z0UV82Tmz298aO6jqlBv473t7V7iyxbH); the product-authoring workstream now has `design`, `investigations`, `triage`, `plans`, and `verification` subfolders. Brain governance and state files remain local authoritative records.
@@ -68,7 +68,7 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Cross-repository audit confirmed `product-authoring.v1` is backend-producer /
   vendor-consumer only; consumer and mobile have no matching authoring-schema
   symbols and need no contract change.
-- TD-PA-004 is formally separate with 363 current ProductManagement findings;
+- TD-PA-004 is formally separate with 349 current non-deprecation ProductManagement findings and zero deprecated diagnostics;
   TD-PA-005 tracks the incomplete bundled Playwright Chromium cache. Owners,
   scope, and resume criteria are in the deferred technical-debt report.
 - Vendor static checks, production build, focused backend checks, browser
@@ -167,6 +167,26 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Local image serving now uses a Docker-only one-shot `storage-link` helper before FrankenPHP/queue start; production asset serving remains deployment-specific and must not assume a local `public/storage` link. Evidence: `REPORTS/TASK-local-image-serving-link-2026-08-18.md`.
 - Backlog persisted: send a notification on every onboarding state entry, including initial `identity_verification_pending`, using the existing state machine as event authority. Delivery, channel, recipient, localization, preferences, retries, and deduplication remain an implementation task; no notification code exists yet.
 
+## Latest story reconciliation (2026-08-26)
+
+- Vendor story `product-authoring-pluggable-families` is clean and pushed at
+  `6e4dd18`; its P3, P5, and focused admin onboarding visibility phase work is
+  contained. The legacy `codex/vendor-onboarding-state-machine` remains
+  preserved and synchronized at `e9dc9e5`; its unrelated dependency,
+  slider/table, product-page, styling, and tooling commits were not merged
+  wholesale because the relevant admin behavior was already ported through
+  `3105157`.
+- Backend story `product-authoring-pluggable-families/main` is clean and
+  pushed at `6f06f20`. It contains the verified TD-PA-001 retail-import phase
+  (`9319fec`), all product-authoring P1–P5 support merges, and the two backend
+  deprecation cleanup commits (`72b94a6`, `9f45027`).
+- Vendor `release-next` remains `ba17fba`; backend `release-next` remains
+  `df7fa7f`; neither story has been merged into release-next.
+- ProductManagement PHPStan is now 349 non-deprecation findings with zero
+  deprecated diagnostics. The next work is bounded non-deprecation typing and
+  framework-integration remediation; do not treat the remaining baseline as a
+  P5 contract regression.
+
 ## P5 verification gate reconciliation (2026-08-26)
 
 - Vendor story `product-authoring-pluggable-families` is clean and synchronized
@@ -191,7 +211,24 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Resume from `REPORTS/TASK-product-authoring-p5-phase-checkpoint.md` and
   `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md` before
   any release decision.
-- TD-PA-004 first slice is scoped to the ten deprecated `Request::get()` calls
-  in five ProductManagement controllers; migrate to `$request->input()` with
-  keys/defaults unchanged, then verify. Keep the four test-only
-  `imagedestroy()` findings as a separate slice.
+- TD-PA-004's first deprecation slices are complete: ten deprecated
+  `Request::get()` calls in five ProductManagement controllers now use
+  `$request->input()`, and four test-only `imagedestroy()` calls now use
+  explicit `unset()` cleanup. Verification reduced the baseline to 349
+  non-deprecation findings with zero deprecated diagnostics.
+
+## Final current-state correction (2026-08-26)
+
+The later story merge supersedes the older P5 gate snapshot above:
+
+- Backend story `product-authoring-pluggable-families/main` is clean and
+  synchronized at `6f06f20`, not the historical `ef48eb5`. TD-PA-001 (`9319fec`)
+  is merged there, and its first parent contains deprecation cleanup commits
+  `72b94a6` and `9f45027`.
+- ProductManagement PHPStan now has 349 non-deprecation findings and zero
+  deprecated diagnostics. TD-PA-004 remains open only for the non-deprecation
+  baseline; TD-PA-005 remains the separate bundled-Chromium follow-up.
+- Vendor story remains clean and synchronized at `6e4dd18`; vendor and backend
+  `release-next` remain untouched at `ba17fba` and `df7fa7f`.
+- The legacy vendor onboarding branch remains preserved at `e9dc9e5` and must
+  not be deleted until semantic reconciliation is no longer required.

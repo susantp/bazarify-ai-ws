@@ -1083,3 +1083,9 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
 - Scoped the first `TD-PA-004` remediation slice to the ten deprecated Laravel
   request accessors in five ProductManagement controllers; test-only
   `imagedestroy()` findings remain separate.
+- Completed and pushed the remaining ProductManagement deprecation cleanup:
+  controller request accessors and test image cleanup now use supported APIs;
+  PHPStan moved from 363 to 349 findings with zero deprecated diagnostics.
+  Merged verified TD-PA-001 into backend story `6f06f20`; vendor story remains
+  `6e4dd18`, both `release-next` refs remain untouched, and the legacy vendor
+  onboarding branch remains preserved.

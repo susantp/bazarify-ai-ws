@@ -99,7 +99,8 @@ topology is authoritative:
 ## Verification Gate addendum (2026-08-26)
 
 The vendor story is synchronized at `6e4dd18` and the backend story is
-synchronized at `ef48eb5`; Brain is synchronized at `23cd048`. No files were
+synchronized at `6f06f20`; Brain was synchronized at `3fe8094` before this
+documentation addendum. No files were
 changed in the vendor or backend worktrees during this verification pass, and
 neither story was merged into `release-next`.
 
@@ -123,3 +124,33 @@ negative-timestamp performance diagnostics and a `NEXT_REDIRECT` from the
 onboarding action; the isolated admin routes were clean. TD-PA-002 is resolved
 by the isolated build recorded above. TD-PA-004 and TD-PA-005 remain separate
 documented debt. This evidence does not authorize a `release-next` merge.
+
+## Story branch reconciliation addendum (2026-08-26)
+
+- Backend TD-PA-001 commit `9319fec` is merged into the backend story by merge
+  commit `6f06f20`.
+- Backend deprecation cleanup commits `72b94a6` and `9f45027` are included in
+  the first parent of that story merge; the current backend story tip is
+  `6f06f20`.
+- All vendor P3/P5/admin phase work remains merged into vendor story `6e4dd18`.
+- Vendor and backend `release-next` remain untouched. The legacy vendor
+  onboarding branch remains preserved and is not merged wholesale.
+
+## Current topology addendum (2026-08-26)
+
+This is the latest reconciliation for continuing work:
+
+- Backend story `product-authoring-pluggable-families/main` is synchronized at
+  `6f06f20`. It contains TD-PA-001 phase commit `9319fec`; its first parent
+  contains deprecation-cleanup commits `72b94a6` and `9f45027`.
+- ProductManagement PHPStan is now at 349 non-deprecation findings with zero
+  deprecated diagnostics. The remaining 349 findings stay under TD-PA-004;
+  bundled Chromium health remains TD-PA-005.
+- Vendor story `product-authoring-pluggable-families` is synchronized at
+  `6e4dd18` and contains the P3, P5, and focused admin-onboarding slices.
+- The legacy vendor onboarding source branch remains preserved at `e9dc9e5`.
+  Its unrelated dependency, slider/table, product-editor, styling, and
+  tooling changes must not be merged wholesale; the focused admin behavior is
+  already represented by the story merge.
+- Backend `release-next` (`df7fa7f`) and vendor `release-next` (`ba17fba`)
+  remain untouched. No release merge is implied by this checkpoint.

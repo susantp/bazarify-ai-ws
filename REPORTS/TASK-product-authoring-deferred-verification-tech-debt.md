@@ -34,17 +34,19 @@ authoring regression.
 
 ## Deferred technical debt
 
-### TD-PA-004 first bounded slice — controller request accessor migration
+### TD-PA-004 first bounded slice — controller request accessor migration — resolved
 
 The first remediation slice is limited to the ten deprecated
 `Illuminate\Http\Request::get()` calls reported in these ProductManagement
 controllers: `AttributeController`, `SpecificationController`,
 `CategoryController`, `ViewSpecificationsController`, and `ProductController`.
-Replace them with Laravel's supported `$request->input()` API while preserving
-the existing keys and defaults. Verify the affected focused tests, Pint,
-PHPStan, and the changed-file deprecation scan. The four deprecated
-`imagedestroy()` calls in `CategorySchemaManagementTest` remain a separate
-test-only slice and must not be mixed into this controller change.
+They were replaced with Laravel's supported `$request->input()` API with keys
+and defaults unchanged. Pint and the affected controller tests passed. The
+ProductManagement PHPStan baseline fell from 363 to 353, with no deprecated
+diagnostics remaining in the controllers. The four deprecated `imagedestroy()`
+calls in `CategorySchemaManagementTest` were then handled as a separate
+test-only slice; the affected suite and Pint passed, and the final baseline is
+349 with zero deprecated diagnostics.
 
 ### TD-PA-001 — Retail import browser walkthrough — resolved
 
@@ -54,7 +56,8 @@ images, variants, idempotent processing, and exact cleanup passed. The
 implementation and evidence are in
 `REPORTS/TASK-product-authoring-td-pa-001-retail-import-verification.md`.
 The backend fix is pushed as commit `9319fec` on
-`product-authoring-pluggable-families/td-pa-001-retail-import-verification`.
+`product-authoring-pluggable-families/td-pa-001-retail-import-verification` and
+is now merged into the backend story by merge commit `6f06f20`.
 
 ### TD-PA-002 — Clean vendor production-build rerun — resolved
 
@@ -94,16 +97,30 @@ Owner: Backend/ProductManagement maintainers.
 
 Scope: the existing ProductManagement module baseline, including application
 and test findings that predate this P5 verification slice. The current story
-baseline reports 363 findings; this is not a P5 authoring-contract failure.
+baseline reports 349 non-deprecation findings; this is not a P5
+authoring-contract failure. All 14 PHPStan deprecation findings from the prior
+baseline have been removed.
 
 Decision: formally separate this as a bounded backend quality-remediation
 slice. Do not weaken PHPStan configuration, baseline away findings, or hide
 new findings to close a product phase.
 
-Resume criteria: classify the 363 findings by module and rule, fix them in
-bounded commits, require zero new findings per slice, and only close TD-PA-004
-when the full ProductManagement analysis reports zero findings under the
-unchanged PHPStan/Larastan configuration.
+Resume criteria: classify the remaining 349 findings by module and rule, fix
+them in bounded commits, require zero new findings per slice, and only close
+TD-PA-004 when the full ProductManagement analysis reports zero findings under
+the unchanged PHPStan/Larastan configuration.
+
+### TD-PA-004 deprecation slices — resolved (2026-08-26)
+
+- Backend story commit `72b94a6` replaced ten deprecated `Request::get()` calls
+  in five ProductManagement controllers with `$request->input()`.
+- Backend story commit `9f45027` replaced four deprecated `imagedestroy()` test
+  calls with explicit reference cleanup using `unset()`.
+- Containerized Pint passed for both slices; affected tests passed with 4 tests
+  and 11 assertions for controller behavior, then 5 tests and 21 assertions
+  for category schema image behavior.
+- PHPStan now reports 349 findings with zero deprecated diagnostics. The
+  remaining findings are non-deprecation remediation debt under TD-PA-004.
 
 ### TD-PA-005 — Playwright bundled Chromium runtime health
 

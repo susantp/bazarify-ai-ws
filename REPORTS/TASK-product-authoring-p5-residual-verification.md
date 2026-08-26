@@ -143,6 +143,19 @@ residue was removed, and the production build passed independently before the
 development server was restored. TD-PA-004 and TD-PA-005 remain unchanged. No
 code, branch topology, or `release-next` ref changed during this verification.
 
+## Backend story reconciliation addendum (2026-08-26)
+
+The backend story now contains the verified TD-PA-001 retail-import fix and
+both deprecation-cleanup slices. Merge commit `6f06f20` integrates phase
+commit `9319fec` after backend commits `72b94a6` and `9f45027`; the current
+backend story ref is pushed and synchronized at `6f06f20`.
+
+The ProductManagement baseline is now 349 non-deprecation findings with zero
+deprecated diagnostics. The remaining PHPStan work is still a separate
+bounded-remediation stream and does not block the already verified P5 behavior
+by itself. Vendor story `6e4dd18`, backend story `6f06f20`, and Brain remain
+separate from both `release-next` refs.
+
 ## Git/Brain reconciliation addendum (2026-08-25)
 
 This report’s verification evidence predates the subsequent story merges. The

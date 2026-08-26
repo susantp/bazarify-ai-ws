@@ -1,6 +1,6 @@
 # Product authoring abstraction roadmap
 
-Status: retail-only foundation implemented; pluggable product-family P1 registry seam and P2 versioned profile foundation are implemented and merged into the story branch; no-store, incomplete, ready, and independent multi-category local browser personas, ready-vendor create/edit persistence, and the canonical ready-vendor retail-import valid/invalid walkthrough are exercised. The vendor-only authoring contract audit is complete, and the updated vendor story passes the proper `NODE_ENV=production` build, static checks, and focused live browser smoke. TD-PA-002 clean-process build isolation is resolved; the ProductManagement PHPStan baseline (`TD-PA-004`) and bundled Playwright Chromium runtime health (`TD-PA-005`) remain open before retail release.
+Status: retail-only foundation implemented; pluggable product-family P1 registry seam and P2 versioned profile foundation are implemented and merged into the story branch; no-store, incomplete, ready, and independent multi-category local browser personas, ready-vendor create/edit persistence, and the canonical ready-vendor retail-import valid/invalid walkthrough are exercised. The vendor-only authoring contract audit is complete, and the updated vendor story passes the proper `NODE_ENV=production` build, static checks, and focused live browser smoke. TD-PA-002 clean-process build isolation is resolved, and all ProductManagement deprecations are cleared; the remaining ProductManagement PHPStan baseline (`TD-PA-004`, 349 non-deprecation findings) and bundled Playwright Chromium runtime health (`TD-PA-005`) remain open before retail release.
 
 Detailed evidence: `REPORTS/TASK-product-authoring-abstraction-analysis.md`, `REPORTS/TASK-product-authoring-pluggable-families-plan.md`.
 
@@ -66,7 +66,7 @@ Implementation status:
 - Phase 3A — implemented: vendor capability profile reachable from the account menu.
 - Phase 4 — implemented: import preflight and processing use the canonical profile resolver.
 - Phase 5 — audited: consumer/mobile retail compatibility preserved; no new family exposed.
-- Phase 6 — locally verified for the exercised paths; no-store, incomplete, ready, and independent multi-category browser personas pass, a temporary ready-vendor create/edit flow was persisted and cleaned up successfully, and the canonical ready-vendor retail-import valid/invalid walkthrough passed with queue processing and exact cleanup. The empty-specification mismatch between the live import guide and preflight validator was corrected under `TD-PA-001`. The vendor-only cross-repository authoring contract audit is complete. Remaining technical debt is the clean vendor production build (`TD-PA-002`), ProductManagement PHPStan baseline (`TD-PA-004`), and bundled Playwright Chromium runtime health (`TD-PA-005`). The deterministic local procedure is `RUNBOOKS/vendor-runtime-verification.md`; evidence is documented in `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`, `REPORTS/TASK-product-authoring-cross-repo-contract-verification.md`, `REPORTS/TASK-product-authoring-p5-residual-verification.md`, `REPORTS/TASK-product-authoring-td-pa-001-retail-import-verification.md`, and `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md`.
+- Phase 6 — locally verified for the exercised paths; no-store, incomplete, ready, and independent multi-category browser personas pass, a temporary ready-vendor create/edit flow was persisted and cleaned up successfully, and the canonical ready-vendor retail-import valid/invalid walkthrough passed with queue processing and exact cleanup. The empty-specification mismatch between the live import guide and preflight validator was corrected under `TD-PA-001`. The vendor-only cross-repository authoring contract audit is complete. TD-PA-002 is resolved; remaining technical debt is the 349 non-deprecation ProductManagement PHPStan baseline (`TD-PA-004`) and bundled Playwright Chromium runtime health (`TD-PA-005`). The deterministic local procedure is `RUNBOOKS/vendor-runtime-verification.md`; evidence is documented in `REPORTS/TASK-product-authoring-abstraction-implementation-phases1-6.md`, `REPORTS/TASK-product-authoring-cross-repo-contract-verification.md`, `REPORTS/TASK-product-authoring-p5-residual-verification.md`, `REPORTS/TASK-product-authoring-td-pa-001-retail-import-verification.md`, and `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md`.
 - Pluggable-family P1 — complete: injected registry/resolver seam, retail registration, fail-closed unsupported values, duplicate-registration protection, and focused verification.
 - Pluggable-family P2 — complete: normalized versioned category profiles, active category pointers, product profile references/backfill, immutable definitions, compatibility fallback, and explicit category-change migration protection. Pluggable-family P3 is also complete on the story branch; no new product family is activated by the plan.
 - P2 module-colocation correction — complete on backend commit `2c94af5`, merged into story commit `21cf1e0`: the authoring-profile migration and P0/P1/P2 tests are colocated under `Modules/ProductManagement/`. This records application of the global module-first invariant, not a ProductManagement-only rule.
@@ -124,3 +124,25 @@ The implemented vendor profile is a read-oriented capability snapshot answering:
 - direct actions to complete setup or enter the relevant authoring flow.
 
 It should be reachable from the account menu and onboarding-aware dashboard, use a summary-first responsive layout, and avoid becoming a duplicate authorization system. The backend remains the authority; the profile explains the current authority to the vendor. The same canonical capability contract should feed the profile and product-authoring bootstrap where practical.
+
+## Current story-branch reconciliation (2026-08-26)
+
+The implementation work is synchronized in the story branches, not in
+`release-next`:
+
+- Backend story `product-authoring-pluggable-families/main` is at `6f06f20`,
+  containing TD-PA-001 (`9319fec`) and the two deprecation-cleanup commits
+  (`72b94a6`, `9f45027`). ProductManagement PHPStan reports 349 remaining
+  non-deprecation findings and zero deprecated diagnostics.
+- Vendor story `product-authoring-pluggable-families` is at `6e4dd18`, with
+  P3, P5, and focused admin onboarding visibility integrated.
+- The legacy vendor onboarding branch remains preserved at `e9dc9e5` and is
+  intentionally not merged wholesale because its remaining delta includes
+  unrelated dependency, slider/table, product-editor, styling, and tooling
+  work. The focused admin behavior is already in the vendor story.
+- Backend `release-next` remains `df7fa7f` and vendor `release-next` remains
+  `ba17fba`; neither has been changed by this workstream.
+
+Continue product-authoring verification from the story branches. Keep TD-PA-004
+and TD-PA-005 as explicit follow-up work, and do not delete the preserved legacy
+branch until semantic reconciliation is no longer required.
