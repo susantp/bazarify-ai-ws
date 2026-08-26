@@ -230,5 +230,9 @@ The later story merge supersedes the older P5 gate snapshot above:
   baseline; TD-PA-005 remains the separate bundled-Chromium follow-up.
 - Vendor story remains clean and synchronized at `6e4dd18`; vendor and backend
   `release-next` remain untouched at `ba17fba` and `df7fa7f`.
-- The legacy vendor onboarding branch remains preserved at `e9dc9e5` and must
-  not be deleted until semantic reconciliation is no longer required.
+- The legacy vendor onboarding branch at `e9dc9e5` was semantically reconciled
+  against the vendor story and then deleted locally and remotely; its relevant
+  behavior is represented by story merge `6e4dd18` via focused commit `3105157`.
+- TD-PA-004 remains durable follow-up work: 349 non-deprecation PHPStan
+  findings remain after all deprecated diagnostics were removed. Continue in
+  bounded, zero-regression slices under the unchanged analyzer configuration.

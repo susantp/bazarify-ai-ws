@@ -73,10 +73,10 @@ Implementation status:
 - Pluggable-family P4 — complete: phase commit `8293840` was pushed on backend branch `product-authoring-pluggable-families/p4-authoring-schema-contract`, merged into story commit `8b5d11a`, and pushed to `product-authoring-pluggable-families/main`. The additive `product-authoring.v1` schema is emitted by the existing authorized category/profile bootstrap and product edit `categoryContext`; it publishes stable field keys, capability-gated fields, requiredness, validation hints, and live category specifications/attribute options. The vendor dynamic renderer is P5. Evidence: `REPORTS/TASK-product-authoring-p4-authoring-schema-contract-implementation.md`.
 - Pluggable-family P5 — vendor implementation commit `b3f4602` plus reproducibility commit `d070117` are merged into the vendor story by merge commit `e9096f8`. Backend multi-category support commit `815c343` is merged into the backend story by merge commit `ef48eb5`. The focused admin onboarding visibility commit `3105157` is merged into the vendor story by merge commit `6e4dd18`. The vendor-only authoring-schema audit, independent multi-category evidence, and focused admin browser evidence cover the merged commits. The updated story was rechecked on `2026-08-26`: `NODE_ENV=production bun run build`, TypeScript, ESLint, vendor assertion scripts, admin list/detail browser smoke, and seeded no-store onboarding/product-guard smoke passed; no duplicate-key warning appeared in isolated admin routes. Bun still reports zero registered test cases, and mixed development navigation exposed React negative-timestamp diagnostics plus a logged `NEXT_REDIRECT`; these remain verification follow-up signals, not silently accepted as clean production evidence. TD-PA-002 was resolved on `2026-08-26` after a clean-process build with generated `.next` residue removed; TD-PA-004 and TD-PA-005 remain. Neither story has been merged into `release-next`. The original checkpoint/residual reports retain their pre-merge gate wording and are reconciled by their 2026-08-25/26 addenda.
 
-## Vendor onboarding branch reconciliation
+## Vendor onboarding branch reconciliation (historical)
 
-The vendor onboarding source branch is preserved and synchronized while P5
-continues independently:
+At the time of this reconciliation, the vendor onboarding source branch was
+preserved and synchronized while P5 continued independently:
 
 - Source: `/Users/apache/techbizz/bazzarify-vendor`,
   `codex/vendor-onboarding-state-machine`, HEAD `e9dc9e5`.
@@ -105,8 +105,8 @@ The focused branch `codex/vendor-admin-onboarding-visibility` at `3105157` was
 merged into the vendor story by merge commit `6e4dd18`. Its implementation is
 verified through static checks, a production build, admin list/detail browser
 smoke, and the seeded no-store onboarding/product-guard browser smoke. The
-legacy onboarding source branch remains preserved; `release-next` remains
-untouched.
+legacy onboarding source branch was preserved at that checkpoint;
+`release-next` remained untouched.
 
 Manual sibling maintenance retained in scope: backend `modules_statuses.json` no longer contains the irrelevant `Enum` entry.
 
@@ -136,13 +136,15 @@ The implementation work is synchronized in the story branches, not in
   non-deprecation findings and zero deprecated diagnostics.
 - Vendor story `product-authoring-pluggable-families` is at `6e4dd18`, with
   P3, P5, and focused admin onboarding visibility integrated.
-- The legacy vendor onboarding branch remains preserved at `e9dc9e5` and is
-  intentionally not merged wholesale because its remaining delta includes
-  unrelated dependency, slider/table, product-editor, styling, and tooling
-  work. The focused admin behavior is already in the vendor story.
+- The legacy vendor onboarding branch at `e9dc9e5` was semantically reconciled
+  and then deleted locally and remotely after its relevant behavior was
+  confirmed in the vendor story. It was intentionally not merged wholesale:
+  its remaining delta included unrelated dependency, slider/table,
+  product-editor, styling, and tooling work.
 - Backend `release-next` remains `df7fa7f` and vendor `release-next` remains
   `ba17fba`; neither has been changed by this workstream.
 
 Continue product-authoring verification from the story branches. Keep TD-PA-004
-and TD-PA-005 as explicit follow-up work, and do not delete the preserved legacy
-branch until semantic reconciliation is no longer required.
+and TD-PA-005 as explicit follow-up work. TD-PA-004 specifically tracks the
+349 remaining non-deprecation PHPStan findings and must remain visible until
+bounded remediation closes them.

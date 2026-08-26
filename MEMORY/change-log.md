@@ -1089,3 +1089,11 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   Merged verified TD-PA-001 into backend story `6f06f20`; vendor story remains
   `6e4dd18`, both `release-next` refs remain untouched, and the legacy vendor
   onboarding branch remains preserved.
+- Semantically reconciled the legacy vendor onboarding branch at `e9dc9e5`:
+  self-onboarding was already in the story/P5 tree and admin visibility was
+  already integrated through `3105157` into story merge `6e4dd18`; unrelated
+  legacy changes were excluded. The legacy branch was then explicitly deleted
+  locally and remotely.
+- Kept the remaining 349 non-deprecation ProductManagement PHPStan findings
+  durable as `TD-PA-004` follow-up work; all deprecated diagnostics remain
+  cleared.

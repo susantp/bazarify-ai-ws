@@ -148,9 +148,18 @@ This is the latest reconciliation for continuing work:
   bundled Chromium health remains TD-PA-005.
 - Vendor story `product-authoring-pluggable-families` is synchronized at
   `6e4dd18` and contains the P3, P5, and focused admin-onboarding slices.
-- The legacy vendor onboarding source branch remains preserved at `e9dc9e5`.
-  Its unrelated dependency, slider/table, product-editor, styling, and
-  tooling changes must not be merged wholesale; the focused admin behavior is
-  already represented by the story merge.
+- The legacy vendor onboarding source branch at `e9dc9e5` was semantically
+  reconciled and then deleted locally and remotely. Its unrelated dependency,
+  slider/table, product-editor, styling, and tooling changes were not merged
+  wholesale; the focused admin behavior is represented by the story merge.
 - Backend `release-next` (`df7fa7f`) and vendor `release-next` (`ba17fba`)
   remain untouched. No release merge is implied by this checkpoint.
+
+## Legacy branch closure addendum (2026-08-26)
+
+The legacy branch `codex/vendor-onboarding-state-machine` at `e9dc9e5` has now
+been deleted from both the vendor repository and its remote after semantic
+reconciliation. Vendor self-onboarding was already present in the story/P5
+tree, and the missing admin list/detail visibility was already integrated via
+`3105157` into story merge `6e4dd18`. The old branch’s remaining changes were
+not product-authoring requirements and were intentionally excluded.

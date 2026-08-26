@@ -231,3 +231,16 @@ verification was restored and semantic reconciliation passed.
   warnings were recorded.
 - The legacy onboarding source branch remains preserved. Vendor and backend
   `release-next` branches remain untouched.
+
+## Legacy branch closure addendum (2026-08-26)
+
+Semantic reconciliation is complete. The legacy source branch
+`codex/vendor-onboarding-state-machine` at `e9dc9e5` was not merged wholesale:
+the story/P5 branch already contained self-onboarding, and the focused admin
+visibility behavior was already integrated by `3105157` in story merge
+`6e4dd18`. The remaining legacy delta was unrelated or superseded by the
+current architecture.
+
+After verifying that no relevant behavior remained unique to the source branch,
+the branch was deleted from both the vendor repository and its remote. Vendor
+and backend `release-next` branches remain untouched.
