@@ -166,3 +166,26 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Product image storage is now environment-driven: local Docker `.env.local` selects local storage, production `.env` selects S3, and backend filesystem roots/URLs resolve according to the selected driver. Evidence: `REPORTS/TASK-local-image-storage-driver-fix-2026-08-18.md`.
 - Local image serving now uses a Docker-only one-shot `storage-link` helper before FrankenPHP/queue start; production asset serving remains deployment-specific and must not assume a local `public/storage` link. Evidence: `REPORTS/TASK-local-image-serving-link-2026-08-18.md`.
 - Backlog persisted: send a notification on every onboarding state entry, including initial `identity_verification_pending`, using the existing state machine as event authority. Delivery, channel, recipient, localization, preferences, retries, and deduplication remain an implementation task; no notification code exists yet.
+
+## P5 verification gate reconciliation (2026-08-26)
+
+- Vendor story `product-authoring-pluggable-families` is clean and synchronized
+  at `6e4dd18`; backend story is clean and synchronized at `ef48eb5`; Brain is
+  clean and synchronized at `23cd048`.
+- Updated vendor-story verification passed `NODE_ENV=production bun run build`,
+  `bunx tsc --noEmit`, and `bunx eslint .`. The three vendor assertion scripts
+  passed, but Bun registered zero test cases.
+- Fresh browser smoke passed for the admin vendor list/detail and onboarding
+  tab, plus seeded no-store `/onboarding` and `/products/create` store-required
+  guard. Isolated admin list/detail logs had no duplicate-key warning or route
+  error.
+- Mixed development navigation still showed React negative-timestamp
+  performance diagnostics and a logged onboarding `NEXT_REDIRECT`; preserve
+  these as follow-up signals rather than calling the browser console globally
+  clean.
+- TD-PA-002 remains open only for clean-process build isolation. TD-PA-004
+  (363 ProductManagement PHPStan findings) and TD-PA-005 (bundled Chromium
+  health) remain open. No story-to-`release-next` merge is authorized or done.
+- Resume from `REPORTS/TASK-product-authoring-p5-phase-checkpoint.md` and
+  `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md` before
+  any release decision.

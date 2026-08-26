@@ -119,6 +119,30 @@ The continuation copy is synced to the Drive
 
 https://drive.google.com/file/d/1acZwIHnlKfe50s44XFWQ9xw8VsHagze_/view?usp=drivesdk
 
+## Verification Gate addendum (2026-08-26)
+
+The current vendor story verification supersedes the earlier invocation-level
+build uncertainty without changing the residual-debt decisions:
+
+- `NODE_ENV=production bun run build` passed on vendor story commit `6e4dd18`.
+- Vendor TypeScript and ESLint passed.
+- The three vendor assertion scripts passed, but Bun registered zero test
+  cases; executable assertions must not be described as a conventional test
+  suite.
+- Fresh admin vendor list/detail navigation rendered the canonical onboarding
+  projection and tabs. Seeded no-store navigation rendered `/onboarding` and
+  the `/products/create` store-required guard. No duplicate-key warning was
+  observed in isolated admin routes.
+- A mixed development navigation buffer contained React negative-timestamp
+  performance diagnostics and a logged `NEXT_REDIRECT` from the onboarding
+  action. These were not reproduced in the isolated admin list/detail smoke;
+  they remain visible development-runtime follow-up signals.
+
+TD-PA-002 remains open only because the build was not isolated from the active
+development process; the production build itself is now verified. TD-PA-004
+and TD-PA-005 remain unchanged. No code, branch topology, or `release-next`
+ref changed during this verification.
+
 ## Git/Brain reconciliation addendum (2026-08-25)
 
 This report’s verification evidence predates the subsequent story merges. The

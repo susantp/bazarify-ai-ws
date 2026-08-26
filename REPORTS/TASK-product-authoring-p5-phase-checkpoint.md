@@ -95,3 +95,32 @@ topology is authoritative:
 - Implementation report: `REPORTS/TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-implementation.md`
 - Drive implementation report: https://drive.google.com/file/d/1u6HXosS7l79zEHIEiwhCe3N3zK49FGA6/view?usp=drivesdk
 - P5 plan: `REPORTS/TASK-product-authoring-p5-vendor-dynamic-authoring-renderer-plan.md`
+
+## Verification Gate addendum (2026-08-26)
+
+The vendor story is synchronized at `6e4dd18` and the backend story is
+synchronized at `ef48eb5`; Brain is synchronized at `23cd048`. No files were
+changed in the vendor or backend worktrees during this verification pass, and
+neither story was merged into `release-next`.
+
+Checks completed against the updated vendor story:
+
+- `bunx tsc --noEmit` passed.
+- `bunx eslint .` passed.
+- `bun test` completed the three repository assertion scripts successfully;
+  Bun reports zero registered test cases, so this is not equivalent to a
+  conventional test suite.
+- `NODE_ENV=production bun run build` passed and generated the complete route
+  manifest. The earlier failed build used a non-standard `NODE_ENV` and is not
+  the production-build result.
+- Fresh browser smoke passed for the admin vendor list, admin vendor detail,
+  onboarding tab, seeded no-store `/onboarding`, and the store-required
+  `/products/create` guard. Isolated admin list/detail logs contained no
+  duplicate-key warning or route error.
+
+Residual signals remain explicit: mixed development navigation logged React
+negative-timestamp performance diagnostics and a `NEXT_REDIRECT` from the
+onboarding action; the isolated admin routes were clean. TD-PA-002 therefore
+remains open only for an independently isolated build process, while
+TD-PA-004 and TD-PA-005 remain separate documented debt. This evidence does
+not authorize a `release-next` merge.

@@ -1059,3 +1059,19 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   - the future profile explains vendor/store identity, selling readiness, assigned categories, resolved product profiles, capabilities, and blocked reasons
   - the profile is a read model of backend authority, reachable from the account menu and onboarding-aware dashboard
   - the detailed analysis and durable roadmap remain in `REPORTS/TASK-product-authoring-abstraction-analysis.md` and `KNOWLEDGE/distilled/product-authoring-abstraction-roadmap.md`
+
+## 2026-08-26
+- Reconciled the product-authoring P5 verification gate after vendor story
+  merge `6e4dd18`:
+  - proper `NODE_ENV=production` vendor build passed, correcting the earlier
+    non-standard-environment build interpretation
+  - vendor TypeScript, ESLint, assertion scripts, admin list/detail smoke, and
+    seeded no-store onboarding/product guard passed
+  - Bun registered zero conventional test cases; mixed development navigation
+    exposed React negative-timestamp diagnostics and a logged onboarding
+    `NEXT_REDIRECT`, while isolated admin routes were clean
+  - retained TD-PA-002, TD-PA-004, and TD-PA-005 as explicit follow-up debt
+    and kept `release-next` untouched
+- Evidence is recorded in `REPORTS/TASK-product-authoring-p5-phase-checkpoint.md`,
+  `REPORTS/TASK-product-authoring-p5-residual-verification.md`, and
+  `KNOWLEDGE/distilled/product-authoring-abstraction-roadmap.md`.
