@@ -1,5 +1,22 @@
 # Memory Change Log
 
+## 2026-08-27 — Completed P6 wholesale browser verification
+
+- Started the vendor development server and verified the real
+  profile-driven authoring flow in the in-app browser using the seeded
+  ready-vendor persona.
+- The temporary wholesale category/profile exposed the MOQ field, product
+  creation succeeded with the repository placeholder image, edit hydration
+  returned MOQ 12, and changing it to 18 persisted across a fresh edit load.
+- Browser verification caught two integration defects: the applied wholesale
+  table needed an additive `deleted_at` migration, and the vendor update
+  payload omitted `minimum_order_quantity`. Both were fixed and the migration
+  was applied as batch 19.
+- Browser console had no warning/error entries; vendor TypeScript and lint
+  passed, and backend Pint passed for 581 files.
+- Exact temporary products and category/profile/attribute fixtures were
+  removed. Local DB returned to zero active wholesale profiles.
+
 ## 2026-08-26 — Merged focused admin onboarding visibility
 
 - Merged verified vendor branch `codex/vendor-admin-onboarding-visibility` at
@@ -1097,3 +1114,18 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
 - Kept the remaining 349 non-deprecation ProductManagement PHPStan findings
   durable as `TD-PA-004` follow-up work; all deprecated diagnostics remain
   cleared.
+
+## 2026-08-27
+
+- Started product-authoring P6 with an approved wholesale vertical-slice
+  contract. Wholesale reuses existing variant/SKU/image/inventory/shipping
+  behavior and adds only a family-owned positive MOQ extension; unsupported
+  import/booking/fulfillment expansion remains out of scope.
+- Persisted the P6 contract, implementation sequence, verification requirements,
+  and exit gate in `REPORTS/TASK-product-authoring-p6-wholesale-vertical-slice.md`,
+  linked it from the durable roadmap, and recorded it in active context.
+- Completed the P6 implementation slice across backend and vendor. Migrations
+  18 and 19 are applied; focused and complete ProductManagement suites passed;
+  Pint, PHPStan, vendor typecheck/lint/build, and Octane reload passed. The
+  seeded ready-vendor browser walkthrough also passed for wholesale create and
+  MOQ edit persistence; no wholesale seed activation was added.

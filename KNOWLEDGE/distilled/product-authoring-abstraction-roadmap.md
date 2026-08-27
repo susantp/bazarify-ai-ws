@@ -148,3 +148,20 @@ Continue product-authoring verification from the story branches. Keep TD-PA-004
 and TD-PA-005 as explicit follow-up work. TD-PA-004 specifically tracks the
 349 remaining non-deprecation PHPStan findings and must remain visible until
 bounded remediation closes them.
+
+## P6 execution checkpoint (2026-08-27)
+
+P6 implementation is complete and its verification gate is satisfied. The approved first non-retail
+vertical slice is `wholesale`: a bulk-catalog family that reuses existing
+variant, SKU, image, inventory, and shipping/order semantics while adding only
+the family-owned minimum-order-quantity rule. It is not a second fulfillment
+system and it must not be activated by the enum alone. An active immutable
+category authoring profile must explicitly select `wholesale`.
+
+The contract, touchpoints, implementation sequence, exit gate, and evidence are
+persisted in `REPORTS/TASK-product-authoring-p6-wholesale-vertical-slice.md`.
+The real wholesale browser walkthrough passed with a temporary explicitly
+configured wholesale category and a seeded ready vendor; the temporary records
+were removed afterward. P7 still owns the consumer/cart/order/fulfillment
+contract gate, and P8 still owns import and operational activation. Do not merge into
+`release-next` while this gate is open.

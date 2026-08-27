@@ -236,3 +236,24 @@ The later story merge supersedes the older P5 gate snapshot above:
 - TD-PA-004 remains durable follow-up work: 349 non-deprecation PHPStan
   findings remain after all deprecated diagnostics were removed. Continue in
   bounded, zero-regression slices under the unchanged analyzer configuration.
+
+## P6 active checkpoint (2026-08-27)
+
+- Product-authoring P6 implementation and its browser verification gate are
+  complete on the story worktrees. The selected first
+  non-retail family is `wholesale`.
+- Frozen contract: reuse existing variant/SKU/image/inventory/shipping-order
+  semantics and add a family-owned positive integer MOQ in a one-to-one
+  `wholesale_product_details` extension; no speculative import, booking,
+  service-area, payout, or fulfillment changes.
+- Wholesale remains inactive until an immutable category authoring profile
+  explicitly selects it. Retail profiles and retail behavior must remain
+  unchanged.
+- Durable detail and exit criteria: `REPORTS/TASK-product-authoring-p6-wholesale-vertical-slice.md`.
+- Evidence: complete ProductManagement suite 128/128 (541 assertions), focused
+  wholesale coverage 15/15 (51 assertions), Pint 580 files, PHPStan no errors,
+  vendor typecheck/lint/production build passed, migration batches 18 and 19
+  applied, FrankenPHP/Octane reloaded, and browser verification passed with
+  the seeded ready vendor (MOQ `12` create → `18` edit persistence). The
+  exact temporary browser fixture was removed and local DB has zero active
+  wholesale profiles.
