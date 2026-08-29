@@ -25,6 +25,13 @@ Expo / React Native consumer app, Expo Router, native modules, mobile data fetch
 
 `mobile → consumer → api`. Mobile uses `x-api-token` to consumer. Do not bypass consumer for governed consumer flows.
 
+## Runtime Verification Boundary
+
+The native buyer UI lives here. Validate product, cart, checkout, order, and
+fulfillment behavior with an Android or iOS native runtime/simulator. Expo web
+is not the buyer verification target; use it only when a separate web adapter
+is intentionally supported and its native-only dependencies are covered.
+
 ## Distilled
 
 - `KNOWLEDGE/distilled/auth-and-session-lifecycle.md`

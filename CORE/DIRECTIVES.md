@@ -63,6 +63,7 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 
 - Core business logic belongs at the backend boundary by default (pricing, totals, fees, attribution, inventory, fulfillment, authorization, sellability).
 - Consumer, vendor, and mobile may orchestrate, mirror, or present — not own — core domain rules.
+- The sibling role boundary is binding: `bazzarify-consumer` is the consumer proxy/BFF and schema layer; `bazzarify-app` owns the native buyer UI and Android/iOS runtime. Validate buyer product/cart/checkout/order behavior through Android/iOS native runs (or a deliberately supported native simulator), never by treating the consumer proxy root or Expo web target as the buyer application. Consumer verification covers proxy routes and response contracts.
 - Soft-delete language must match soft-delete reality (trash/archive, not irreversible delete wording).
 - Numeric form inputs may stay stringly at the UI boundary but must be normalized before frontend computation and again at backend request boundaries.
 - Preserve field-keyed validation errors across transport; wire into inline form feedback; clear per-field on repair.

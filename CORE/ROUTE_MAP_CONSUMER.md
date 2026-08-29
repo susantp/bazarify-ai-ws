@@ -5,7 +5,10 @@ See `CORE/SOURCE_OF_TRUTH.md`. This sibling is a **proxy/BFF**, not the backend.
 
 ## Load When
 
-Next.js consumer storefront, App Router API routes under `/api/v1`, consumer Zod schemas, transport helpers.
+Next.js consumer proxy/BFF, App Router API routes under `/api/v1`, consumer
+Zod schemas, and transport helpers. The native buyer UI is owned by
+`bazzarify-app`; do not use the consumer root as a buyer-screen verification
+target.
 
 ## Mandatory Context
 
@@ -42,4 +45,4 @@ Next.js consumer storefront, App Router API routes under `/api/v1`, consumer Zod
 | `bff-routes` | `src/app/api/v1/**` |
 | `envelope-schemas` | Zod envelope parity |
 | `auth-proxy` | Token propagation (`x-api-token` ↔ Bearer) |
-| `storefront-ui` | Consumer UI pages/components |
+| `proxy-routes` | Consumer API proxy routes |

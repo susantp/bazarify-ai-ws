@@ -214,14 +214,17 @@ The buyer product/cart/checkout/order UI lives in `bazzarify-app`. Its Expo
 web target reached port 8082 after restoring dependencies from the existing
 lockfile, but Metro failed on the pre-existing native-only
 `react-native-pager-view` home-slider import. Native simulator/device
-verification or an approved web adapter is therefore still pending. Vendor
-has no P7 buyer-contract surface requiring changes, and consumer/mobile schema
-parity is already isolated on their pushed P7 branches. Wholesale purchasing
-remains inactive. The refund boundary remains explicitly closed until
-payment-processor authority, transaction persistence, actor/timing policy,
-and idempotent item-level state transitions are implemented and verified.
-Detailed evidence is in
-`REPORTS/TASK-product-authoring-p7-commerce-contract-gate-plan.md`.
+verification or an approved web adapter is therefore still pending. Native
+Android and iOS launch attempts found the configured Pixel emulator and iPhone
+15 Pro simulator, but Android/iOS native builds and JS bundle delivery are
+blocked by the local Expo autolinking `commander` mismatch and Reanimated's
+unresolved `semver/functions/satisfies`. Vendor has no P7 buyer-contract
+surface requiring changes, and consumer/mobile schema parity is already
+isolated on their pushed P7 branches. Wholesale purchasing remains inactive.
+The refund boundary remains explicitly closed until payment-processor
+authority, transaction persistence, actor/timing policy, and idempotent
+item-level state transitions are implemented and verified. Detailed evidence
+is in `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-plan.md`.
 
 The approved P7 baseline is configurable through family/category policies:
 MOQ is per product/variant line at cart and checkout; pricing/totals are always

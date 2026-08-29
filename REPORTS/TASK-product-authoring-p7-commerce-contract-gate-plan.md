@@ -105,6 +105,22 @@ native buyer product/cart/checkout/order routes. Native simulator/device
 verification remains pending; no purchase activation is inferred from the
 web build failure.
 
+Native runtime verification was then attempted on both supported local
+targets. Android found the `Pixel_3a_API_34_extension_level_7_arm64-v8a`
+emulator. `bun run android` launched the development client, but the JS bundle
+failed on `react-native-reanimated` resolving
+`semver/functions/satisfies`; `bunx expo run:android --no-build-cache` then
+stopped in Gradle settings because Expo autolinking returned a non-zero Node
+process. The direct autolinking command exposes the underlying
+`commander_1.default.version is not a function` mismatch. iOS found the
+`iPhone 15 Pro` simulator and launched its development client, but the same
+Reanimated `semver` failure blocked the JS bundle; `bunx expo run:ios
+--no-build-cache` could not complete CocoaPods because the autolinking JSON
+was empty after that same command mismatch. `bun install --frozen-lockfile`
+restored the declared packages without tracked manifest changes, but did not
+resolve this local toolchain/dependency-layout issue. Neither platform has
+completed a native buyer-flow run yet.
+
 The vendor audit found no consumer-commerce or order-refund projection that
 needs a P7 change in this slice. Vendor remains an authoring/order-operator
 consumer. The consumer proxy and mobile app are the buyer contract consumers;
