@@ -11,7 +11,9 @@
 - Confirmed fresh native bundles no longer emit the SafeAreaView deprecation
   warning. Future work resumes from
   `REPORTS/TASK-p7-verification-debt-checkpoint-2026-08-29.md` as a dedicated
-  cleanup slice, not as a P7 behavior change.
+  cleanup slice, not as a P7 behavior change. Uploaded and verified the same
+  report in the Drive `ecommerce/product-authoring-pluggable-families/verification`
+  folder: [P7 verification-debt checkpoint](https://drive.google.com/file/d/11AE2kDI0csM6JCJT33yv2Y5ebQf0bIhO/view?usp=drivesdk).
 
 ## 2026-08-29 — Persisted iOS runtime and Redis cache recovery
 
