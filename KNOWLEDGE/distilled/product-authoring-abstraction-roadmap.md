@@ -165,3 +165,49 @@ configured wholesale category and a seeded ready vendor; the temporary records
 were removed afterward. P7 still owns the consumer/cart/order/fulfillment
 contract gate, and P8 still owns import and operational activation. Do not merge into
 `release-next` while this gate is open.
+
+## P7 implementation checkpoint (2026-08-29)
+
+P7 implementation is in progress from backend story commit `1a2c115` on the
+dedicated phase branch
+`product-authoring-pluggable-families/p7-commerce-contract-gate`. The first
+backend contract slice now projects family/MOQ commerce terms on product detail,
+resolves product identity and price server-side for cart mutations, enforces
+MOQ on add/increment/decrement and checkout, rejects policy-incompatible mixed
+carts, and persists immutable product/family/profile/variant/seller/price/policy
+order snapshots. Consumer BFF parity is intentionally deferred because the
+checked-out consumer repository is on the unrelated `cosmetic` branch;
+wholesale is still not a verified consumer-purchasable family and remains
+inactive.
+
+The P7 contract gate must first resolve MOQ scope and timing, backend price
+authority, buyer-facing purchase projection, mixed-cart behavior, immutable
+order snapshots, cancellation/refund semantics, and whether existing
+item-level fulfillment is sufficient. The implementation plan, affected
+touchpoints, risks, and verification gate are in
+`REPORTS/TASK-product-authoring-p7-commerce-contract-gate-plan.md`. Keep
+wholesale profile activation controlled and do not merge into `release-next`
+until the cross-repository purchase and fulfillment evidence passes. Current
+evidence and remaining work are tracked in
+`REPORTS/TASK-product-authoring-p7-commerce-contract-gate-plan.md`.
+
+The first backend checkpoint passed 7 P7 commerce tests / 40 assertions, the
+affected backend regression set (35 tests / 163 assertions), containerized
+Pint, PHPStan, and `git diff --check`. The additive order snapshot migration
+was applied locally and persistent workers were reloaded. Remaining P7 work
+includes explicit refund/payment-transaction semantics, cross-repository
+schema parity and runtime verification, item-fulfillment evidence, browser
+verification, and the final activation gate. A real temporary FrankenPHP
+product-detail response was captured and cleaned up; its envelope was
+`error: ""`, `executionTime: 0`, `errorCode: 20000`, and its commerce payload
+matched the frozen backend commerce contract exactly.
+
+The approved P7 baseline is configurable through family/category policies:
+MOQ is per product/variant line at cart and checkout; pricing/totals are always
+backend-authoritative; compatible mixed carts are allowed with internal
+fulfillment grouping; orders preserve immutable product, family, profile,
+variant, seller, price, and applied-policy snapshots; cancellation/refund is
+item-level and policy-driven; and existing inventory/shipping fulfillment is
+reused by default. These defaults are approved for implementation but do not
+activate wholesale consumer purchasing until the complete P7 verification gate
+passes.
