@@ -1,5 +1,18 @@
 # Memory Change Log
 
+## 2026-08-29 — Persisted local sibling runtime authority
+
+- Added `RUNBOOKS/local-sibling-runtime.md` as the canonical startup and
+  endpoint-selection runbook for vendor, consumer BFF, and native mobile work.
+- Recorded the required package-script commands: vendor `3001`, consumer BFF
+  `3000`, and native Metro `8082`; agents must not invent alternate `next` or
+  Expo startup commands.
+- Documented the native app's Android, iOS, and live URL blocks without copying
+  any secret from the ignored `.env`, and preserved the `mobile → consumer →
+  api` ownership boundary.
+- Added route-map pointers and corrected the active P7 checkpoint to reflect
+  the current local runtime and Android/iOS verification status.
+
 ## 2026-08-27 — Completed P6 wholesale browser verification
 
 - Started the vendor development server and verified the real

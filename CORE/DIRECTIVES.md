@@ -25,6 +25,7 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 - Historical memory under `MEMORY/behavioral-inconsistencies/` is immutable; evolve by addendum or new versioned report only.
 - Distilled knowledge under `KNOWLEDGE/distilled/` must reference source reports; it is navigation, not evidence replacement.
 - Do not modify application code unless the task explicitly requires sibling code work.
+- Runtime startup must use the target sibling's declared `package.json` scripts; pass port overrides through those scripts and do not invent parallel startup commands. See `RUNBOOKS/local-sibling-runtime.md`.
 
 ## Task Lifecycle
 

@@ -14,6 +14,7 @@ Expo / React Native consumer app, Expo Router, native modules, mobile data fetch
 - `MAP/behavior-map.md` → Auth Boundary Behavior
 - `SKILLS/react-native-best-practices/SKILL.md`
 - Matching Expo skills under `SKILLS/` (building-native-ui, native-data-fetching, expo-*, use-dom) per `CORE/CONTEXT_ROUTER.md`
+- `RUNBOOKS/local-sibling-runtime.md`
 - `MEMORY/DO_NOT_REPEAT.md` (no direct mobile→api for consumer flows)
 
 ## Code Anchors

@@ -16,6 +16,7 @@ target.
 - `MAP/behavior-map.md` → Consumer Domain API Surface; Auth Boundary Behavior; Response Envelope And DTO Contract
 - `SKILLS/nextjs-best-practices/SKILL.md`
 - `SKILLS/api-envelope-contract/SKILL.md`
+- `RUNBOOKS/local-sibling-runtime.md`
 - `RUNBOOKS/envelope-schema-debugging.md`, `RUNBOOKS/ssr-determinism.md`, `RUNBOOKS/diagnostic-logging.md` as relevant
 - `MEMORY/DO_NOT_REPEAT.md` (consumer≠backend)
 

@@ -15,7 +15,7 @@ Next.js vendor portal UI, server actions, routes, dashboard, product/store autho
 - `SKILLS/nextjs-best-practices/SKILL.md` (every `.tsx` edit)
 - `SKILLS/shadcn-ui/SKILL.md` for `@/components/ui/*`
 - `SKILLS/api-envelope-contract/SKILL.md` when parsing backend envelopes
-- `RUNBOOKS/ssr-determinism.md`, `RUNBOOKS/dashboard-envelope.md`, `RUNBOOKS/variant-editor-contracts.md`, `RUNBOOKS/vendor-runtime-verification.md`, `RUNBOOKS/vendor-shadcn-mcp-runbook.md`, `RUNBOOKS/validation-affordance.md` as relevant
+- `RUNBOOKS/local-sibling-runtime.md`, `RUNBOOKS/ssr-determinism.md`, `RUNBOOKS/dashboard-envelope.md`, `RUNBOOKS/variant-editor-contracts.md`, `RUNBOOKS/vendor-runtime-verification.md`, `RUNBOOKS/vendor-shadcn-mcp-runbook.md`, `RUNBOOKS/validation-affordance.md` as relevant
 
 ## Code Anchors
 
