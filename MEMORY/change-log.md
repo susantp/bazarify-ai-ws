@@ -1,5 +1,17 @@
 # Memory Change Log
 
+## 2026-08-29 — Persisted iOS runtime and Redis cache recovery
+
+- Resolved the missing iOS Simulator runtime by installing iOS 26.5 and
+  booting a dedicated native verification simulator.
+- Documented the Redis/Octane failure mode where `cache.serializable_classes`
+  is `false` but Eloquent objects are cached, producing incomplete objects on
+  later workers. The safe pattern is array/scalar cache representations; do
+  not weaken the deserialization boundary globally.
+- Backend commit `ce3e687` pushed the array-based paginated cache fix and its
+  repeated-request regression coverage. Evidence is in
+  `REPORTS/TASK-native-ios-runtime-cache-fix-2026-08-29.md`.
+
 ## 2026-08-29 — Persisted local sibling runtime authority
 
 - Added `RUNBOOKS/local-sibling-runtime.md` as the canonical startup and
