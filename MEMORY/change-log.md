@@ -1,5 +1,18 @@
 # Memory Change Log
 
+## 2026-08-29 — Persisted P7 verification-debt checkpoint
+
+- Recorded the post-fix backend full-suite result: 272 passed, 3 skipped, and
+  3 unrelated baseline failures involving the streamed import response
+  architecture rule, forbidden `tempnam`, and an order inventory-reservation
+  total mismatch.
+- Recorded the remaining mobile lint, format, TypeScript, and Jest findings
+  separately from the completed NativeWind 4.2.6 / CSS interop 0.2.6 update.
+- Confirmed fresh native bundles no longer emit the SafeAreaView deprecation
+  warning. Future work resumes from
+  `REPORTS/TASK-p7-verification-debt-checkpoint-2026-08-29.md` as a dedicated
+  cleanup slice, not as a P7 behavior change.
+
 ## 2026-08-29 — Persisted iOS runtime and Redis cache recovery
 
 - Resolved the missing iOS Simulator runtime by installing iOS 26.5 and
