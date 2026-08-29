@@ -208,6 +208,18 @@ existing item-level inventory/shipping fulfillment updater. Refund remains
 open because the backend has refund statuses/quantities but no payment
 transaction or gateway contract; no false refund transition is enabled.
 
+Runtime gate checkpoint (2026-08-29): the consumer app was started on local
+port 3001 and reachable, but its root is currently `Under Construction`; no
+buyer product/cart/checkout/order UI is available for browser verification.
+The browser captured no warnings or errors. Vendor has no P7 buyer-contract
+consumer surface requiring changes, and consumer/mobile schema parity is
+already isolated on their pushed P7 branches. This gate is pending until the
+buyer surfaces exist. Wholesale purchasing remains inactive. The refund
+boundary remains explicitly closed until payment-processor authority,
+transaction persistence, actor/timing policy, and idempotent item-level state
+transitions are implemented and verified. Detailed evidence is in
+`REPORTS/TASK-product-authoring-p7-commerce-contract-gate-plan.md`.
+
 The approved P7 baseline is configurable through family/category policies:
 MOQ is per product/variant line at cart and checkout; pricing/totals are always
 backend-authoritative; compatible mixed carts are allowed with internal

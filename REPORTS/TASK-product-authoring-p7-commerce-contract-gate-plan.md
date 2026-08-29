@@ -87,6 +87,31 @@ commerce payload:
 The temporary product, variant, wholesale detail, and test user were removed
 after capture.
 
+## Runtime and cross-repository gate checkpoint (2026-08-29)
+
+The local consumer app was started on `http://localhost:3001` for the P7
+browser gate. Its reachable root currently renders `Under Construction`; no
+consumer product, cart, checkout, order-history, or fulfillment UI is exposed
+to exercise. The browser captured no warning or error diagnostics. This is an
+environment/application-surface limitation, not evidence that the backend
+commerce contract failed. Wholesale consumer purchasing remains disabled.
+
+The vendor audit found no consumer-commerce or order-refund projection that
+needs a P7 change in this slice. Vendor remains an authoring/order-operator
+consumer, while consumer and mobile are the buyer contract consumers. The
+consumer and mobile P7 schema changes are already isolated on their dedicated
+phase branches and do not activate purchase behavior. Runtime verification
+for those clients remains pending until their relevant product/cart/order
+surfaces exist and can be exercised against the seeded backend contract.
+
+The remaining implementation boundary is refund authority. The backend has
+item quantity/status placeholders but no payment transaction persistence,
+processor interface, refund endpoint, or approved actor/timing policy. A
+future refund slice must add a typed processor boundary and idempotent
+transaction record, authorize item-level policy transitions, and increment
+`qty_refunded` only after the processor confirms success. Until then, refund
+must remain unavailable/closed rather than producing a false financial state.
+
 The wholesale fulfillment test at `8b1c0cf` confirms that the approved default
 reuses `ItemFulfillmentUpdater`: canceling the remaining quantity at item level
 releases the existing inventory reservation and projects the aggregate order to
