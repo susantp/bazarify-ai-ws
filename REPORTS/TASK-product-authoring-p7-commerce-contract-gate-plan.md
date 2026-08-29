@@ -89,20 +89,30 @@ after capture.
 
 ## Runtime and cross-repository gate checkpoint (2026-08-29)
 
-The local consumer app was started on `http://localhost:3001` for the P7
-browser gate. Its reachable root currently renders `Under Construction`; no
-consumer product, cart, checkout, order-history, or fulfillment UI is exposed
-to exercise. The browser captured no warning or error diagnostics. This is an
-environment/application-surface limitation, not evidence that the backend
-commerce contract failed. Wholesale consumer purchasing remains disabled.
+The local consumer app was started on `http://localhost:3001` only to confirm
+its role. Its root renders `Under Construction`, which is expected for this
+repository because it is the consumer proxy/schema boundary, not the buyer
+UI. No buyer product, cart, checkout, order-history, or fulfillment UI is
+expected there, and the browser captured no warning or error diagnostics.
+Wholesale consumer purchasing remains disabled.
+
+The actual buyer UI target is `bazzarify-app`. Its Expo web server reached
+`http://localhost:8082` after restoring the already-declared dependencies from
+`bun.lock`, but Metro then failed on the existing native-only
+`react-native-pager-view` import used by the home image slider. The failure is
+outside the P7 schema slice and prevents browser-based web verification of the
+native buyer product/cart/checkout/order routes. Native simulator/device
+verification remains pending; no purchase activation is inferred from the
+web build failure.
 
 The vendor audit found no consumer-commerce or order-refund projection that
 needs a P7 change in this slice. Vendor remains an authoring/order-operator
-consumer, while consumer and mobile are the buyer contract consumers. The
-consumer and mobile P7 schema changes are already isolated on their dedicated
-phase branches and do not activate purchase behavior. Runtime verification
-for those clients remains pending until their relevant product/cart/order
-surfaces exist and can be exercised against the seeded backend contract.
+consumer. The consumer proxy and mobile app are the buyer contract consumers;
+the mobile app owns the buyer product/cart/order UI and consumes the consumer
+proxy. The consumer and mobile P7 schema changes are already isolated on their
+dedicated phase branches and do not activate purchase behavior. Runtime
+verification remains pending until the native app can run on a supported
+simulator/device or its web-only native modules have an approved adapter.
 
 The remaining implementation boundary is refund authority. The backend has
 item quantity/status placeholders but no payment transaction persistence,
