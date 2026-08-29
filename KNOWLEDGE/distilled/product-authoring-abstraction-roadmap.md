@@ -175,10 +175,11 @@ backend contract slice now projects family/MOQ commerce terms on product detail,
 resolves product identity and price server-side for cart mutations, enforces
 MOQ on add/increment/decrement and checkout, rejects policy-incompatible mixed
 carts, and persists immutable product/family/profile/variant/seller/price/policy
-order snapshots. Consumer BFF parity is intentionally deferred because the
-checked-out consumer repository is on the unrelated `cosmetic` branch;
-wholesale is still not a verified consumer-purchasable family and remains
-inactive.
+order snapshots. Consumer BFF parity is isolated on
+`product-authoring-pluggable-families/p7-commerce-contract-gate` from clean
+consumer `main` and pushed at `a2337ac`; it mirrors the tested product
+commerce projection and the shared structured error contract. Wholesale is
+still not a verified consumer-purchasable family and remains inactive.
 
 The P7 contract gate must first resolve MOQ scope and timing, backend price
 authority, buyer-facing purchase projection, mixed-cart behavior, immutable
