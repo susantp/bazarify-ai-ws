@@ -192,7 +192,7 @@ until the cross-repository purchase and fulfillment evidence passes. Current
 evidence and remaining work are tracked in
 `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-plan.md`.
 
-The first backend checkpoint passed 7 P7 commerce tests / 40 assertions, the
+The first backend checkpoint passed 8 P7 commerce tests / 43 assertions, the
 affected backend regression set (35 tests / 163 assertions), containerized
 Pint, PHPStan, and `git diff --check`. The additive order snapshot migration
 was applied locally and persistent workers were reloaded. Remaining P7 work
@@ -202,6 +202,11 @@ verification, and the final activation gate. A real temporary FrankenPHP
 product-detail response was captured and cleaned up; its envelope was
 `error: ""`, `executionTime: 0`, `errorCode: 20000`, and its commerce payload
 matched the frozen backend commerce contract exactly.
+
+Backend checkpoint `8b1c0cf` also verifies wholesale cancellation through the
+existing item-level inventory/shipping fulfillment updater. Refund remains
+open because the backend has refund statuses/quantities but no payment
+transaction or gateway contract; no false refund transition is enabled.
 
 The approved P7 baseline is configurable through family/category policies:
 MOQ is per product/variant line at cart and checkout; pricing/totals are always

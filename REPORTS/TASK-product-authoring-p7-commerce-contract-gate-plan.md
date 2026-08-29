@@ -41,8 +41,8 @@ later fulfillment, cancellation, refund, and display decisions.
 ## P7 implementation checkpoint (2026-08-29)
 
 Phase branch: `product-authoring-pluggable-families/p7-commerce-contract-gate`,
-created from backend story commit `1a2c115`. The current uncommitted backend
-slice adds a typed family/category commerce policy, server-side product and
+created from backend story commit `1a2c115`. The pushed backend checkpoint is
+`8b1c0cf`. The slice adds a typed family/category commerce policy, server-side product and
 variant purchase-line resolution, cart add/increment/decrement MOQ enforcement,
 backend-authoritative product identity and price, policy-driven mixed-cart
 compatibility, an additive immutable `order_items.commerce_snapshot` JSONB
@@ -56,7 +56,7 @@ structured validation-error branches. Wholesale purchasing remains disabled.
 
 Evidence completed so far:
 
-- P7 commerce contract tests: 7 tests / 40 assertions.
+- P7 commerce contract tests: 8 tests / 43 assertions.
 - Product detail and affected regression tests: 35 tests / 163 assertions.
 - Containerized Pint: 587 files pass.
 - PHPStan: no errors.
@@ -86,6 +86,18 @@ commerce payload:
 
 The temporary product, variant, wholesale detail, and test user were removed
 after capture.
+
+The wholesale fulfillment test at `8b1c0cf` confirms that the approved default
+reuses `ItemFulfillmentUpdater`: canceling the remaining quantity at item level
+releases the existing inventory reservation and projects the aggregate order to
+`canceled`. No parallel wholesale fulfillment lifecycle was introduced.
+
+Refund remains an explicit implementation boundary. The backend currently has
+`qty_refunded`, `PaymentStatus::REFUNDED` / `PARTIALLY_REFUNDED`, and a refund
+transaction enum, but no payment-transaction model, gateway/processor
+interface, refund endpoint, or actor/timing policy. P7 must add that contract
+before marking an item refunded; changing `qty_refunded` without a payment
+authority would create false financial state.
 
 Known remaining P7 work is not silently closed: the backend still has no
 consumer refund/payment-transaction contract, and the broader cross-repository
