@@ -235,3 +235,27 @@ item-level and policy-driven; and existing inventory/shipping fulfillment is
 reused by default. These defaults are approved for implementation but do not
 activate wholesale consumer purchasing until the complete P7 verification gate
 passes.
+
+## P7 payment/refund implementation checkpoint (2026-09-02)
+
+The provider-neutral payment/refund boundary is implemented and pushed on the
+P7 backend phase branch at `469dd37`. The backend exposes `PaymentCollector`
+and `PaymentRefundProcessor` interfaces, with `CashInHandPaymentAdapter` as the
+only concrete provider. `OrderPaymentCoordinator` owns idempotent cash
+collection and fails closed for unsupported future payment methods;
+`ItemRefundCoordinator` owns item-level refund mutation only after successful
+cash settlement. External gateways remain intentionally unintegrated.
+
+The complete backend suite is green at 279 passed / 3 skipped, with PHPStan,
+containerized Pint, and the focused payment/refund and architecture checks
+passing. Vendor typecheck/lint/build also pass. No migration or public client
+payload changed. The canonical consumer-BFF checkout is unavailable locally,
+and five pre-existing native TypeScript errors remain separate cleanup work;
+therefore wholesale consumer purchasing stays disabled until cross-repository
+evidence is complete.
+
+Implementation and verification evidence:
+
+- `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-implementation.md`
+- `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-verification.md`
+- `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-plan.md`

@@ -1169,3 +1169,21 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   Pint, PHPStan, vendor typecheck/lint/build, and Octane reload passed. The
   seeded ready-vendor browser walkthrough also passed for wholesale create and
   MOQ edit persistence; no wholesale seed activation was added.
+
+## 2026-09-02
+
+- Completed and pushed the P7 provider-neutral payment/refund boundary on
+  backend phase commit `469dd37`.
+- Added cash-in-hand collection/refund as the only concrete adapter, with
+  idempotent collection, payment-state guards, and item-level refund tests.
+  Future payment methods remain fail-closed and no external gateway was added.
+- Cleared the backend architecture/security gate failures exposed during P7
+  verification: streamed/binary controller return unions, atomic UUID-based
+  import temp files, and an inventory test fixture that now states the
+  backend-authoritative variant price.
+- Full backend verification is 279 passed / 3 skipped / 1,456 assertions;
+  vendor typecheck/lint/build pass. The canonical consumer-BFF checkout is
+  unavailable locally and five existing native TypeScript errors remain a
+  separate cleanup slice. Wholesale consumer purchasing remains disabled.
+- Evidence: `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-implementation.md`
+  and `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-verification.md`.

@@ -368,3 +368,38 @@ consumer, vendor, and mobile schemas against real backend responses, run the
 cross-repository verification gate, and only after explicit approval consider
 wholesale consumer activation. Do not merge phase work or touch `release-next`
 before the P7 Verification Gate.
+
+## P7 implementation and verification checkpoint (2026-09-02)
+
+The provider-neutral payment/refund boundary is implemented and pushed on
+`product-authoring-pluggable-families/p7-commerce-contract-gate` at backend
+commit `469dd37`. `PaymentCollector` and `PaymentRefundProcessor` are the
+stable interfaces; `CashInHandPaymentAdapter` is the only concrete provider.
+`OrderPaymentCoordinator` records idempotent cash collection transactions,
+marks cash orders paid after successful collection, and fails closed for
+future payment methods without an adapter. `ItemRefundCoordinator` now has
+verified cash refund behavior and refuses refunds before cash collection.
+
+The same verified slice corrected the existing architecture gate for streamed
+and binary product-import responses and replaced production `tempnam` usage
+with UUID-named atomically-created temporary files with failure cleanup. No
+new migration or public API response shape was introduced.
+
+Verification passed: 47 focused tests / 392 assertions; full backend suite
+279 passed / 3 skipped / 1,456 assertions; PHPStan; containerized Pint; and
+`git diff --check`. Vendor typecheck, lint, and production build passed. The
+canonical consumer-BFF checkout is unavailable on this machine, and native
+TypeScript retains five pre-existing errors; both remain separate cleanup
+items. No wholesale consumer purchasing is enabled, and no merge into the
+story or `release-next` was performed.
+
+Detailed evidence is paired in
+`REPORTS/TASK-product-authoring-p7-commerce-contract-gate-implementation.md`
+and `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-verification.md`.
+
+### Next safe action
+
+Keep wholesale consumer purchasing disabled. Restore the canonical consumer
+BFF checkout and resolve native TypeScript debt in separate slices, then run
+the cross-repository contract gate. Any later payment provider must implement
+the existing interfaces and remain behind the order/payment coordinators.
