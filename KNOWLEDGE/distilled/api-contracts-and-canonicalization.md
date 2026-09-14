@@ -18,7 +18,7 @@ Backend contracts are authoritative. Frontends and BFF layers must mirror backen
 - Treating canonical envelope presence as failure presence when `metaData` exists on both happy and sad paths.
 
 ## Affected Repositories Or Modules
-- `backend` sibling (`/Users/apache/techbizz/bazzarify-docker/src/backend`)
+- `backend` sibling (`/Users/apache/techbizz/bazzarify/src/backend`)
   - `Modules/Consumer/**`
   - `Modules/OrderManagement/**`
   - `app/DTOs/**`
@@ -30,16 +30,16 @@ Backend contracts are authoritative. Frontends and BFF layers must mirror backen
 
 ## Implementation Anchors
 - Response envelope:
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/app/DTOs/ResponseDTO.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Core/app/Traits/JsonResponseHandler.php`
-  - `/Users/apache/techbizz/bazzarify-consumer/src/modules/core/schemas/ApiResponseSchema.ts`
+  - `/Users/apache/techbizz/bazzarify/src/backend/app/DTOs/ResponseDTO.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Core/app/Traits/JsonResponseHandler.php`
+  - `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/schemas/ApiResponseSchema.ts`
 - Cart identity:
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/OrderManagement/app/Services/Cart.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Consumer/app/Http/Requests/Cart/StoreCartItemRequest.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Services/Cart.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Consumer/app/Http/Requests/Cart/StoreCartItemRequest.php`
 - Delivery destination normalization:
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/OrderManagement/app/Services/Order/DeliveryDestinationNormalizer.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/OrderManagement/app/Services/Order/Creator.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Consumer/app/Http/Requests/Order/PlaceOrderRequest.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Services/Order/DeliveryDestinationNormalizer.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Services/Order/Creator.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Consumer/app/Http/Requests/Order/PlaceOrderRequest.php`
 
 ## Source References
 - `MEMORY/behavioral-inconsistencies/cart-line-identity-variant-duplication.md`

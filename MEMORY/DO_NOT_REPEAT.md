@@ -31,7 +31,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 
 **Mistake:** Git/commits/hooks targeted `bazzarify-docker` for Laravel application work.
 
-**Rule:** Backend git root is `/Users/apache/techbizz/bazzarify-docker/src/backend`. Docker is infra only. See `CORE/SOURCE_OF_TRUTH.md`.
+**Rule:** Backend git root is `/Users/apache/techbizz/bazzarify/src/backend`. Docker is infra only. See `CORE/SOURCE_OF_TRUTH.md`.
 
 ---
 

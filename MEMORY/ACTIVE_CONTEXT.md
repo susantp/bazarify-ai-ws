@@ -31,7 +31,7 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 
 ## Vendor onboarding reconciliation checkpoint (2026-08-23)
 
-- Preserved source branch: `/Users/apache/techbizz/bazzarify-vendor` branch
+- Preserved source branch: `/Users/apache/techbizz/bazzarify/src/vendor` branch
   `codex/vendor-onboarding-state-machine`, HEAD and remote HEAD `e9dc9e5`;
   upstream is `origin/codex/vendor-onboarding-state-machine`, with `0/0`
   ahead/behind and no unpushed commits.
@@ -259,3 +259,10 @@ The later story merge supersedes the older P5 gate snapshot above:
   the seeded ready vendor (MOQ `12` create → `18` edit persistence). The
   exact temporary browser fixture was removed and local DB has zero active
   wholesale profiles.
+
+
+
+
+## Workspace layout migration checkpoint
+
+On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify/{brain,infra,src/*} without changing Git history, refs, remotes, branches, or sibling contents. Current roots are authoritative in CORE/SOURCE_OF_TRUTH.md; migration evidence and rollback mapping are in REPORTS/TASK-workspace-layout-migration-implementation.md.

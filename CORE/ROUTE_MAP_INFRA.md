@@ -1,6 +1,6 @@
 # Route Map — Infra
 
-Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify-docker`  )
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify/infra`  )
 See `CORE/SOURCE_OF_TRUTH.md`. Infra only — never treat this repo as the Laravel backend.
 
 ## Load When
@@ -9,7 +9,7 @@ Docker compose, FrankenPHP service ops, infra configs, nesting layout questions,
 
 ## Mandatory Context
 
-- `CORE/SOURCE_OF_TRUTH.md` (backend nesting is co-location only)
+- `CORE/SOURCE_OF_TRUTH.md` (backend and infra are independent Git roots)
 - `KNOWLEDGE/INVARIANTS.md` → Persistent-Worker Reload Parity
 - `RUNBOOKS/octane-reload.md`
 - `RUNBOOKS/backend-tests-runbook.md` when tests run in container
@@ -17,9 +17,9 @@ Docker compose, FrankenPHP service ops, infra configs, nesting layout questions,
 
 ## Code / Config Anchors
 
-- Compose: `/Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml`
+- Compose: `/Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml`
 - Env helper: `$BAZZARIFY_DEV_PATH` → compose directory
-- Nested backend working tree (not infra git authority): `/Users/apache/techbizz/bazzarify-docker/src/backend`
+- Backend working tree (separate Git root): `/Users/apache/techbizz/bazzarify/src/backend`
 
 ## Canonical Runtime Pattern
 
@@ -27,7 +27,7 @@ Docker compose, FrankenPHP service ops, infra configs, nesting layout questions,
 docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp <command>
 ```
 
-Fallback compose path: `/Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml`
+Fallback compose path: `/Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml`
 
 ## Subroutes
 
@@ -36,4 +36,4 @@ Fallback compose path: `/Users/apache/techbizz/bazzarify-docker/docker-compose-d
 | `compose-dev` | docker-compose-dev.yaml |
 | `frankenphp-exec` | exec into frankenphp |
 | `octane-reload` | Worker reload after PHP edits |
-| `nested-backend-layout` | Explain co-location without conflating git roots |
+| `workspace-layout` | Explain co-location without conflating git roots |

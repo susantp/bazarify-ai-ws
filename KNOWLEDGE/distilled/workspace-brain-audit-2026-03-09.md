@@ -8,7 +8,7 @@
 
 ## 1. Workspace Enumeration (Observed)
 
-The workspace following structure was observed at the root `/Users/apache/techbizz/bazarify-ai-ws`:
+The workspace following structure was observed at the root `/Users/apache/techbizz/bazzarify/brain`:
 
 ```
 ├── .git/

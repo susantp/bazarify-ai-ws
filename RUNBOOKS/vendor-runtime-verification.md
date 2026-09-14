@@ -24,7 +24,7 @@ enabled or copied into a production environment.
 2. Start only the local backend dependencies required for the current check:
 
    ```bash
-   cd /Users/apache/techbizz/bazzarify-docker
+   cd /Users/apache/techbizz/bazzarify/infra
    docker compose -f docker-compose-dev.yaml up -d frankenphp postgres pgbouncer redis
    ```
 
@@ -66,7 +66,7 @@ enabled or copied into a production environment.
 4. Start the vendor portal from its source-of-truth repository:
 
    ```bash
-   cd /Users/apache/techbizz/bazzarify-vendor
+   cd /Users/apache/techbizz/bazzarify/src/vendor
    bun run dev -- --port 3001
    ```
 
@@ -75,7 +75,7 @@ enabled or copied into a production environment.
    environment files as the configuration authority.
 
 ## Canonical Command
-From `/Users/apache/techbizz/bazzarify-vendor` run:
+From `/Users/apache/techbizz/bazzarify/src/vendor` run:
 
 ```bash
 bun run dev -- --port 3001
@@ -92,7 +92,7 @@ bun run dev -- --port 3001
   - hydration-sensitive rendering
 
 ## Typical Use
-1. `cd /Users/apache/techbizz/bazzarify-vendor`
+1. `cd /Users/apache/techbizz/bazzarify/src/vendor`
 2. `bun run dev -- --port 3001`
 3. Open the relevant vendor flow in the browser.
 4. Verify the actual runtime behavior, not just static correctness.
@@ -118,7 +118,7 @@ bun run auth:session -- --persona vendor_incomplete
 bun run auth:session -- --persona vendor_ready
 ```
 
-- This helper lives at `/Users/apache/techbizz/bazzarify-vendor/scripts/vendor-auth-session.ts`.
+- This helper lives at `/Users/apache/techbizz/bazzarify/src/vendor/scripts/vendor-auth-session.ts`.
 - It logs in through the real vendor auth endpoint, fetches the real vendor user, and produces a signed `session` cookie/header for curl-based checks.
 - It automatically sends the local-only verification throttle-bypass header for the approved seeded personas.
 - Use it for:
@@ -135,7 +135,7 @@ bun run verify:browser:auth
 bun run verify:browser:auth -- --persona vendor_ready --visit /products/create --no-expect-path
 ```
 
-- This helper lives at `/Users/apache/techbizz/bazzarify-vendor/scripts/vendor-browser-auth-check.ts`.
+- This helper lives at `/Users/apache/techbizz/bazzarify/src/vendor/scripts/vendor-browser-auth-check.ts`.
 - It bootstraps a real authenticated browser session from the CLI auth helper and then verifies the requested vendor route in Playwright.
 - Use browser auth when the task depends on:
   - click/submit interaction
@@ -204,7 +204,7 @@ verification-environment debt item, not a product failure.
 - If limiter state was created before this bypass existed, clear it once locally:
 
 ```bash
-docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml exec -T frankenphp php artisan cache:clear
+docker compose -f /Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml exec -T frankenphp php artisan cache:clear
 ```
 
 ## Ephemeral Fixture Rule
@@ -293,7 +293,7 @@ from a stale tab.
 
 ## Related UI Guidance
 - For vendor/admin UI work that benefits from `shadcn` registry discovery or canonical pattern lookup, see:
-  - `/Users/apache/techbizz/bazarify-ai-ws/RUNBOOKS/vendor-shadcn-mcp-runbook.md`
+  - `/Users/apache/techbizz/bazzarify/brain/RUNBOOKS/vendor-shadcn-mcp-runbook.md`
 
 ## Generated Cache Recovery
 - If stale Next-generated artifacts in `.next/` block verification, type generation, or route typing, it is safe to remove them.

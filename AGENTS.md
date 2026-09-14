@@ -7,12 +7,14 @@ This repository is the operational brain for the Bazarify ecosystem. Extend it i
 ## Repository Layout
 
 ```text
-bazarify-ai-ws/          ← AI bootstrap, governance, memory (THIS REPO)
-backend                  ← Laravel API  (see CORE/SOURCE_OF_TRUTH.md)
-bazzarify-docker         ← Compose/infra
-bazzarify-vendor         ← Next.js vendor portal
-bazzarify-consumer       ← Next.js consumer BFF
-bazzarify-app            ← Expo mobile
+bazzarify/               ← single local project root
+├── brain/                ← AI bootstrap, governance, memory (THIS REPO)
+├── infra/                ← Compose/infra repository
+└── src/
+    ├── backend/          ← Laravel API repository
+    ├── consumer/         ← Next.js consumer BFF repository
+    ├── vendor/            ← Next.js vendor portal repository
+    └── mobile/            ← Expo mobile repository
 ```
 
 Exact absolute paths and remotes: `CORE/SOURCE_OF_TRUTH.md` only. Never invent paths.

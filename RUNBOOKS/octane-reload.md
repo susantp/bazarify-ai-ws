@@ -21,7 +21,7 @@ docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp 
 Fallback when `BAZZARIFY_DEV_PATH` is not set:
 
 ```
-docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml exec frankenphp php artisan octane:reload
+docker compose -f /Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml exec frankenphp php artisan octane:reload
 ```
 
 ## Diagnostic Signature

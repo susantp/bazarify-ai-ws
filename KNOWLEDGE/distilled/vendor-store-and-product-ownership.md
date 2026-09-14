@@ -25,7 +25,7 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 - Variant SKU generation drifting out of sync between payload generation and backend validation.
 
 ## Affected Repositories Or Modules
-- `backend` sibling (`/Users/apache/techbizz/bazzarify-docker/src/backend`)
+- `backend` sibling (`/Users/apache/techbizz/bazzarify/src/backend`)
   - `Modules/ProductManagement/**`
   - `Modules/Vendor/**`
 - `bazzarify-vendor`
@@ -35,25 +35,25 @@ Vendor product behavior is store-scoped and backend-owned. The API is the author
 
 ## Implementation Anchors
 - Backend ownership authority:
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Policies/ProductPolicy.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreTypeController.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/AdminStoreOnboardingController.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Services/StoreOnboardingCategorySetResolver.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Policies/ProductPolicy.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreTypeController.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Http/Controllers/Store/AdminStoreOnboardingController.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Services/StoreOnboardingCategorySetResolver.php`
 - Backend persistence and assignment foundation:
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/ProductManagement/app/Models/Product.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Models/Store.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Models/StoreType.php`
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Models/StoreOnboardingCategorySet.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Models/Product.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Models/Store.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Models/StoreType.php`
+  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Models/StoreOnboardingCategorySet.php`
 - Vendor UX boundary:
-  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/config/routes/category.ts`
-  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`
-  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/vendor/components/client/StoreOnboardingManagement.tsx`
-  - `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/store-required/page.tsx`
-  - `/Users/apache/techbizz/bazzarify-vendor/src/app/(auth)/store-remediation/page.tsx`
-  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/guest/components/client/registration/SetBusinessAndEmailForm.tsx`
-  - `/Users/apache/techbizz/bazzarify-vendor/src/modules/product.management/utils/variantDraft.ts`
+  - `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/config/routes/category.ts`
+  - `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`
+  - `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/vendor/components/client/StoreOnboardingManagement.tsx`
+  - `/Users/apache/techbizz/bazzarify/src/vendor/src/app/(auth)/store-required/page.tsx`
+  - `/Users/apache/techbizz/bazzarify/src/vendor/src/app/(auth)/store-remediation/page.tsx`
+  - `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/guest/components/client/registration/SetBusinessAndEmailForm.tsx`
+  - `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/utils/variantDraft.ts`
 
 ## Bulk Product Import Operational Invariants
 - Bulk import is backend-owned domain logic; vendor UI only uploads the CSV+ZIP package, renders preflight feedback, and polls progress.

@@ -8,7 +8,7 @@ Date: 2026-03-15
 - Do not treat this as a global ecosystem rule for backend or mobile work.
 
 ## Why This Exists
-- The vendor repo already uses `shadcn` conventions and has a valid `components.json` at `/Users/apache/techbizz/bazzarify-vendor/components.json`.
+- The vendor repo already uses `shadcn` conventions and has a valid `components.json` at `/Users/apache/techbizz/bazzarify/src/vendor/components.json`.
 - For future vendor UI tasks, the `shadcn` MCP can help inspect registry items and installation options more accurately than ad hoc guessing.
 
 ## Canonical Source
@@ -37,7 +37,7 @@ args = ["shadcn@latest", "mcp"]
 ## Registry Notes
 - The standard `shadcn` registry works without extra `components.json` registry configuration.
 - Additional registries, private registries, or authenticated registries rely on `components.json` and `.env.local` configuration in the project.
-- For vendor work, read the local `/Users/apache/techbizz/bazzarify-vendor/components.json` before assuming registry aliases or styling defaults.
+- For vendor work, read the local `/Users/apache/techbizz/bazzarify/src/vendor/components.json` before assuming registry aliases or styling defaults.
 
 ## Usage Guidance
 - Use the MCP to discover or confirm:
@@ -48,7 +48,7 @@ args = ["shadcn@latest", "mcp"]
 - Do not blindly import registry patterns into the vendor repo if they conflict with current route ownership, domain boundaries, or the repo’s UX direction.
 
 ## Current Vendor Context
-- Vendor repo path: `/Users/apache/techbizz/bazzarify-vendor`
+- Vendor repo path: `/Users/apache/techbizz/bazzarify/src/vendor`
 - Existing `components.json` confirms:
   - style: `new-york`
   - CSS variables enabled

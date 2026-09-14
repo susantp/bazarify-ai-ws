@@ -18,8 +18,8 @@ An older incident record says that `User::getTableName()` was invalid and was re
 
 ## Source Anchors
 
-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Core/app/Traits/HasStaticTableName.php`
-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Core/app/Models/BaseModel.php`
-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/AuthManagement/app/Models/User.php`
-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/database/migrations/2026_08_10_120000_create_vendor_onboardings_table.php`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Core/app/Traits/HasStaticTableName.php`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Core/app/Models/BaseModel.php`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/AuthManagement/app/Models/User.php`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/database/migrations/2026_08_10_120000_create_vendor_onboardings_table.php`
 - `REPORTS/TASK-backend-model-convention-persistence-verification.md`

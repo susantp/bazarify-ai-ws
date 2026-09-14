@@ -25,13 +25,13 @@ its declared script. Port overrides are passed through the script; do not
 replace the script with a hand-written `next dev`, `bunx next dev`, or another
 custom server command.
 
-From `/Users/apache/techbizz/bazzarify-vendor`:
+From `/Users/apache/techbizz/bazzarify/src/vendor`:
 
 ```bash
 bun run dev -- --port 3001
 ```
 
-From `/Users/apache/techbizz/bazzarify-consumer`:
+From `/Users/apache/techbizz/bazzarify/src/consumer`:
 
 ```bash
 bun run dev -- --port 3000
@@ -51,7 +51,7 @@ their actual paths.
 
 ## Native app endpoint selection
 
-The local-only `/Users/apache/techbizz/bazzarify-app/.env` is the configuration
+The local-only `/Users/apache/techbizz/bazzarify/src/mobile/.env` is the configuration
 authority for the native app's API endpoints. It is ignored and may contain
 secrets; never commit it or copy secret values into Brain documentation.
 
@@ -81,7 +81,7 @@ For local native checks:
 2. Activate only the endpoint block matching the target platform; preserve the
    other blocks as comments.
 3. Use the declared mobile scripts from
-   `/Users/apache/techbizz/bazzarify-app/package.json`:
+   `/Users/apache/techbizz/bazzarify/src/mobile/package.json`:
 
    ```bash
    bun run start

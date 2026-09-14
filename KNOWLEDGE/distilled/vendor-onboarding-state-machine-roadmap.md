@@ -199,8 +199,8 @@ Do not add approval, rejection, suspension, payout, KYC, or manual-review states
 ## Source Anchors
 
 - `REPORTS/TASK-vendor-onboarding-state-machine-plan.md`
-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Models/VendorOnboarding.php`
-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Services/VendorOnboardingCoordinator.php`
-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Console/BackfillVendorOnboarding.php`
-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/AuthManagement/app/Http/Controllers/Vendor/VendorRegistrationController.php`
-- `/Users/apache/techbizz/bazzarify-docker/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Models/VendorOnboarding.php`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Services/VendorOnboardingCoordinator.php`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Console/BackfillVendorOnboarding.php`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/AuthManagement/app/Http/Controllers/Vendor/VendorRegistrationController.php`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`

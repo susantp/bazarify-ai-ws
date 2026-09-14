@@ -1187,3 +1187,6 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   separate cleanup slice. Wholesale consumer purchasing remains disabled.
 - Evidence: `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-implementation.md`
   and `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-verification.md`.
+
+
+- 2026-09-14: Consolidated the Brain, infra, backend, consumer, vendor, and mobile repositories under /Users/apache/techbizz/bazzarify/{brain,infra,src/*}. Git metadata and sibling untracked files were preserved; current path authority is CORE/SOURCE_OF_TRUTH.md and the migration evidence is REPORTS/TASK-workspace-layout-migration-implementation.md.

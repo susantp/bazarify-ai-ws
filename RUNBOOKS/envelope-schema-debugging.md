@@ -8,7 +8,7 @@ Related skill: `SKILLS/api-envelope-contract/SKILL.md`.
 ## Runtime Shape Authority
 
 Backend source of truth:
-(All paths below root at the `backend` sibling — see `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`; absolute root: `/Users/apache/techbizz/bazzarify-docker/src/backend`.)
+(All paths below root at the `backend` sibling — see `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`; absolute root: `/Users/apache/techbizz/bazzarify/src/backend`.)
 - `backend/app/DTOs/MetaDataDTO.php` — `$error` signature is `string|array|null`.
 - `backend/app/DTOs/ResponseDTO.php` — `data + metaData` envelope.
 - `backend/bootstrap/app.php` — global exception handler; every branch produces envelope output.

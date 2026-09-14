@@ -16,21 +16,21 @@ Operational stability depends on environment-correct verification. Backend behav
 - Treating verification blockers as isolated tooling issues when they hide domain regressions underneath.
 
 ## Affected Repositories Or Modules
-- `backend` sibling (`/Users/apache/techbizz/bazzarify-docker/src/backend`)
+- `backend` sibling (`/Users/apache/techbizz/bazzarify/src/backend`)
 - `bazzarify-vendor`
 - `bazzarify-consumer`
 - `bazzarify-app`
 
 ## Implementation Anchors
 - Backend test runtime:
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/phpunit.xml`
-  - `/Users/apache/techbizz/bazarify-ai-ws/RUNBOOKS/backend-tests-runbook.md`
+  - `/Users/apache/techbizz/bazzarify/src/backend/phpunit.xml`
+  - `/Users/apache/techbizz/bazzarify/brain/RUNBOOKS/backend-tests-runbook.md`
 - Backend style/static analysis:
-  - `/Users/apache/techbizz/bazzarify-docker/src/backend/composer.json`
+  - `/Users/apache/techbizz/bazzarify/src/backend/composer.json`
 - Frontend toolchains:
-  - `/Users/apache/techbizz/bazzarify-vendor/package.json`
-  - `/Users/apache/techbizz/bazzarify-consumer/package.json`
-  - `/Users/apache/techbizz/bazzarify-app/package.json`
+  - `/Users/apache/techbizz/bazzarify/src/vendor/package.json`
+  - `/Users/apache/techbizz/bazzarify/src/consumer/package.json`
+  - `/Users/apache/techbizz/bazzarify/src/mobile/package.json`
 
 ## Source References
 - `MEMORY/behavioral-inconsistencies/phpunit-memory-exhaustion-tests-2026-02-23.md`
