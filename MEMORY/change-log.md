@@ -1190,3 +1190,6 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
 
 
 - 2026-09-14: Consolidated the Brain, infra, backend, consumer, vendor, and mobile repositories under /Users/apache/techbizz/bazzarify/{brain,infra,src/*}. Git metadata and sibling untracked files were preserved; current path authority is CORE/SOURCE_OF_TRUTH.md and the migration evidence is REPORTS/TASK-workspace-layout-migration-implementation.md.
+
+
+- 2026-09-14 follow-up: removed the unsupported postgres18 case from infra/build-image.sh after validating no postgres18 infra context exists; syntax and fail-closed unsupported-target execution passed from the new infra root.

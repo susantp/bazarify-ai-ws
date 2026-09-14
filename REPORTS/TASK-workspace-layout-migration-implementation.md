@@ -79,3 +79,8 @@ All moved repositories still have their original upstreams and report 0/0 ahead/
 Known pre-existing optional configuration gap: build-image.sh retains a postgres18 case, but this infra checkout has no postgres18/ directory or tracked postgres18 files. The case was path-updated only and no service or directory was invented.
 
 Status: relocation and required path/config verification complete; no application repository was modified.
+
+
+## Follow-up cleanup (2026-09-14)
+
+The stale postgres18 build-image case was removed after confirming that infra contains no postgres18 service, directory, or tracked Dockerfile. From the relocated infra root, `bash -n build-image.sh` passed and `./build-image.sh postgres18 arm` exited with the intended unsupported-service error before any Docker build.

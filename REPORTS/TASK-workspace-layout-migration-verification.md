@@ -43,3 +43,8 @@ filesystem-only migration.
 The relocation verification passed for the approved scope. Brain commit
 e78fff9 and infra commit 9af76ea contain the documentation and tracked
 configuration changes; application repositories received no commits.
+
+
+## Follow-up verification (2026-09-14)
+
+The optional postgres18 script gap recorded in the initial migration checkpoint is resolved by removing the unsupported case from infra/build-image.sh. Remaining image targets point to existing relocated contexts; no application repository was changed.
