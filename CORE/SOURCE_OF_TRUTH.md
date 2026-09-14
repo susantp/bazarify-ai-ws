@@ -16,11 +16,12 @@ The backend is its own Git repository under the workspace `src/` tree; it is not
 
 | Sibling (git root) | Absolute path | Remote | Role |
 | --- | --- | --- | --- |
+| `brain` | `/Users/apache/techbizz/bazzarify/brain` | `git@github.com:susantp/bazarify-ai-ws.git` | Operational Brain: governance, durable architecture knowledge, active context, runbooks, and reports for the Bazarify workspace. |
 | `backend` | `/Users/apache/techbizz/bazzarify/src/backend` | `git@github.com:susantp/ecommerce.git` | Laravel/PHP backend serving both vendor and admin API surfaces. Stack: PHP 8.5+, Laravel 13.x, Laravel Octane 2.x on FrankenPHP. Modules under `Modules/*`, DTOs under `app/DTOs/*`, bootstrap at `bootstrap/app.php`. This is THE backend repo; no other sibling is the backend. |
-| `bazzarify-docker` | `/Users/apache/techbizz/bazzarify/infra` | (docker infra repo) | Docker orchestration / compose repo. Owns `docker-compose-dev.yaml` and infra configs. Touching `bazzarify-docker` is infra work, never backend application work. |
-| `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify/src/vendor` | — | Vendor portal. Stack: Next.js 16.x (App Router) / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x. |
-| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify/src/consumer` | — | Consumer proxy/BFF and response-schema boundary for the native buyer app. Stack: Next.js 16.3.1 / React 19.2.8 / TypeScript 7.0.2 / Zod 4.4.3 / Tailwind 4.3.3. Proxies to `backend`; it is NOT the backend or the primary buyer UI. |
-| `bazzarify-app` | `/Users/apache/techbizz/bazzarify/src/mobile` | — | Consumer mobile app. Stack: Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x + native Kotlin/Swift modules. |
+| `bazzarify-docker` | `/Users/apache/techbizz/bazzarify/infra` | `git@github.com:techbizz-nepal/deployment.git` | Docker orchestration / compose repo. Owns `docker-compose-dev.yaml` and infra configs. Touching `bazzarify-docker` is infra work, never backend application work. |
+| `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify/src/vendor` | `git@github.com:susantp/bazzarify-vendor.git` | Vendor portal. Stack: Next.js 16.x (App Router) / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x. |
+| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify/src/consumer` | `git@github.com:susantp/bazzarify-consumer.git` | Consumer proxy/BFF and response-schema boundary for the native buyer app. Stack: Next.js 16.3.1 / React 19.2.8 / TypeScript 7.0.2 / Zod 4.4.3 / Tailwind 4.3.3. Proxies to `backend`; it is NOT the backend or the primary buyer UI. |
+| `bazzarify-app` | `/Users/apache/techbizz/bazzarify/src/mobile` | `git@github.com:susantp/bazzarify-app.git` | Consumer mobile app. Stack: Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x + native Kotlin/Swift modules. |
 
 Rules for use:
 - "Backend" always means the `backend` sibling above (`/Users/apache/techbizz/bazzarify/src/backend`, remote `susantp/ecommerce.git`), never `bazzarify-docker`.
