@@ -1193,3 +1193,11 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
 
 
 - 2026-09-14 follow-up: removed the unsupported postgres18 case from infra/build-image.sh after validating no postgres18 infra context exists; syntax and fail-closed unsupported-target execution passed from the new infra root.
+
+
+- 2026-09-15: reconciled preserved untracked sibling artifacts after the
+  workspace move. Kept consumer `AGENTS.md`/`CLAUDE.md` because they are
+  Next.js-generated local guidance, cleared the disposable mobile
+  `codex-resumes.txt`, and migrated the substantive mobile address-flow plan
+  into `KNOWLEDGE/mobile-delivery-address-flow.md` with its implementation
+  claims explicitly marked unverified.

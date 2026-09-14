@@ -266,3 +266,18 @@ The later story merge supersedes the older P5 gate snapshot above:
 ## Workspace layout migration checkpoint
 
 On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify/{brain,infra,src/*} without changing Git history, refs, remotes, branches, or sibling contents. Current roots are authoritative in CORE/SOURCE_OF_TRUTH.md; migration evidence and rollback mapping are in REPORTS/TASK-workspace-layout-migration-implementation.md.
+
+
+## Untracked artifact reconciliation (2026-09-15)
+
+- Consumer `AGENTS.md` and `CLAUDE.md` are Next.js-generated local guidance,
+  not Brain-owned recommendations. They remain in the consumer checkout because
+  Next.js may regenerate them; they are not part of the workspace migration
+  content.
+- Mobile `codex-resumes.txt` contained only disposable local resume pointers
+  and was cleared after confirming it contained no durable feature semantics.
+- Mobile `action-plans/user-address.md` contained useful delivery-address
+  planning knowledge. Its content was reconciled into
+  `KNOWLEDGE/mobile-delivery-address-flow.md` as unverified planning context;
+  the old untracked action-plan file was cleared. This does not claim that the
+  current mobile implementation is complete.
