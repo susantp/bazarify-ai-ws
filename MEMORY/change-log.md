@@ -1221,3 +1221,12 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   backend story branch `product-authoring-pluggable-families/main` as
   `ca807fa`. Consumer and mobile remain on their dedicated P7 branches; no
   `release-next` merge or wholesale activation occurred.
+
+- 2026-09-16: implemented and verified P8.1 on backend phase branch
+  `product-authoring-pluggable-families/p8-activation-readiness`. Added an
+  administrator-only, read-only category authoring readiness contract that
+  checks immutable profile identity, strategy registration, import capability,
+  product/profile integrity, and wholesale extension integrity. Retail import
+  behavior and wholesale activation remain unchanged. Evidence is in
+  `REPORTS/TASK-product-authoring-p8-activation-readiness-implementation.md`
+  and `REPORTS/TASK-product-authoring-p8-activation-readiness-verification.md`.

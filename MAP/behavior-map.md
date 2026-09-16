@@ -528,6 +528,33 @@ Must preserve:
 
 Proof: backend commit `1cb74aa` merged into story commit `9ee182`; 26 focused tests and 86 assertions passed, PHPStan/Larastan passed, explicit-file Pint formatting passed, and `git diff --check` passed. Evidence is stored in the Drive product-authoring verification folder.
 
+### Product Authoring Activation Readiness (2026-09-16)
+
+Intent: provide one backend-owned, administrator-only gate that reports
+whether a category/profile is safe to consider for operational activation.
+
+Must preserve:
+
+- Retail import headers, validation, processing, and persistence remain
+  unchanged.
+- Profile resolution, strategy registration, and category/product ownership
+  remain backend authorities.
+- Readiness preview does not mutate category, profile, product, or extension
+  state.
+- Wholesale import and activation stay disabled until their later contracts
+  pass.
+
+Implementation: `CategoryAuthoringReadiness` evaluates sellability, immutable
+active profile identity, registered strategy, import capability, product/profile
+references, and wholesale MOQ extension integrity. The
+`CategoryAuthoringReadinessController` exposes the result through the standard
+API envelope and rejects non-admin callers.
+
+Proof: backend P8.1 phase verification passed 9 focused tests / 23 assertions,
+137 ProductManagement tests / 564 assertions, PHPStan, explicit-file
+containerized Pint, architecture tests, Octane reload, and `git diff --check`.
+Evidence is recorded in the P8.1 implementation and verification reports.
+
 ### Versioned Category Authoring Profile Authority (2026-08-20)
 
 Intent: preserve the authoring contract used by an existing product when administrator-managed category configuration changes.

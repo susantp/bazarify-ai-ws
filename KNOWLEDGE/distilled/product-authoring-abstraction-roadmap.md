@@ -271,3 +271,16 @@ Implementation and verification evidence:
 ## Workspace layout checkpoint (2026-09-14)
 
 The local Bazarify repositories now live under /Users/apache/techbizz/bazzarify/{brain,infra,src/*}. This is a filesystem organization change only; Git history, branches, remotes, application behavior, and product-authoring phase topology are unchanged. Use CORE/SOURCE_OF_TRUTH.md for current roots and REPORTS/TASK-workspace-layout-migration-implementation.md for the verification and rollback record.
+
+## P8.1 activation-readiness checkpoint (2026-09-16)
+
+P8.1 is implemented and verified on backend phase branch
+`product-authoring-pluggable-families/p8-activation-readiness` from story merge
+`ca807fa`. The additive administrator-only readiness endpoint evaluates
+sellability, immutable active profile identity, registered strategy support,
+import capability, product/profile integrity, and wholesale extension integrity
+without mutating category, profile, or product state. Wholesale import and
+activation remain disabled until the later family-import and guarded-activation
+gates pass. Evidence is recorded in
+`REPORTS/TASK-product-authoring-p8-activation-readiness-implementation.md` and
+`REPORTS/TASK-product-authoring-p8-activation-readiness-verification.md`.
