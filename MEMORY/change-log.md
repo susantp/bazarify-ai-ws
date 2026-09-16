@@ -1,5 +1,19 @@
 # Memory Change Log
 
+## 2026-09-16 — Closed P7 client verification debt
+
+- Corrected the mobile P7 baseline: installed the existing React Native test
+  dependency, aligned stale product/attribute types, repaired the stale header
+  test with an Expo Router mock, and fixed formatting-only defects.
+- Migrated the consumer BFF from the removed Next 16 `next lint` command and
+  legacy `FlatCompat` bridge to the installed flat-config exports.
+- Mobile commit `660f335` and consumer commit `37c949e` are pushed on their P7
+  branches. Mobile typecheck, lint, format, unit tests, and iOS bundling pass;
+  consumer lint, six proxy contract tests, and production build pass.
+- Backend remains green at 279 passed / 3 skipped / 1,456 assertions with
+  PHPStan and containerized Pint passing. Wholesale purchasing remains disabled;
+  Android smoke remains environment-limited because this machine has no AVD.
+
 ## 2026-08-29 — Persisted P7 verification-debt checkpoint
 
 - Recorded the post-fix backend full-suite result: 272 passed, 3 skipped, and

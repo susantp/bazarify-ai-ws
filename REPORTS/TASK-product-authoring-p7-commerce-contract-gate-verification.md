@@ -9,18 +9,19 @@ wholesale consumer activation.
 ## Confirmed facts
 
 - Backend branch and pushed commit: `product-authoring-pluggable-families/p7-commerce-contract-gate` at `469dd37`.
-- Vendor branch remains clean at `aa323ce`.
-- Mobile P7 branch remains at `e87a90e`; its existing untracked
+- Vendor product-authoring branch remains clean at `abd1a48`.
+- Consumer P7 branch is pushed at `37c949e`; its canonical BFF checkout is
+  present at `/Users/apache/techbizz/bazzarify/src/consumer`.
+- Mobile P7 branch is pushed at `660f335`; its existing untracked
   `action-plans/` and `codex-resumes.txt` were preserved.
-- Canonical consumer-BFF path `/Users/apache/bazzarify-consumer` is absent on
-  this machine, so a local BFF runtime/typecheck could not be performed.
 
 ## Assumptions
 
-- Because no public API response or client schema changed, vendor and mobile
-  contract verification is a non-impact audit plus their existing checks.
-- The native TypeScript failures documented below are a separate cleanup slice,
-  not regressions from this backend-only change.
+- The mobile and consumer changes are verification/tooling alignment only; the
+  backend public commerce contract and wholesale activation policy are
+  unchanged.
+- Android runtime smoke verification remains environment-limited because this
+  machine has no Android emulator/AVD. iOS bundle verification is available.
 
 ## Root cause analysis
 
@@ -53,12 +54,21 @@ the P7 implementation slice.
 - Vendor `bunx tsc --noEmit`: **passed**.
 - Vendor `bunx eslint .`: **passed**.
 - Vendor `NODE_ENV=production bun run build`: **passed**.
-- Native audit found no new payment/refund contract references. Native
-  `bunx tsc --noEmit` still reports five pre-existing errors involving the
-  missing testing-library types, stale `specialSale`/`price` fields, and the
-  `TAttributeValue` alias.
-- Consumer BFF runtime verification is unavailable because its canonical
-  checkout is absent on this machine; no public payload was changed here.
+- Mobile `bunx tsc --noEmit`: **passed**.
+- Mobile `bun run lint`: **passed** with eight pre-existing warnings and no
+  errors.
+- Mobile `bun run format:check`: **passed**.
+- Mobile unit tests: **2 passed**.
+- Mobile `bun run ios` using the repository package script bundled **3,875
+  modules** successfully on the available iOS 26.5 simulator; no SafeAreaView
+  deprecation appeared. Port 8082 was already occupied, so the script used
+  8083 and was stopped cleanly after bundling.
+- Android runtime smoke verification is unavailable because no AVD/emulator is
+  installed on this machine.
+- Consumer `bun run lint`: **passed** with 33 pre-existing warnings and no
+  errors after migrating to Next 16 flat-config exports.
+- Consumer contract tests: **6 passed**.
+- Consumer production build: **passed**.
 - Residue audit passed: all new payment symbols have external consumers,
   there are no session-authored TODO/FIXME or placeholder stubs, and the
   obsolete unavailable refund adapter was removed.
@@ -73,14 +83,13 @@ the P7 implementation slice.
 
 ## Remaining separate cleanup
 
-- Restore the canonical consumer-BFF checkout on this machine and rerun its
-  proxy/schema verification.
-- Resolve the five existing native TypeScript errors in a dedicated mobile
-  cleanup slice.
+- The eight mobile and 33 consumer lint warnings remain separate warning-only
+  cleanup; they do not block the current gate.
+- Android runtime smoke requires a machine with an Android emulator/AVD.
 - Do not treat either item as permission to activate wholesale purchasing.
 
 ## Delivery
 
-Backend commit `469dd37` is pushed to
-`product-authoring-pluggable-families/p7-commerce-contract-gate`. Brain
-documentation is paired with this report and must be committed separately.
+Backend commit `469dd37`, consumer commit `37c949e`, and mobile commit
+`660f335` are pushed to their respective P7 branches. Brain documentation is
+paired with this report and committed separately.
