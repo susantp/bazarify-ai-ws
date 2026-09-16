@@ -334,3 +334,19 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   `KNOWLEDGE/mobile-delivery-address-flow.md` as unverified planning context;
   the old untracked action-plan file was cleared. This does not claim that the
   current mobile implementation is complete.
+
+## Resumable product mutation planning checkpoint (2026-09-16)
+
+- Product create/edit UX is being redesigned as a backend-owned, resumable
+  mutation workflow covering create, private edit revisions, variants, media,
+  specifications, review, and final commit. Bulk import remains a separate
+  upload/validate/process workflow, with later convergence on the common
+  finalizer where proven safe.
+- The consolidated plan is
+  `REPORTS/TASK-product-authoring-resumable-mutation-flow-plan.md`.
+- No vendor or backend application code has changed for this plan. The plan
+  proposes a durable `ProductDraft` boundary, versioned workflow metadata,
+  section saves, optimistic conflict handling, draft-owned media staging, and
+  reuse of the existing product family persistence authority at commit.
+- This is `PLAN_ONLY`; implementation waits for explicit user approval and
+  proceeds in chunked phases with a verification gate after each phase.
