@@ -82,6 +82,25 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Next continuation: P8.5 operational surfaces and evidence, including the
   in-app browser walkthrough and queue/failure telemetry checks.
 
+## P8.5 operational evidence checkpoint (2026-09-16)
+
+- Implemented and verified the compatibility/telemetry slice on backend branch
+  `product-authoring-pluggable-families/p8-operational-evidence`, commit
+  `969f40b`, and vendor branch
+  `product-authoring-pluggable-families-p8-operational-evidence`, commit
+  `e01e6d3`; both are pushed.
+- Readiness failures now emit stable telemetry categories for unsupported
+  family, missing profile, profile mismatch, and extension-integrity failure.
+  Vendor category profile parsing accepts retail and wholesale capabilities.
+- Verification passed: 147 ProductManagement tests / 611 assertions,
+  targeted PHPStan, Pint, vendor TypeScript, vendor ESLint, Octane reload,
+  in-app Browser checks, and diff checks.
+- Remaining P8.5 evidence: real admin browser activation walkthrough and full
+  upload/queue runtime validation. No broad wholesale activation or release
+  merge occurred.
+- Evidence: `REPORTS/TASK-product-authoring-p8-operational-evidence-implementation.md`
+  and `REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`.
+
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.
 - The durable target is `store_categories → category authoring profile → registered family definition → common authoring contract + family handler → family extension storage + commerce contract`.

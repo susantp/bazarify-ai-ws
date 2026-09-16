@@ -292,4 +292,8 @@ Evidence is recorded in
 `REPORTS/TASK-product-authoring-p8-guarded-activation-implementation.md`
 and
 `REPORTS/TASK-product-authoring-p8-guarded-activation-verification.md`.
-The next slice is P8.5 operational surfaces and evidence.
+P8.5 now has a pushed compatibility and telemetry slice: backend `969f40b` on
+`product-authoring-pluggable-families/p8-operational-evidence` and vendor
+`e01e6d3` on `product-authoring-pluggable-families-p8-operational-evidence`.
+The real admin browser activation walkthrough and complete upload/queue
+runtime evidence remain open within P8.5.

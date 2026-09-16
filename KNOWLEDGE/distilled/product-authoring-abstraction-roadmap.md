@@ -344,3 +344,14 @@ PHPStan, Pint, architecture checks, route listing, Octane reload, and diff
 checks. No wholesale category was broadly activated and no release merge was
 made. P8.5 is next for in-app browser operational walkthroughs and complete
 upload/queue runtime evidence.
+
+## P8.5 operational evidence checkpoint (2026-09-16)
+
+The compatibility and telemetry slice is implemented and pushed: backend
+`969f40b` on `product-authoring-pluggable-families/p8-operational-evidence`
+and vendor `e01e6d3` on
+`product-authoring-pluggable-families-p8-operational-evidence`. Readiness
+failure logs now carry stable failure categories and vendor parsing accepts
+retail and wholesale profiles. The real admin browser activation walkthrough
+and full upload/queue runtime evidence remain open; no broad wholesale
+activation or release merge has occurred.

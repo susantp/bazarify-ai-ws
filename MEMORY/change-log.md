@@ -1264,3 +1264,9 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   listing, Octane reload, and diff checks passing. No vendor or buyer UI
   changed, no broad wholesale activation occurred, and P8.5 operational
   browser/upload evidence remains next.
+- 2026-09-16: implemented and pushed the P8.5 compatibility/telemetry slice.
+  Backend commit `969f40b` adds structured readiness failure categories;
+  vendor commit `e01e6d3` accepts wholesale authoring profiles in the category
+  schema. Full ProductManagement and vendor/static checks plus in-app Browser
+  smoke passed. The real admin activation walkthrough and complete upload/
+  queue runtime evidence remain open; no broad wholesale activation occurred.
