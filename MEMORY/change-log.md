@@ -1230,3 +1230,15 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   behavior and wholesale activation remain unchanged. Evidence is in
   `REPORTS/TASK-product-authoring-p8-activation-readiness-implementation.md`
   and `REPORTS/TASK-product-authoring-p8-activation-readiness-verification.md`.
+
+- 2026-09-16: implemented and verified P8.2 on backend phase branch
+  `product-authoring-pluggable-families/p8-family-import-contract` at commit
+  `e1bad7f`. Added registry-backed versioned retail and wholesale import
+  contracts covering fields, grouping, media, SKU, idempotency, and stable
+  errors; wholesale MOQ metadata is descriptive only and import/activation stay
+  disabled. Backend focused and ProductManagement regression suites, PHPStan,
+  Pint, architecture, Octane reload, and diff checks passed. The Codex in-app
+  browser loaded the existing seeded ready-vendor retail import screens without
+  browser console warnings/errors; canonical host/port unavailability required
+  a loopback port for this local smoke. Evidence is recorded in the paired P8.2
+  implementation and verification reports.

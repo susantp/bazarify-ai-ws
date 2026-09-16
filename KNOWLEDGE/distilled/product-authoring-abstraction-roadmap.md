@@ -284,3 +284,27 @@ activation remain disabled until the later family-import and guarded-activation
 gates pass. Evidence is recorded in
 `REPORTS/TASK-product-authoring-p8-activation-readiness-implementation.md` and
 `REPORTS/TASK-product-authoring-p8-activation-readiness-verification.md`.
+
+## P8.2 family-import contract checkpoint (2026-09-16)
+
+P8.2 is implemented and verified on backend phase branch
+`product-authoring-pluggable-families/p8-family-import-contract`, committed as
+`e1bad7f` and pushed. It adds immutable, registry-backed import definitions for
+retail and wholesale. Retail remains aligned to the existing CSV headers and
+runtime grouping, media, SKU, idempotency, and error semantics. Wholesale adds
+descriptive MOQ metadata only; its import capability, processor, and category
+activation remain disabled.
+
+Verification passed with 5 focused tests / 25 assertions, 142 ProductManagement
+tests / 589 assertions, PHPStan, containerized Pint, architecture tests (4 / 175
+assertions), Octane reload, and `git diff --check`. The Codex in-app browser
+loaded the seeded ready-vendor retail imports and new-import screens with no
+browser console warnings or errors. The canonical hostname/port was unavailable
+locally, so the same app was checked through `127.0.0.1:3013`; no upload
+mutation was performed for this contract-only slice. Evidence is recorded in
+`REPORTS/TASK-product-authoring-p8-family-import-contract-implementation.md`
+and `REPORTS/TASK-product-authoring-p8-family-import-contract-verification.md`.
+
+P8.3 is next: wire the contract into family-aware preflight and processing with
+transactional extension persistence and grouped MOQ validation. Do not enable
+wholesale import or activation before that gate passes.

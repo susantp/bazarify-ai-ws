@@ -555,6 +555,37 @@ Proof: backend P8.1 phase verification passed 9 focused tests / 23 assertions,
 containerized Pint, architecture tests, Octane reload, and `git diff --check`.
 Evidence is recorded in the P8.1 implementation and verification reports.
 
+### Product Family Import Contract Registry (2026-09-16)
+
+Intent: make import fields and operational rules explicit per product family
+before family-aware processing or activation is enabled.
+
+Must preserve:
+
+- Retail CSV headers remain the canonical `ProductImportCsvDefinition::HEADERS`.
+- Existing contiguous grouping, identical product fields, ZIP media references,
+  case-insensitive SKU uniqueness, UUID idempotency, and row-error behavior stay
+  unchanged.
+- Contract registration does not enable wholesale import, processing, or
+  category activation; profile capability and processor support remain
+  authoritative.
+- Incomplete or duplicate family registrations fail closed.
+
+Implementation: `ProductImportFamilyContract`,
+`ProductImportContractDefinition`, and `ProductImportContractRegistry` are
+owned by `Modules/ProductManagement`. Retail snapshots the existing import
+definition. Wholesale extends the contract with a required positive-integer
+minimum order quantity shared by grouped rows. The service provider registers
+both definitions without changing the existing processor.
+
+Proof: backend P8.2 commit `e1bad7f` passed 5 focused tests / 25 assertions,
+142 ProductManagement tests / 589 assertions, PHPStan, explicit-file
+containerized Pint, architecture tests (4 / 175 assertions), Octane reload, and
+`git diff --check`. The Codex in-app browser loaded the existing retail import
+screens with no browser console warnings/errors; the canonical local hostname
+was unavailable, so loopback port `3013` was used. Evidence is recorded in the
+paired P8.2 implementation and verification reports.
+
 ### Versioned Category Authoring Profile Authority (2026-08-20)
 
 Intent: preserve the authoring contract used by an existing product when administrator-managed category configuration changes.

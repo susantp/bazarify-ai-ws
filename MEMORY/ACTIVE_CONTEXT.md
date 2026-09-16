@@ -14,6 +14,28 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Implementation branch: `product-authoring-pluggable-families/p8-activation-readiness` from backend story merge `ca807fa`.
 - Implementation and verification passed: 9 focused tests / 23 assertions, 137 ProductManagement tests / 564 assertions, PHPStan, explicit-file containerized Pint, architecture tests (4 / 175 assertions), `git diff --check`, and Octane reload. Backend commit `5ac89b8` is pushed to the matching phase ref; Brain evidence is pushed at commit `981f15c`.
 
+## P8.2 family-import contract checkpoint (2026-09-16)
+
+- P8.2 is implemented and verified on backend phase branch
+  `product-authoring-pluggable-families/p8-family-import-contract`, based on
+  P8.1 `5ac89b8`, committed as `e1bad7f`, and pushed.
+- Added the family import contract interface, immutable contract definition,
+  registry, retail contract snapshot, and wholesale MOQ contract metadata.
+  Retail upload/preflight/processing behavior remains unchanged. Wholesale
+  import and activation remain disabled.
+- Verification: 5 focused tests / 25 assertions; 142 ProductManagement tests /
+  589 assertions; PHPStan, explicit containerized Pint, architecture tests
+  (4 / 175 assertions), Octane reload, and `git diff --check` passed.
+- Codex in-app browser smoke loaded the seeded ready-vendor `/products/imports`
+  and `/products/imports/new` screens. Existing grouping, image ZIP, and
+  SKU-first guidance rendered; browser console had no warnings or errors. The
+  canonical hostname/port was unavailable, so the same app was checked at
+  `127.0.0.1:3013`; this remains an environment limitation.
+- Evidence: `REPORTS/TASK-product-authoring-p8-family-import-contract-implementation.md`
+  and `REPORTS/TASK-product-authoring-p8-family-import-contract-verification.md`.
+- Next continuation: P8.3 family-aware preflight/processing and transactional
+  extension persistence. Do not enable wholesale import or activation first.
+
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.
 - The durable target is `store_categories → category authoring profile → registered family definition → common authoring contract + family handler → family extension storage + commerce contract`.
