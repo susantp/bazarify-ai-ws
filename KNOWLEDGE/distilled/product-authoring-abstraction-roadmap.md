@@ -329,5 +329,17 @@ Evidence is recorded in
 and
 `REPORTS/TASK-product-authoring-p8-family-import-processing-verification.md`.
 
-P8.4 is next: guarded administrator activation, rollback, and complete upload
-runtime evidence. Do not enable wholesale activation before that gate passes.
+## P8.4 guarded activation checkpoint (2026-09-16)
+
+P8.4 is implemented and verified on backend phase branch
+`product-authoring-pluggable-families/p8-guarded-activation`. Administrator-only
+activation and rollback are transactional and idempotent. Activation requires
+readiness, strategy registration, import capability, and family contract
+registration; products are never silently reprofiled. Rollback restores the
+prior profile pointer and fails closed when the active profile is in use.
+
+Verification passed with 147 ProductManagement tests / 611 assertions,
+PHPStan, Pint, architecture checks, route listing, Octane reload, and diff
+checks. No wholesale category was broadly activated and no release merge was
+made. P8.5 is next for in-app browser operational walkthroughs and complete
+upload/queue runtime evidence.

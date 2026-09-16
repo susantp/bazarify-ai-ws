@@ -270,4 +270,25 @@ Evidence is recorded in
 `REPORTS/TASK-product-authoring-p8-family-import-processing-implementation.md`
 and
 `REPORTS/TASK-product-authoring-p8-family-import-processing-verification.md`.
-The next slice is P8.4 guarded activation; no release merge is implied.
+## P8.4 implementation and verification addendum (2026-09-16)
+
+P8.4 was implemented on backend branch
+`product-authoring-pluggable-families/p8-guarded-activation`. The backend now
+offers administrator-only, transactional activation and rollback for immutable
+category authoring profiles. Candidate activation requires readiness,
+strategy registration, import capability, and the registered family import
+contract. Existing products are protected from silent reprofile; rollback is
+blocked when the active profile is already in use. Structured activation and
+rollback events are written to the application log.
+
+Verification passed with 147 ProductManagement tests / 611 assertions,
+targeted PHPStan, explicit containerized Pint, architecture checks, route
+listing, Octane reload, and `git diff --check`. No vendor or buyer UI changed,
+so browser operational walkthrough and complete upload/queue evidence remain
+P8.5. No broad wholesale activation or release merge is implied.
+
+Evidence is recorded in
+`REPORTS/TASK-product-authoring-p8-guarded-activation-implementation.md`
+and
+`REPORTS/TASK-product-authoring-p8-guarded-activation-verification.md`.
+The next slice is P8.5 operational surfaces and evidence.

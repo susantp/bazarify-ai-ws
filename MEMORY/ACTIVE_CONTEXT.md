@@ -4,7 +4,7 @@
 Product authoring phased implementation and merge workflow
 
 ## Status
-Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 and focused admin onboarding visibility are merged into the vendor story at `6e4dd18`. TD-PA-001 retail-import verification is merged into the backend story at `6f06f20`; backend deprecation cleanup is pushed through the same story merge, with PHPStan now at 349 non-deprecation findings and zero deprecated diagnostics. P6 wholesale authoring is implemented, browser-verified, documented, and pushed in backend commit `1a2c115` and vendor commit `aa323ce`. P7 backend contract implementation is complete on `product-authoring-pluggable-families/p7-commerce-contract-gate` and has been merged into the backend story branch in merge commit `ca807fa`; consumer and mobile cleanup remain on their dedicated P7 branches because no corresponding story branches exist. P8.1 activation-readiness, P8.2 family-import contract definition, and P8.3 family-aware processing are implemented, verified, and pushed on dedicated phase branches; wholesale import and category activation remain disabled while P8.4 guarded activation is incomplete.
+Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 and focused admin onboarding visibility are merged into the vendor story at `6e4dd18`. TD-PA-001 retail-import verification is merged into the backend story at `6f06f20`; backend deprecation cleanup is pushed through the same story merge, with PHPStan now at 349 non-deprecation findings and zero deprecated diagnostics. P6 wholesale authoring is implemented, browser-verified, documented, and pushed in backend commit `1a2c115` and vendor commit `aa323ce`. P7 backend contract implementation is complete on `product-authoring-pluggable-families/p7-commerce-contract-gate` and has been merged into the backend story branch in merge commit `ca807fa`; consumer and mobile cleanup remain on their dedicated P7 branches because no corresponding story branches exist. P8.1 activation-readiness, P8.2 family-import contract definition, and P8.3 family-aware processing are implemented, verified, and pushed on dedicated phase branches; P8.4 guarded activation is now implemented and verified on its phase branch. Wholesale activation remains opt-in and no broad category has been enabled.
 
 ## P8.1 activation-readiness checkpoint (2026-09-16)
 
@@ -58,6 +58,27 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
   and `REPORTS/TASK-product-authoring-p8-family-import-processing-verification.md`.
 - Next continuation: P8.4 guarded activation and rollback. Keep wholesale
   import and activation disabled until that gate passes.
+
+## P8.4 guarded activation checkpoint (2026-09-16)
+
+- Implemented and verified on backend branch
+  `product-authoring-pluggable-families/p8-guarded-activation`.
+- Added administrator-only, transactional activation and rollback endpoints.
+  Candidate activation requires readiness, registered strategy, import
+  capability, and family import contract registration. Existing products are
+  never silently reprofiled; rollback is blocked when the active profile is in
+  use. Structured activation/rollback events are emitted to the application
+  log.
+- Verification: 147 ProductManagement tests / 611 assertions, targeted
+  PHPStan, explicit containerized Pint, architecture checks, route listing,
+  Octane reload, and `git diff --check` passed.
+- No vendor or buyer UI changed. In-app browser operational activation and
+  complete upload/queue evidence remain P8.5. No wholesale category was
+  broadly activated and no release merge occurred.
+- Evidence: `REPORTS/TASK-product-authoring-p8-guarded-activation-implementation.md`
+  and `REPORTS/TASK-product-authoring-p8-guarded-activation-verification.md`.
+- Next continuation: P8.5 operational surfaces and evidence, including the
+  in-app browser walkthrough and queue/failure telemetry checks.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.

@@ -1255,3 +1255,12 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   passed without console warnings/errors, while full upload/queue E2E remains
   follow-up evidence. The temporary vendor process was stopped and port 3013
   was clear. Wholesale import and activation remain disabled pending P8.4.
+- 2026-09-16: implemented and verified P8.4 on backend phase branch
+  `product-authoring-pluggable-families/p8-guarded-activation`. Added
+  administrator-only transactional activation and rollback with readiness and
+  import-contract gates, immutable profile handling, reprofile protection, and
+  structured activation audit logs. ProductManagement verification passed at
+  147 tests / 611 assertions, with PHPStan, Pint, architecture checks, route
+  listing, Octane reload, and diff checks passing. No vendor or buyer UI
+  changed, no broad wholesale activation occurred, and P8.5 operational
+  browser/upload evidence remains next.
