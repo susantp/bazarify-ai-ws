@@ -1215,3 +1215,9 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   `codex-resumes.txt`, and migrated the substantive mobile address-flow plan
   into `KNOWLEDGE/mobile-delivery-address-flow.md` with its implementation
   claims explicitly marked unverified.
+
+- 2026-09-16: after the P7 verification gate passed, merged backend phase
+  `product-authoring-pluggable-families/p7-commerce-contract-gate` into the
+  backend story branch `product-authoring-pluggable-families/main` as
+  `ca807fa`. Consumer and mobile remain on their dedicated P7 branches; no
+  `release-next` merge or wholesale activation occurred.

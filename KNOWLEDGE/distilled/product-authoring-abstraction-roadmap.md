@@ -254,6 +254,11 @@ and five pre-existing native TypeScript errors remain separate cleanup work;
 therefore wholesale consumer purchasing stays disabled until cross-repository
 evidence is complete.
 
+The verified P7 phase was merged into backend story branch
+`product-authoring-pluggable-families/main` as `ca807fa`. Consumer and mobile
+remain on dedicated P7 branches because no corresponding story branches exist;
+`release-next` remains untouched and wholesale purchasing remains disabled.
+
 Implementation and verification evidence:
 
 - `REPORTS/TASK-product-authoring-p7-commerce-contract-gate-implementation.md`

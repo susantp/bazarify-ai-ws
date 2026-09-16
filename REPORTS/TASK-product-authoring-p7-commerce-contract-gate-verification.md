@@ -82,7 +82,7 @@ the P7 implementation slice.
 - External gateways are not integrated.
 - Wholesale consumer purchasing remains disabled.
 - No migration was introduced by this implementation slice.
-- No merge into the story branch or `release-next` was performed.
+- The backend P7 phase was merged into `product-authoring-pluggable-families/main` as `ca807fa`; no merge into `release-next` was performed. Consumer and mobile remain on their dedicated P7 branches because no corresponding story branches exist.
 
 ## Remaining separate cleanup
 
@@ -95,5 +95,6 @@ the P7 implementation slice.
 ## Delivery
 
 Backend commit `469dd37`, consumer commit `37c949e`, and mobile commit
-`660f335` are pushed to their respective P7 branches. Brain documentation is
-paired with this report and committed separately.
+`660f335` are pushed to their respective P7 branches. Backend story merge
+`ca807fa` integrates the P7 backend phase. Brain documentation is paired with
+this report and committed separately.
