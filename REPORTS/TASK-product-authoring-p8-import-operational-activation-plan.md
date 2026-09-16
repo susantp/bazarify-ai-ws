@@ -292,8 +292,11 @@ Evidence is recorded in
 `REPORTS/TASK-product-authoring-p8-guarded-activation-implementation.md`
 and
 `REPORTS/TASK-product-authoring-p8-guarded-activation-verification.md`.
-P8.5 now has a pushed compatibility and telemetry slice: backend `969f40b` on
+P8.5 has a pushed compatibility and telemetry slice: backend `969f40b` on
 `product-authoring-pluggable-families/p8-operational-evidence` and vendor
 `e01e6d3` on `product-authoring-pluggable-families-p8-operational-evidence`.
-The real admin browser activation walkthrough and complete upload/queue
-runtime evidence remain open within P8.5.
+The in-app Browser upload/validation/Redis queue processing path passed on
+2026-09-17, and the admin category page was inspected. The remaining P8.5
+implementation is the missing admin readiness/activation/rollback UI, followed
+by a controlled browser activation walkthrough. No broad activation or release
+merge is implied.

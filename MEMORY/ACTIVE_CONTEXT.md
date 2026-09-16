@@ -82,7 +82,7 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Next continuation: P8.5 operational surfaces and evidence, including the
   in-app browser walkthrough and queue/failure telemetry checks.
 
-## P8.5 operational evidence checkpoint (2026-09-16)
+## P8.5 operational evidence checkpoint (2026-09-17)
 
 - Implemented and verified the compatibility/telemetry slice on backend branch
   `product-authoring-pluggable-families/p8-operational-evidence`, commit
@@ -95,9 +95,22 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - Verification passed: 147 ProductManagement tests / 611 assertions,
   targeted PHPStan, Pint, vendor TypeScript, vendor ESLint, Octane reload,
   in-app Browser checks, and diff checks.
-- Remaining P8.5 evidence: real admin browser activation walkthrough and full
-  upload/queue runtime validation. No broad wholesale activation or release
-  merge occurred.
+- In-app Browser uploaded and validated a one-row CSV/image ZIP package for
+  the ready verification vendor: 1 valid / 0 invalid. Processing returned a
+  queued response; Redis worker logs show `ProcessProductImportJob RUNNING`
+  then `DONE`; the browser showed completed with 1 succeeded / 0 failed at
+  100%. Browser error/warning logs were empty.
+- Existing admin category list/detail was checked in-app. It has no authoring
+  readiness, activation, or rollback UI; the browser did not mutate activation
+  state. The backend activation feature test passed 3 tests / 16 assertions.
+- Temporary import/product/variant records and their uploaded/generated image
+  files were removed and verified absent. Vendor dev process and temporary
+  Redis queue worker were stopped. Compose labeled the worker unhealthy even
+  though its process consumed and completed the import job; this indicator is
+  a separate follow-up.
+- Remaining P8.5 implementation: add the admin category readiness,
+  activation, and rollback UI, then verify one controlled activation in the
+  Codex in-app Browser. No broad wholesale activation or release merge occurred.
 - Evidence: `REPORTS/TASK-product-authoring-p8-operational-evidence-implementation.md`
   and `REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`.
 
