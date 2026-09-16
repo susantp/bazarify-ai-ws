@@ -11,8 +11,8 @@
   branches. Mobile typecheck, lint, format, unit tests, and iOS bundling pass;
   consumer lint, six proxy contract tests, and production build pass.
 - Backend remains green at 279 passed / 3 skipped / 1,456 assertions with
-  PHPStan and containerized Pint passing. Wholesale purchasing remains disabled;
-  Android smoke remains environment-limited because this machine has no AVD.
+  PHPStan and containerized Pint passing. Android and iOS package-script
+  bundling pass. Wholesale purchasing remains disabled.
 
 ## 2026-08-29 — Persisted P7 verification-debt checkpoint
 

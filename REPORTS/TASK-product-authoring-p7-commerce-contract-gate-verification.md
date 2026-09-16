@@ -20,8 +20,9 @@ wholesale consumer activation.
 - The mobile and consumer changes are verification/tooling alignment only; the
   backend public commerce contract and wholesale activation policy are
   unchanged.
-- Android runtime smoke verification remains environment-limited because this
-  machine has no Android emulator/AVD. iOS bundle verification is available.
+- Both Android and iOS bundle verification are available through the
+  repository's package scripts; the local Android emulator is not on PATH but
+  is present under the standard SDK path.
 
 ## Root cause analysis
 
@@ -63,8 +64,10 @@ the P7 implementation slice.
   modules** successfully on the available iOS 26.5 simulator; no SafeAreaView
   deprecation appeared. Port 8082 was already occupied, so the script used
   8083 and was stopped cleanly after bundling.
-- Android runtime smoke verification is unavailable because no AVD/emulator is
-  installed on this machine.
+- Mobile `bun run android` using the repository package script bundled
+  **3,954 modules** successfully on the Pixel 3a API 34 AVD; no SafeAreaView
+  deprecation appeared. Port 8082 was already occupied, so the script used
+  8083 and was stopped cleanly after bundling.
 - Consumer `bun run lint`: **passed** with 33 pre-existing warnings and no
   errors after migrating to Next 16 flat-config exports.
 - Consumer contract tests: **6 passed**.
@@ -85,7 +88,8 @@ the P7 implementation slice.
 
 - The eight mobile and 33 consumer lint warnings remain separate warning-only
   cleanup; they do not block the current gate.
-- Android runtime smoke requires a machine with an Android emulator/AVD.
+- No P7 verification blocker remains in the available local runtime
+  environments; the remaining lint warnings are tracked separately.
 - Do not treat either item as permission to activate wholesale purchasing.
 
 ## Delivery
