@@ -1,6 +1,6 @@
 # Product-authoring P8.5 — operational evidence verification
 
-Status: **partial P8.5 verification complete; admin activation UI remains open**
+Status: **P8.5 verification complete; vendor UI commit pending gate**
 
 ## Verification
 
@@ -44,9 +44,29 @@ Status: **partial P8.5 verification complete; admin activation UI remains open**
 
 ## Remaining P8.5 work
 
-The full upload/queue runtime path is now verified. P8.5 remains open because
-the vendor portal has no admin authoring-activation surface. Implement the
-category readiness/activation UI against the existing admin-only backend
-endpoints, then perform the controlled activation and rollback walkthrough in
-Codex in-app Browser. Keep wholesale activation opt-in; no broad activation or
-release merge is implied.
+The full upload/queue runtime path and the vendor admin readiness surface are
+verified. Final closeout still requires the vendor commit/push and brain
+reconciliation after the verification gate. A real non-retail activation
+walkthrough also requires an existing candidate profile UUID; the UI keeps that
+operation explicit and was not used to activate wholesale behavior here.
+
+## Admin activation UI verification addendum (2026-09-17)
+
+- Vendor category detail now renders an `Authoring activation` card driven by
+  the backend readiness endpoint. The card shows the active profile summary and
+  every readiness check, with no duplicated family or capability rules.
+- Codex in-app Browser opened `/categories/verification-electronics/view` as the
+  seeded admin persona and rendered **Ready**, **7 passed / 0 failed**, and the
+  active retail profile (`v1`).
+- The empty candidate-profile guard produced `Enter a candidate profile UUID.`
+  without issuing an activation request.
+- Rollback using the already-active profile UUID returned the backend's
+  idempotent success toast and left the category unchanged.
+- Browser warning/error logs were empty. Vendor TypeScript, touched-file
+  ESLint, `git diff --check`, and the production build all passed.
+- The temporary vendor dev process was stopped after the walkthrough.
+
+The UI code is verified locally and is awaiting the same-session verification
+gate before vendor commit/push and final brain reconciliation. Wholesale
+activation was not performed; activation remains opt-in to an existing
+backend-owned profile UUID.
