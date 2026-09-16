@@ -332,7 +332,8 @@ and
 ## P8.4 guarded activation checkpoint (2026-09-16)
 
 P8.4 is implemented and verified on backend phase branch
-`product-authoring-pluggable-families/p8-guarded-activation`. Administrator-only
+`product-authoring-pluggable-families/p8-guarded-activation`, committed as
+`ad9fc56` and pushed. Administrator-only
 activation and rollback are transactional and idempotent. Activation requires
 readiness, strategy registration, import capability, and family contract
 registration; products are never silently reprofiled. Rollback restores the

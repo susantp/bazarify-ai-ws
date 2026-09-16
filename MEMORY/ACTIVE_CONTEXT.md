@@ -63,6 +63,8 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 
 - Implemented and verified on backend branch
   `product-authoring-pluggable-families/p8-guarded-activation`.
+- Backend commit `ad9fc56` is pushed to that phase branch. Brain evidence was
+  committed and pushed to `main` as `83e707b`.
 - Added administrator-only, transactional activation and rollback endpoints.
   Candidate activation requires readiness, registered strategy, import
   capability, and family import contract registration. Existing products are

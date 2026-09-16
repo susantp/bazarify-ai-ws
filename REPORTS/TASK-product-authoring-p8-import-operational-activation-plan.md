@@ -273,7 +273,8 @@ and
 ## P8.4 implementation and verification addendum (2026-09-16)
 
 P8.4 was implemented on backend branch
-`product-authoring-pluggable-families/p8-guarded-activation`. The backend now
+`product-authoring-pluggable-families/p8-guarded-activation`, committed as
+`ad9fc56` and pushed. The backend now
 offers administrator-only, transactional activation and rollback for immutable
 category authoring profiles. Candidate activation requires readiness,
 strategy registration, import capability, and the registered family import

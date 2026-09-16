@@ -2,6 +2,10 @@
 
 Status: **verification passed on 2026-09-16**
 
+The implementation is committed as backend `ad9fc56` and pushed to
+`product-authoring-pluggable-families/p8-guarded-activation`. This verification
+record is committed and pushed in brain commit `83e707b`.
+
 ## Automated evidence
 
 - ProductManagement suite: **147 passed, 611 assertions**.
@@ -30,4 +34,3 @@ endpoint.
 
 - Full upload/queue browser E2E evidence remains the P8.5 operational task.
 - No release branch merge or broad wholesale category activation is included.
-
