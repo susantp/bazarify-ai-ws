@@ -12,7 +12,7 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 - First slice is backend-only and read-first: an administrator-only readiness audit for one category/profile candidate. It must report profile/strategy/import capability, existing product profile mismatches, family-extension integrity, and stable remediation diagnostics without mutating activation state.
 - Existing retail import remains unchanged. Wholesale currently disables the `IMPORT` capability, and `ProductImportProcessor` still hardcodes the retail type/strategy; later P8 slices must add a separate family import contract before changing that behavior.
 - Implementation branch: `product-authoring-pluggable-families/p8-activation-readiness` from backend story merge `ca807fa`.
-- Implementation and verification passed: 9 focused tests / 23 assertions, 137 ProductManagement tests / 564 assertions, PHPStan, explicit-file containerized Pint, architecture tests (4 / 175 assertions), `git diff --check`, and Octane reload. The branch is ready to commit and push after the approved verification gate.
+- Implementation and verification passed: 9 focused tests / 23 assertions, 137 ProductManagement tests / 564 assertions, PHPStan, explicit-file containerized Pint, architecture tests (4 / 175 assertions), `git diff --check`, and Octane reload. Backend commit `5ac89b8` is pushed to the matching phase ref; Brain evidence is pushed at commit `981f15c`.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.

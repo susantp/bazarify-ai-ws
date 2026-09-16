@@ -4,7 +4,8 @@
 
 P8.1 passes its verification gate on backend branch
 `product-authoring-pluggable-families/p8-activation-readiness`. The branch is
-based on story merge `ca807fa` and has not yet been committed or pushed.
+based on story merge `ca807fa`, committed as `5ac89b8`, and pushed to its
+matching origin ref.
 
 ## Automated checks
 
@@ -36,4 +37,3 @@ The readiness contract covers:
 The endpoint is intentionally read-only. Wholesale import contract design,
 family-aware preflight/processing, and guarded activation mutation remain later
 P8 slices. No client or runtime contract change is required for this slice.
-

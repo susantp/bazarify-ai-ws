@@ -1,6 +1,6 @@
 # Product-authoring P8 — import and operational activation plan
 
-Status: **PLAN_ONLY — awaiting approval before APPLY**  
+Status: **P8.1 applied and verified; P8.2 pending**  
 Prepared: 2026-09-16  
 Continuation baseline: backend story merge `ca807fa`; Brain `7d98643`.
 
@@ -250,6 +250,7 @@ approved.
 
 ## Approval gate
 
-This plan is ready for review. No backend, vendor, consumer, mobile, or infra
-source code has been changed. Approval to APPLY should name this plan (or
-authorize P8.1) so implementation can begin from backend story `ca807fa`.
+P8.1 was approved, implemented, verified, committed as backend `5ac89b8`, and
+pushed on `product-authoring-pluggable-families/p8-activation-readiness`.
+P8.2 (the separate family import contract) remains the next implementation
+slice and requires its own analysis and verification gate.
