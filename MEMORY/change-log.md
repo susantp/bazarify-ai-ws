@@ -1242,3 +1242,16 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   browser console warnings/errors; canonical host/port unavailability required
   a loopback port for this local smoke. Evidence is recorded in the paired P8.2
   implementation and verification reports.
+
+- 2026-09-16: implemented and verified P8.3 on backend phase branch
+  `product-authoring-pluggable-families/p8-family-import-processing` at commit
+  `258adce` and pushed it to the matching origin ref. Family-aware preflight
+  and processing now resolve the category profile and adapter per group,
+  preserve retail import behavior, validate grouped wholesale MOQ, and persist
+  the wholesale extension inside the existing transaction. Automated checks
+  passed at 144 ProductManagement tests / 594 assertions and 40 focused tests /
+  212 assertions, with containerized Pint and diff checks passing; targeted
+  PHPStan retains the known baseline. Codex in-app Browser route/tab smoke
+  passed without console warnings/errors, while full upload/queue E2E remains
+  follow-up evidence. The temporary vendor process was stopped and port 3013
+  was clear. Wholesale import and activation remain disabled pending P8.4.

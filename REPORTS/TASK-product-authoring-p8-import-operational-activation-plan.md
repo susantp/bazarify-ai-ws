@@ -1,6 +1,6 @@
 # Product-authoring P8 — import and operational activation plan
 
-Status: **P8.1 applied and verified; P8.2 pending**  
+Status: **P8.1–P8.3 applied and verified; P8.4 pending**
 Prepared: 2026-09-16  
 Continuation baseline: backend story merge `ca807fa`; Brain `7d98643`.
 
@@ -252,5 +252,22 @@ approved.
 
 P8.1 was approved, implemented, verified, committed as backend `5ac89b8`, and
 pushed on `product-authoring-pluggable-families/p8-activation-readiness`.
-P8.2 (the separate family import contract) remains the next implementation
-slice and requires its own analysis and verification gate.
+P8.2 (the separate family import contract) was implemented and verified as
+backend `e1bad7f` on `product-authoring-pluggable-families/p8-family-import-contract`.
+
+## P8.3 implementation and verification addendum (2026-09-16)
+
+P8.3 was implemented on backend branch
+`product-authoring-pluggable-families/p8-family-import-processing` and committed
+as `258adce`. The processor now resolves the family contract and category
+profile per group, applies the registered family adapter, selects the matching
+persistence strategy, and persists wholesale MOQ details through the existing
+transaction boundary. Retail header matching remains order-independent and the
+existing retail path remains the compatibility default. Wholesale import and
+activation are still fail-closed until P8.4.
+
+Evidence is recorded in
+`REPORTS/TASK-product-authoring-p8-family-import-processing-implementation.md`
+and
+`REPORTS/TASK-product-authoring-p8-family-import-processing-verification.md`.
+The next slice is P8.4 guarded activation; no release merge is implied.

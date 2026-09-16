@@ -4,7 +4,7 @@
 Product authoring phased implementation and merge workflow
 
 ## Status
-Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 and focused admin onboarding visibility are merged into the vendor story at `6e4dd18`. TD-PA-001 retail-import verification is merged into the backend story at `6f06f20`; backend deprecation cleanup is pushed through the same story merge, with PHPStan now at 349 non-deprecation findings and zero deprecated diagnostics. P6 wholesale authoring is implemented, browser-verified, documented, and pushed in backend commit `1a2c115` and vendor commit `aa323ce`. P7 backend contract implementation is complete on `product-authoring-pluggable-families/p7-commerce-contract-gate` and has been merged into the backend story branch in merge commit `ca807fa`; consumer and mobile cleanup remain on their dedicated P7 branches because no corresponding story branches exist. P8.1 activation-readiness and P8.2 family-import contract definition are implemented, verified, and pushed on dedicated phase branches; wholesale import and category activation remain disabled while P8.3 family-aware processing and P8.4 guarded activation remain incomplete.
+Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 and focused admin onboarding visibility are merged into the vendor story at `6e4dd18`. TD-PA-001 retail-import verification is merged into the backend story at `6f06f20`; backend deprecation cleanup is pushed through the same story merge, with PHPStan now at 349 non-deprecation findings and zero deprecated diagnostics. P6 wholesale authoring is implemented, browser-verified, documented, and pushed in backend commit `1a2c115` and vendor commit `aa323ce`. P7 backend contract implementation is complete on `product-authoring-pluggable-families/p7-commerce-contract-gate` and has been merged into the backend story branch in merge commit `ca807fa`; consumer and mobile cleanup remain on their dedicated P7 branches because no corresponding story branches exist. P8.1 activation-readiness, P8.2 family-import contract definition, and P8.3 family-aware processing are implemented, verified, and pushed on dedicated phase branches; wholesale import and category activation remain disabled while P8.4 guarded activation is incomplete.
 
 ## P8.1 activation-readiness checkpoint (2026-09-16)
 
@@ -33,8 +33,31 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
   `127.0.0.1:3013`; this remains an environment limitation.
 - Evidence: `REPORTS/TASK-product-authoring-p8-family-import-contract-implementation.md`
   and `REPORTS/TASK-product-authoring-p8-family-import-contract-verification.md`.
-- Next continuation: P8.3 family-aware preflight/processing and transactional
-  extension persistence. Do not enable wholesale import or activation first.
+- Historical P8.2 continuation was P8.3 family-aware preflight/processing and
+  transactional extension persistence. That slice is now complete; see the
+  P8.3 checkpoint below.
+
+## P8.3 family-aware import processing checkpoint (2026-09-16)
+
+- Implemented and verified on backend branch
+  `product-authoring-pluggable-families/p8-family-import-processing`, commit
+  `258adce`, pushed to its matching origin ref.
+- Family adapters now own family row validation, grouping fingerprints, and
+  payload mapping. Preflight resolves the category profile per group and the
+  processor dispatches through the matching persistence strategy. Wholesale
+  MOQ writes remain inside the existing product-group transaction.
+- Verification: 144 ProductManagement tests / 594 assertions; 40 focused
+  import/registry tests / 212 assertions; containerized Pint and diff checks
+  passed. Targeted PHPStan retains existing baseline diagnostics, with no new
+  adapter diagnostics.
+- Codex in-app Browser route/tab smoke passed for the seeded ready-vendor
+  imports screens without console warnings/errors. Full upload/queue E2E was
+  not completed. The temporary vendor process was stopped and port 3013 was
+  clear.
+- Evidence: `REPORTS/TASK-product-authoring-p8-family-import-processing-implementation.md`
+  and `REPORTS/TASK-product-authoring-p8-family-import-processing-verification.md`.
+- Next continuation: P8.4 guarded activation and rollback. Keep wholesale
+  import and activation disabled until that gate passes.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.

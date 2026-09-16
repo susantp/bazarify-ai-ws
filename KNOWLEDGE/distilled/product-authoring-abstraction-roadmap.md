@@ -305,6 +305,29 @@ mutation was performed for this contract-only slice. Evidence is recorded in
 `REPORTS/TASK-product-authoring-p8-family-import-contract-implementation.md`
 and `REPORTS/TASK-product-authoring-p8-family-import-contract-verification.md`.
 
-P8.3 is next: wire the contract into family-aware preflight and processing with
-transactional extension persistence and grouped MOQ validation. Do not enable
-wholesale import or activation before that gate passes.
+## P8.3 family-aware import processing checkpoint (2026-09-16)
+
+P8.3 is implemented and verified on backend phase branch
+`product-authoring-pluggable-families/p8-family-import-processing`, committed as
+`258adce` and pushed. Preflight and processing now resolve the category profile
+and registered family adapter per import group, preserve retail behavior, and
+persist wholesale MOQ details through the existing group transaction. Retail
+header matching remains order-independent. Wholesale import and activation
+remain disabled until P8.4 guarded activation passes.
+
+Verification passed with 144 ProductManagement tests / 594 assertions, 40
+focused import/registry tests / 212 assertions, containerized Pint, and
+`git diff --check`. Targeted PHPStan still reports the existing repository
+baseline; no new adapter diagnostics were introduced. The Codex in-app Browser
+(not a host browser) loaded the imports routes and exercised the prerequisite,
+workflow, and field-guide tabs without console warnings or errors. Full upload
+submission and queue processing remain follow-up evidence. The temporary local
+vendor process was stopped and port 3013 was clear at closeout.
+
+Evidence is recorded in
+`REPORTS/TASK-product-authoring-p8-family-import-processing-implementation.md`
+and
+`REPORTS/TASK-product-authoring-p8-family-import-processing-verification.md`.
+
+P8.4 is next: guarded administrator activation, rollback, and complete upload
+runtime evidence. Do not enable wholesale activation before that gate passes.
