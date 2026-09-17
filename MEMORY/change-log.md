@@ -1277,3 +1277,15 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   non-retail activation; first identify an existing candidate profile UUID or
   add a backend-driven profile definition/selection step. Wholesale remains
   opt-in and no release merge occurred.
+
+- 2026-09-17: completed the P8.5 candidate-selection follow-up. Backend commit
+  `ee56d6d` adds an admin-only read endpoint for backend-generated candidate
+  definitions/readiness; vendor commit `83f0a23` presents those candidates and
+  submits definitions through guarded activation. Codex in-app Browser
+  activated wholesale v2 on one verification category and rolled back to
+  retail v1; the immutable wholesale version remains deprecated history, no
+  products were reprofiled, and no other category was changed. Backend passed
+  150 ProductManagement tests / 627 assertions; vendor TypeScript, ESLint,
+  production build, and the controlled browser flow passed. The Compose
+  queue-worker health indicator remains a separate follow-up. Details are in
+  `REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`.

@@ -128,11 +128,27 @@ checkpoint at the end of this section.
   touched-file ESLint, and browser console checks passed.
 - Brain report update is pushed as `a4fe37a` on `main`. The task is not fully
   closed: no non-retail activation was performed.
-- Next: identify an existing candidate wholesale profile for one controlled
-  browser activation and rollback. The current UI accepts only an existing
-  profile UUID; if none exists, add a backend-driven candidate-definition or
-  selection step before attempting activation. Keep all other categories and
-  buyer behavior unchanged.
+- Historical next step at that checkpoint: identify an existing candidate or
+  add backend-driven candidate selection. This was completed in the follow-up
+  below.
+
+### Backend candidate and controlled activation follow-up (2026-09-17)
+
+- Backend commit `ee56d6d` and vendor commit `83f0a23` are pushed on their
+  existing P8 operational-evidence phase branches. The admin candidate API is
+  backend-owned; the vendor UI renders candidates/readiness and submits a
+  backend-returned definition.
+- Codex in-app Browser activated wholesale v2 on `Verification Electronics`
+  with 7/7 checks passing, then restored retail v1 with 7/7 checks passing.
+  The wholesale version remains deprecated history; no product was reprofiled
+  and no other category was changed. No broad activation or release merge.
+- Brain verification, roadmap, behavior-map, and change-log reconciliation is
+  included in the current Brain commit. Closeout audits found no deprecated
+  APIs, orphaned symbols, placeholders, or unowned TODO/FIXME markers.
+- Next continuation: investigate why the local Compose queue-worker health
+  indicator reports `unhealthy` although the worker completed the P8.5 import
+  job. The completed job and its prior cleanup are documented in the P8.5
+  verification report; this is a separate runtime-health follow-up.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.

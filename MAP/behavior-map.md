@@ -586,6 +586,42 @@ screens with no browser console warnings/errors; the canonical local hostname
 was unavailable, so loopback port `3013` was used. Evidence is recorded in the
 paired P8.2 implementation and verification reports.
 
+### Backend-Owned Activation Candidates and Rollback (2026-09-17)
+
+Intent: keep administrator family selection and activation readiness owned by
+the backend while letting the vendor admin UI present only currently
+registered, guarded candidates.
+
+Must preserve:
+
+- Candidate preview is admin-only and read-only. It does not create profile
+  versions or change the category's active profile pointer.
+- A family is offered only when both its persistence strategy and import
+  contract are registered. Candidate readiness is evaluated by the backend;
+  the guarded activation endpoint rechecks it before creating a version.
+- The wholesale import capability enabled in the proposed candidate does not
+  alter the stored baseline wholesale profile or activate any category by
+  itself.
+- Existing products are never silently reprofiled. Rollback is blocked when a
+  product uses the current profile, restores the prior category pointer, and
+  retains the superseded immutable profile as deprecated history.
+- One controlled activation does not imply broad category or buyer-surface
+  activation; retail behavior remains the compatibility authority.
+
+Implementation: `CategoryAuthoringReadiness::candidateProfiles()` and the
+admin-only `CategoryAuthoringCandidateController` expose backend-generated
+definitions/readiness through the standard envelope. The vendor
+`AuthoringActivationCard` renders that response and submits the returned
+definition; the backend activation service remains the mutation authority.
+
+Proof: backend commit `ee56d6d` passed 150 ProductManagement tests / 627
+assertions, targeted PHPStan, Pint, and diff checks. Vendor commit `83f0a23`
+passed TypeScript, ESLint, production build, and diff checks. The Codex in-app
+Browser activated wholesale v2 on `Verification Electronics` with 7/7 checks
+passing and restored retail v1 with 7/7 passing; browser warning/error logs
+were empty. No product was reprofiled and no other category was changed.
+Evidence: `REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`.
+
 ### Versioned Category Authoring Profile Authority (2026-08-20)
 
 Intent: preserve the authoring contract used by an existing product when administrator-managed category configuration changes.

@@ -367,3 +367,24 @@ whether a suitable inactive candidate profile exists. If none exists, add a
 backend-driven candidate-definition/selection step before the controlled
 browser activation and rollback. Keep wholesale activation opt-in and leave
 other categories unchanged.
+
+### P8.5 candidate selection and controlled activation addendum (2026-09-17)
+
+The backend-driven candidate and vendor selection follow-up is implemented and
+verified. Backend commit `ee56d6d` exposes an admin-only, read-only candidate
+endpoint; vendor commit `83f0a23` renders backend readiness and submits the
+backend-provided profile definition through guarded activation. Verification
+passed with 150 ProductManagement tests / 627 assertions, targeted PHPStan,
+Pint, vendor TypeScript, touched-file ESLint, production build, and the Codex
+in-app Browser flow.
+
+On `Verification Electronics`, the Browser activated wholesale v2 with 7/7
+checks passing, then rolled back to retail v1 with 7/7 passing. The immutable
+wholesale v2 is retained as deprecated history; no products were reprofiled
+and no other category was changed. No broad wholesale activation or release
+merge occurred. The earlier P8.5 candidate-selection continuation is complete.
+
+The separate local queue-worker health indicator follow-up remains open: the
+worker completed the import job, while Compose reported its health as
+`unhealthy`. Evidence is recorded in
+`REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`.

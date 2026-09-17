@@ -1,6 +1,6 @@
 # Product-authoring P8.5 — operational evidence verification
 
-Status: **P8.5 admin surface implemented, verified, committed, and pushed; controlled non-retail activation evidence remains**
+Status: **P8.5 backend-driven candidate selection and controlled local activation/rollback verified; backend and vendor follow-up commits are recorded below**
 
 ## Verification
 
@@ -74,3 +74,51 @@ backend-owned profile UUID; the backend activation endpoint also accepts a new
 profile definition, but the UI does not expose that path yet. A controlled
 non-retail activation walkthrough therefore needs an existing candidate UUID
 or a follow-up backend-driven candidate-definition/selection surface.
+
+## Backend-driven candidate selection and activation follow-up (2026-09-17)
+
+- Added an admin-only backend `authoring-candidates` read endpoint. It returns
+  backend-generated profile definitions only for families supported by both
+  the persistence strategy and import-contract registries, with candidate
+  readiness evaluated without creating or activating a profile. Wholesale's
+  import capability is proposed only in this candidate definition; the stored
+  baseline profile remains unchanged until guarded activation.
+- Replaced the vendor's freeform activation UUID input with the backend-provided
+  candidate list, readiness checks, and guarded activate buttons. Activation
+  submits the returned definition; the UI captures the prior active profile
+  UUID for rollback.
+- Backend focused feature tests passed: **8 tests / 39 assertions**. The full
+  ProductManagement suite passed: **150 tests / 627 assertions**. Targeted
+  PHPStan, explicit-file Pint, and `git diff --check` passed.
+- Vendor TypeScript, touched-file ESLint, production build, and `git diff
+  --check` passed. Consumer and mobile contract scans found no consumers of
+  these admin-only endpoints. The vendor page successfully parsed the live
+  backend candidate response through the shared API envelope schema.
+- In the Codex in-app Browser, `Verification Electronics` started on
+  **retail v1**, with **7/7** readiness checks passing and no products to
+  reprofile. Activating the backend-provided wholesale candidate created
+  **wholesale v2**, with **7/7** checks passing. The rollback action restored
+  **retail v1**; the reloaded readiness surface showed retail active and
+  wholesale again available as a candidate. As required by immutable profile
+  history, wholesale v2 remains as a deprecated version after rollback; no
+  products were reprofiled and no other category was changed.
+- Browser warning/error logs were empty. The vendor dev process was stopped;
+  a follow-up request to its temporary port confirmed no listener remained.
+- Corrected the rollback success toast wording noticed during the walkthrough;
+  touched-file ESLint passed after the copy change.
+- Closeout audits found no deprecated APIs, session-authored TODO/FIXME markers,
+  placeholders, or orphaned route/action/controller symbols. The candidate
+  definition type is module-private; exported candidate/request types have
+  consumers. The touched-path TypeScript unused-symbol scan found no
+  `TS6133`/`TS6196` diagnostics. The implementation/verification report pair
+  is present.
+- The local Docker API socket denied direct shell access for an additional
+  read-only database query. The activation and rollback were nevertheless
+  exercised through the real in-app Browser/API flow, and the post-rollback
+  readiness response confirmed the active retail profile.
+- Backend changes are on
+  `product-authoring-pluggable-families/p8-operational-evidence`; vendor
+  changes are on `product-authoring-pluggable-families-p8-operational-evidence`.
+  Backend commit `ee56d6d` and vendor commit `83f0a23` contain this follow-up.
+  The Brain report and related continuation/roadmap/behavior-map reconciliation
+  are included in the Brain closeout commit.
