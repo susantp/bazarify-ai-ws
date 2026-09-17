@@ -1,5 +1,26 @@
 # Active Task
 
+## Cross-sibling dependency security PRs (2026-09-17)
+
+Status: advisory remediation PRs have all been merged into `main`: vendor #5
+(`bb81591`), backend #51 (`b7af417`), consumer #6 (`3f3d667`), and app #36
+(`6922c24`). The remediation source commits remain on their pushed security
+branches. The consumer's configured default is `release-next`, but its PR
+explicitly targeted `main`; its existing Dependabot PR #5 remains separate.
+
+Final audits are clean: vendor Bun, backend npm and Composer, consumer npm and
+Bun, and app Bun. Consumer TypeScript/build and app iOS/Android bundle exports
+pass. Vendor build, backend Pest, consumer ESLint, and app lint/typecheck/Jest
+retain the failures detailed in
+`REPORTS/TASK-sibling-security-advisory-remediation-verification.md`. The
+in-app Browser was used, but sandbox dev-server ports were not reachable from
+the Browser, so no local frontend regression smoke passed. No source behavior
+changed and the P7/P8 feature refs remain untouched. The plan, implementation,
+and verification reports are synced to the Drive
+[`sibling-dependency-security` folder](https://drive.google.com/drive/folders/1_4iQgZDX1sf-gu2BYE3gC7vkND5qY-IU).
+
+## Title
+
 ## Title
 Product authoring phased implementation and merge workflow
 
