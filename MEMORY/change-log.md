@@ -1270,3 +1270,10 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   schema. Full ProductManagement and vendor/static checks plus in-app Browser
   smoke passed. The real admin activation walkthrough and complete upload/
   queue runtime evidence remain open; no broad wholesale activation occurred.
+- 2026-09-17: completed and pushed the vendor P8.5 admin readiness and guarded
+  activation/rollback surface (`3054d18`). In-app Browser verification showed
+  7/7 readiness checks passing and idempotent rollback. Upload/queue runtime
+  evidence is also complete. The remaining operational proof is one controlled
+  non-retail activation; first identify an existing candidate profile UUID or
+  add a backend-driven profile definition/selection step. Wholesale remains
+  opt-in and no release merge occurred.

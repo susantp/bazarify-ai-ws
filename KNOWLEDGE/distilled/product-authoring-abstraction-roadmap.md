@@ -352,6 +352,18 @@ The compatibility and telemetry slice is implemented and pushed: backend
 and vendor `e01e6d3` on
 `product-authoring-pluggable-families-p8-operational-evidence`. Readiness
 failure logs now carry stable failure categories and vendor parsing accepts
-retail and wholesale profiles. The real admin browser activation walkthrough
-and full upload/queue runtime evidence remain open; no broad wholesale
-activation or release merge has occurred.
+retail and wholesale profiles. Upload/queue runtime evidence and the admin
+readiness/activation/rollback surface are verified. Vendor commit `3054d18`
+and Brain verification commit `a4fe37a` are pushed. The real non-retail
+activation walkthrough remains open: the UI selects an existing profile UUID,
+while the backend also accepts a new profile definition. No wholesale category
+has been activated and no release merge has occurred.
+
+The in-app Browser showed 7/7 readiness checks passing on the seeded admin
+category, rejected activation without a candidate UUID, and confirmed
+idempotent rollback to the already-active profile. TypeScript, touched-file
+ESLint, production build, and browser console checks passed. First determine
+whether a suitable inactive candidate profile exists. If none exists, add a
+backend-driven candidate-definition/selection step before the controlled
+browser activation and rollback. Keep wholesale activation opt-in and leave
+other categories unchanged.

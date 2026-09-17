@@ -1,6 +1,6 @@
 # Product-authoring P8 — import and operational activation plan
 
-Status: **P8.1–P8.3 applied and verified; P8.4 pending**
+Status: **P8.1–P8.5 implementation and verification complete; controlled non-retail activation evidence remains**
 Prepared: 2026-09-16  
 Continuation baseline: backend story merge `ca807fa`; Brain `7d98643`.
 
@@ -292,11 +292,23 @@ Evidence is recorded in
 `REPORTS/TASK-product-authoring-p8-guarded-activation-implementation.md`
 and
 `REPORTS/TASK-product-authoring-p8-guarded-activation-verification.md`.
-P8.5 has a pushed compatibility and telemetry slice: backend `969f40b` on
+
+## P8.5 operational evidence checkpoint (2026-09-16)
+
+The compatibility and telemetry slice is pushed: backend `969f40b` on
 `product-authoring-pluggable-families/p8-operational-evidence` and vendor
 `e01e6d3` on `product-authoring-pluggable-families-p8-operational-evidence`.
 The in-app Browser upload/validation/Redis queue processing path passed on
-2026-09-17, and the admin category page was inspected. The remaining P8.5
-implementation is the missing admin readiness/activation/rollback UI, followed
-by a controlled browser activation walkthrough. No broad activation or release
-merge is implied.
+2026-09-17. At this checkpoint the admin category page had no readiness or
+activation UI; the remaining work was the admin surface followed by a
+controlled browser activation walkthrough. No broad activation or release
+merge was implied.
+
+## P8.5 admin activation surface addendum (2026-09-17)
+
+The vendor admin readiness/activation/rollback surface is verified. Vendor UI
+commit `3054d18` and Brain verification commit `a4fe37a` are pushed. The real
+non-retail activation walkthrough remains open: the UI currently selects an
+existing profile UUID, while the backend also supports submitting a new profile
+definition. No wholesale category has been activated and no release merge has
+occurred.

@@ -84,6 +84,9 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
 
 ## P8.5 operational evidence checkpoint (2026-09-17)
 
+The earlier status below is historical and superseded by the admin-surface
+checkpoint at the end of this section.
+
 - Implemented and verified the compatibility/telemetry slice on backend branch
   `product-authoring-pluggable-families/p8-operational-evidence`, commit
   `969f40b`, and vendor branch
@@ -113,6 +116,23 @@ Implementation intake is persisted; the retail-only rollout is implemented and p
   Codex in-app Browser. No broad wholesale activation or release merge occurred.
 - Evidence: `REPORTS/TASK-product-authoring-p8-operational-evidence-implementation.md`
   and `REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`.
+
+### Admin activation surface checkpoint (2026-09-17)
+
+- Vendor category detail now renders backend readiness checks, active profile
+  summary, and guarded activation/rollback controls. Vendor commit `3054d18` is
+  pushed to `product-authoring-pluggable-families-p8-operational-evidence`.
+- In-app Browser verification on `Verification Electronics` showed 7/7
+  readiness checks passing. Empty candidate input was rejected locally; rollback
+  to the already-active profile was idempotent. Production build, TypeScript,
+  touched-file ESLint, and browser console checks passed.
+- Brain report update is pushed as `a4fe37a` on `main`. The task is not fully
+  closed: no non-retail activation was performed.
+- Next: identify an existing candidate wholesale profile for one controlled
+  browser activation and rollback. The current UI accepts only an existing
+  profile UUID; if none exists, add a backend-driven candidate-definition or
+  selection step before attempting activation. Keep all other categories and
+  buyer behavior unchanged.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.

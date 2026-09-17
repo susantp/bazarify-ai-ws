@@ -1,6 +1,6 @@
 # Product-authoring P8.5 — operational evidence verification
 
-Status: **P8.5 verification complete; vendor UI commit pending gate**
+Status: **P8.5 admin surface implemented, verified, committed, and pushed; controlled non-retail activation evidence remains**
 
 ## Verification
 
@@ -66,7 +66,11 @@ operation explicit and was not used to activate wholesale behavior here.
   ESLint, `git diff --check`, and the production build all passed.
 - The temporary vendor dev process was stopped after the walkthrough.
 
-The UI code is verified locally and is awaiting the same-session verification
-gate before vendor commit/push and final brain reconciliation. Wholesale
-activation was not performed; activation remains opt-in to an existing
-backend-owned profile UUID.
+The vendor UI was committed as `3054d18` and pushed to
+`product-authoring-pluggable-families-p8-operational-evidence`. This brain
+verification update was committed as `a4fe37a` and pushed to `main`.
+Wholesale activation was not performed. The UI currently accepts an existing
+backend-owned profile UUID; the backend activation endpoint also accepts a new
+profile definition, but the UI does not expose that path yet. A controlled
+non-retail activation walkthrough therefore needs an existing candidate UUID
+or a follow-up backend-driven candidate-definition/selection surface.
