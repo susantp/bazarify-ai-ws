@@ -62,13 +62,31 @@ source behavior changed.
 
 ## In-app Browser
 
-The in-app Browser was used. Port 3000 belonged to a separate
-`elegance-auto-spa` process and was left untouched. The vendor's declared dev
-script reported ready on port 3001, but both `curl` and the in-app Browser got
-`ERR_CONNECTION_REFUSED`; the host listener list showed no port-3001 listener.
-The process started for this check was stopped. No host browser was used.
-Consequently, a local frontend Browser regression smoke could not be completed
-in this sandbox.
+The first attempt did not complete: port 3000 belonged to the unrelated
+`elegance-auto-spa` checkout and was left untouched, while the vendor app was
+not reachable on port 3001. That result was superseded by the follow-up smoke
+below.
+
+### Follow-up smoke (2026-09-17)
+
+- Confirmed no vendor dev server was running. The declared command on port 3001
+  failed with `EADDRINUSE`; no process was stopped to free it. Started the same
+  `package.json` dev script with the explicit fallback port 3013. Its first
+  restricted-sandbox invocation also failed with `EADDRINUSE`; rerunning that
+  same script with local network access enabled started Next successfully:
+  `bun run dev -- --port 3013`.
+- The Codex in-app Browser opened
+  `http://vendor.larashops.local:3013/`. `/` redirected to `/login` (HTTP 307),
+  and the rendered page had title `Login`, one `Email/Phone` textbox, and one
+  `Sign In` button. Browser logs contained React DevTools info and the HMR
+  connection only; there were no console errors.
+- The initial navigation call timed out while waiting, but subsequent tab
+  inspection confirmed the final URL, title, controls, and rendered DOM. This
+  was an unauthenticated page-load smoke, not a full vendor workflow regression.
+- Stopped the server started for this check and closed its Browser tab. Removed
+  the generated untracked `AGENTS.md` and `CLAUDE.md`; the vendor worktree is
+  clean. Port 3000 and its unrelated process were left untouched. No host
+  browser was used.
 
 ## Git and cleanup
 
@@ -82,3 +100,7 @@ in this sandbox.
   mergeable. No required failing CI checks or pending reviews were reported;
   the local verification gaps listed above remain documented as existing
   issues outside the dependency-only scope.
+- Residue audit: the implementation/verification report pair exists; this
+  follow-up changed no application source, exports, aliases, or route stubs,
+  and added no unowned action items. The generated vendor instruction files
+  were removed; all five local worktrees are clean after Brain closeout.

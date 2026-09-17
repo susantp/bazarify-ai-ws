@@ -13,10 +13,11 @@ Bun, and app Bun. Consumer TypeScript/build and app iOS/Android bundle exports
 pass. Vendor build, backend Pest, consumer ESLint, and app lint/typecheck/Jest
 retain the failures detailed in
 `REPORTS/TASK-sibling-security-advisory-remediation-verification.md`. The
-in-app Browser was used, but sandbox dev-server ports were not reachable from
-the Browser, so no local frontend regression smoke passed. No source behavior
-changed and the P7/P8 feature refs remain untouched. The plan, implementation,
-and verification reports are synced to the Drive
+in-app Browser smoke now passes for the vendor login page: `/` redirected to
+`/login`, the sign-in controls rendered, and no console errors appeared. The
+server was stopped and generated files removed after the check. No source
+behavior changed and the P7/P8 feature refs remain untouched. The plan,
+implementation, and verification reports are synced to the Drive
 [`sibling-dependency-security` folder](https://drive.google.com/drive/folders/1_4iQgZDX1sf-gu2BYE3gC7vkND5qY-IU).
 
 ## Title
