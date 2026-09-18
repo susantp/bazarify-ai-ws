@@ -24,6 +24,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-16: Using GitHub publishing tooling for a plain commit-and-push request
 - M-17: Placing module-owned backend artifacts outside their owning module
 - M-18: Attempting persona browser login before reconciling seeded database state
+- M-19: Calibrating from stale evidence or treating recency as authority
 
 ---
 
@@ -167,3 +168,9 @@ absent or stale, and verify the expected user/store/onboarding state. Treat
 until that preflight is complete. Follow `RUNBOOKS/vendor-runtime-verification.md`.
 “Idempotent” does not mean non-destructive: obtain approval before running the
 seeder because it resets stores owned by fixture users.
+
+## M-19: Calibrating from stale evidence or treating recency as authority
+
+**Mistake:** Answered current project state from cached brain/report context, repo-name inference, or a single default branch without first refreshing the routed upstream evidence; alternatively treated the newest commit as automatically authoritative even when active story/phase work, ownership, or merge state said otherwise.
+
+**Rule:** Follow the `calibrate` directive in `CORE/DIRECTIVES.md` and the execution/authority procedure in `CORE/RECONCILIATION_PROTOCOL.md`. Refresh the relevant evidence first, then resolve authority from task context, ownership, branch purpose, merge state, contracts/tests/runtime evidence, and explicit in-progress work.

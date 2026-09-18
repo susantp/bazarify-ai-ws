@@ -36,6 +36,7 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 - Classify route via `CORE/CONTEXT_ROUTER.md` and load only the matching route map.
 - Check route-relevant `MEMORY/DO_NOT_REPEAT.md` entries during Intake.
 - Check `MEMORY/.memory-baseline` for sibling drift context during Intake.
+- On `calibrate`, run `CORE/RECONCILIATION_PROTOCOL.md` against the routed sibling set before reasoning; connected-GitHub/chat mode inspects authoritative upstream refs directly, local Codex mode fetches and reconciles each relevant local clone before edits/commits, and authority is resolved contextually rather than by newest timestamp, default branch, or report recency alone.
 - Capture active task state in `MEMORY/ACTIVE_CONTEXT.md` unless the read-only audit exception applies.
 - Broad / risky work defaults to chunked slices with per-chunk lifecycles.
 - Verification Gate: after Verification, present outcomes and STOP until explicit same-session user affirmative before Cleanup, Commit, or Documentation Update. Symmetric across code, brain reconcile, and plan cleanup.
