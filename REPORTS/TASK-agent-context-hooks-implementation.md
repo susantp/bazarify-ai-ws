@@ -15,3 +15,15 @@
 - Do not add broad tool-use or Stop hooks.
 - Each host uses its native event/config schema; the brain does not run a central service.
 - The Python handler reads no transcript and writes no task state.
+
+## Scope Correction — 2026-09-19
+
+- The initial Codex registration was user-wide. It was removed after confirming
+  that Bazarify context must not leak into unrelated projects. The active
+  registration is now project-local at `brain/.codex/hooks.json`; the shared
+  handler remains in the Brain repo and there is no deployed user-level copy.
+- This project-local config covers the Brain Git root only. Bazarify code
+  siblings are separate Git roots and require their own project-local config if
+  they must independently load the context hook.
+- See `REPORTS/TASK-codex-project-hook-scope-reconciliation.md` for the current
+  trust and Desktop runtime verification.

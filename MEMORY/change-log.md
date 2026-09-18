@@ -1,5 +1,27 @@
 # Memory Change Log
 
+## 2026-09-19 — Scope Codex context hooks to the Brain project and verify Desktop startup
+
+- The Bazarify Codex registration is now project-local at
+  `brain/.codex/hooks.json`; the earlier user-wide Bazarify registration and
+  deployed user hook copy were removed. The unrelated Codex user settings were
+  preserved. Codex stored trust hashes for the two project hook definitions in
+  user config; these hashes authorize the exact project hooks and are not a
+  user-wide hook registration.
+- CLI hook review showed the project `SessionStart` and `SubagentStart`
+  definitions active after trust. A fresh Codex Desktop task opened on the
+  Brain project returned the exact SessionStart marker:
+  “Bazarify workspace detected. Current repository role: brain.” Desktop
+  SessionStart delivery is verified; Desktop SubagentStart delivery remains
+  unverified.
+- Scope is the Brain repository project only. The code siblings are separate
+  Git roots and do not inherit this `.codex/` configuration when opened as
+  independent projects. See `RUNBOOKS/agent-context-hooks.md` for the current
+  setup and sibling-scope boundary.
+- The original 2026-09-18 hook entry below records the initial user-wide
+  rollout; this follow-up supersedes its Codex scope and Desktop-verification
+  statements. The project config was committed and pushed as `b9ec553`.
+
 ## 2026-09-19 — Escalate GitHub network operations upfront in the managed shell
 
 - Clarified that the default managed shell has no network access. Request

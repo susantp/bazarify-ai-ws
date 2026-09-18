@@ -1,5 +1,19 @@
 # Active Task
 
+## Codex project hook verification (2026-09-19)
+
+- Brain `.codex/hooks.json` is committed and pushed on `main` as `b9ec553`.
+  Bazarify hook definitions are no longer registered at user scope; Codex's
+  per-hook trust hashes in `~/.codex/config.toml` are authorization records,
+  not user-wide hook registrations.
+- Both Brain project hooks are trusted and active in CLI review. A fresh
+  Desktop task on the Brain project returned the SessionStart marker
+  “Bazarify workspace detected. Current repository role: brain.” Desktop
+  SessionStart passed; Desktop SubagentStart remains untested.
+- This config applies only to the Brain Git root. Independent code sibling
+  projects do not inherit it. See `RUNBOOKS/agent-context-hooks.md` and
+  `REPORTS/TASK-codex-project-hook-scope-reconciliation.md`.
+
 ## Current continuation — close cleanup and resume create/edit workflow (2026-09-18)
 
 - Network handling correction: this managed shell's default sandbox has no

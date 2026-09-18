@@ -4,7 +4,7 @@
 
 This runbook tells an agent which hooks protect Bazarify context and how to create the native configuration for the app currently in use. The brain is the policy and source-code home. Codex, Cursor, Claude Code, and other hosts each load and execute their own hooks. There is no brain daemon or central hook service.
 
-The shared read-only Python handler lives at scripts/bazarify_context_hook.py. Copy it into the current app's user hook directory, then configure that app's native event names and response shape. Do not put app-specific configuration or runtime copies under this repository.
+The shared read-only Python handler lives at `scripts/bazarify_context_hook.py`. Host configuration stays in the host's native scope; the handler remains in the brain. Do not make a user-wide Codex registration for Bazarify context.
 
 Host event contracts were checked against official documentation on 2026-09-18. Recheck the linked references when upgrading an agent app.
 
@@ -41,17 +41,23 @@ The handler is read-only, uses only the Python standard library, makes no networ
 
 ## Create hooks for the current app
 
-First copy the shared handler into that app's user-level hook folder. Use the absolute brain path from CORE/SOURCE_OF_TRUTH.md. The executable is invoked with Python, so it does not need a shebang permission change.
+Use the narrowest host-native scope that matches the intended projects. Keep the handler in the brain and point the native configuration to it. The executable is invoked with Python, so it does not need a shebang permission change.
 
 ### Codex
 
-User config: ~/.codex/hooks.json. This is intentionally user-wide across local Codex sessions and worktrees. Codex loads the registration for unrelated repos too, so the handler's Bazarify identity check must return no context there. A project-local hook config is available when a hook should apply to only one repo; it is not the baseline for this ecosystem. The current Codex setup uses a separate hooks.json; leave other Codex settings in config.toml untouched.
+Project config: `<repo>/.codex/hooks.json`. Project hooks load only when that project's `.codex/` layer is trusted, and each non-managed hook definition must also be reviewed and trusted. Trust is tied to the hook definition's hash. The documented `/hooks` review workflow is available in the CLI; on this machine the trusted project definitions were also observed running in a fresh Codex Desktop task.
 
-Example command (replace placeholders with the actual absolute paths):
+The current registration is `/Users/apache/techbizz/bazzarify/brain/.codex/hooks.json`, so it applies to the Brain repository project. The Bazarify code siblings are separate Git roots; they do not inherit this Brain repo's `.codex/` configuration when opened as their own projects. Add and verify a repo-local configuration in a sibling only if that sibling must independently start with this context. Resolve its path to the brain from `CORE/SOURCE_OF_TRUTH.md`; do not copy a command that assumes the handler is inside that sibling.
+
+Codex may record trusted hook hashes in `~/.codex/config.toml` under `[hooks.state]`. Those records authorize exact project hook definitions; they do not install a user-wide Bazarify hook. Keep unrelated Codex user settings and registrations unchanged.
+
+Example command for the Brain project:
 
 ~~~text
-python3 /ABSOLUTE/USER/HOOK/DIR/bazarify_context_hook.py --host codex --brain-root /ABSOLUTE/BRAIN/ROOT
+python3 "$(git rev-parse --show-toplevel)/scripts/bazarify_context_hook.py" --host codex --brain-root "$(git rev-parse --show-toplevel)"
 ~~~
+
+That example is for the Brain repository, where the handler is present. A different sibling needs an explicitly resolved path to the Brain handler.
 
 Codex SessionStart accepts this native response:
 
@@ -79,12 +85,12 @@ Use the same context policy and shared Python source only when the host exposes 
 
 ## Install and verify
 
-1. Confirm which app is running and use its official user-level config location.
-2. Preserve existing settings and hook entries; merge the new native event entries instead of replacing unrelated hooks.
-3. Copy the handler from scripts/bazarify_context_hook.py into the app's hook folder.
-4. Configure only the minimal events listed above. Point --brain-root at the path in CORE/SOURCE_OF_TRUTH.md.
-5. Test a Bazarify repo, a non-Bazarify repo, a compact event, and (if configured) a subagent event. The unrelated repo must receive no Bazarify context.
-6. Inspect the app's hook output/debug view for schema or command errors. Restart/reload the app if it does not discover the updated config.
+1. Confirm the app and intended project scope before choosing a configuration layer.
+2. Preserve unrelated settings and hook entries; do not register Bazarify context at user scope when the requirement is project isolation.
+3. Keep the shared handler in the brain and point the native configuration to it using paths derived from `CORE/SOURCE_OF_TRUTH.md`.
+4. Configure only the minimal events listed above and trust each exact non-managed hook definition after reviewing its command.
+5. Test a fresh session in every project expected to receive context, a non-Bazarify project, a compact event, and (if configured) a subagent event. A Desktop pass for one project is not evidence for sibling-project config.
+6. Inspect the host's hook output/debug view for schema or command errors. For Codex SessionStart, use a new task in the intended Desktop project and verify its unique injected phrase; reopening an older task is not a startup test.
 
 ## Official host references
 
