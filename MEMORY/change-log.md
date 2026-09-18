@@ -1,5 +1,13 @@
 # Memory Change Log
 
+## 2026-09-19 — Escalate GitHub network operations upfront in the managed shell
+
+- Clarified that the default managed shell has no network access. Request
+  `require_escalated` before GitHub network commands instead of probing the
+  sandbox first and treating its DNS/socket error as a host-side outage.
+- Added M-20 to `MEMORY/DO_NOT_REPEAT.md` with the recovery boundary: if
+  escalation is rejected, report it and do not route around the rejection.
+
 ## 2026-09-18 — Closed product-authoring verification cleanup gates
 
 - ProductManagement PHPStan is now at zero findings with the existing

@@ -2,6 +2,10 @@
 
 ## Current continuation — close cleanup and resume create/edit workflow (2026-09-18)
 
+- Network handling correction: this managed shell's default sandbox has no
+  network access; GitHub operations must request elevation up front. Brain
+  `main` commit `c80f1e6` was pushed to `origin/main` on 2026-09-19 after
+  explicit authorization.
 - TD-PA-004 is at zero ProductManagement PHPStan findings and all 151
   ProductManagement tests / 629 assertions pass; TD-PA-005's matching Playwright
   1.59.1 Chromium runtime is installed and the auth persona helper passes

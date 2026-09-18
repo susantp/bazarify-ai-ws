@@ -91,5 +91,6 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 - Commit messages describe behavioral/architectural change, not file activity lists.
 - Cross-repo: run git operations from each sibling's own root (`CORE/SOURCE_OF_TRUTH.md`).
 - When the user says “commit and push” without asking for GitHub/PR work, use normal Git commands (`git add`, `git commit`, and `git push`) from the repository root; do not invoke GitHub connectors, `gh`, or a publishing/PR workflow.
+- In this managed shell, request `require_escalated` before the first GitHub network command; the default sandbox has no network access, so do not probe there before escalating.
 - In phase-based work, never auto-merge a phase branch into its story branch or the story branch into `release-next`; present the verified merge gate and wait for the user's explicit approval before each merge. After an approved phase merge, push the updated story branch immediately; do not infer or perform a story-to-`release-next` merge.
 - Never commit unless the user explicitly asks or signs off the Verification Gate (or says close task with commit intent).
