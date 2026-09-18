@@ -29,18 +29,17 @@
   `CategoryCreateTest`; its three tests and assertions are unchanged.
   ProductManagement PHPStan now reports zero findings. The full module suite
   passes (151 tests / 629 assertions); configuration and baseline are
-  unchanged. Backend has eight local commits beyond the currently pushed
-  branch tip. The separate workspace-path runbook/config edits remain
-  uncommitted.
+  unchanged. Backend has nine local commits beyond the currently pushed branch
+  tip: eight PHPStan-cleanup commits and one Compose-path documentation commit.
 - Workspace paths have one authority: `CORE/SOURCE_OF_TRUTH.md`. The backend
   Boost `AGENTS.md` is framework guidance, not a competing workspace map.
   Active Brain operational docs and backend Compose/runbook paths have now
   been reconciled. Old roots remain only in dated migration/history records
   where they document the pre-move state; those are intentionally preserved.
-- Remaining cleanup: publish the verified backend commits and vendor helper
-  commit. Brain's cleanup/path and P0 records are pushed; backend path
-  corrections are committed locally. P1 UI extraction can begin when these
-  cleanup refs are published; retain the in-app Browser for every UI gate.
+- Remaining cleanup: publish the nine backend commits and the vendor helper
+  commit. Brain's cleanup/path and P0 records are pushed. P1 UI extraction can
+  begin when these cleanup refs are published; retain the in-app Browser for
+  every UI gate.
 
 ## Recently completed — P8.5 queue-worker healthcheck (2026-09-18)
 
