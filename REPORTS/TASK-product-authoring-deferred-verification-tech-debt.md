@@ -140,6 +140,25 @@ the unchanged PHPStan/Larastan configuration.
   findings and no diagnostics in the three touched files; the three focused
   feature suites passed (8 tests / 39 assertions); containerized Pint and
   `git diff --check` passed.
+- Backend commit `b36e731` is pushed to
+  `origin/codex/td-pa-004-phpstan-cleanup`.
+
+### TD-PA-004 second P8 bounded slice — recursive category relation typing (2026-09-18)
+
+- `Category::parent()` and `Category::parentRecursive()` now declare their
+  `BelongsTo<Category, $this>` relation types. `CategoryRecursiveLoader` reads
+  loaded relation attributes through `getAttribute()` while preserving the
+  existing `unknown` fallback for missing parents.
+- Full targeted ProductManagement PHPStan decreased from 362 findings across
+  48 files to 350 across 47 files; `CategoryRecursiveLoader` has no remaining
+  diagnostics. The four pre-existing findings in `Category.php` are unrelated
+  to these relation declarations and remain open in TD-PA-004.
+- Verification: `CategoryRecursiveLoaderTest` and
+  `ProductAuthoringBootstrapTest` passed (7 tests / 65 assertions);
+  containerized Pint and `git diff --check` passed. No runtime behavior
+  changed.
+- Backend commit `6a442b5` is pushed to
+  `origin/codex/td-pa-004-phpstan-cleanup`.
 
 ### TD-PA-005 — Playwright bundled Chromium runtime health
 

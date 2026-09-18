@@ -7,12 +7,13 @@
   workflow. Virtual, service, and other family types remain future extension
   concepts and are not part of this cleanup.
 - Backend branch: `codex/td-pa-004-phpstan-cleanup`, based on P8.5 commit
-  `ee56d6d`. The first bounded test-only slice removes the 11 PHPStan findings
-  introduced by P8 in three category-authoring feature tests. Full module
-  findings are 362, matching the pre-P8 count of 362; the three focused test
-  files pass (8 tests / 39 assertions), Pint passes, and no runtime behavior
-  changed. Backend commit `b36e731` is pushed to
-  `origin/codex/td-pa-004-phpstan-cleanup`.
+  `ee56d6d`. Slice 1 removed 11 P8-introduced findings from three category
+  authoring tests (8 tests / 39 assertions). Slice 2 typed the recursive
+  category relations and removed 12 findings from `CategoryRecursiveLoader`
+  (7 focused tests / 65 assertions, including product-authoring bootstrap).
+  Full module PHPStan now reports 350 findings across 47 files; Pint and diff
+  checks pass. No runtime behavior changed. Backend commits `b36e731` and
+  `6a442b5` are pushed to `origin/codex/td-pa-004-phpstan-cleanup`.
 - Next: classify the remaining findings and continue in bounded slices, with
   zero new findings per slice and the PHPStan configuration unchanged.
 
