@@ -1,6 +1,6 @@
 # Product authoring abstraction roadmap
 
-Status: retail-only foundation implemented; pluggable product-family P1 registry seam and P2 versioned profile foundation are implemented and merged into the story branch; no-store, incomplete, ready, and independent multi-category local browser personas, ready-vendor create/edit persistence, and the canonical ready-vendor retail-import valid/invalid walkthrough are exercised. The vendor-only authoring contract audit is complete, and the updated vendor story passes the proper `NODE_ENV=production` build, static checks, and focused live browser smoke. TD-PA-002 clean-process build isolation is resolved, and all ProductManagement deprecations are cleared; the remaining ProductManagement PHPStan baseline (`TD-PA-004`, 349 non-deprecation findings) and bundled Playwright Chromium runtime health (`TD-PA-005`) remain open before retail release.
+Status: retail-only foundation implemented; pluggable product-family P1 registry seam and P2 versioned profile foundation are implemented and merged into the story branch; no-store, incomplete, ready, and independent multi-category local browser personas, ready-vendor create/edit persistence, and the canonical ready-vendor retail-import valid/invalid walkthrough are exercised. P8.1–P8.5 implementation and verification are complete, including controlled wholesale candidate activation and rollback; no broad wholesale activation or release merge occurred. The local dev queue-worker's inherited FrankenPHP healthcheck mismatch is corrected in infra commit `b1c6963`; a worker-specific stall detector remains future work. The vendor-only authoring contract audit is complete, and the updated vendor story passes the proper `NODE_ENV=production` build, static checks, and focused live browser smoke. TD-PA-002 clean-process build isolation is resolved, and all ProductManagement deprecations are cleared; the remaining ProductManagement PHPStan baseline (`TD-PA-004`, 349 non-deprecation findings) and bundled Playwright Chromium runtime health (`TD-PA-005`) remain open before retail release.
 
 Detailed evidence: `REPORTS/TASK-product-authoring-abstraction-analysis.md`, `REPORTS/TASK-product-authoring-pluggable-families-plan.md`.
 
@@ -384,7 +384,9 @@ wholesale v2 is retained as deprecated history; no products were reprofiled
 and no other category was changed. No broad wholesale activation or release
 merge occurred. The earlier P8.5 candidate-selection continuation is complete.
 
-The separate local queue-worker health indicator follow-up remains open: the
-worker completed the import job, while Compose reported its health as
-`unhealthy`. Evidence is recorded in
-`REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`.
+The separate local queue-worker health indicator follow-up is complete. The
+dev Compose service now disables the inherited FrankenPHP HTTP metrics check,
+matching the production worker definition; the worker was started for
+verification and stopped afterward. Docker no longer reports the false
+`unhealthy` state. No worker-specific stuck-job signal was added. Evidence is
+recorded in `REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`.

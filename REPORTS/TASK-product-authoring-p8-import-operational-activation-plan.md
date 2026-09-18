@@ -1,6 +1,6 @@
 # Product-authoring P8 — import and operational activation plan
 
-Status: **P8.1–P8.5 implementation and verification complete; controlled non-retail activation evidence remains**
+Status: **P8.1–P8.5 implementation and verification complete; controlled wholesale activation was verified and rolled back with no broad activation**
 Prepared: 2026-09-16  
 Continuation baseline: backend story merge `ca807fa`; Brain `7d98643`.
 
@@ -304,7 +304,7 @@ activation UI; the remaining work was the admin surface followed by a
 controlled browser activation walkthrough. No broad activation or release
 merge was implied.
 
-## P8.5 admin activation surface addendum (2026-09-17)
+## P8.5 admin activation surface addendum (2026-09-17; historical snapshot)
 
 The vendor admin readiness/activation/rollback surface is verified. Vendor UI
 commit `3054d18` and Brain verification commit `a4fe37a` are pushed. The real
@@ -312,3 +312,15 @@ non-retail activation walkthrough remains open: the UI currently selects an
 existing profile UUID, while the backend also supports submitting a new profile
 definition. No wholesale category has been activated and no release merge has
 occurred.
+
+## P8.5 controlled activation and runtime-health addendum (2026-09-18)
+
+The backend-driven candidate-selection follow-up completed the controlled
+walkthrough: wholesale v2 was activated on `Verification Electronics` with
+readiness passing, then rolled back to retail v1. Wholesale v2 remains as
+deprecated profile history; no products were reprofiled, no other category was
+changed, and no broad activation or release merge occurred. The local dev
+queue-worker healthcheck mismatch was also corrected in infra commit `b1c6963`
+and verified; its inherited HTTP metrics probe is disabled to match production.
+See `REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`
+for the runtime evidence and the remaining worker-stall observability gap.
