@@ -74,6 +74,12 @@ enabled or copied into a production environment.
    normally `http://local-ne.larashops.local:8081/api/v1`; use the repository's
    environment files as the configuration authority.
 
+   If the in-app Browser shows a connection-error interstitial and then blocks
+   further navigation from that page, create a fresh tab in the same in-app
+   Browser and open the canonical URL again before diagnosing the server or
+   changing ports. On 2026-09-18 a fresh tab connected to port 3001 while the
+   earlier interstitial tab continued to reject navigation.
+
 ## Canonical Command
 From `/Users/apache/techbizz/bazzarify/src/vendor` run:
 

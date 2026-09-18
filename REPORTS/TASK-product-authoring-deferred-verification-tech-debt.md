@@ -1,7 +1,7 @@
 # Product Authoring — Deferred Verification Technical Debt
 
 Date: 2026-08-24 (updated 2026-09-18)
-Status: TD-PA-001 through TD-PA-005 are resolved; the in-app Browser network issue is tracked as a separate create/edit verification gate
+Status: TD-PA-001 through TD-PA-005 are resolved; the create/edit in-app Browser route smoke passed on 2026-09-18
 
 ## Problem statement
 
@@ -231,18 +231,16 @@ uncontrolled browser fallback.
 
 Resolution: the exact bundled runtime was installed and the persona check
 passed without the override. The helper's override remains available as a
-recovery path. Separately, the in-app Browser could not connect to the local
-Next.js server on port 3001 (`ERR_CONNECTION_REFUSED`) even while the package
-script server was listening on `*:3001`; the server was stopped after the
-attempt. This is an environment/browser-network gate for the upcoming UI
-refactor's in-app verification, not a remaining Playwright runtime defect.
+recovery path. The in-app Browser's first tab had become a connection-error
+interstitial that blocked further navigation; a fresh tab connected to the
+package-script server on canonical port 3001. With the store-backed local
+persona, `/products/create` rendered successfully and no product was created
+or changed. The server started for this check was stopped afterward.
 
 ## Open release verification
 
 - Complete the full cross-repository contract audit before calling the retail
   release verification complete.
-- Resolve the in-app Browser's access to the local vendor app before claiming
-  the create/edit browser regression gate is green.
 - Do not activate a non-retail product family until its commerce contracts and
   consumer/mobile behavior are explicitly specified and verified.
 

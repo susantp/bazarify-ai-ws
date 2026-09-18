@@ -5,12 +5,13 @@
 - TD-PA-004 is at zero ProductManagement PHPStan findings and all 151
   ProductManagement tests / 629 assertions pass; TD-PA-005's matching Playwright
   1.59.1 Chromium runtime is installed and the auth persona helper passes
-  without an executable override. Workspace-path copies are being reconciled
-  against `CORE/SOURCE_OF_TRUTH.md`. The helper code and backend commits are
-  local pending publication. In-app Browser access to the local vendor server
-  still returns `ERR_CONNECTION_REFUSED` despite the package-script server
-  listening on `*:3001`; resolve this before the create/edit browser regression
-  gate. The approved P0 contract/invariant freeze is now recorded in the
+  without an executable override. Active workspace paths are reconciled to
+  `CORE/SOURCE_OF_TRUTH.md`. The helper code and backend commits are local
+  pending publication. In-app Browser verification passed on canonical port
+  3001 after replacing a stale error-interstitial tab with a fresh tab;
+  authenticated `/products/create` rendered for the store-backed persona and
+  no product was saved. The package-script server was stopped afterward. The
+  approved P0 contract/invariant freeze is now recorded in the
   resumable mutation plan; next product work is behavior-preserving P1 UI
   extraction. Virtual, service, and other family types remain future extension
   concepts.
@@ -36,10 +37,10 @@
   Active Brain operational docs and backend Compose/runbook paths have now
   been reconciled. Old roots remain only in dated migration/history records
   where they document the pre-move state; those are intentionally preserved.
-- Remaining cleanup: publish the verified backend commits and the vendor helper
-  commit. Brain's path/cleanup record is pushed; backend path corrections are
-  committed locally. The in-app Browser connection issue is a required P1 UI
-  verification gate, not a reason to restart the investigation from scratch.
+- Remaining cleanup: publish the verified backend commits and vendor helper
+  commit. Brain's cleanup/path and P0 records are pushed; backend path
+  corrections are committed locally. P1 UI extraction can begin when these
+  cleanup refs are published; retain the in-app Browser for every UI gate.
 
 ## Recently completed — P8.5 queue-worker healthcheck (2026-09-18)
 

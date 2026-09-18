@@ -292,7 +292,7 @@ Using the in-app browser and seeded vendor personas:
 P0 is complete and the user has approved implementation. Proceed one phase at a
 time through the lifecycle and verification gate. P1 must retain the aggregate
 submit behavior while extraction is reviewed. Browser verification must use
-the in-app Browser; its current inability to connect to the local vendor server
-is recorded in
-`REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md` and must be
-resolved before P1 is called browser-verified.
+the in-app Browser. The local `/products/create` route was verified with the
+store-backed persona on 2026-09-18. If a failed navigation leaves the Browser
+on an error interstitial that blocks later navigation, use a fresh tab from the
+same in-app Browser binding before diagnosing the server or changing ports.
