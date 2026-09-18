@@ -181,6 +181,23 @@ the unchanged PHPStan/Larastan configuration.
 - Backend commit `cf0df27` is pushed to
   `origin/codex/td-pa-004-phpstan-cleanup`.
 
+### TD-PA-004 fourth P8 bounded slice — category controller typing (2026-09-18)
+
+- `CategoryController` now reads an optional parent category's legacy ID with
+  an explicit null fallback and compares the guaranteed image-dimension tuple
+  directly. The existing root/child selection and square-icon validation
+  behavior are unchanged.
+- Full ProductManagement PHPStan decreased from 346 findings across 46 files to
+  342 across 45 files. Focused analysis reports no errors in the edited
+  controller; PHPStan configuration and baseline are unchanged.
+- Verification: `CategoryCreateTest` and `CategorySchemaManagementTest` passed
+  (8 tests / 38 assertions), containerized Pint passed, and `git diff --check`
+  passed.
+- The residue audit found no new symbols, aliases, unowned work markers,
+  placeholders, or stubs. No report artifacts were added.
+- Backend commit `8d05ea8` is pushed to
+  `origin/codex/td-pa-004-phpstan-cleanup`.
+
 ### TD-PA-005 — Playwright bundled Chromium runtime health
 
 Owner: Vendor developer-experience/verification maintainers.
