@@ -29,6 +29,12 @@
   retention/cardinality/storage mechanics are deferred to the backend contract
   phase.
 
+## 2026-09-18 — Added user-wide Bazarify agent context hooks
+
+- Added a brain-owned runbook and shared read-only Python hook handler for Codex, Cursor, and Claude Code. Codex uses a user-level registration so context recovery works across Bazarify worktrees; the handler remains silent outside Bazarify repositories.
+- Codex SessionStart recovery and scoped SubagentStart grounding are installed under `~/.codex`; Cursor and Claude Code setup remains documented for their native hook systems.
+- Seven handler tests passed. Direct live Codex Desktop event delivery was not exercised; reload/restart the app if the new user hooks are not discovered. Task evidence: `REPORTS/TASK-agent-context-hooks-{analysis,plan,implementation,verification}.md`.
+
 ## 2026-09-18 — Corrected the local queue-worker healthcheck
 
 - The dev Compose queue worker runs `php artisan queue:work redis`, so the

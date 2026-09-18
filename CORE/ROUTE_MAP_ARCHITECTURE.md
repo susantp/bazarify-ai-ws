@@ -47,5 +47,6 @@ Brain governance, workflow, memory, skills, runbooks, indexes, digestion, reconc
 | `architecture-brain-workflow` | Kernel, directives, lifecycle, router |
 | `knowledge-memory-split` | What belongs in KNOWLEDGE vs MEMORY |
 | `skills-runbooks` | Registry + deployment runbook |
+| `agent-context-hooks` | Brain-centered hook policy and app setup | `RUNBOOKS/agent-context-hooks.md` |
 | `digestion` | `CORE/DIGESTION_PROTOCOL.md` |
 | `reconciliation` | Baseline + LAST_SCAN |
