@@ -1,7 +1,8 @@
 # Product Authoring — Deferred Verification Technical Debt
 
 Date: 2026-08-24 (updated 2026-09-18)
-Status: TD-PA-001 through TD-PA-005 are resolved; the create/edit in-app Browser route smoke passed on 2026-09-18
+Status: TD-PA-001 through TD-PA-005 are resolved and the cleanup refs are
+published. The create/edit in-app Browser route smoke passed on 2026-09-18.
 
 ## Problem statement
 
@@ -91,7 +92,7 @@ evidence is in
 
 No policy, readiness, P5, story-branch, or `release-next` behavior changed.
 
-### TD-PA-004 — ProductManagement PHPStan/Larastan baseline cleanup — resolved locally (2026-09-18)
+### TD-PA-004 — ProductManagement PHPStan/Larastan baseline cleanup — resolved and published (2026-09-18)
 
 Owner: Backend/ProductManagement maintainers.
 
@@ -109,8 +110,8 @@ Resolution: eight bounded commits on `codex/td-pa-004-phpstan-cleanup` brought
 ProductManagement PHPStan from 349 findings to zero without changing its
 configuration or baseline. The full ProductManagement test suite passed (151
 tests / 629 assertions), and the zero-finding analysis passed. The commits are
-currently local; publication is tracked separately from the resolved code
-debt.
+published at backend branch tip `f0ea052`, which also contains the verified
+Compose-path documentation correction.
 
 ### TD-PA-004 deprecation slices — resolved (2026-08-26)
 
@@ -235,7 +236,9 @@ recovery path. The in-app Browser's first tab had become a connection-error
 interstitial that blocked further navigation; a fresh tab connected to the
 package-script server on canonical port 3001. With the store-backed local
 persona, `/products/create` rendered successfully and no product was created
-or changed. The server started for this check was stopped afterward.
+or changed. The server started for this check was stopped afterward. The helper
+fix is published as vendor commit `85e48b1` on
+`codex/td-pa-005-playwright-runtime-health`.
 
 ## Open release verification
 

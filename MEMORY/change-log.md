@@ -4,12 +4,14 @@
 
 - ProductManagement PHPStan is now at zero findings with the existing
   configuration and baseline unchanged; all 151 ProductManagement tests (629
-  assertions) pass. The verified backend cleanup is committed locally on
-  `codex/td-pa-004-phpstan-cleanup` and awaits publication.
+  assertions) pass. The eight PHPStan-cleanup commits and Compose-path
+  documentation correction are published on backend branch
+  `codex/td-pa-004-phpstan-cleanup` at `f0ea052`.
 - Restored the matching Playwright 1.59.1 Chromium/headless-shell revision 1217.
   The ready-vendor persona browser check passed at `/products/create` with
   `PLAYWRIGHT_EXECUTABLE_PATH` unset. The vendor helper also accepts that
-  variable as an optional recovery override.
+  variable as an optional recovery override. Helper commit `85e48b1` is
+  published on `codex/td-pa-005-playwright-runtime-health`.
 - The in-app Browser initially showed `ERR_CONNECTION_REFUSED`; the tab had
   become an error interstitial that blocked subsequent navigation. A fresh tab
   connected to canonical port 3001 and rendered authenticated
@@ -22,8 +24,10 @@
 - Froze the approved P0 contract baseline for resumable create/edit: private
   create drafts and edit revisions, profile capture, optimistic conflicts,
   draft-owned media, server-owned workflow, and shared finalization. P1 is now
-  the next implementation phase; retention/cardinality/storage mechanics are
-  deferred to the backend contract phase.
+  the next implementation phase on prepared vendor branch
+  `codex/product-authoring-resumable-mutation-p1` at story base `abd1a48`;
+  retention/cardinality/storage mechanics are deferred to the backend contract
+  phase.
 
 ## 2026-09-18 — Corrected the local queue-worker healthcheck
 

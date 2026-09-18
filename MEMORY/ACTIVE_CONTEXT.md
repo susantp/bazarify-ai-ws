@@ -6,9 +6,10 @@
   ProductManagement tests / 629 assertions pass; TD-PA-005's matching Playwright
   1.59.1 Chromium runtime is installed and the auth persona helper passes
   without an executable override. Active workspace paths are reconciled to
-  `CORE/SOURCE_OF_TRUTH.md`. The helper code and backend commits are local
-  pending publication. In-app Browser verification passed on canonical port
-  3001 after replacing a stale error-interstitial tab with a fresh tab;
+  `CORE/SOURCE_OF_TRUTH.md`. Backend cleanup commits and the vendor helper are
+  published on their cleanup branches. In-app Browser verification passed at
+  canonical port 3001 after replacing a stale error-interstitial tab with a
+  fresh tab;
   authenticated `/products/create` rendered for the store-backed persona and
   no product was saved. The package-script server was stopped afterward. The
   approved P0 contract/invariant freeze is now recorded in the
@@ -29,17 +30,22 @@
   `CategoryCreateTest`; its three tests and assertions are unchanged.
   ProductManagement PHPStan now reports zero findings. The full module suite
   passes (151 tests / 629 assertions); configuration and baseline are
-  unchanged. Backend has nine local commits beyond the currently pushed branch
-  tip: eight PHPStan-cleanup commits and one Compose-path documentation commit.
+  unchanged. Backend branch `codex/td-pa-004-phpstan-cleanup` is published at
+  `f0ea052`: eight PHPStan-cleanup commits and one Compose-path documentation
+  commit. Vendor helper commit `85e48b1` is published on
+  `codex/td-pa-005-playwright-runtime-health`.
 - Workspace paths have one authority: `CORE/SOURCE_OF_TRUTH.md`. The backend
   Boost `AGENTS.md` is framework guidance, not a competing workspace map.
   Active Brain operational docs and backend Compose/runbook paths have now
   been reconciled. Old roots remain only in dated migration/history records
   where they document the pre-move state; those are intentionally preserved.
-- Remaining cleanup: publish the nine backend commits and the vendor helper
-  commit. Brain's cleanup/path and P0 records are pushed. P1 UI extraction can
-  begin when these cleanup refs are published; retain the in-app Browser for
-  every UI gate.
+- Cleanup is complete: TD-PA-004 is at zero findings, TD-PA-005's bundled
+  Playwright check and in-app Browser route verification pass, and the moved
+  Compose paths are corrected. Backend and vendor cleanup refs are published.
+  The clean vendor P1 starting branch is
+  `codex/product-authoring-resumable-mutation-p1` at story base `abd1a48`; no
+  P1 source edits have started. Begin the behavior-preserving UI extraction
+  from that branch and retain the in-app Browser for every UI gate.
 
 ## Recently completed — P8.5 queue-worker healthcheck (2026-09-18)
 
