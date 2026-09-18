@@ -1,5 +1,17 @@
 # Active Task
 
+## Current continuation — P8.5 queue-worker healthcheck (2026-09-18)
+
+- Resolved the dev Compose worker's false `unhealthy` state: the shared
+  FrankenPHP image's HTTP metrics probe does not apply to the CLI `queue:work`
+  service. Infra commit `b1c6963` disables that inherited check in dev Compose,
+  matching production.
+- Compose config and a worker-only startup check passed. The worker was stopped
+  after verification. The remaining observability gap is a worker-specific
+  heartbeat/stall detector.
+- The P8.5 verification report records the root cause, runtime evidence, and
+  residue audit. The infra commit is local and has not been pushed.
+
 ## Cross-sibling dependency security PRs (2026-09-17)
 
 Status: advisory remediation PRs have all been merged into `main`: vendor #5
@@ -26,7 +38,7 @@ implementation, and verification reports are synced to the Drive
 Product authoring phased implementation and merge workflow
 
 ## Status
-Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 and focused admin onboarding visibility are merged into the vendor story at `6e4dd18`. TD-PA-001 retail-import verification is merged into the backend story at `6f06f20`; backend deprecation cleanup is pushed through the same story merge, with PHPStan now at 349 non-deprecation findings and zero deprecated diagnostics. P6 wholesale authoring is implemented, browser-verified, documented, and pushed in backend commit `1a2c115` and vendor commit `aa323ce`. P7 backend contract implementation is complete on `product-authoring-pluggable-families/p7-commerce-contract-gate` and has been merged into the backend story branch in merge commit `ca807fa`; consumer and mobile cleanup remain on their dedicated P7 branches because no corresponding story branches exist. P8.1 activation-readiness, P8.2 family-import contract definition, and P8.3 family-aware processing are implemented, verified, and pushed on dedicated phase branches; P8.4 guarded activation is now implemented and verified on its phase branch. Wholesale activation remains opt-in and no broad category has been enabled.
+Implementation intake is persisted; the retail-only rollout is implemented and pushed, and the pluggable-family backend story has completed P1 through P4 plus the multi-category verification support merge at `ef48eb5`. Vendor P5 and focused admin onboarding visibility are merged into the vendor story at `6e4dd18`. TD-PA-001 retail-import verification is merged into the backend story at `6f06f20`; backend deprecation cleanup is pushed through the same story merge, with PHPStan now at 349 non-deprecation findings and zero deprecated diagnostics. P6 wholesale authoring is implemented, browser-verified, documented, and pushed in backend commit `1a2c115` and vendor commit `aa323ce`. P7 backend contract implementation is complete on `product-authoring-pluggable-families/p7-commerce-contract-gate` and has been merged into the backend story branch in merge commit `ca807fa`; consumer and mobile cleanup remain on their dedicated P7 branches because no corresponding story branches exist. P8.1 activation-readiness, P8.2 family-import contract definition, and P8.3 family-aware processing are implemented, verified, and pushed on dedicated phase branches; P8.4 guarded activation is implemented and verified on its phase branch. P8.5 operational evidence, controlled candidate activation/rollback, and the local Compose queue-worker healthcheck correction are complete. Wholesale activation remains opt-in and no broad category has been enabled.
 
 ## P8.1 activation-readiness checkpoint (2026-09-16)
 
@@ -167,10 +179,12 @@ checkpoint at the end of this section.
 - Brain verification, roadmap, behavior-map, and change-log reconciliation is
   included in the current Brain commit. Closeout audits found no deprecated
   APIs, orphaned symbols, placeholders, or unowned TODO/FIXME markers.
-- Next continuation: investigate why the local Compose queue-worker health
-  indicator reports `unhealthy` although the worker completed the P8.5 import
-  job. The completed job and its prior cleanup are documented in the P8.5
-  verification report; this is a separate runtime-health follow-up.
+- The local Compose queue-worker healthcheck follow-up is complete. Infra
+  commit `b1c6963` disables the inherited FrankenPHP HTTP metrics probe for the
+  CLI worker, matching production. The worker-only runtime verification passed
+  and the worker was stopped afterward. Detailed evidence and the remaining
+  lack of a worker-stall signal are in
+  `REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`.
 
 ## Notes
 - The current backend has a useful but incomplete seam: `ProductPersistenceStrategy` and `RetailProductStrategy` exist, but `ProductStrategyResolver` is still a static retail switch and controllers remain coupled to it.

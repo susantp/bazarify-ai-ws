@@ -1,5 +1,17 @@
 # Memory Change Log
 
+## 2026-09-18 — Corrected the local queue-worker healthcheck
+
+- The dev Compose queue worker runs `php artisan queue:work redis`, so the
+  shared FrankenPHP image's inherited HTTP probe at `localhost:2019/metrics`
+  was invalid and reported connection refused even after a successful import.
+- Explicitly disabled the inherited check in dev Compose, matching the
+  production queue-worker setting. Compose configuration and a worker-only
+  runtime check passed; the temporary verification worker was stopped after
+  the check. No import job was dispatched.
+- Infra commit `b1c6963` contains the fix. The P8.5 verification report records
+  the evidence and the remaining lack of a worker-specific stall signal.
+
 ## 2026-09-18 — Persisted adaptive calibration protocol
 
 - `calibrate` refreshes routed upstream evidence before reasoning about current

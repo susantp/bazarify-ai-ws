@@ -1,6 +1,6 @@
 # Product-authoring P8.5 — operational evidence verification
 
-Status: **P8.5 backend-driven candidate selection and controlled local activation/rollback verified; backend and vendor follow-up commits are recorded below**
+Status: **P8.5 backend-driven candidate selection and controlled local activation/rollback verified; the local Compose queue-worker healthcheck mismatch is also corrected and verified**
 
 ## Verification
 
@@ -42,7 +42,7 @@ Status: **P8.5 backend-driven candidate selection and controlled local activatio
   upload fixtures. Follow-up counts were zero for the temporary product,
   variant, and import. The vendor dev process and queue worker were stopped.
 
-## Remaining P8.5 work
+## Remaining P8.5 work (historical snapshot; superseded by dated addenda below)
 
 The full upload/queue runtime path and the vendor admin readiness surface are
 verified. Final closeout still requires the vendor commit/push and brain
@@ -122,3 +122,27 @@ or a follow-up backend-driven candidate-definition/selection surface.
   Backend commit `ee56d6d` and vendor commit `83f0a23` contain this follow-up.
   The Brain report and related continuation/roadmap/behavior-map reconciliation
   are included in the Brain closeout commit.
+
+## Queue-worker healthcheck follow-up (2026-09-18)
+
+- The local dev queue-worker inherited the shared FrankenPHP image check for
+  `http://localhost:2019/metrics`, but its entrypoint is `php artisan
+  queue:work redis`; it does not run the HTTP metrics server. Docker's health
+  log repeatedly reported connection refused on port 2019 while the prior
+  import job had completed successfully.
+- Infra `docker-compose-dev.yaml` now explicitly disables that inherited check
+  with `test: [ "NONE" ]`, matching the existing production queue-worker
+  definition. No worker-specific heartbeat or stuck-job signal was introduced.
+- `docker compose config --format json` resolved the worker healthcheck to
+  `{"test":["NONE"]}`. Recreated only the worker with
+  `up --no-build --no-deps -d queue-worker`; it ran the expected
+  `queue:work redis` entrypoint and showed `Up` without a false `unhealthy`
+  state. The inspection showed the disabled check and no health state. No test
+  job was dispatched. The worker was stopped after verification and exited 0.
+- Infra commit `b1c6963` (`fix(infra): disable inherited queue worker
+  healthcheck`) contains the Compose change.
+- Residual: Docker no longer reports a misleading HTTP health result for this
+  CLI worker; a separate worker-heartbeat/stall detector remains future work.
+- Residue closeout audit passed: no new exported symbols, aliases, routes,
+  TODO/FIXME markers, or placeholders were introduced; the P8 operational
+  implementation/verification report pair is present.
