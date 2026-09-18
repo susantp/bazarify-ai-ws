@@ -17,10 +17,12 @@
   serialized attribute behavior are covered by a new regression test.
   Slice 4 clarified category parent-ID and image-dimension access in
   `CategoryController` without changing root/child or square-icon behavior.
-  ProductManagement PHPStan now reports 342 findings across 45 files, down
-  from 346; the edited controller has no diagnostics. Eight focused tests (38
+  Slice 5 typed the users and Eloquent attribute reads in
+  `CategoryCreateTest`; its three tests and assertions are unchanged.
+  ProductManagement PHPStan now reports 334 findings across 44 files, down
+  from 342; the edited test file has no diagnostics. Three focused tests (17
   assertions), Pint, and diff checks pass. Backend commits `b36e731`, `6a442b5`,
-  `cf0df27`, and `8d05ea8` are pushed to
+  `cf0df27`, `8d05ea8`, and `3cd44be` are pushed to
   `origin/codex/td-pa-004-phpstan-cleanup`.
 - Workspace paths have one authority: `CORE/SOURCE_OF_TRUTH.md`. The backend
   Boost `AGENTS.md` is framework guidance, not a competing workspace map. A

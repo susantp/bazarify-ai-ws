@@ -198,6 +198,21 @@ the unchanged PHPStan/Larastan configuration.
 - Backend commit `8d05ea8` is pushed to
   `origin/codex/td-pa-004-phpstan-cleanup`.
 
+### TD-PA-004 fifth P8 bounded slice — category-create test typing (2026-09-18)
+
+- `CategoryCreateTest` now declares the factory-created admin/vendor users as
+  `User` and reads category database fields with `getAttribute()`. Assertions
+  and test behavior are unchanged.
+- ProductManagement PHPStan decreased from 342 findings across 45 files to 334
+  across 44 files. Focused analysis reports no errors in the edited test file;
+  no configuration or baseline changes were made.
+- Verification: `CategoryCreateTest` passed (3 tests / 17 assertions),
+  containerized Pint passed, and `git diff --check` passed.
+- The residue audit found no new symbols, aliases, unowned work markers,
+  placeholders, or stubs. No report artifacts were added.
+- Backend commit `3cd44be` is pushed to
+  `origin/codex/td-pa-004-phpstan-cleanup`.
+
 ### TD-PA-005 — Playwright bundled Chromium runtime health
 
 Owner: Vendor developer-experience/verification maintainers.
