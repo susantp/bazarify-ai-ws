@@ -3,17 +3,26 @@
 ## Current continuation — TD-PA-004 PHPStan cleanup (2026-09-18)
 
 - Cleanup order: finish TD-PA-004, then TD-PA-005 Playwright Chromium runtime
-  health; after both, implement the high-priority resumable product create/edit
-  workflow. Virtual, service, and other family types remain future extension
-  concepts and are not part of this cleanup.
+  health, reconcile the known active workspace-path copies against
+  `CORE/SOURCE_OF_TRUTH.md`, then implement the high-priority resumable product
+  create/edit workflow. Virtual, service, and other family types remain future
+  extension concepts and are not part of this cleanup.
 - Backend branch: `codex/td-pa-004-phpstan-cleanup`, based on P8.5 commit
   `ee56d6d`. Slice 1 removed 11 P8-introduced findings from three category
   authoring tests (8 tests / 39 assertions). Slice 2 typed the recursive
   category relations and removed 12 findings from `CategoryRecursiveLoader`
   (7 focused tests / 65 assertions, including product-authoring bootstrap).
-  Full module PHPStan now reports 350 findings across 47 files; Pint and diff
-  checks pass. No runtime behavior changed. Backend commits `b36e731` and
-  `6a442b5` are pushed to `origin/codex/td-pa-004-phpstan-cleanup`.
+  Slice 3 made `Category::getNestedCategories()`'s existing Eloquent `children`
+  attribute access explicit and removed four diagnostics; its ordering and
+  serialized attribute behavior are covered by a new regression test.
+  ProductManagement PHPStan now reports 346 findings, down from 350, with zero
+  errors in the two changed files. Three focused tests (17 assertions), Pint,
+  and diff checks pass. Backend commits `b36e731`, `6a442b5`, and `cf0df27` are
+  pushed to `origin/codex/td-pa-004-phpstan-cleanup`.
+- Workspace paths have one authority: `CORE/SOURCE_OF_TRUTH.md`. The backend
+  Boost `AGENTS.md` is framework guidance, not a competing workspace map. A
+  separate audit found stale copied paths in active operational docs/config;
+  reconcile those after the two cleanup items and before resumable create/edit.
 - Next: classify the remaining findings and continue in bounded slices, with
   zero new findings per slice and the PHPStan configuration unchanged.
 

@@ -160,6 +160,27 @@ the unchanged PHPStan/Larastan configuration.
 - Backend commit `6a442b5` is pushed to
   `origin/codex/td-pa-004-phpstan-cleanup`.
 
+### TD-PA-004 third P8 bounded slice — nested category model typing (2026-09-18)
+
+- `Category::getNestedCategories()` now reads the existing category ID through
+  `getAttribute()` and writes the existing serialized `children` attribute via
+  `setAttribute()`. Nullsafe calls were removed where the `collect()` fallback
+  guarantees a collection. Root/child ordering and the serialized attribute
+  shape remain unchanged.
+- A focused regression test covers ordered roots and nested children. The
+  ProductManagement PHPStan count decreased from 350 to 346; the two changed
+  files report zero errors under the existing configuration.
+- Verification: three category tests passed (3 tests / 17 assertions),
+  containerized Pint passed for both changed files, and `git diff --check`
+  passed. Full ProductManagement PHPStan reported 346 existing findings outside
+  the edited files; no baseline or configuration change was made.
+- The residue audit found no new exported symbols, aliases, unowned work
+  markers, placeholders, or stubs. The existing helper now has a direct
+  regression-test caller; the deferred-debt report remains a standalone
+  tracker artifact.
+- Backend commit `cf0df27` is pushed to
+  `origin/codex/td-pa-004-phpstan-cleanup`.
+
 ### TD-PA-005 — Playwright bundled Chromium runtime health
 
 Owner: Vendor developer-experience/verification maintainers.
