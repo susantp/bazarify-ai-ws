@@ -1,5 +1,24 @@
 # Memory Change Log
 
+## 2026-09-18 — Closed product-authoring verification cleanup gates
+
+- ProductManagement PHPStan is now at zero findings with the existing
+  configuration and baseline unchanged; all 151 ProductManagement tests (629
+  assertions) pass. The verified backend cleanup is committed locally on
+  `codex/td-pa-004-phpstan-cleanup` and awaits publication.
+- Restored the matching Playwright 1.59.1 Chromium/headless-shell revision 1217.
+  The ready-vendor persona browser check passed at `/products/create` with
+  `PLAYWRIGHT_EXECUTABLE_PATH` unset. The vendor helper also accepts that
+  variable as an optional recovery override.
+- The in-app Browser still cannot connect to the local vendor server at port
+  3001 (`ERR_CONNECTION_REFUSED`) while the package-script server listens on
+  `*:3001`; the server started for this check was stopped afterward. Keep this
+  as a required browser-verification gate for the create/edit refactor.
+- Reconciled active Brain and backend Compose/runbook paths to the sibling roots
+  in `CORE/SOURCE_OF_TRUTH.md`, removing stale `bazzarify-docker/src/backend`
+  and Compose-relative paths. Details are in
+  `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md`.
+
 ## 2026-09-18 — Corrected the local queue-worker healthcheck
 
 - The dev Compose queue worker runs `php artisan queue:work redis`, so the

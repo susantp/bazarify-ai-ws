@@ -817,9 +817,9 @@ Backend PHP commands execute inside the infra container, not the host shell.
 Preferred execution root: `cd /Users/apache/techbizz/bazzarify/src/backend`.
 
 Preferred commands:
-- Test: `docker compose -f ../../docker-compose-dev.yaml exec frankenphp php artisan test --filter=<TestName> --compact`.
-- Formatter: `docker compose -f ../../docker-compose-dev.yaml exec frankenphp vendor/bin/pint --dirty --format agent`.
-- Octane reload (after backend PHP code / config changes): `docker compose -f ../../docker-compose-dev.yaml exec frankenphp php artisan octane:reload`.
+- Test: `docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp php artisan test --filter=<TestName> --compact`.
+- Formatter: `docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp vendor/bin/pint --dirty --format agent`.
+- Octane reload (after backend PHP code / config changes): `docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp php artisan octane:reload`.
 
 Reason: host environment may not have `php`; runtime authority is containerized infra. Core API runtime is FrankenPHP Octane.
 

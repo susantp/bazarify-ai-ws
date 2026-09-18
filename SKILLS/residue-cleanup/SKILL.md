@@ -12,8 +12,8 @@ Residue is session-authored code that outlives the call site that motivated it. 
 This skill binds every Bazarify sibling repository, regardless of the stack where the triggering session lived:
 
 - `bazzarify-vendor` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x vendor portal.
-- `backend` — Laravel/PHP backend sibling (git root at `/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git`). Stack: PHP 8.4+, Laravel 12.x, Laravel Octane 2.x on FrankenPHP. Serves both vendor and admin API surfaces. Peer sibling, not a subpath of `bazzarify-docker`.
-- `bazzarify-docker` — docker orchestration + compose sibling; co-locates the `backend` repo at `src/backend/` for dev convenience. Owns infra files only. Authoritative layout: `CORE/SOURCE_OF_TRUTH.md` -> Sibling Repository Layout.
+- `backend` — Laravel/PHP backend sibling serving vendor and admin API surfaces. Resolve its root, remote, and current stack from `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`; it is a peer sibling, not part of infra.
+- `bazzarify-docker` — Docker orchestration and Compose sibling. It owns `docker-compose-dev.yaml` and runtime configs; the backend is a separate Git sibling. Resolve its root and remote from `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`.
 - `bazzarify-consumer` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x storefront.
 - `bazzarify-app` — Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x mobile app (native Kotlin/Swift modules).
 - Any future Bazarify sibling regardless of language or framework — residue is a cross-language defect class, and its detection recipe goes into the per-stack map below on first encounter.

@@ -12,8 +12,8 @@ Deprecated APIs are not optional cleanup. They are merge-blocking correctness si
 This skill binds every Bazarify sibling repository, not just the one where a given deprecation was first observed. The triggering bug that motivated the skill was in `bazzarify-vendor` (Zod v4), but the rule is scope-symmetric across the ecosystem:
 
 - `bazzarify-vendor` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x vendor portal.
-- `backend` — Laravel/PHP backend sibling (git root at `/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git`). Stack: PHP 8.4+, Laravel 12.x, Laravel Octane 2.x on FrankenPHP. Serves both the vendor and admin API surfaces. Peer sibling to the TS/mobile siblings, NOT a subpath of `bazzarify-docker`.
-- `bazzarify-docker` — docker orchestration + compose sibling; co-locates the `backend` repo at `src/backend/` purely as a working-tree convenience. Owns infra (`docker-compose-dev.yaml`, service configs). Authoritative layout: `CORE/SOURCE_OF_TRUTH.md` -> Sibling Repository Layout.
+- `backend` — Laravel/PHP backend sibling serving vendor and admin API surfaces. Resolve its root, remote, and current stack from `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`; it is a peer sibling, not part of infra.
+- `bazzarify-docker` — Docker orchestration and Compose sibling. It owns `docker-compose-dev.yaml` and runtime configs; the backend is a separate Git sibling. Resolve its root and remote from `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`.
 - `bazzarify-consumer` — Next.js 16.x / React 19.x / TypeScript 6.x / Zod 4.x storefront.
 - `bazzarify-app` — Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x mobile app (native Kotlin/Swift modules).
 - Any future Bazarify sibling regardless of language or framework — the diagnostic class its language server, linter, or compiler emits becomes the authoritative merge-blocker, and its stack gets a new section in the per-stack migration map below on first encounter.

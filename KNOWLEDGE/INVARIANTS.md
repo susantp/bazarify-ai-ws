@@ -226,7 +226,7 @@ Pre-merge checklist: `SKILLS/residue-cleanup/SKILL.md`.
 ## API Contract Parity (2026-04-20)
 Cross-stack: every TypeScript sibling that parses the shared backend envelope.
 
-- Client-side Zod schemas for the envelope (`MetaDataSchema`, `ApiResponseSchema`, every payload schema composing into them) reflect the widest runtime shape the `backend` sibling can emit, including every path the global exception handler (`backend/bootstrap/app.php` — sibling-relative, absolute at `/Users/apache/techbizz/bazzarify-docker/src/backend/bootstrap/app.php` per `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`) can produce. Happy-path-only schemas are a correctness defect.
+- Client-side Zod schemas for the envelope (`MetaDataSchema`, `ApiResponseSchema`, every payload schema composing into them) reflect the widest runtime shape the `backend` sibling can emit, including every path the global exception handler (`backend/bootstrap/app.php`; resolve the sibling root through `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`) can produce. Happy-path-only schemas are a correctness defect.
 - Source of truth lives in the `backend` sibling: `backend/app/DTOs/MetaDataDTO.php` (`$error` signature is `string|array|null`) and `backend/app/DTOs/ResponseDTO.php`. When the backend DTO signature widens, client schemas widen in the same PR; when it narrows, the same applies.
 - Payload-leaf parity: every leaf inside `data.payload` maps 1:1 to a Zod field whose shape derives from the backend serializer's runtime output (the PHP construction site `$var = ...`), not from author intent, field name, PHP type hint, or Eloquent cast.
 - PHP `array` is a dual-shape type: `$x = []` encodes as `[]`; `$x = ['k' => 'v']` encodes as `{"k":"v"}`. Fields that can be empty either accept both branches via `z.union([z.array(...), z.record(...)])` or are server-normalized.
@@ -284,7 +284,7 @@ Cross-stack: every backend on a persistent-worker runtime (Octane, Swoole, RoadR
 
 - Laravel Octane / FrankenPHP workers cache classes, controllers, container bindings, and serializer output across requests. A source edit to a controller, serializer, DTO, middleware, route, or model is NOT live until workers are explicitly reloaded.
 - Any change widening a backend payload requires `php artisan octane:reload` inside the backend container before asserting the matching client-schema change works end-to-end.
-- Canonical reload: `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp php artisan octane:reload`. Fallback absolute compose path: `/Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml`.
+- Canonical reload: `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp php artisan octane:reload`. If `BAZZARIFY_DEV_PATH` is unset, use the infra compose path recorded in `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`.
 - Diagnostic signature: a client schema failure at a leaf that EXISTS in the current backend source but is missing at runtime is worker staleness, not contract drift. Reload first, re-reproduce. Never mask by making the new field `.optional()`.
 
 Runbook: `RUNBOOKS/octane-reload.md`.

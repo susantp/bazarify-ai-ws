@@ -1,12 +1,19 @@
 # Active Task
 
-## Current continuation — TD-PA-004 PHPStan cleanup (2026-09-18)
+## Current continuation — close cleanup and resume create/edit workflow (2026-09-18)
 
-- Cleanup order: finish TD-PA-004, then TD-PA-005 Playwright Chromium runtime
-  health, reconcile the known active workspace-path copies against
-  `CORE/SOURCE_OF_TRUTH.md`, then implement the high-priority resumable product
-  create/edit workflow. Virtual, service, and other family types remain future
-  extension concepts and are not part of this cleanup.
+- TD-PA-004 is at zero ProductManagement PHPStan findings and all 151
+  ProductManagement tests / 629 assertions pass; TD-PA-005's matching Playwright
+  1.59.1 Chromium runtime is installed and the auth persona helper passes
+  without an executable override. Workspace-path copies are being reconciled
+  against `CORE/SOURCE_OF_TRUTH.md`. The helper code and backend commits are
+  local pending publication. In-app Browser access to the local vendor server
+  still returns `ERR_CONNECTION_REFUSED` despite the package-script server
+  listening on `*:3001`; resolve this before the create/edit browser regression
+  gate. Next product work is the approved resumable create/edit workflow,
+  beginning with its P0 contract/invariant freeze and then behavior-preserving
+  P1 UI extraction. Virtual, service, and other family types remain future
+  extension concepts.
 - Backend branch: `codex/td-pa-004-phpstan-cleanup`, based on P8.5 commit
   `ee56d6d`. Slice 1 removed 11 P8-introduced findings from three category
   authoring tests (8 tests / 39 assertions). Slice 2 typed the recursive
@@ -19,17 +26,20 @@
   `CategoryController` without changing root/child or square-icon behavior.
   Slice 5 typed the users and Eloquent attribute reads in
   `CategoryCreateTest`; its three tests and assertions are unchanged.
-  ProductManagement PHPStan now reports 334 findings across 44 files, down
-  from 342; the edited test file has no diagnostics. Three focused tests (17
-  assertions), Pint, and diff checks pass. Backend commits `b36e731`, `6a442b5`,
-  `cf0df27`, `8d05ea8`, and `3cd44be` are pushed to
-  `origin/codex/td-pa-004-phpstan-cleanup`.
+  ProductManagement PHPStan now reports zero findings. The full module suite
+  passes (151 tests / 629 assertions); configuration and baseline are
+  unchanged. Backend has eight local commits beyond the currently pushed
+  branch tip. The separate workspace-path runbook/config edits remain
+  uncommitted.
 - Workspace paths have one authority: `CORE/SOURCE_OF_TRUTH.md`. The backend
-  Boost `AGENTS.md` is framework guidance, not a competing workspace map. A
-  separate audit found stale copied paths in active operational docs/config;
-  reconcile those after the two cleanup items and before resumable create/edit.
-- Next: classify the remaining findings and continue in bounded slices, with
-  zero new findings per slice and the PHPStan configuration unchanged.
+  Boost `AGENTS.md` is framework guidance, not a competing workspace map.
+  Active Brain operational docs and backend Compose/runbook paths have now
+  been reconciled. Old roots remain only in dated migration/history records
+  where they document the pre-move state; those are intentionally preserved.
+- Remaining cleanup: publish the verified backend commits and finish the
+  workspace-path documentation commits; then start P0 for the approved
+  resumable create/edit plan. The in-app Browser connection issue is a required
+  UI verification gate, not a reason to restart the investigation from scratch.
 
 ## Recently completed — P8.5 queue-worker healthcheck (2026-09-18)
 

@@ -6,7 +6,7 @@ Date: 2026-02-23
 From the `backend` sibling root (`/Users/apache/techbizz/bazzarify/src/backend`; see `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`) run:
 
 ```bash
-docker compose -f ../infra/docker-compose-dev.yaml exec frankenphp php artisan test -vvv
+docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp php artisan test -vvv
 ```
 
 ## Preferred Workspace-Aware Command Prefix
@@ -44,7 +44,7 @@ dc -f $BAZZARIFY_DEV_PATH/docker-compose-dev.yaml exec frankenphp php artisan oc
 - If working from the `backend` sibling root (`/Users/apache/techbizz/bazzarify/src/backend`), the equivalent relative command is:
 
 ```bash
-docker compose -f ../infra/docker-compose-dev.yaml exec frankenphp php artisan octane:reload
+docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp php artisan octane:reload
 ```
 
 ## Why This Is Deterministic
@@ -55,9 +55,9 @@ docker compose -f ../infra/docker-compose-dev.yaml exec frankenphp php artisan o
 
 ## Quick Diagnostics
 ```bash
-docker compose -f ../infra/docker-compose-dev.yaml exec frankenphp php -i | grep -i memory_limit
-docker compose -f ../infra/docker-compose-dev.yaml exec frankenphp sh -lc 'php -m | grep -i xdebug || true'
-docker compose -f ../infra/docker-compose-dev.yaml exec frankenphp php artisan test tests/Architecture -vvv
+docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp php -i | grep -i memory_limit
+docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp sh -lc 'php -m | grep -i xdebug || true'
+docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp php artisan test tests/Architecture -vvv
 ```
 
 ## Current Baseline Outcome

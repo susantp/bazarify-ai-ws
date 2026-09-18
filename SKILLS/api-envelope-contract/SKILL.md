@@ -25,7 +25,7 @@ Both layers must be honoured in every PR. A runtime failure at either layer is a
 - `bazzarify-app` — Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x mobile app.
 - Any future Bazarify TypeScript sibling that parses the shared envelope.
 
-The emitter is the `backend` sibling (`/Users/apache/techbizz/bazzarify-docker/src/backend`, remote `susantp/ecommerce.git` — see `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`); this skill is a client-side invariant paired with that emitter. When the `backend` DTO widens, the client schemas widen in the same PR; when it narrows, the same applies.
+The emitter is the `backend` sibling; resolve its root and remote through `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`. This skill is a client-side invariant paired with that emitter. When the `backend` DTO widens, the client schemas widen in the same PR; when it narrows, the same applies.
 
 ## Authoritative Runtime Shape
 
@@ -97,7 +97,7 @@ When in doubt: dump a real response, walk each leaf, trace it to the PHP line th
    ```
    docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp php artisan octane:reload
    ```
-   Fallback when the env var is not set: `docker compose -f /Users/apache/techbizz/bazzarify-docker/docker-compose-dev.yaml exec frankenphp php artisan octane:reload`. Diagnostic signature: client schema fails at a leaf that is EMITTED in the current backend source but absent at runtime — always reload workers and re-reproduce before widening the schema defensively.
+   If the env var is unset, use the infra Compose path recorded in `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`. Diagnostic signature: client schema fails at a leaf that is EMITTED in the current backend source but absent at runtime — always reload workers and re-reproduce before widening the schema defensively.
 9. **Accept-gating middleware allowlist audit (binary endpoints).** For any new non-JSON endpoint (`application/zip`, `application/pdf`, `application/octet-stream`, `text/csv`, `image/*`, Office binary MIME), `rg "wantsJson|expectsJson|acceptsJson" backend/ --type php` and open every match. If a middleware short-circuits non-JSON with a 400/envelope response and the binary-endpoint exemption is path-string matched, the new path MUST be added to the allowlist in the same PR. Diagnostic signature: request returns `Content-Type: application/json` with `{"metaData":{"error":"JSON request required.","errorCode":400}}` even though `route:list` shows the route is live — the controller is never invoked. Preferred structural fix (document in the PR if time permits): migrate the middleware from path allowlist to Accept-header whitelist so every future binary endpoint works automatically.
 10. **Binary transport audit.** If the endpoint returns a binary MIME type (`application/zip`, `application/pdf`, `application/octet-stream`, `image/*`, `audio/*`, `video/*`, Office/Excel binary), confirm the controller uses `response()->download($path, $filename, $headers)->deleteFileAfterSend()` (Symfony `BinaryFileResponse`) and NOT `response()->streamDownload(fn() => echo $bytes, ...)`. The latter routes bytes through PHP output buffering under Octane/FrankenPHP and corrupts non-ASCII payload. On the client side, any proxy / route handler re-emitting the binary response must buffer via `await upstream.arrayBuffer()` and return `new NextResponse(buffer, { headers: { 'Content-Length': String(buffer.byteLength), ... } })`, not pass `upstream.body` through as a `ReadableStream`. Diagnostic: `curl -s <backend-endpoint> -o /tmp/x.zip && xxd /tmp/x.zip | head -2` — expect `504b 0304` for ZIP, `2550 4446` for PDF, `8950 4e47` for PNG. If the backend bytes are already wrong, migrate the controller; if only the proxy's bytes are wrong, migrate the proxy.
 11. **Producer/consumer rollout parity.** When a backend payload changes, enumerate every vendor, consumer, and mobile parser with `rg` before editing; update each schema in the same slice, then sample the response from the running producer after any worker reload. If an older producer may still be served during rollout, model only the observed compatibility shape with `optional().nullable()` and record the deployment boundary; do not use a broad `unknown` escape hatch.
@@ -141,8 +141,8 @@ All eleven checks pass = the schema may ship. Any check fails = fix in the same 
 - `KNOWLEDGE/INVARIANTS.md#live-catalog-sample-parity-2026-04-20` — templates/samples/examples must source taxonomy-owned keys from the live database, not `const` literals; validators must match user-typed taxonomy case-insensitively (Postel's Law) and rewrite to canonical casing.
 - `SKILLS/deprecation-migration/SKILL.md` — parallel enforcement model for deprecated symbols whose output also collapses to `{}`.
 - `SKILLS/residue-cleanup/SKILL.md` — the pre-close checklist that catches orphaned schemas left behind after a widening refactor.
-- `backend` sibling -> `app/DTOs/MetaDataDTO.php` — source of truth for the envelope shape (absolute: `/Users/apache/techbizz/bazzarify-docker/src/backend/app/DTOs/MetaDataDTO.php`).
-- `backend` sibling -> `bootstrap/app.php` — global exception handler that produces the non-happy-path `metaData.error` shapes (absolute: `/Users/apache/techbizz/bazzarify-docker/src/backend/bootstrap/app.php`).
+- `backend` sibling -> `app/DTOs/MetaDataDTO.php` — source of truth for the envelope shape; resolve the sibling root through `CORE/SOURCE_OF_TRUTH.md`.
+- `backend` sibling -> `bootstrap/app.php` — global exception handler that produces the non-happy-path `metaData.error` shapes; resolve the sibling root through `CORE/SOURCE_OF_TRUTH.md`.
 
 ## Commit-Time Reminder
 

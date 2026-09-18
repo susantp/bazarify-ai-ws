@@ -1,7 +1,7 @@
 # Product Authoring — Deferred Verification Technical Debt
 
 Date: 2026-08-24 (updated 2026-09-18)
-Status: TD-PA-001, TD-PA-002, and TD-PA-003 are resolved; TD-PA-004 and TD-PA-005 remain open
+Status: TD-PA-001 through TD-PA-005 are resolved; the in-app Browser network issue is tracked as a separate create/edit verification gate
 
 ## Problem statement
 
@@ -91,7 +91,7 @@ evidence is in
 
 No policy, readiness, P5, story-branch, or `release-next` behavior changed.
 
-### TD-PA-004 — ProductManagement PHPStan/Larastan baseline cleanup
+### TD-PA-004 — ProductManagement PHPStan/Larastan baseline cleanup — resolved locally (2026-09-18)
 
 Owner: Backend/ProductManagement maintainers.
 
@@ -105,10 +105,12 @@ Decision: formally separate this as a bounded backend quality-remediation
 slice. Do not weaken PHPStan configuration, baseline away findings, or hide
 new findings to close a product phase.
 
-Resume criteria: classify the remaining findings by module and rule, fix them
-in bounded commits, require zero new findings per slice, and only close
-TD-PA-004 when the full ProductManagement analysis reports zero findings under
-the unchanged PHPStan/Larastan configuration.
+Resolution: eight bounded commits on `codex/td-pa-004-phpstan-cleanup` brought
+ProductManagement PHPStan from 349 findings to zero without changing its
+configuration or baseline. The full ProductManagement test suite passed (151
+tests / 629 assertions), and the zero-finding analysis passed. The commits are
+currently local; publication is tracked separately from the resolved code
+debt.
 
 ### TD-PA-004 deprecation slices — resolved (2026-08-26)
 
@@ -213,32 +215,34 @@ the unchanged PHPStan/Larastan configuration.
 - Backend commit `3cd44be` is pushed to
   `origin/codex/td-pa-004-phpstan-cleanup`.
 
-### TD-PA-005 — Playwright bundled Chromium runtime health
+### TD-PA-005 — Playwright bundled Chromium runtime health — resolved (2026-09-18)
 
 Owner: Vendor developer-experience/verification maintainers.
 
-Scope: the local Playwright browser cache. The bundled Chromium executable is
-present but aborts because its matching framework binary is missing. The
-browser helper now accepts `PLAYWRIGHT_EXECUTABLE_PATH`, and the relevant P5
-checks passed through Playwright using the complete local Chrome executable.
+Scope: the local Playwright browser cache. The matching Playwright 1.59.1
+Chromium and headless-shell revision 1217 are now installed. The vendor browser
+helper accepts `PLAYWRIGHT_EXECUTABLE_PATH` as an optional recovery override;
+with that variable unset, the ready-vendor persona check passed through the
+bundled browser at `/products/create`.
 
 Decision: formally separate the cache repair from product-authoring behavior;
 the system-Chrome run remains a Playwright-controlled verification, not an
 uncontrolled browser fallback.
 
-Resume criteria: repair or reinstall the matching Playwright Chromium runtime,
-run the same persona suite without `PLAYWRIGHT_EXECUTABLE_PATH`, and retain
-the explicit executable override as a documented recovery path.
+Resolution: the exact bundled runtime was installed and the persona check
+passed without the override. The helper's override remains available as a
+recovery path. Separately, the in-app Browser could not connect to the local
+Next.js server on port 3001 (`ERR_CONNECTION_REFUSED`) even while the package
+script server was listening on `*:3001`; the server was stopped after the
+attempt. This is an environment/browser-network gate for the upcoming UI
+refactor's in-app verification, not a remaining Playwright runtime defect.
 
 ## Open release verification
 
 - Complete the full cross-repository contract audit before calling the retail
   release verification complete.
-- Complete TD-PA-004 before treating the product-authoring
-  verification set as fully green.
-- Complete TD-PA-005 before claiming the bundled Playwright Chromium runtime
-  is healthy; it does not block the P5 product behavior evidence because the
-  same checks passed under Playwright with a complete local executable.
+- Resolve the in-app Browser's access to the local vendor app before claiming
+  the create/edit browser regression gate is green.
 - Do not activate a non-retail product family until its commerce contracts and
   consumer/mobile behavior are explicitly specified and verified.
 

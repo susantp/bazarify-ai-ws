@@ -80,6 +80,21 @@ Known pre-existing optional configuration gap: build-image.sh retains a postgres
 
 Status: relocation and required path/config verification complete; no application repository was modified.
 
+## Active-reference follow-up (2026-09-18)
+
+A follow-up audit found stale active operational references that the original
+move verification had missed. Brain's behavior map, backend test runbook,
+API-envelope/deprecation/residue guidance, invariant notes, and ops-sync note
+now resolve sibling roots through `CORE/SOURCE_OF_TRUTH.md` and use the current
+Compose path. The backend `.codex/config.toml` and onboarding runbooks now use
+`../../infra/docker-compose-dev.yaml` from the backend root.
+
+The remaining old roots occur in dated pre-move and implementation/verification
+records. They document the location and commands used at the time and remain
+historical evidence; use `CORE/SOURCE_OF_TRUTH.md` for all current paths. The
+backend Boost `AGENTS.md` remains framework guidance and does not define a
+second workspace map.
+
 
 ## Follow-up cleanup (2026-09-14)
 

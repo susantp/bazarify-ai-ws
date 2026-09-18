@@ -4,7 +4,7 @@ Goal:
 Final enforcement milestone lock.
 
 Files Changed:
-- /Users/apache/techbizz/bazarify-ai-ws/MEMORY/change-log.md
+- `brain/MEMORY/change-log.md` (resolve the current sibling root through `CORE/SOURCE_OF_TRUTH.md`)
 
 Verification:
 - backend: git commit -> 0
