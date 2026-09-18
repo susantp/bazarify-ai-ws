@@ -2,12 +2,13 @@
 
 ## Mode and scope
 
-- Mode: `PLAN_ONLY`.
+- Mode: `IMPLEMENTATION_IN_PROGRESS` — P0 contract baseline is frozen; next is
+  P1 behavior-preserving vendor extraction.
 - Route: `architecture-change`, with `vendor-ui` and `backend-api` ownership.
 - Repositories in scope for implementation: `backend` and `bazzarify-vendor`.
 - `brain` owns this plan and the later behavior-map/reconciliation updates.
 - `bazzarify-consumer`, `bazzarify-app`, and `bazzarify-docker` are verification or contract-audit participants only unless evidence requires a change.
-- No application code is changed by this plan.
+- No application code has changed for this workstream yet.
 
 ## Problem statement
 
@@ -42,15 +43,43 @@ The intended product is a backend-owned, resumable mutation workflow. It must su
 - Use the backend as the authority for business rules, field availability, step completion, authorization, and final persistence.
 - Use the in-app browser for browser validation, not a host-browser workaround.
 
-## Assumptions and decisions to confirm before implementation
+## P0 contract baseline — frozen 2026-09-18
 
-1. Progressive authoring means durable step saves and resume, not only a visual stepper.
-2. New-product drafts may be incomplete and private until final review/commit.
-3. Editing an existing product creates a private revision draft. The live product remains unchanged until the revision is reviewed and committed.
-4. One draft has one target store, one author, one mutation mode (`create` or `edit`), and one captured authoring-profile version.
-5. A draft workflow is separate from `ProductStatus`; a product may be `DRAFT` after commit while the authoring draft is already closed.
-6. Step saves perform section-level validation. Review/commit performs complete aggregate validation and uses the existing persistence strategies.
-7. Retail remains the initial active family. A future family contributes workflow metadata, validation, persistence, and any trusted vendor renderers through the existing registry/profile boundary.
+The user approved this plan and directed implementation to proceed. These
+defaults define the implementation boundary:
+
+1. Progressive authoring means server-persisted step saves and resume, not just
+   a visual stepper. An incomplete create draft stays private and is not a live
+   catalog product.
+2. Editing starts a private revision from the current product snapshot. The
+   live product and its media remain unchanged until final commit succeeds.
+   Draft saves use optimistic version checks. If the live target changed since
+   the revision began, commit enters a recoverable conflict; do not silently
+   merge or overwrite the newer product.
+3. Every draft is bound to its author, target store, mutation mode, optional
+   target product, captured authoring-profile identity/version, and workflow
+   schema version. Authorization is checked on every draft read and mutation.
+4. Draft lifecycle is separate from `ProductStatus`. A committed product may
+   have product status `DRAFT`; its authoring draft is nevertheless closed.
+5. The backend owns workflow steps, field availability, requiredness, section
+   validation, and review readiness. The vendor maps stable keys to trusted
+   renderers and cannot select a family or authorize fields.
+6. Step saves may retain incomplete values while returning section errors.
+   Review performs complete aggregate validation. Only a ready draft can
+   commit, through the existing family persistence strategy and common
+   authorization/finalization boundary.
+7. New uploads are draft-owned staged media. Existing live media removals are
+   intentions recorded on the draft and are applied only after successful
+   commit. A failed commit leaves a recoverable draft and its staged media;
+   abandon/expiry cleanup must be retry-safe and must not delete live assets.
+8. Existing direct create/update endpoints remain supported during migration.
+   Import convergence is deferred to P6; this work must not destabilize the
+   verified import workflow. Retail remains the only active family scope.
+
+Retention duration, the maximum number of concurrent drafts, and the exact
+storage/reaper mechanics are operational policies to settle during P2/P3 after
+checking existing configuration and runtime conventions. They do not block
+P1's no-behavior-change extraction.
 
 ## Root cause analysis
 
@@ -179,9 +208,11 @@ Every governed response uses the existing envelope and every mutation is retry-s
 
 ## Chunked implementation plan
 
-### P0 — Contract and invariant freeze
+### P0 — Contract and invariant freeze — complete
 
-Approve the draft/revision model, status separation, profile capture, media staging policy, conflict behavior, and finalizer authority. No code.
+The approved defaults above freeze the draft/revision model, status
+separation, profile capture, media staging policy, conflict behavior, and
+finalizer authority. No code was needed for this phase.
 
 ### P1 — Frontend extraction with no behavior change
 
@@ -258,4 +289,10 @@ Using the in-app browser and seeded vendor personas:
 
 ## Verification gate for this plan
 
-This is a plan-only artifact. No application code, database schema, routes, or runtime state are changed by this task. Implementation must wait for explicit approval of the plan and then proceed one phase at a time through the lifecycle and verification gate.
+P0 is complete and the user has approved implementation. Proceed one phase at a
+time through the lifecycle and verification gate. P1 must retain the aggregate
+submit behavior while extraction is reviewed. Browser verification must use
+the in-app Browser; its current inability to connect to the local vendor server
+is recorded in
+`REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md` and must be
+resolved before P1 is called browser-verified.

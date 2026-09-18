@@ -10,10 +10,10 @@
   local pending publication. In-app Browser access to the local vendor server
   still returns `ERR_CONNECTION_REFUSED` despite the package-script server
   listening on `*:3001`; resolve this before the create/edit browser regression
-  gate. Next product work is the approved resumable create/edit workflow,
-  beginning with its P0 contract/invariant freeze and then behavior-preserving
-  P1 UI extraction. Virtual, service, and other family types remain future
-  extension concepts.
+  gate. The approved P0 contract/invariant freeze is now recorded in the
+  resumable mutation plan; next product work is behavior-preserving P1 UI
+  extraction. Virtual, service, and other family types remain future extension
+  concepts.
 - Backend branch: `codex/td-pa-004-phpstan-cleanup`, based on P8.5 commit
   `ee56d6d`. Slice 1 removed 11 P8-introduced findings from three category
   authoring tests (8 tests / 39 assertions). Slice 2 typed the recursive
@@ -36,10 +36,10 @@
   Active Brain operational docs and backend Compose/runbook paths have now
   been reconciled. Old roots remain only in dated migration/history records
   where they document the pre-move state; those are intentionally preserved.
-- Remaining cleanup: publish the verified backend commits and finish the
-  workspace-path documentation commits; then start P0 for the approved
-  resumable create/edit plan. The in-app Browser connection issue is a required
-  UI verification gate, not a reason to restart the investigation from scratch.
+- Remaining cleanup: publish the verified backend commits and the vendor helper
+  commit. Brain's path/cleanup record is pushed; backend path corrections are
+  committed locally. The in-app Browser connection issue is a required P1 UI
+  verification gate, not a reason to restart the investigation from scratch.
 
 ## Recently completed — P8.5 queue-worker healthcheck (2026-09-18)
 

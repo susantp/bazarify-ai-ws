@@ -18,6 +18,11 @@
   in `CORE/SOURCE_OF_TRUTH.md`, removing stale `bazzarify-docker/src/backend`
   and Compose-relative paths. Details are in
   `REPORTS/TASK-product-authoring-deferred-verification-tech-debt.md`.
+- Froze the approved P0 contract baseline for resumable create/edit: private
+  create drafts and edit revisions, profile capture, optimistic conflicts,
+  draft-owned media, server-owned workflow, and shared finalization. P1 is now
+  the next implementation phase; retention/cardinality/storage mechanics are
+  deferred to the backend contract phase.
 
 ## 2026-09-18 — Corrected the local queue-worker healthcheck
 
