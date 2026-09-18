@@ -1,16 +1,31 @@
 # Active Task
 
-## Current continuation — P8.5 queue-worker healthcheck (2026-09-18)
+## Current continuation — TD-PA-004 PHPStan cleanup (2026-09-18)
+
+- Cleanup order: finish TD-PA-004, then TD-PA-005 Playwright Chromium runtime
+  health; after both, implement the high-priority resumable product create/edit
+  workflow. Virtual, service, and other family types remain future extension
+  concepts and are not part of this cleanup.
+- Backend branch: `codex/td-pa-004-phpstan-cleanup`, based on P8.5 commit
+  `ee56d6d`. The first bounded test-only slice removes the 11 PHPStan findings
+  introduced by P8 in three category-authoring feature tests. Full module
+  findings are 362, matching the pre-P8 count of 362; the three focused test
+  files pass (8 tests / 39 assertions), Pint passes, and no runtime behavior
+  changed. Backend commit `b36e731` is pushed to
+  `origin/codex/td-pa-004-phpstan-cleanup`.
+- Next: classify the remaining findings and continue in bounded slices, with
+  zero new findings per slice and the PHPStan configuration unchanged.
+
+## Recently completed — P8.5 queue-worker healthcheck (2026-09-18)
 
 - Resolved the dev Compose worker's false `unhealthy` state: the shared
   FrankenPHP image's HTTP metrics probe does not apply to the CLI `queue:work`
   service. Infra commit `b1c6963` disables that inherited check in dev Compose,
-  matching production.
+  matching production. The commit is pushed to `origin/bazzarify-config`.
 - Compose config and a worker-only startup check passed. The worker was stopped
-  after verification. The remaining observability gap is a worker-specific
-  heartbeat/stall detector.
-- The P8.5 verification report records the root cause, runtime evidence, and
-  residue audit. The infra commit is local and has not been pushed.
+  after verification. A worker-specific heartbeat/stall detector remains a
+  separate observability gap.
+- Brain follow-up commits `dda5e7c` and `7c4abe4` are pushed to `origin/main`.
 
 ## Cross-sibling dependency security PRs (2026-09-17)
 

@@ -1,6 +1,6 @@
 # Product Authoring — Deferred Verification Technical Debt
 
-Date: 2026-08-24 (updated 2026-08-26)
+Date: 2026-08-24 (updated 2026-09-18)
 Status: TD-PA-001, TD-PA-002, and TD-PA-003 are resolved; TD-PA-004 and TD-PA-005 remain open
 
 ## Problem statement
@@ -96,17 +96,17 @@ No policy, readiness, P5, story-branch, or `release-next` behavior changed.
 Owner: Backend/ProductManagement maintainers.
 
 Scope: the existing ProductManagement module baseline, including application
-and test findings that predate this P5 verification slice. The current story
-baseline reports 349 non-deprecation findings; this is not a P5
+and test findings that predate this P5 verification slice. The last recorded
+pre-P8 story baseline was 349 non-deprecation findings; this is not a P5
 authoring-contract failure. All 14 PHPStan deprecation findings from the prior
-baseline have been removed.
+baseline have been removed. The current P8.5 branch baseline is tracked below.
 
 Decision: formally separate this as a bounded backend quality-remediation
 slice. Do not weaken PHPStan configuration, baseline away findings, or hide
 new findings to close a product phase.
 
-Resume criteria: classify the remaining 349 findings by module and rule, fix
-them in bounded commits, require zero new findings per slice, and only close
+Resume criteria: classify the remaining findings by module and rule, fix them
+in bounded commits, require zero new findings per slice, and only close
 TD-PA-004 when the full ProductManagement analysis reports zero findings under
 the unchanged PHPStan/Larastan configuration.
 
@@ -121,6 +121,25 @@ the unchanged PHPStan/Larastan configuration.
   for category schema image behavior.
 - PHPStan now reports 349 findings with zero deprecated diagnostics. The
   remaining findings are non-deprecation remediation debt under TD-PA-004.
+
+### TD-PA-004 first P8 bounded slice — category-authoring test typing (2026-09-18)
+
+- Backend work branch: `codex/td-pa-004-phpstan-cleanup`, based on P8.5
+  backend commit `ee56d6d`.
+- Backend commit `b36e731` is pushed to
+  `origin/codex/td-pa-004-phpstan-cleanup`.
+- The P8.5 baseline was 373 findings across 51 files. The first slice removed
+  all 11 findings introduced in P8's `CategoryAuthoringActivationTest`,
+  `CategoryAuthoringCandidateTest`, and `CategoryAuthoringReadinessTest`,
+  restoring the total to 362 across 48 files. This matches the measured P7
+  baseline; the remaining 362 findings are still open TD-PA-004 work.
+- The edits make test users explicit and access the declared profile status
+  attribute through Eloquent's `getAttribute()`. No production code or runtime
+  behavior changed.
+- Verification: full targeted ProductManagement PHPStan completed with 362
+  findings and no diagnostics in the three touched files; the three focused
+  feature suites passed (8 tests / 39 assertions); containerized Pint and
+  `git diff --check` passed.
 
 ### TD-PA-005 — Playwright bundled Chromium runtime health
 
