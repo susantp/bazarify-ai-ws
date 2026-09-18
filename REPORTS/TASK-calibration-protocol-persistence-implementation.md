@@ -59,7 +59,14 @@ No application sibling source code is changed.
 - After commit, re-fetch the changed files and commit metadata to confirm the atomic tree contains exactly the intended brain changes.
 
 ## Residual Follow-up
-`MEMORY/change-log.md` is intentionally not rewritten through the connected GitHub contents path in this slice because it is a large historical file and the connector exposes only whole-file replacement for mutation. Replacing it from a truncated/partially reconstructed payload would create a larger integrity risk than omitting the append. The authoritative workflow rule, execution protocol, mistake ledger, and this task evidence are persisted here; a later local closeout can append the history entry without rewriting existing history.
+None. On 2026-09-18, added the calibration-governance history entry to
+`MEMORY/change-log.md` using the complete current `origin/main` blob. Its
+pre-edit blob SHA was `20748e22de0dca6bc4b743db638dbbbd44dcb80c`; the fetched
+range from the prior local `main` to protocol commit `0c840f7` had no changelog
+changes. The follow-up diff contains only the new top entry, preserving the
+existing history and footer.
 
 ## Final Status
-Implementation prepared as one focused brain-governance commit. No application runtime behavior is changed.
+The original protocol implementation is on `main` at `0c840f7`; this follow-up
+completes changelog reconciliation only. No application runtime behavior is
+changed.

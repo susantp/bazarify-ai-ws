@@ -1,5 +1,21 @@
 # Memory Change Log
 
+## 2026-09-18 — Persisted adaptive calibration protocol
+
+- `calibrate` refreshes routed upstream evidence before reasoning about current
+  state.
+- Connected ChatGPT/GitHub calibration queries the connected upstream directly;
+  local Codex calibration fetches and reconciles the relevant local clones
+  first.
+- Resolve authority from task context, ownership, branch purpose, merge state,
+  contracts/tests/runtime evidence, and intentional in-progress state; recency
+  alone is not authority.
+- M-19 guards against both stale-evidence reasoning and treating the newest
+  commit, default branch, or report as automatic authority.
+- The original protocol implementation is commit `0c840f7`
+  (`docs(brain): persist adaptive calibration protocol`). See
+  `REPORTS/TASK-calibration-protocol-persistence-implementation.md`.
+
 ## 2026-09-16 — Closed P7 client verification debt
 
 - Corrected the mobile P7 baseline: installed the existing React Native test
