@@ -668,3 +668,28 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   progress/locks, setup summary, and active-draft resume. Media staging,
   review validation, final commit, and full persisted payload hydration for
   every later section remain P5 scope.
+
+## P5 administrator review gate checkpoint (2026-09-19)
+
+- The reviewed submission contract is now recorded in the reconciled plan:
+  completing vendor review submits a draft to an administrator queue and never
+  publishes it automatically. Administrators can record a comment and move the
+  submission to `in_review` or `changes_requested`; approval and publication
+  remain separate operations, with the eventual product held at non-public
+  `PENDING` until an authorized publish action.
+- Backend commit `c2ac763` on
+  `codex/product-authoring-resumable-mutation-p2` adds the submitted/review
+  lifecycle statuses, review event model and migrations, admin review policy,
+  vendor review submission and admin comment/state endpoints, review validation,
+  and focused controller coverage. The existing live product mutation path is
+  unchanged.
+- Vendor commit `ed5b681` on the same branch widens the draft envelope schema
+  for review statuses and comment history and keeps the shell fallback payload
+  compatible with the new field.
+- Verification passed: focused draft controller tests 3/3 (27 assertions),
+  full ProductManagement suite 155 tests / 659 assertions, PHPStan with zero
+  errors, changed-file Pint, vendor TypeScript, touched-file ESLint, Prettier,
+  production build, and diff checks. No push was performed.
+- Scope boundary: an admin queue/comment UI, approved-draft finalization to
+  non-public `PENDING`, separate publication, media staging, and in-app Browser
+  review-flow verification remain the next implementation work.

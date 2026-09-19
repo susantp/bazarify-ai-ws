@@ -98,6 +98,11 @@ defaults define the implementation boundary:
 8. Existing direct create/update endpoints remain supported during migration.
    Import convergence is deferred to P6; this work must not destabilize the
    verified import workflow. Retail remains the only active family scope.
+9. Completing the vendor review step submits the draft to an administrator
+   review queue. It never publishes a product automatically. Administrator
+   review records comments and can request changes or approve the draft;
+   approval leaves the resulting catalog product non-public (`PENDING`) until
+   a separate authorized publish action.
 
 Retention duration, the maximum number of concurrent drafts, and the exact
 storage/reaper mechanics are operational policies to settle during P2/P3 after
@@ -360,7 +365,23 @@ legacy controller; those remain P5 scope.
 
 ### P5 — Private edit revisions and atomic commit
 
-Create edit drafts from a product snapshot, detect stale target changes, stage media, and commit through the shared finalizer. The live product remains unchanged until commit succeeds.
+Create edit drafts from a product snapshot, detect stale target changes, stage
+media, and commit through the shared finalizer. Completing vendor review
+submits the draft to the administrator review queue with no publication.
+Administrators can open the submitted draft, add review comments, request
+changes, or approve it. Approval commits the product as non-public `PENDING`;
+publication is a separate action. The live product remains unchanged until
+the reviewed commit succeeds.
+
+The administrator review boundary is implemented and verified in the current
+P2 worktree checkpoint. Backend commit `c2ac763` adds the review lifecycle
+statuses, review-event persistence, policy, vendor submission endpoint, admin
+comment/state endpoint, and full review validation. Vendor commit `ed5b681`
+accepts those statuses and review records in the draft envelope. The focused
+controller tests, full ProductManagement suite, PHPStan, changed-file Pint,
+vendor type-check/lint/format/build, and diff checks pass. The admin queue UI,
+approval/finalizer path, separate publication, media staging, and Browser
+review-flow fixture remain open work.
 
 ### P6 — Import and family convergence
 
