@@ -541,3 +541,21 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   reuse of the existing product family persistence authority at commit.
 - This is `PLAN_ONLY`; implementation waits for explicit user approval and
   proceeds in chunked phases with a verification gate after each phase.
+
+## P1 UI extraction verification checkpoint (2026-09-19)
+
+- Approved P1 vendor-only extraction is implemented on
+  `codex/product-authoring-resumable-mutation-p1`: create/edit adapters now
+  share `ProductAuthoringForm`, and schema-loading field visibility is explicit
+  and covered by a focused test. The aggregate mutation contract is unchanged;
+  no backend, API, import, consumer, or mobile files changed.
+- Static checks passed: focused Bun tests, lint, format check, production build,
+  and `git diff --check`.
+- Browser verification passed after refreshing the ready-vendor session through
+  the UI. A disposable create fixture was saved and reopened through Edit,
+  confirming persisted values, disabled SKU, category lock, staged image copy,
+  and no-options edit lock. The fixture was archived after verification.
+- The archived fixture view surfaced an unrelated existing
+  `ProductInspectionView` `imageUrls` undefined-map runtime error; keep that as
+  a separate follow-up and do not expand P1 to fix it.
+- Brain report: `REPORTS/TASK-product-authoring-resumable-mutation-p1-verification.md`.
