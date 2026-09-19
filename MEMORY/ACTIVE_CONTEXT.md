@@ -719,3 +719,33 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   machine framework was introduced.
 - Next bounded slice: media staging and complete review/finalizer integration;
   approval must remain non-public until separate publication is implemented.
+
+## P5 draft media staging checkpoint (2026-09-19)
+
+- Backend commit `bfbc890` and vendor commit `21f30e8` are committed on
+  `codex/product-authoring-resumable-mutation-p2`; both are ready to push to
+  their recorded sibling origins. The backend adds the draft-owned
+  `product_draft_media` table/model, validated upload/delete endpoints,
+  optimistic version handling, and abandon cleanup. Staged files live under
+  `drafts/{draft_uuid}/media`; no live `Image` or `imageables` rows are
+  created.
+- The media step payload records active staged UUIDs, draft serialization
+  exposes their metadata, and review validation reads staged media first. The
+  vendor schema, route map, multipart actions, and `useProductDraft` hook now
+  consume the upload/delete contract. Aggregate renderer wiring and the
+  future finalizer copy into live product media remain intentionally outside
+  this slice.
+- Verification passed: focused draft coverage 7 tests / 57 assertions; full
+  ProductManagement coverage 159 tests / 689 assertions; changed-scope
+  PHPStan, Pint, syntax, route, diff, vendor TypeScript, ESLint, Prettier,
+  and production build. Octane was reloaded. The in-app Browser could not
+  reach the package-script server (`ERR_CONNECTION_REFUSED`), so no browser
+  mutation or fixture was created. Two PHPStan diagnostics remain only when
+  the touched test file is analyzed alone; both are pre-existing.
+- Brain reports paired with this checkpoint are
+  `REPORTS/TASK-product-authoring-resumable-mutation-p5-media-analysis.md`,
+  `REPORTS/TASK-product-authoring-resumable-mutation-p5-media-implementation.md`,
+  and `REPORTS/TASK-product-authoring-resumable-mutation-p5-media-verification.md`.
+  Next bounded slice: complete review/finalizer integration, private edit
+  revision commit, and separate publication; publication remains non-public
+  until its own authorized action exists.

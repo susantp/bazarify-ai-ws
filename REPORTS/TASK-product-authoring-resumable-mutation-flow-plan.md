@@ -391,9 +391,20 @@ focused backend tests (7 / 51 assertions), vendor type-check/lint/format/build,
 and in-app Browser queue/detail verification passed. The temporary Browser
 fixture was removed; the live database contains only the deprecated table name.
 
-The remaining P5 work is media staging, complete review/finalizer integration,
-private edit revision commit, and separate publication. Ticket approval must
-leave the resulting product non-public until that publish action exists.
+P5 media staging is now implemented and verified. Backend commit and vendor
+contract commit are recorded in the active Brain checkpoint. Uploads are
+owned by the draft under `drafts/{draft_uuid}/media`, tracked by
+`product_draft_media`, exposed through optimistic upload/delete endpoints, and
+removed on explicit delete or abandon without creating live image rows. The
+vendor schema, route map, server actions, and `useProductDraft` controller now
+consume the staged-media contract; aggregate renderer wiring is intentionally
+deferred until the finalizer slice.
+
+The remaining P5 work is complete review/finalizer integration, private edit
+revision commit, and separate publication. Ticket approval must leave the
+resulting product non-public until that publish action exists. The staged
+media boundary must remain recoverable until finalizer success or explicit
+abandon/expiry cleanup.
 
 ### P6 — Import and family convergence
 
@@ -454,10 +465,13 @@ Using the in-app browser and seeded vendor personas:
 
 ## Verification gate for this plan
 
-P0 is complete, P1 through P4 are verified, and the reusable P5 administrator
-ticket boundary is pushed on the backend and vendor phase branch. The next
-bounded slice is P5 media staging plus finalizer/review readiness. Proceed one
-phase at a time through the lifecycle and Verification Gate. The in-app
+P0 is complete, P1 through P4 and the reusable administrator ticket boundary
+are verified and pushed. P5 media staging is also verified: the backend
+draft-owned upload/delete/abandon boundary has no live image side effects, and
+the vendor contract is wired through the draft controller hook. The next
+bounded slice is complete review/finalizer integration, private edit revision
+commit, and separate publication. Proceed one phase at a time through the
+lifecycle and Verification Gate. The in-app
 Browser remains mandatory for UI verification. If a failed navigation leaves
 the Browser on an error interstitial that blocks later navigation, use a fresh
 tab from the same in-app Browser binding before diagnosing the server or

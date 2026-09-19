@@ -1391,3 +1391,16 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   Browser queue/detail verification passed. The next bounded slice is media
   staging and complete review/finalizer integration; publication remains
   separate and no standalone state-machine framework was introduced.
+
+- 2026-09-19: implemented and verified the P5 draft-owned media staging
+  boundary. Backend stages validated uploads under a draft namespace in
+  `product_draft_media`, exposes optimistic upload/delete endpoints, and
+  removes staged files and rows on delete or abandon without creating live
+  image records. Vendor schema, routes, server actions, and
+  `useProductDraft` consume the contract. Focused draft coverage passed 7
+  tests / 57 assertions; the full ProductManagement suite passed 159 / 689;
+  changed-scope PHPStan, Pint, vendor TypeScript/lint/format/build, route and
+  diff checks passed. In-app Browser could not reach the package-script
+  server (`ERR_CONNECTION_REFUSED`), so no browser mutation was attempted.
+  Aggregate renderer upload wiring, finalizer/publication, and private edit
+  commit remain the next bounded slice.
