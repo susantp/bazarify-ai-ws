@@ -3,8 +3,8 @@
 ## Mode and scope
 
 - Mode: `IMPLEMENTATION_IN_PROGRESS` — P0 is frozen, the earlier P1 aggregate
-  extraction is verified as groundwork, and the next implementation slice is
-  P2 draft persistence for the reconciled step flow.
+  extraction is verified as groundwork, P2/P3 draft persistence and workflow
+  progression are complete, and the vendor P4 shell/resume slice is verified.
 - Route: `architecture-change`, with `vendor-ui` and `backend-api` ownership.
 - Repositories in scope for implementation: `backend` and `bazzarify-vendor`.
 - `brain` owns this plan and the later behavior-map/reconciliation updates.
@@ -348,6 +348,15 @@ Connect the modular shell and step components to the draft APIs. Add explicit
 Save and Save-and-continue state, retry, navigation warning, progress/locked
 step visibility, resume cards, and review. Keep validation visible at the
 action point. Do not introduce autosave until explicit-save behavior is proven.
+
+P4 shell integration is verified on vendor commit `4e5f774`. Create and Edit
+now render the modular draft shell, the footer reports step/completion counts,
+completed setup shows a saved product/category summary, and active draft lookup
+reopens the persisted current step on a fresh route load. The aggregate form
+remains available through its `all` rendering path during migration. The
+verified slice does not yet stage media, perform review/full-aggregate
+validation, commit a draft, or hydrate every later section payload into the
+legacy controller; those remain P5 scope.
 
 ### P5 — Private edit revisions and atomic commit
 

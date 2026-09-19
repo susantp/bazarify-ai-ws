@@ -641,3 +641,30 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   authority for this slice.
 - Brain documentation is intentionally pending the next approved cleanup
   checkpoint; vendor Create/Edit integration and Browser verification remain.
+
+## P4 vendor draft-shell and resume checkpoint (2026-09-19)
+
+- Vendor branch `codex/product-authoring-resumable-mutation-p2` now includes
+  commit `4e5f774`, connecting Create and Edit to the modular draft shell and
+  adding active-draft discovery through the existing draft index endpoint.
+  The shell reopens at the persisted current step, shows backend progress and
+  lock states, renders the saved setup summary on later steps, and preserves
+  the aggregate form as the `all` rendering path during migration.
+- In-app Browser verification used the seeded ready vendor at the canonical
+  `vendor.larashops.local:3001` route. Setup rendered as step 1 of 5; the
+  seeded `Verification Electronics` category was selected; Save and continue
+  created the private draft and opened Category details with `1 completed / 4
+  remaining`. A fresh Browser tab reopened `/products/create` on the same
+  persisted Category details step with the saved product/category summary and
+  `Draft resumed` status.
+- Vendor verification passed: TypeScript, touched-file ESLint, Prettier,
+  `git diff --check`, and the production build. The uniquely named temporary
+  Browser draft was marked `abandoned` and verified inactive in the local
+  database. The Next development server was stopped after verification.
+- No standalone state-machine framework was introduced. The persisted draft
+  and step enums plus the backend workflow service remain the transition
+  authority.
+- This checkpoint covers the shell, explicit Save/Save-and-continue actions,
+  progress/locks, setup summary, and active-draft resume. Media staging,
+  review validation, final commit, and full persisted payload hydration for
+  every later section remain P5 scope.
