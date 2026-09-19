@@ -57,3 +57,28 @@ Residue audit completed for the touched paths:
 - New routes/requests/models have controller/service consumers.
 - No session-authored TODO/FIXME, placeholder route, alias, or stub was added.
 - Implementation and verification reports are paired.
+
+## Browser recovery addendum (2026-09-19)
+
+The earlier connection-refusal note is superseded by a successful retry. The
+canonical hostname was absent from `/etc/hosts`; the approved loopback mapping
+was restored, the vendor package-script server was restarted, and the Browser
+was switched from the admin/no-store session to the seeded ready-vendor
+persona. In a fresh in-app Browser tab at
+`http://vendor.larashops.local:3001/products/create`:
+
+- a uniquely named temporary draft was created from Setup with
+  `Verification Electronics`;
+- `Save and continue` advanced to Category details and showed `1 completed / 4
+  remaining` plus the saved product/category summary;
+- a separate fresh tab reopened the same route at Category details with the
+  exact summary and `Draft resumed`;
+- the draft was abandoned through the backend cleanup boundary and a final
+  reload showed an empty Setup step with no resume card;
+- Browser console warnings and errors were empty.
+
+The first failed attempt used the admin/no-store persona and therefore could
+not create a store-owned draft; it was absent on cleanup. This is a fixture
+and runtime recovery issue, not a media-contract failure. Upload UI wiring
+into the aggregate renderer and finalizer/publication remain outside this
+slice.

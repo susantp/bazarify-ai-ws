@@ -1414,3 +1414,13 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   created or called verified until that recovery sequence is attempted. The
   durable rule is M-21 in `MEMORY/DO_NOT_REPEAT.md` and the vendor runtime
   runbook's Browser connection-refusal recovery.
+
+- 2026-09-19: applied the Browser recovery rule to the live P5 check. The
+  missing approved `/etc/hosts` loopback mapping was restored, the vendor
+  package-script server was restarted, and the Browser used the seeded
+  ready-vendor persona instead of the admin/no-store persona. The canonical
+  `/products/create` flow created a temporary draft, advanced to Category
+  details with progress counts, resumed the exact step and setup summary in a
+  fresh tab, and then abandoned the fixture. Browser console warnings/errors
+  were empty. The P5 media verification report now contains this addendum;
+  its earlier connection-refusal note is historical and superseded.

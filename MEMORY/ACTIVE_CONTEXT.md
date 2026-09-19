@@ -722,9 +722,9 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 
 ## P5 draft media staging checkpoint (2026-09-19)
 
-- Backend commit `bfbc890` and vendor commit `21f30e8` are committed on
-  `codex/product-authoring-resumable-mutation-p2`; both are ready to push to
-  their recorded sibling origins. The backend adds the draft-owned
+- Backend commit `bfbc890` and vendor commit `21f30e8` are committed and
+  pushed on `codex/product-authoring-resumable-mutation-p2` to their recorded
+  sibling origins. The backend adds the draft-owned
   `product_draft_media` table/model, validated upload/delete endpoints,
   optimistic version handling, and abandon cleanup. Staged files live under
   `drafts/{draft_uuid}/media`; no live `Image` or `imageables` rows are
@@ -738,10 +738,15 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 - Verification passed: focused draft coverage 7 tests / 57 assertions; full
   ProductManagement coverage 159 tests / 689 assertions; changed-scope
   PHPStan, Pint, syntax, route, diff, vendor TypeScript, ESLint, Prettier,
-  and production build. Octane was reloaded. The in-app Browser could not
-  reach the package-script server (`ERR_CONNECTION_REFUSED`), so no browser
-  mutation or fixture was created. Two PHPStan diagnostics remain only when
-  the touched test file is analyzed alone; both are pre-existing.
+  and production build. Octane was reloaded. After restoring the approved
+  loopback mappings in `/etc/hosts`, restarting the declared vendor script,
+  and switching the Browser from the admin/no-store persona to the seeded
+  ready vendor, the canonical `vendor.larashops.local:3001` flow passed: a
+  temporary draft advanced to Category details, a fresh tab reopened the
+  exact step with the saved product/category summary and `Draft resumed`, and
+  the draft was abandoned and confirmed absent. Browser console warnings and
+  errors were empty. Two PHPStan diagnostics remain only when the touched
+  test file is analyzed alone; both are pre-existing.
 - Brain reports paired with this checkpoint are
   `REPORTS/TASK-product-authoring-resumable-mutation-p5-media-analysis.md`,
   `REPORTS/TASK-product-authoring-resumable-mutation-p5-media-implementation.md`,
