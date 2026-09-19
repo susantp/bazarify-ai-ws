@@ -605,3 +605,21 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   no vendor UI or direct product mutation endpoint changed yet. The reconciled
   vendor shell must also show a read-only summary of completed step values with
   an Edit action while the user is on a later step.
+
+## P2 vendor draft-shell foundation checkpoint (2026-09-19)
+
+- Vendor branch `codex/product-authoring-resumable-mutation-p2` now includes
+  commit `f332e42`, adding the draft route map, envelope/Zod schemas, server
+  actions, one `useProductDraft` controller hook, and modular stepper/footer/
+  completed-setup-summary/shell components.
+- Vendor verification passed: touched-file ESLint, TypeScript, Prettier,
+  `git diff --check`, and the production build. The backend branch remains
+  clean at `14e12b6` and the Brain branch remains clean before this checkpoint
+  update.
+- The shell is intentionally not connected to Create/Edit yet. Browser
+  verification is deferred until a user-visible draft route is wired. The
+  backend keeps persisted status enums and workflow rows; no standalone state
+  machine implementation was introduced.
+- Next slice is the backend workflow contract and then Create/Edit shell
+  integration, preserving the existing aggregate mutation path until the
+  draft finalizer is available.

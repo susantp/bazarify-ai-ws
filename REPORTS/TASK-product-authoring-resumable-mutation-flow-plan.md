@@ -311,7 +311,7 @@ P1 is groundwork, not the final step UX. The next vendor slice must replace
 the aggregate composition with the reconciled step shell without duplicating
 field ownership or changing the existing finalizer contract.
 
-### P2 — Backend draft persistence — next
+### P2 — Backend draft persistence — complete
 
 Add `ProductDraft` and `ProductDraftStep`, profile/schema capture,
 authorization policy, explicit section save/versioning, active-draft listing
@@ -319,12 +319,22 @@ and resume, and retry-safe cleanup. Do not alter live product create/update
 behavior. The first persisted setup save captures the selected category and its
 authoring profile so later steps can load the exact contract used by the draft.
 
+The backend persistence slice is implemented on the P2 branch. The vendor
+transport and shell foundation is also checkpointed there, including the
+draft route map, envelope schemas, server actions, draft controller hook,
+stepper, footer progress counts, and completed-setup summary. The shell is not
+yet connected to Create/Edit, so Browser verification waits for that route
+integration.
+
 ### P3 — Backend workflow contract
 
 Build the ordered setup → category details → options → media → review metadata
 from the authorized profile/capability registry. Add step completion, lock
 reasons, section validation, review, and full-aggregate validation without
 exposing executable UI decisions.
+
+Use the persisted status enums and workflow service guards for these rules. Do
+not introduce a separate state-machine framework or duplicate lifecycle model.
 
 ### P4 — Vendor step shell and resume
 
