@@ -559,3 +559,26 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   `ProductInspectionView` `imageUrls` undefined-map runtime error; keep that as
   a separate follow-up and do not expand P1 to fix it.
 - Brain report: `REPORTS/TASK-product-authoring-resumable-mutation-p1-verification.md`.
+
+## Reconciled resumable workflow design checkpoint (2026-09-19)
+
+- The original resumable mutation plan was edited in place after reviewing the
+  P1 Browser result and the intended user flow; no parallel replacement plan
+  was created.
+- The target sequence is now fixed as `setup` (basic information + category),
+  `category_details` (category attributes/specifications), `options`
+  (category-supported options/variants), `media`, and `review`.
+- The UI must show completed, current, available, invalid, and locked steps with
+  reasons and explicit Save / Save-and-continue actions. Returning to an
+  unfinished create or private edit draft resumes the exact saved step and
+  section values.
+- The persisted model is a private `ProductDraft` root plus
+  `ProductDraftStep` rows keyed by draft and step. The root captures owner,
+  store, mode, optional target product, category/profile/schema identity,
+  lifecycle, current step, and optimistic version. Step rows capture status,
+  typed payload, validation errors, and timestamps. Product status `DRAFT`
+  remains separate.
+- The earlier vendor P1 aggregate extraction is recorded as groundwork to
+  refactor into the modular step shell; it is not the target UX. The next
+  implementation phase is P2 backend draft persistence. The reconciled source
+  plan is `REPORTS/TASK-product-authoring-resumable-mutation-flow-plan.md`.

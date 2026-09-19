@@ -2,19 +2,37 @@
 
 ## Mode and scope
 
-- Mode: `IMPLEMENTATION_IN_PROGRESS` — P0 contract baseline is frozen; next is
-  P1 behavior-preserving vendor extraction.
+- Mode: `IMPLEMENTATION_IN_PROGRESS` — P0 is frozen, the earlier P1 aggregate
+  extraction is verified as groundwork, and the next implementation slice is
+  P2 draft persistence for the reconciled step flow.
 - Route: `architecture-change`, with `vendor-ui` and `backend-api` ownership.
 - Repositories in scope for implementation: `backend` and `bazzarify-vendor`.
 - `brain` owns this plan and the later behavior-map/reconciliation updates.
 - `bazzarify-consumer`, `bazzarify-app`, and `bazzarify-docker` are verification or contract-audit participants only unless evidence requires a change.
-- No application code has changed for this workstream yet.
+- The earlier vendor P1 extraction is committed and verified. It preserves the
+  aggregate mutation while the durable draft workflow is built; it is not the
+  target user experience and will be refactored into the step shell below.
 
 ## Problem statement
 
-Product create and edit are currently long, aggregate forms. The vendor components contain duplicated presentation and orchestration, while `useProductAuthoring` carries product fields, category bootstrap, specifications, variants, image staging, validation, and final submission in one large controller. The backend accepts one complete product mutation for create or update.
+Product create and edit currently behave as long, aggregate forms. The vendor
+components contain duplicated presentation and orchestration, while
+`useProductAuthoring` carries product fields, category bootstrap,
+specifications, variants, image staging, validation, and final submission in
+one large controller. The backend accepts one complete product mutation for
+create or update, but has no durable authoring session that records which
+category-driven steps are complete.
 
-The intended product is a backend-owned, resumable mutation workflow. It must support create and edit, product-family-specific steps, autosave/resume, private edit revisions, backend validation, and a final atomic application of the mutation. Bulk import remains a separate upload/validation/queue workflow, but its final product persistence should converge on the same authoritative mutation rules where practical.
+The intended product is a backend-owned, explicitly saved, resumable mutation
+workflow. The user completes a small setup step, saves basic information and a
+category, then moves through category attributes/specifications,
+category options/variants, media, and review. The UI shows completed, current,
+and locked steps and reopens an unfinished draft at its last saved step. The
+workflow must support create and edit, product-family-specific steps, private
+edit revisions, backend validation, and a final atomic application of the
+mutation. Bulk import remains a separate upload/validation/queue workflow, but
+its final product persistence should converge on the same authoritative
+mutation rules where practical.
 
 ## Confirmed facts
 
@@ -25,6 +43,11 @@ The intended product is a backend-owned, resumable mutation workflow. It must su
 - Create and update currently submit all product, variant, specification, image, and removal data through one request.
 - Existing edit image and variant removals are staged in client state until final submission.
 - The current authoring schema is backend-produced and versioned as `product-authoring.v1`; it already exposes stable field keys, capabilities, requiredness, validation hints, and unavailable fields.
+- The category authoring context already supplies the profile, schema,
+  specifications, attributes, and category relationships needed to build the
+  category-driven steps. Category attributes/specifications and options must
+  precede media because their availability and validation come from the
+  selected category.
 - The vendor must render trusted components for backend-provided field/step keys. The API must never send executable component names.
 
 ### Current backend boundary
@@ -78,8 +101,8 @@ defaults define the implementation boundary:
 
 Retention duration, the maximum number of concurrent drafts, and the exact
 storage/reaper mechanics are operational policies to settle during P2/P3 after
-checking existing configuration and runtime conventions. They do not block
-P1's no-behavior-change extraction.
+checking existing configuration and runtime conventions. They do not change
+the user-visible step contract.
 
 ## Root cause analysis
 
@@ -109,6 +132,21 @@ The backend returns a versioned declarative workflow for a draft:
 
 The vendor maps stable keys to trusted UI components. The vendor does not decide whether a product family, field, variant rule, or step is authorized.
 
+### Reconciled workflow order
+
+The backend workflow exposes this ordered sequence for the initial retail
+authoring profile:
+
+1. `setup` — basic identity and category selection;
+2. `category_details` — category attributes and specifications;
+3. `options` — category-supported option mode, variants, and inventory;
+4. `media` — product and variant images;
+5. `review` — complete validation and commit readiness.
+
+The backend may mark a step unavailable for a profile, but it must preserve the
+dependency order. The vendor renders the returned step state as complete,
+current, available, invalid, or locked with a reason.
+
 ### Draft aggregate
 
 Introduce a `ProductDraft` root under `Modules/ProductManagement` with:
@@ -120,7 +158,19 @@ Introduce a `ProductDraft` root under `Modules/ProductManagement` with:
 - draft payload for typed section values;
 - timestamps, last-saved time, expiry time, and audit actor.
 
-Use draft-owned media staging records for uploaded files and their cleanup state. Keep the initial scalar/variant draft payload intentionally bounded and typed; introduce normalized draft child tables only when query, concurrency, or media identity requires them. The finalizer, not the draft JSON, remains the domain persistence authority.
+Persist per-step state in a `product_draft_steps` child table keyed by
+`(draft_uuid, step_key)`. Each row stores the step position, status, typed
+section payload, validation errors, saved/completed timestamps, and the draft
+version observed at save time. This makes progress and resume explicit without
+creating a second product persistence model. The root draft keeps identity,
+profile capture, lifecycle, current step, and the authoritative optimistic
+version.
+
+Use draft-owned media staging records for uploaded files and their cleanup state.
+Keep the initial scalar/variant step payload intentionally bounded and typed;
+introduce further normalized child tables only when query, concurrency, or
+media identity requires them. The finalizer, not the draft JSON, remains the
+domain persistence authority.
 
 ### Final mutation authority
 
@@ -146,14 +196,13 @@ src/modules/product.management/authoring/
   ProductAuthoringHeader.tsx
   ProductAuthoringFooter.tsx
   steps/
-    BasicsStep.tsx
-    DetailsStep.tsx
+    SetupStep.tsx
+    CategoryDetailsStep.tsx
     OptionsStep.tsx
     MediaStep.tsx
     ReviewStep.tsx
   hooks/
     useProductDraft.ts
-    useDraftAutosave.ts
     useDraftNavigation.ts
   state/
     productDraftReducer.ts
@@ -177,6 +226,7 @@ src/modules/product.management/components/client/product/
 ```text
 Modules/ProductManagement/app/
   Models/ProductDraft.php
+  Models/ProductDraftStep.php
   Models/ProductDraftMedia.php
   Data/ProductDraft/...
   Http/Controllers/ProductDraftController.php
@@ -198,13 +248,18 @@ The exact route names must follow existing module conventions, but the contract 
 - start a create draft;
 - start an edit revision for a product;
 - load a draft and its workflow;
-- save one step with an optimistic version;
+- save one step explicitly with an optimistic version;
 - request full review/validation;
 - commit a reviewed draft;
 - abandon/cancel a draft;
 - resume/list the current user's drafts.
 
-Every governed response uses the existing envelope and every mutation is retry-safe. A stale version returns a recoverable conflict with the draft identity and current server version. Authorization is checked on every read and mutation, not only at draft creation.
+Every governed response uses the existing envelope and every mutation is
+retry-safe. A stale version returns a recoverable conflict with the draft
+identity and current server version. Authorization is checked on every read and
+mutation, not only at draft creation. A draft read returns the current step,
+all step statuses, lock reasons, saved section values, progress metadata, and
+the available actions so the UI does not infer workflow authority locally.
 
 ## Chunked implementation plan
 
@@ -214,21 +269,39 @@ The approved defaults above freeze the draft/revision model, status
 separation, profile capture, media staging policy, conflict behavior, and
 finalizer authority. No code was needed for this phase.
 
-### P1 — Frontend extraction with no behavior change
+### P1 — Shared field ownership and extraction — complete
 
-Split the current create/edit presentation and controller into shared shell, steps, state, and trusted field renderers while retaining the existing single aggregate submit. Verify create/edit equivalence before adding persistence.
+The earlier behavior-preserving vendor slice moved Create and Edit through a
+shared `ProductAuthoringForm`, made schema-loading visibility explicit, and
+verified create/edit equivalence with the in-app Browser. Its aggregate submit
+and controller remain intact as the migration baseline. This work is recorded
+in `REPORTS/TASK-product-authoring-resumable-mutation-p1-verification.md`.
 
-### P2 — Backend draft persistence
+P1 is groundwork, not the final step UX. The next vendor slice must replace
+the aggregate composition with the reconciled step shell without duplicating
+field ownership or changing the existing finalizer contract.
 
-Add the draft root, profile/schema capture, authorization policy, section save/versioning, draft listing/resume, and cleanup. Do not alter live product create/update behavior.
+### P2 — Backend draft persistence — next
+
+Add `ProductDraft` and `ProductDraftStep`, profile/schema capture,
+authorization policy, explicit section save/versioning, active-draft listing
+and resume, and retry-safe cleanup. Do not alter live product create/update
+behavior. The first persisted setup save captures the selected category and its
+authoring profile so later steps can load the exact contract used by the draft.
 
 ### P3 — Backend workflow contract
 
-Build workflow metadata from the authorized profile/capability registry. Add step completion, section validation, review, and full-aggregate validation without exposing executable UI decisions.
+Build the ordered setup → category details → options → media → review metadata
+from the authorized profile/capability registry. Add step completion, lock
+reasons, section validation, review, and full-aggregate validation without
+exposing executable UI decisions.
 
-### P4 — Vendor autosave and resume
+### P4 — Vendor step shell and resume
 
-Connect the extracted shell to draft APIs. Add explicit save state, retry, offline/navigation warning, resume cards, and review. Keep validation visible at the action point.
+Connect the modular shell and step components to the draft APIs. Add explicit
+Save and Save-and-continue state, retry, navigation warning, progress/locked
+step visibility, resume cards, and review. Keep validation visible at the
+action point. Do not introduce autosave until explicit-save behavior is proven.
 
 ### P5 — Private edit revisions and atomic commit
 
@@ -254,7 +327,8 @@ Each phase is a separate implementation slice with its own verification gate. No
 - Abandoned drafts require expiry/reaper behavior and visible recovery for blocked or conflicted drafts.
 - Concurrent edits require optimistic version checks and a recoverable conflict screen.
 - Category/profile changes must not silently reinterpret an existing draft; the draft keeps its captured profile.
-- Autosave must be idempotent and must not create duplicate variants, files, or drafts on retry.
+- Explicit saves must be idempotent and must not create duplicate variants,
+  files, or drafts on retry. Any later autosave remains a separate decision.
 - Splitting components without first defining state ownership could create divergent create/edit behavior; P1 must prove equivalence before persistence work.
 - Backend worker reload and module-first placement remain required for backend slices.
 
@@ -270,15 +344,18 @@ Each phase is a separate implementation slice with its own verification gate. No
 
 Using the in-app browser and seeded vendor personas:
 
-1. start a create draft, save each step, reload, and resume;
-2. verify backend-provided step availability for different profiles/capabilities;
-3. abandon and recover drafts;
-4. create an incomplete draft and confirm review blocks with field-level errors;
-5. edit an existing product, save a private revision, and confirm the live product is unchanged;
-6. commit the revision and confirm the aggregate update is visible only after success;
-7. exercise stale revision conflict and retry;
-8. run existing direct create/edit and import regression paths;
-9. verify no browser console errors and no orphan staged media after cleanup.
+1. start a create draft with setup values and a category;
+2. verify the category-details step exposes only the returned attributes/specifications;
+3. verify category options/variants appear before media;
+4. save, leave, reload, and resume the exact current step and values;
+5. verify completed, current, and locked progress states;
+6. abandon and recover drafts;
+7. create an incomplete draft and confirm review blocks with field-level errors;
+8. edit an existing product, save a private revision, and confirm the live product is unchanged;
+9. commit the revision and confirm the aggregate update is visible only after success;
+10. exercise stale revision conflict and retry;
+11. run existing direct create/edit and import regression paths;
+12. verify no browser console errors and no orphan staged media after cleanup.
 
 ## Documentation impact
 
@@ -289,10 +366,11 @@ Using the in-app browser and seeded vendor personas:
 
 ## Verification gate for this plan
 
-P0 is complete and the user has approved implementation. Proceed one phase at a
-time through the lifecycle and verification gate. P1 must retain the aggregate
-submit behavior while extraction is reviewed. Browser verification must use
-the in-app Browser. The local `/products/create` route was verified with the
-store-backed persona on 2026-09-18. If a failed navigation leaves the Browser
-on an error interstitial that blocks later navigation, use a fresh tab from the
-same in-app Browser binding before diagnosing the server or changing ports.
+P0 is complete, the earlier P1 extraction is verified, and the reconciled next
+slice is P2 backend draft persistence. Proceed one phase at a time through the
+lifecycle and Verification Gate. The in-app Browser remains mandatory for UI
+verification. The local `/products/create` route was verified with the
+store-backed persona on 2026-09-18 and the P1 create/edit fixture was verified
+and archived on 2026-09-19. If a failed navigation leaves the Browser on an
+error interstitial that blocks later navigation, use a fresh tab from the same
+in-app Browser binding before diagnosing the server or changing ports.
