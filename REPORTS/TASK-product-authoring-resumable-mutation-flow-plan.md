@@ -164,6 +164,13 @@ number of remaining steps. This progress summary is returned by the backend
 workflow and is based on step status, so it remains accurate after a resume or
 when a profile makes a step unavailable.
 
+Completed steps remain visible while later steps are being edited. The shell
+shows a compact read-only summary for the last completed step (for example,
+the saved product name, SKU, and category while editing category details) with
+an `Edit setup` action that returns to that step without discarding later
+payloads. The summary is derived from the persisted step payload, not a second
+client-only copy.
+
 The first setup save creates the private draft. Later saves update the same
 draft and optimistic version. A partial save may retain incomplete values and
 return visible section errors; `Save and continue` must not advance past those

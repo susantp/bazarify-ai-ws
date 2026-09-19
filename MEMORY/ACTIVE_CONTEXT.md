@@ -588,15 +588,20 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 - Backend branch `codex/product-authoring-resumable-mutation-p2` was created
   from the verified `f0ea052` checkpoint and is clean at commits `74758e3`
   (draft models, enums, migrations, policy, service, workflow builder, API
-  routes/controller) and `2985923` (workflow progress regression test).
+  routes/controller), `2985923` (workflow progress regression test), and
+  `14e12b6` (route binding and HTTP conflict response correction plus focused
+  create/save/read/stale-version coverage).
 - The additive `product_drafts` and `product_draft_steps` migrations were
   applied to the local development database. Product status `DRAFT` remains
   untouched and separate from authoring drafts.
 - Backend routes register for draft listing, start, read, step save with an
   expected version, and abandon. Containerized syntax checks, Pint, targeted
-  PHPStan, route listing, migration pretend/apply, and the focused workflow
-  test passed.
+  PHPStan, route listing, migration pretend/apply, focused workflow and
+  controller tests passed. The full ProductManagement suite passes at 152
+  tests / 632 assertions.
 - The workflow builder currently exposes setup → category details → options →
   media → review and returns completed/current/remaining progress and lock
   reasons. Backend workflow completion validation remains the next P3 slice;
-  no vendor UI or direct product mutation endpoint changed yet.
+  no vendor UI or direct product mutation endpoint changed yet. The reconciled
+  vendor shell must also show a read-only summary of completed step values with
+  an Edit action while the user is on a later step.
