@@ -147,6 +147,24 @@ The backend may mark a step unavailable for a profile, but it must preserve the
 dependency order. The vendor renders the returned step state as complete,
 current, available, invalid, or locked with a reason.
 
+### Step action semantics
+
+Each step ends with a consistent action footer:
+
+- `Save draft` persists the current step and keeps the user on that step;
+- `Save and continue` persists the current step and advances only when the
+  step has no blocking errors;
+- `Back` returns to a completed or previously saved step without discarding
+  values;
+- a secondary `Save and exit` action is available when the user wants to leave
+  the flow after saving.
+
+The first setup save creates the private draft. Later saves update the same
+draft and optimistic version. A partial save may retain incomplete values and
+return visible section errors; `Save and continue` must not advance past those
+blocking errors. While a save is pending, the footer disables duplicate
+submissions and shows the last successful save time or a recoverable conflict.
+
 ### Draft aggregate
 
 Introduce a `ProductDraft` root under `Modules/ProductManagement` with:
