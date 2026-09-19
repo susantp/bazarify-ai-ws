@@ -21,7 +21,8 @@ behavior.
 - The vendor branch is
   `codex/product-authoring-resumable-mutation-p1` at `abd1a48`, equal to the
   fetched `origin/product-authoring-pluggable-families` story ref. The worktree
-  was clean before implementation; the P1 changes are now staged for review.
+  was clean before implementation; the P1 changes are committed on
+  `496e650`.
 - The backend branch is `codex/td-pa-004-phpstan-cleanup` at `f0ea052`, equal to
   its fetched `origin/codex/td-pa-004-phpstan-cleanup` ref. Its worktree is
   clean; P1 made no backend changes.
