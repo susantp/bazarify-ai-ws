@@ -4,7 +4,8 @@
 
 - Mode: `IMPLEMENTATION_IN_PROGRESS` — P0 is frozen, the earlier P1 aggregate
   extraction is verified as groundwork, P2/P3 draft persistence and workflow
-  progression are complete, and the vendor P4 shell/resume slice is verified.
+  progression are complete, the vendor P4 shell/resume slice is verified, and
+  the P5 administrator ticket boundary is implemented and pushed.
 - Route: `architecture-change`, with `vendor-ui` and `backend-api` ownership.
 - Repositories in scope for implementation: `backend` and `bazzarify-vendor`.
 - `brain` owns this plan and the later behavior-map/reconciliation updates.
@@ -103,6 +104,12 @@ defaults define the implementation boundary:
    review records comments and can request changes or approve the draft;
    approval leaves the resulting catalog product non-public (`PENDING`) until
    a separate authorized publish action.
+10. Administrator review is represented by a reusable ticket boundary rather
+    than a product-draft-specific review table or controller transition. A
+    ticket references its subject entity, type, status, urgency, requester,
+    assignee, searchable summary/metadata, and comment/activity records.
+    Product review is the first ticket type; future admin work types reuse the
+    same queue and filtering contract.
 
 Retention duration, the maximum number of concurrent drafts, and the exact
 storage/reaper mechanics are operational policies to settle during P2/P3 after
@@ -324,12 +331,11 @@ and resume, and retry-safe cleanup. Do not alter live product create/update
 behavior. The first persisted setup save captures the selected category and its
 authoring profile so later steps can load the exact contract used by the draft.
 
-The backend persistence slice is implemented on the P2 branch. The vendor
-transport and shell foundation is also checkpointed there, including the
-draft route map, envelope schemas, server actions, draft controller hook,
-stepper, footer progress counts, and completed-setup summary. The shell is not
-yet connected to Create/Edit, so Browser verification waits for that route
-integration.
+The backend persistence slice and vendor transport/shell foundation are
+implemented on `codex/product-authoring-resumable-mutation-p2`. The persisted
+draft, workflow rows, envelope schemas, server actions, stepper, footer
+progress counts, completed-setup summary, and Create/Edit resume integration
+are verified and remain compatible with the aggregate mutation path.
 
 ### P3 — Backend workflow contract
 
@@ -373,15 +379,21 @@ changes, or approve it. Approval commits the product as non-public `PENDING`;
 publication is a separate action. The live product remains unchanged until
 the reviewed commit succeeds.
 
-The administrator review boundary is implemented and verified in the current
-P2 worktree checkpoint. Backend commit `c2ac763` adds the review lifecycle
-statuses, review-event persistence, policy, vendor submission endpoint, admin
-comment/state endpoint, and full review validation. Vendor commit `ed5b681`
-accepts those statuses and review records in the draft envelope. The focused
-controller tests, full ProductManagement suite, PHPStan, changed-file Pint,
-vendor type-check/lint/format/build, and diff checks pass. The admin queue UI,
-approval/finalizer path, separate publication, media staging, and Browser
-review-flow fixture remain open work.
+The administrator review boundary is now implemented as a reusable ticket
+module and pushed. Backend commit `6b79e6e` adds the `AdminWorkflow` module,
+ticket/comment persistence, product-review creation and projection, filtered
+search/list/detail/update/comment endpoints, and a guarded reversible rename
+of `product_draft_reviews` to `DEPRECATED_product_draft_reviews` after the
+runtime-reference audit. Vendor commit `b107a91` adds the admin queue, detail
+screen, envelope/Zod parity, and admin navigation link. No standalone
+state-machine framework was introduced. Full Pint (661 files), full PHPStan,
+focused backend tests (7 / 51 assertions), vendor type-check/lint/format/build,
+and in-app Browser queue/detail verification passed. The temporary Browser
+fixture was removed; the live database contains only the deprecated table name.
+
+The remaining P5 work is media staging, complete review/finalizer integration,
+private edit revision commit, and separate publication. Ticket approval must
+leave the resulting product non-public until that publish action exists.
 
 ### P6 — Import and family convergence
 
@@ -442,11 +454,11 @@ Using the in-app browser and seeded vendor personas:
 
 ## Verification gate for this plan
 
-P0 is complete, the earlier P1 extraction is verified, and the reconciled next
-slice is P2 backend draft persistence. Proceed one phase at a time through the
-lifecycle and Verification Gate. The in-app Browser remains mandatory for UI
-verification. The local `/products/create` route was verified with the
-store-backed persona on 2026-09-18 and the P1 create/edit fixture was verified
-and archived on 2026-09-19. If a failed navigation leaves the Browser on an
-error interstitial that blocks later navigation, use a fresh tab from the same
-in-app Browser binding before diagnosing the server or changing ports.
+P0 is complete, P1 through P4 are verified, and the reusable P5 administrator
+ticket boundary is pushed on the backend and vendor phase branch. The next
+bounded slice is P5 media staging plus finalizer/review readiness. Proceed one
+phase at a time through the lifecycle and Verification Gate. The in-app
+Browser remains mandatory for UI verification. If a failed navigation leaves
+the Browser on an error interstitial that blocks later navigation, use a fresh
+tab from the same in-app Browser binding before diagnosing the server or
+changing ports.

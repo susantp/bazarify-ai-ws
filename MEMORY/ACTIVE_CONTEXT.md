@@ -693,3 +693,29 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 - Scope boundary: an admin queue/comment UI, approved-draft finalization to
   non-public `PENDING`, separate publication, media staging, and in-app Browser
   review-flow verification remain the next implementation work.
+
+## P5 reusable administrator ticket checkpoint (2026-09-19)
+
+- Backend commit `6b79e6e` and vendor commit `b107a91` are pushed on
+  `codex/product-authoring-resumable-mutation-p2` to their sibling origins.
+- Administrator review is now owned by the reusable `AdminWorkflow` ticket
+  boundary. Product review is the first ticket type; list/detail/update/comment
+  endpoints support status, urgency, requester, assignee, metadata, date
+  filters, content search, and activity comments. Product-draft submission
+  creates or reopens its active `product_review` ticket, and ticket transitions
+  project supported review state back to the draft.
+- The old `product_draft_reviews` runtime table was guarded-renamed to
+  `DEPRECATED_product_draft_reviews` only after the live-code reference audit.
+  Historical migrations and the migration-only deprecated model retain the old
+  symbol intentionally for replay/backfill history; runtime queries do not use
+  it. The local database confirms old=false, deprecated=true.
+- Vendor now exposes the admin review queue and detail surface with filters,
+  search, urgency/status controls, comments, and admin navigation. In-app
+  Browser verification passed for queue and detail with no console errors; the
+  temporary fixture was removed.
+- Residue cleanup is complete: full Pint passes 661 files, full PHPStan passes
+  with no errors, focused ticket/draft/workflow coverage passes 7 tests / 51
+  assertions, and vendor type-check/lint/format/build pass. No standalone state
+  machine framework was introduced.
+- Next bounded slice: media staging and complete review/finalizer integration;
+  approval must remain non-public until separate publication is implemented.

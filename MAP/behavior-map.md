@@ -51,6 +51,38 @@ Behavior to verify:
 - RBAC / auth middleware constraints.
 - Data management semantics for products / categories / orders / sliders / store.
 
+## Administrator Ticket Review Boundary (2026-09-19)
+
+Intent:
+- Decouple administrator review work from product create/edit/publish screens
+  so product review is the first reusable ticket type and future admin work
+  can share search, filters, assignment, urgency, status, and comments.
+
+Must preserve:
+- Vendor review submission creates or reopens one active `product_review`
+  ticket for the draft subject and never publishes a product.
+- Ticket status transitions project only supported review state back to the
+  draft; publication remains a separate authorized operation.
+- Ticket reads and mutations remain administrator-only, while vendor draft
+  submission stays store- and author-scoped.
+- The legacy `product_draft_reviews` table is not used by runtime code. Its
+  migration history remains replayable, and the live table is renamed with a
+  guarded reversible migration to `DEPRECATED_product_draft_reviews`.
+
+Implementation:
+- Backend ticket module: `/Users/apache/techbizz/bazzarify/src/backend/Modules/AdminWorkflow/**`
+- Product-draft adapter: `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Listeners/ProjectAdminTicketStatusToProductDraft.php`
+- Vendor queue/detail: `/Users/apache/techbizz/bazzarify/src/vendor/src/app/(auth)/products/reviews/**` and `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/admin/workflow/**`
+
+Proof:
+- Backend commit `6b79e6e` and vendor commit `b107a91` are pushed on
+  `codex/product-authoring-resumable-mutation-p2`.
+- Full Pint and PHPStan pass; focused ticket/draft/workflow tests pass at
+  7 tests / 51 assertions; vendor type-check, lint, format, and production
+  build pass.
+- In-app Browser verifies the administrator queue and ticket detail surface
+  with no console errors; the temporary fixture was removed after verification.
+
 ## Product Image Storage and Serving
 
 Mapped files / patterns:

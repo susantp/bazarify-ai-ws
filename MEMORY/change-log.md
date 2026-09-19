@@ -1382,3 +1382,12 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   production build, and the controlled browser flow passed. The Compose
   queue-worker health indicator remains a separate follow-up. Details are in
   `REPORTS/TASK-product-authoring-p8-operational-evidence-verification.md`.
+
+- 2026-09-19: completed and pushed the reusable administrator ticket boundary
+  for resumable product review. Backend `6b79e6e` adds the ticket module,
+  product-review projection, guarded legacy-table rename, and API coverage;
+  vendor `b107a91` adds the admin queue/detail UI and navigation. Full Pint,
+  PHPStan, focused backend tests, vendor static/build checks, and in-app
+  Browser queue/detail verification passed. The next bounded slice is media
+  staging and complete review/finalizer integration; publication remains
+  separate and no standalone state-machine framework was introduced.
