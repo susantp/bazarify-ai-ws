@@ -159,6 +159,11 @@ Each step ends with a consistent action footer:
 - a secondary `Save and exit` action is available when the user wants to leave
   the flow after saving.
 
+The footer also shows `Step N of M`, the number of completed steps, and the
+number of remaining steps. This progress summary is returned by the backend
+workflow and is based on step status, so it remains accurate after a resume or
+when a profile makes a step unavailable.
+
 The first setup save creates the private draft. Later saves update the same
 draft and optimistic version. A partial save may retain incomplete values and
 return visible section errors; `Save and continue` must not advance past those
