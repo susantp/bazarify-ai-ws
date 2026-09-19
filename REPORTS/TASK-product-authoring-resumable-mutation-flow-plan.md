@@ -336,6 +336,12 @@ exposing executable UI decisions.
 Use the persisted status enums and workflow service guards for these rules. Do
 not introduce a separate state-machine framework or duplicate lifecycle model.
 
+The first progression slice is implemented on backend commit `0483613`:
+explicit Save versus Save-and-continue, setup validation, next-step unlock,
+locked-step rejection, and optimistic version preservation. Profile-derived
+capability availability, review/full-aggregate validation, and finalizer
+integration remain in the rest of P3/P5.
+
 ### P4 — Vendor step shell and resume
 
 Connect the modular shell and step components to the draft APIs. Add explicit

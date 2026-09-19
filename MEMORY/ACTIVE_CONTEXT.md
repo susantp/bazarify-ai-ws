@@ -623,3 +623,21 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 - Next slice is the backend workflow contract and then Create/Edit shell
   integration, preserving the existing aggregate mutation path until the
   draft finalizer is available.
+
+## P3 draft progression checkpoint (2026-09-19)
+
+- Backend branch `codex/product-authoring-resumable-mutation-p2` now includes
+  commit `0483613`, the first P3 workflow-contract slice. Explicit `advance`
+  distinguishes Save draft from Save and continue; setup Continue validates
+  name/category, completed steps unlock the next step, locked writes return a
+  governed validation envelope, and optimistic versioning remains enforced.
+- Verification passed: focused draft coverage 3 tests / 25 assertions, full
+  ProductManagement coverage 154 tests / 654 assertions, PHPStan with no
+  errors, changed-file Pint, PHP syntax checks, diff check, and Octane reload.
+  Repository-wide Pint still reports one pre-existing style issue in the
+  untouched ProductDraftWorkflowTest unit file.
+- No standalone state-machine framework was added. The persisted draft and
+  step enums plus the workflow service/builder remain the only transition
+  authority for this slice.
+- Brain documentation is intentionally pending the next approved cleanup
+  checkpoint; vendor Create/Edit integration and Browser verification remain.
