@@ -181,3 +181,21 @@ seeder because it resets stores owned by fixture users.
 **Mistake:** Treated `Could not resolve host: github.com` from the default managed shell as a transient host DNS failure and retried there, even though the sandbox blocks network access. GitHub operations succeeded when requested with elevated access.
 
 **Rule:** For GitHub network commands in this managed shell, request `require_escalated` on the first attempt, following `CORE/DIRECTIVES.md` → Git & Closeout. Do not probe the default sandbox first. If escalation is rejected, report the rejection and do not route around it.
+
+## M-21: Stopping at the first in-app Browser connection refusal
+
+**Mistake:** Treated `ERR_CONNECTION_REFUSED` from one in-app Browser tab as
+the end of UI verification, even though the tab can be a stale error
+interstitial and the package-script server/listener had not been rechecked.
+
+**Rule:** Persist through the Browser recovery sequence before declaring a UI
+gate blocked: confirm the vendor process is running from the declared
+`bun run dev -- --port 3001` script, verify the listener and backend/API
+preconditions, discard the stale error-interstitial tab, open a fresh tab in
+the same in-app Browser binding, and retry the canonical
+`http://vendor.larashops.local:3001` route. If the fresh tab still refuses the
+connection, inspect the dev-server output and hostname mapping, correct the
+environment issue, and retry once before recording a limitation. See
+`RUNBOOKS/vendor-runtime-verification.md` → Browser connection-refusal
+recovery. Do not create or report a fixture until this recovery sequence has
+been attempted and its result is recorded.

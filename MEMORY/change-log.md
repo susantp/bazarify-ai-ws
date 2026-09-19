@@ -1404,3 +1404,13 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   server (`ERR_CONNECTION_REFUSED`), so no browser mutation was attempted.
   Aggregate renderer upload wiring, finalizer/publication, and private edit
   commit remain the next bounded slice.
+
+- 2026-09-19: strengthened the Brain Browser recovery rule after a resumed
+  P5 smoke stopped at `ERR_CONNECTION_REFUSED`. The canonical procedure now
+  requires checking the declared package-script process and backend/API,
+  replacing a stale error-interstitial tab with a fresh tab in the same
+  in-app Browser binding, inspecting the dev-server output and host mapping,
+  and retrying once before recording a limitation. A fixture must not be
+  created or called verified until that recovery sequence is attempted. The
+  durable rule is M-21 in `MEMORY/DO_NOT_REPEAT.md` and the vendor runtime
+  runbook's Browser connection-refusal recovery.

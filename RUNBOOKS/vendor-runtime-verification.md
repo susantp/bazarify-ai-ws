@@ -74,11 +74,17 @@ enabled or copied into a production environment.
    normally `http://local-ne.larashops.local:8081/api/v1`; use the repository's
    environment files as the configuration authority.
 
-   If the in-app Browser shows a connection-error interstitial and then blocks
-   further navigation from that page, create a fresh tab in the same in-app
-   Browser and open the canonical URL again before diagnosing the server or
-   changing ports. On 2026-09-18 a fresh tab connected to port 3001 while the
-   earlier interstitial tab continued to reject navigation.
+   If the in-app Browser shows `ERR_CONNECTION_REFUSED`, do not stop at the
+   first failed tab. Confirm that the package-script process is still running
+   and that port 3001 is listening; also verify the backend/API preconditions
+   above. If the failed page is an error interstitial, discard that tab and
+   open a fresh tab in the same in-app Browser binding, then retry the
+   canonical URL. On 2026-09-18 a fresh tab connected to port 3001 while the
+   earlier interstitial tab continued to reject navigation. If the fresh tab
+   still refuses the connection, inspect the dev-server terminal output and
+   `/etc/hosts` mapping, correct the runtime issue, and retry once before
+   recording a verification limitation. This recovery is mandatory before
+   creating or reporting any temporary Browser fixture.
 
 ## Canonical Command
 From `/Users/apache/techbizz/bazzarify/src/vendor` run:
@@ -257,8 +263,11 @@ from a stale tab.
   insert ad hoc store types from the browser.
 - Hostname does not resolve: stop and ask the user to add the approved
   `/etc/hosts` mapping; do not silently substitute an IP or a different domain.
-- Vendor page is unavailable: verify the vendor dev server on port 3001 and the
-  FrankenPHP API on port 8081 before changing application code.
+- Vendor page is unavailable: verify the vendor dev server on port 3001 and
+  the FrankenPHP API on port 8081 before changing application code. For
+  `ERR_CONNECTION_REFUSED`, follow the fresh-tab/error-interstitial recovery
+  above, inspect the package-script terminal output, and retry once before
+  recording a limitation.
 - A queued import never progresses: start the queue service, then repeat the
   import-specific check; ordinary browser validation does not require it.
 - A previous Next dev process owns `.next` files: treat stale generated output
