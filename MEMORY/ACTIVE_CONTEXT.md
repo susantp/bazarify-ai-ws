@@ -775,3 +775,24 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   The temporary draft was abandoned and verified with zero media rows and no
   storage files. The next bounded slice is complete review/finalizer
   integration, private edit revision commit, and separate publication.
+
+## P5 review finalizer backend completed (2026-09-20)
+
+- Backend approval finalization is implemented and pushed as backend commit
+  `81014e4` on `codex/product-authoring-resumable-mutation-p2`. Approval is transactional
+  with the reusable administrator ticket transition and delegates create/edit
+  persistence through the registered product strategy.
+- Approved creates and edits remain non-public at `PENDING`; publication is a
+  separate future action. Staged product media is copied into the live image
+  projection and removed from the draft namespace only after success.
+- Edit drafts capture the target product update timestamp. A changed target
+  returns a conflict and leaves the ticket open and draft submitted.
+- Verification passed at 161 ProductManagement tests / 708 assertions,
+  targeted PHPStan, changed-file Pint, syntax, route, diff, and Octane reload.
+  Paired evidence is in
+  `REPORTS/TASK-product-authoring-p5-review-finalizer-analysis.md`,
+  `REPORTS/TASK-product-authoring-p5-review-finalizer-implementation.md`, and
+  `REPORTS/TASK-product-authoring-p5-review-finalizer-verification.md`.
+- The next bounded slice is vendor approval-flow integration and the separate
+  authorized publication action. No standalone state-machine framework was
+  introduced.

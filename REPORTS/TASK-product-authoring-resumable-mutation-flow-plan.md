@@ -403,11 +403,15 @@ vendor schema, route map, server actions, `useProductDraft` controller, and
 vendor media step displays staged metadata and resumes it after a fresh route
 load; the legacy aggregate renderer remains unchanged outside draft mode.
 
-The remaining P5 work is complete review/finalizer integration, private edit
-revision commit, and separate publication. Ticket approval must leave the
-resulting product non-public until that publish action exists. The staged
-media boundary must remain recoverable until finalizer success or explicit
-abandon/expiry cleanup.
+The backend review/finalizer boundary is now implemented and verified. Ticket
+approval commits a create draft or private edit revision through the existing
+strategy boundary, leaves the product at non-public `PENDING`, and cleans
+draft-owned staged media after success. A stale edit target is rejected with
+an explicit conflict while the ticket and draft remain unchanged. Remaining
+P5 work is vendor approval-flow integration, direct happy-path edit coverage,
+and the separate authorized publication action. The staged media boundary
+must remain recoverable until finalizer success or explicit abandon/expiry
+cleanup.
 
 ### P6 — Import and family convergence
 
@@ -469,12 +473,13 @@ Using the in-app browser and seeded vendor personas:
 ## Verification gate for this plan
 
 P0 is complete, P1 through P4 and the reusable administrator ticket boundary
-are verified and pushed. P5 media staging and its vendor UI adapter are also
-verified: draft-owned upload/delete/abandon has no live image side effects,
-and the media step resumes staged metadata at the saved step. The next
-bounded slice is complete review/finalizer integration, private edit revision
-commit, and separate publication. Proceed one phase at a time through the
-lifecycle and Verification Gate. The in-app
+are verified and pushed. P5 media staging, its vendor UI adapter, and the
+backend review/finalizer approval boundary are verified: draft-owned
+upload/delete/abandon has no live image side effects, approved creates/edits
+remain non-public at `PENDING`, and stale edits fail without mutating the
+ticket. The next bounded slice is vendor approval-flow integration and the
+separate authorized publication action. Proceed one phase at a time through
+the lifecycle and Verification Gate. The in-app
 Browser remains mandatory for UI verification. If a failed navigation leaves
 the Browser on an error interstitial that blocks later navigation, use a fresh
 tab from the same in-app Browser binding before diagnosing the server or

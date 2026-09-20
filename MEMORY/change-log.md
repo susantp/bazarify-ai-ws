@@ -1440,3 +1440,13 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   fresh tab, and then abandoned the fixture. Browser console warnings/errors
   were empty. The P5 media verification report now contains this addendum;
   its earlier connection-refusal note is historical and superseded.
+
+- 2026-09-20: implemented and verified the P5 backend review finalizer
+  (backend commit `81014e4`, pushed). Administrator approval now commits create drafts and private edit revisions
+  through the registered product strategy, leaves the resulting product at
+  non-public `PENDING`, copies and cleans staged product media, and rejects
+  stale edit targets without mutating the ticket. ProductManagement passed
+  161 tests / 708 assertions; targeted PHPStan, Pint, syntax, route, diff,
+  and Octane checks passed. No publication action or standalone state machine
+  was added. The next bounded slice is vendor approval-flow integration and
+  separate publication.
