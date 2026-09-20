@@ -408,8 +408,12 @@ implemented and verified. Ticket approval commits a create draft or private
 edit revision through the existing strategy boundary, leaves the product at
 non-public `PENDING`, and cleans draft-owned staged media after success. A
 stale edit target is rejected with an explicit conflict while the ticket and
-draft remain unchanged. Remaining P5 work is direct happy-path edit coverage
-and the separate authorized publication action. The staged media boundary
+draft remain unchanged. The separate authorized publication action is now
+implemented and verified in backend commits `3878bec` and `a3174d1`: only an
+administrator can transition `PENDING` to `ACTIVE`, and the generic status
+route cannot bypass that boundary. Remaining P5 scope is direct happy-path edit
+coverage and, if needed, a bounded admin publication UI; approval and review
+remain non-public and decoupled from publication. The staged media boundary
 must remain recoverable until finalizer success or explicit abandon/expiry
 cleanup.
 
@@ -474,12 +478,15 @@ Using the in-app browser and seeded vendor personas:
 
 P0 is complete, P1 through P4, the reusable administrator ticket boundary,
 P5 media staging, its vendor UI adapter, the backend review/finalizer approval
-boundary, and vendor review-state routing are verified and pushed.
+boundary, vendor review-state routing, and the separate backend publication
+action are verified and pushed. Approved products remain non-public until the
+dedicated administrator publication action is called, and the generic status
+route cannot bypass it.
 Draft-owned upload/delete/abandon has no live image side effects, approved
 creates/edits remain non-public at `PENDING`, and stale edits fail without
-mutating the ticket. The next bounded slice is the separate authorized
-publication action. Proceed one phase at a time through
-the lifecycle and Verification Gate. The in-app
+mutating the ticket. The next bounded slice is direct happy-path edit coverage
+or a separately authorized admin publication UI. Proceed one phase at a time
+through the lifecycle and Verification Gate. The in-app
 Browser remains mandatory for UI verification. If a failed navigation leaves
 the Browser on an error interstitial that blocks later navigation, use a fresh
 tab from the same in-app Browser binding before diagnosing the server or

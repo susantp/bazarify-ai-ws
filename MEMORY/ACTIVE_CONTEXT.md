@@ -816,3 +816,28 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   `REPORTS/TASK-product-authoring-p5-review-ui-implementation.md`, and
   `REPORTS/TASK-product-authoring-p5-review-ui-verification.md`.
 - The next bounded slice is the separate authorized publication action.
+
+## P5 publication action completed (2026-09-20)
+
+- Backend commits `3878bec` and `a3174d1` are pushed on
+  `codex/product-authoring-resumable-mutation-p2`. The first adds the
+  administrator-only publication request, policy, route, controller action,
+  and focused tests; the second blocks direct `PENDING -> ACTIVE` through the
+  generic status endpoint.
+- Publication accepts only a pending product and transitions it to `ACTIVE`.
+  Review approval still leaves creates and private edits at non-public
+  `PENDING`, so review, create/edit, and publication remain separate
+  boundaries. No standalone state-machine framework was introduced.
+- Verification passed: 163 ProductManagement tests / 715 assertions, focused
+  publication coverage 2 / 7 assertions, targeted PHPStan, Pint, route
+  listing, Octane reload, and diff/residue checks. The vendor review UI
+  contract remains pushed at `6afe635`; its in-app Browser queue/detail
+  walkthrough had empty console warnings/errors and its temporary fixture was
+  removed.
+- Paired evidence is in
+  `REPORTS/TASK-product-authoring-p5-publication-analysis.md`,
+  `REPORTS/TASK-product-authoring-p5-publication-implementation.md`, and
+  `REPORTS/TASK-product-authoring-p5-publication-verification.md`.
+- Remaining scope is direct happy-path edit coverage and, if required, a
+  separately authorized admin publication UI. No publication browser
+  walkthrough is claimed for this API-only slice.

@@ -1457,3 +1457,12 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   and other ticket types. Vendor static/build checks and in-app Browser queue/
   detail verification passed; the temporary fixture was removed. Separate
   publication remains next.
+
+- 2026-09-20: completed and pushed the separate P5 publication action. Backend
+  commits `3878bec` and `a3174d1` add an administrator-only `PENDING -> ACTIVE`
+  endpoint and block the generic status-route bypass. Approval remains
+  non-public. The full ProductManagement suite passed 163 tests / 715
+  assertions; focused publication coverage passed 2 / 7 assertions, with
+  targeted PHPStan, Pint, route, Octane, and residue checks green. The
+  publication API is documented as a separate backend boundary; no vendor
+  publication UI or Browser publication walkthrough was claimed.
