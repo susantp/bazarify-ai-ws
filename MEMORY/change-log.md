@@ -1,5 +1,21 @@
 # Memory Change Log
 
+## 2026-09-20 — Wired and verified draft media in the vendor authoring UI
+
+- Connected the existing `useProductDraft` upload/delete callbacks to the
+  media step through an optional `ImageUploader` adapter. Draft mode now shows
+  staged filename, size, status, and removal controls; the legacy aggregate
+  create/edit path remains unchanged.
+- TypeScript, touched-file ESLint, Prettier, production build, diff checks,
+  and the strict residue audit passed. In-app Browser verification recovered
+  the local runtime, staged `scooter.png`, and confirmed a fresh-tab resume at
+  the exact media step with no console errors. The temporary draft was
+  abandoned and storage/database cleanup returned zero media rows and no
+  files.
+- No backend or database source changed. The next bounded slice is complete
+  review/finalizer integration, private edit revision commit, and separate
+  publication; approval remains non-public until publication exists.
+
 ## 2026-09-19 — Scope Codex context hooks to the Brain project and verify Desktop startup
 
 - The Bazarify Codex registration is now project-local at

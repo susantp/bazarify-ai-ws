@@ -754,3 +754,24 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   Next bounded slice: complete review/finalizer integration, private edit
   revision commit, and separate publication; publication remains non-public
   until its own authorized action exists.
+
+## P5 media UI wiring completed (2026-09-20)
+
+- The approved next slice is vendor-only: connect the existing draft media
+  upload/delete hook to the media step while preserving the legacy aggregate
+  ImageUploader path for non-draft create/edit.
+- Backend commit `bfbc890` and vendor contract commit `21f30e8` remain the
+  producer/consumer baseline. No backend or database change is planned for
+  this slice. Finalizer/publication stay deferred.
+- Analysis, implementation, and verification are paired in
+  `REPORTS/TASK-product-authoring-p5-media-ui-analysis.md`,
+  `REPORTS/TASK-product-authoring-p5-media-ui-implementation.md`, and
+  `REPORTS/TASK-product-authoring-p5-media-ui-verification.md`.
+- Vendor commit `821723e` is pushed on
+  `codex/product-authoring-resumable-mutation-p2`. Brain documentation is
+  being committed as the matching closeout checkpoint.
+- The recovered in-app Browser flow staged `scooter.png`, resumed the exact
+  media step in a fresh tab, and showed the staged row with no console errors.
+  The temporary draft was abandoned and verified with zero media rows and no
+  storage files. The next bounded slice is complete review/finalizer
+  integration, private edit revision commit, and separate publication.
