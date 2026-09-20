@@ -403,12 +403,12 @@ vendor schema, route map, server actions, `useProductDraft` controller, and
 vendor media step displays staged metadata and resumes it after a fresh route
 load; the legacy aggregate renderer remains unchanged outside draft mode.
 
-The backend review/finalizer boundary is now implemented and verified. Ticket
-approval commits a create draft or private edit revision through the existing
-strategy boundary, leaves the product at non-public `PENDING`, and cleans
-draft-owned staged media after success. A stale edit target is rejected with
-an explicit conflict while the ticket and draft remain unchanged. Remaining
-P5 work is vendor approval-flow integration, direct happy-path edit coverage,
+The backend review/finalizer boundary and vendor approval-flow integration are
+implemented and verified. Ticket approval commits a create draft or private
+edit revision through the existing strategy boundary, leaves the product at
+non-public `PENDING`, and cleans draft-owned staged media after success. A
+stale edit target is rejected with an explicit conflict while the ticket and
+draft remain unchanged. Remaining P5 work is direct happy-path edit coverage
 and the separate authorized publication action. The staged media boundary
 must remain recoverable until finalizer success or explicit abandon/expiry
 cleanup.
@@ -472,13 +472,13 @@ Using the in-app browser and seeded vendor personas:
 
 ## Verification gate for this plan
 
-P0 is complete, P1 through P4 and the reusable administrator ticket boundary
-are verified and pushed. P5 media staging, its vendor UI adapter, and the
-backend review/finalizer approval boundary are verified: draft-owned
-upload/delete/abandon has no live image side effects, approved creates/edits
-remain non-public at `PENDING`, and stale edits fail without mutating the
-ticket. The next bounded slice is vendor approval-flow integration and the
-separate authorized publication action. Proceed one phase at a time through
+P0 is complete, P1 through P4, the reusable administrator ticket boundary,
+P5 media staging, its vendor UI adapter, the backend review/finalizer approval
+boundary, and vendor review-state routing are verified and pushed.
+Draft-owned upload/delete/abandon has no live image side effects, approved
+creates/edits remain non-public at `PENDING`, and stale edits fail without
+mutating the ticket. The next bounded slice is the separate authorized
+publication action. Proceed one phase at a time through
 the lifecycle and Verification Gate. The in-app
 Browser remains mandatory for UI verification. If a failed navigation leaves
 the Browser on an error interstitial that blocks later navigation, use a fresh

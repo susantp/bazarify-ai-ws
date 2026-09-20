@@ -1450,3 +1450,10 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   and Octane checks passed. No publication action or standalone state machine
   was added. The next bounded slice is vendor approval-flow integration and
   separate publication.
+
+- 2026-09-20: completed the vendor P5 review-state integration (commit
+  `6afe635`, pushed). Product-review status changes now use the product-draft
+  review endpoint, while generic ticket updates remain reusable for priority
+  and other ticket types. Vendor static/build checks and in-app Browser queue/
+  detail verification passed; the temporary fixture was removed. Separate
+  publication remains next.

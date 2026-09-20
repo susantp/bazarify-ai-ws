@@ -796,3 +796,23 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 - The next bounded slice is vendor approval-flow integration and the separate
   authorized publication action. No standalone state-machine framework was
   introduced.
+
+## P5 review UI contract completed (2026-09-20)
+
+- Vendor commit `6afe635` is pushed on
+  `codex/product-authoring-resumable-mutation-p2`. Product-review status
+  changes now call the product-draft review endpoint, so approval reaches the
+  backend finalizer; generic ticket updates remain available for priority and
+  other ticket types.
+- The vendor draft schema accepts approved reviews and approvals without a
+  comment. TypeScript, touched-file ESLint, Prettier, production build, and
+  diff checks passed.
+- In-app Browser verification loaded the canonical review queue/detail route,
+  exercised a temporary review ticket from open to in-review, confirmed both
+  ticket and draft projection, and found no console warnings/errors. The
+  fixture was removed and the original draft restored to abandoned.
+- Paired evidence is in
+  `REPORTS/TASK-product-authoring-p5-review-ui-analysis.md`,
+  `REPORTS/TASK-product-authoring-p5-review-ui-implementation.md`, and
+  `REPORTS/TASK-product-authoring-p5-review-ui-verification.md`.
+- The next bounded slice is the separate authorized publication action.
