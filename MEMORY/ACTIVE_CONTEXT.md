@@ -976,3 +976,18 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   that story branch, verify independently, and merge back into it. Do not merge
   or promote the story branch into mobile `release-next` without an explicit
   promotion approval.
+
+## Current continuation — cosmetic promotion gate (2026-09-21)
+
+- The proposed topology is: promote mobile `cosmetic` into `release-next`,
+  rebase Slice 1 onto the promoted tip, merge Slice 1 into
+  `mobile-design-system/main`, and branch future slices from that story.
+- Validation found `cosmetic` at `24ac7d2`, 74 commits ahead and 8 behind
+  `release-next` at `d48a513`, with 286 changed files. Slice 1 is not already
+  present there.
+- `git diff --check` passed, but cosmetic `bunx tsc --noEmit` failed with
+  route-generation, missing `bun:test` types, product-schema, and test-renderer
+  diagnostics. No merge or rebase was performed; mobile `release-next` was
+  restored cleanly to `d48a513`.
+- Evidence: `REPORTS/TASK-mobile-cosmetic-promotion-verification.md`. Repair
+  and verify cosmetic before retrying promotion.
