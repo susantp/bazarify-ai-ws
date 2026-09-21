@@ -25,9 +25,10 @@
   the backend persisted the draft at `review` with progress counts. Earlier
   fixture attempts left historical Lexical and pre-fix console entries in the
   Browser log; no new publication errors occurred after the fixes.
-- Exact fresh-tab visual reload of the edit fixture was not re-run after the
-  fixture cleanup. The backend index assertion proves the resume contract and
-  this remains a smoke-evidence boundary, not an implementation gap.
+- A fresh second Browser tab reopened the exact edit URL after the fixture had
+  been created. After server hydration it showed Step 1 complete, Step 2
+  current, the saved setup summary, `Step 2 of 5 · 1 completed · 4 remaining`,
+  and `Draft resumed`. The tab reported zero console errors.
 
 ## Cleanup
 

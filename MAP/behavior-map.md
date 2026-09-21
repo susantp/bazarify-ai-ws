@@ -113,8 +113,10 @@ Proof:
   ESLint, Prettier, and production build passed.
 - In-app Browser verified admin publication success and non-admin Publish
   hiding. The edit UI advanced through Steps 1–4 and backend resume/index
-  assertions passed; exact fresh-tab edit reload remains a smoke-evidence
-  follow-up after fixture cleanup.
+  assertions passed. A fresh second Browser tab reopened the exact edit URL
+  after hydration and showed Step 2 current, the saved setup summary, `Step 2
+  of 5 · 1 completed · 4 remaining`, and `Draft resumed`; console errors were
+  zero after the check.
 
 ## Product Image Storage and Serving
 

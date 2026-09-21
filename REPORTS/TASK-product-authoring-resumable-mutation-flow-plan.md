@@ -486,11 +486,12 @@ administrator publication action is called, and the generic status route
 cannot bypass it.
 Draft-owned upload/delete/abandon has no live image side effects, approved
 creates/edits remain non-public at `PENDING`, and stale edits fail without
-mutating the ticket. The remaining Browser boundary is an exact fresh-tab
-reload assertion for an edit draft after the direct backend resume contract
-has passed; it is a verification follow-up, not an unimplemented product
-feature. Proceed one phase at a time through the lifecycle and Verification
-Gate. The in-app
+mutating the ticket. The exact fresh-tab edit reload is now verified: a fresh
+tab reopened the edit URL after hydration, showed Step 2 current with the
+saved setup summary and `Step 2 of 5 · 1 completed · 4 remaining`, displayed
+`Draft resumed`, and reported zero console errors. There is no residual
+Browser boundary for this slice. Proceed one phase at a time through the
+lifecycle and Verification Gate. The in-app
 Browser remains mandatory for UI verification. If a failed navigation leaves
 the Browser on an error interstitial that blocks later navigation, use a fresh
 tab from the same in-app Browser binding before diagnosing the server or

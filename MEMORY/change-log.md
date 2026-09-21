@@ -1473,8 +1473,9 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   preserving the target product UUID and non-public `PENDING` status. Vendor
   `bed070a` adds the admin-only Publish control over the existing publication
   endpoint, preserves non-admin visibility boundaries, and handles partial
-  publication responses safely. ProductManagement passed 164 tests / 726
+  publication responses safely. ProductManagement passed 164 tests / 731
   assertions; vendor TypeScript, lint, format, build, and in-app Browser
-  admin/non-admin checks passed. Exact fresh-tab edit reload remains a smoke
-  evidence follow-up; the backend resume contract is covered. No standalone
-  state machine was added.
+  admin/non-admin checks passed. A fresh second Browser tab reopened the exact
+  edit URL after hydration and showed Step 2 current, the saved setup summary,
+  `Step 2 of 5 · 1 completed · 4 remaining`, and `Draft resumed`; console
+  errors were zero after the check. No standalone state machine was added.

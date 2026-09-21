@@ -852,9 +852,11 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   Vendor TypeScript, ESLint, Prettier, and production build passed.
 - In-app Browser verified admin publication success and non-admin Publish
   hiding. The edit UI advanced through Steps 1–4 and backend persistence
-  returned the draft at `review` with progress counts. Exact fresh-tab visual
-  reload was not repeated after fixture cleanup; the backend resume assertion
-  is the authoritative proof for this slice.
+  returned the draft at `review` with progress counts. A fresh second Browser
+  tab then reopened the exact edit URL and, after server hydration, showed Step
+  1 complete, Step 2 current, the saved setup summary, `Step 2 of 5 · 1
+  completed · 4 remaining`, and `Draft resumed`; the tab reported zero console
+  errors.
 - No standalone state-machine framework was introduced. Temporary marker
   products and drafts were absent after cleanup. Paired evidence is in
   `REPORTS/TASK-product-authoring-p5-edit-publication-ui-{analysis,implementation,verification}.md`.
