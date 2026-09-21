@@ -1,5 +1,15 @@
 # Active Task
 
+## Laravel Cloud ext-http removal (2026-09-21)
+
+- Backend `release-next` had a stale root Composer requirement for unavailable
+  PECL `ext-http`; no application code uses PECL HTTP symbols.
+- The requirement was removed from `composer.json` and lock platform metadata in
+  `/Users/apache/techbizz/bazzarify/src/backend`.
+- FrankenPHP Composer validation, production install dry run, platform checks,
+  JSON parsing, and diff checks passed. Backend commit/push is the deployment
+  handoff to Laravel Cloud.
+
 ## Infra runtime interface correction (2026-09-21)
 
 - Infra is the developer-facing Compose control point. The current infra
