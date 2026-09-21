@@ -119,6 +119,10 @@ Proof:
   after hydration and showed Step 2 current, the saved setup summary, `Step 2
   of 5 · 1 completed · 4 remaining`, and `Draft resumed`; console errors were
   zero after the check.
+- After story-branch merge, ProductManagement passed 164 tests / 731
+  assertions; Pint passed 667 files; PHPStan reported no errors; and vendor
+  TypeScript, ESLint, Prettier, and production build passed. Release promotion
+  remains a separate approval boundary.
 
 ## Product Image Storage and Serving
 

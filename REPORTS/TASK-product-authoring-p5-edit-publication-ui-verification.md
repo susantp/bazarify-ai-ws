@@ -30,6 +30,15 @@
   current, the saved setup summary, `Step 2 of 5 · 1 completed · 4 remaining`,
   and `Draft resumed`. The tab reported zero console errors.
 
+## Story-branch gate
+
+- After merging the verified phase, the backend story branch passed the full
+  ProductManagement suite: 164 tests / 731 assertions.
+- Containerized Pint passed 667 files and PHPStan reported no errors. The vendor
+  story passed TypeScript, ESLint, Prettier, and the production build.
+- Backend and vendor `release-next` refs were left unchanged. Promotion is a
+  separate explicit approval boundary.
+
 ## Cleanup
 
 Temporary product and draft markers were queried after cleanup and were absent

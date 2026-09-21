@@ -5,8 +5,11 @@
 - The verified resumable create/edit and publication phase was merged into the
   backend story branch as `2a85bcf` and the vendor story branch as `9df96cb`.
 - Backend `release-next` remains `df7fa7f` and vendor `release-next` remains
-  `ba17fba`; no release merge was performed. Brain remains pushed at
-  `8b46aa9`.
+  `ba17fba`; no release merge was performed. Brain reconciliation is pushed.
+- Post-merge validation is green: ProductManagement passed 164 tests / 731
+  assertions, Pint passed 667 files, PHPStan reported no errors, and vendor
+  TypeScript, ESLint, Prettier, and production build passed. Promotion to
+  `release-next` remains a separate explicit approval boundary.
 
 ## 2026-09-20 — Wired and verified draft media in the vendor authoring UI
 
