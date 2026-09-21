@@ -3,29 +3,46 @@
 Date: 2026-09-21
 Repository: `/Users/apache/techbizz/bazzarify/src/mobile`
 
-## Branch comparison
+## Promotion topology
 
-- `release-next` and `origin/release-next`: `d48a513`
-- `cosmetic` and `origin/cosmetic`: `24ac7d2`
-- `cosmetic` is 74 commits ahead and 8 commits behind `release-next`.
-- The comparison contains 286 changed files, approximately 8,512 insertions,
-  and 3,134 deletions.
-- Slice 1 `2f0b98b` is not an ancestor of `cosmetic`.
+- Cosmetic started at `24ac7d2`, 74 commits ahead and 8 commits behind the
+  previous mobile `release-next` tip `d48a513`.
+- TypeScript failures were repaired on
+  `codex/mobile-cosmetic-typescript-cleanup` at `195f43d`, then merged into
+  `cosmetic` at `68b97e2` and pushed.
+- The repaired cosmetic line was merged into `release-next` at `75c4eb3` and
+  pushed to `origin/release-next`.
+- Conflicts were resolved file by file. Release-next's typed auth/product
+  contracts and security overrides were retained; cosmetic's route/session
+  runtime was retained. The known Metro-incompatible `image-size` override was
+  omitted. Cosmetic's required `@gorhom/bottom-sheet`, `expo-auth-session`,
+  and `expo-maps` packages were retained.
 
-## Validation
+## Repair scope
 
-- The cosmetic lockfile installed successfully.
-- `git diff --check cosmetic` passed.
-- `bunx tsc --noEmit` failed on the cosmetic branch before promotion. Findings
-  include Expo Router generated-path mismatches after the route reshaping,
-  missing `bun:test` types, product schema/type mismatches, and test-renderer
-  API type mismatches.
-- The checkout was restored to clean `release-next` at `d48a513`.
+- Regenerated ignored Expo Router route metadata after the cosmetic route tree
+  moved from `/(tabs)` to `(public)/(private)` groups.
+- Added a local `bun:test` declaration for the Bun-native test files.
+- Updated the stale TopBar test to exercise the current search button contract,
+  with a local Expo Router mock.
+- Repaired the stale product sale type, attribute-value type import, and one
+  vendor category route literal.
+- No state-machine layer or product behavior redesign was introduced.
+
+## Verification
+
+- `bun install --frozen-lockfile`: passed on the resolved release-next merge.
+- `bunx tsc --noEmit`: passed.
+- Bun focused suite: 24 tests / 48 expectations passed across 8 files.
+- Focused Jest TopBar suite: 2 tests passed.
+- Touched-file Prettier check and `git diff --check`: passed.
+- Repository-wide `bun run lint` remains blocked by the pre-existing ESLint 10
+  and `eslint-plugin-react` `contextOrFilename.getFilename` crash before source
+  diagnostics are emitted.
 
 ## Gate result
 
-Cosmetic was not merged into `release-next`, and Slice 1 was not rebased. The
-promotion gate is blocked by the cosmetic branch's current TypeScript failures.
-Repair and verify cosmetic first, then merge it into `release-next`; only after
-that should Slice 1 be rebased and integrated into `mobile-design-system/main`.
-
+Cosmetic promotion is complete at mobile `release-next` `75c4eb3`. The branch
+is pushed and clean. Slice 1 was subsequently rebased onto this tip and merged
+into the story branch; see
+`REPORTS/TASK-mobile-design-system-story-continuation-plan.md`.

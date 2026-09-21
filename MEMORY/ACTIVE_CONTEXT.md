@@ -953,10 +953,10 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 
 ## Current continuation — mobile design-system Slice 1 verification (2026-09-21)
 
-- Slice 1 is committed as mobile `2f0b98b` on the pushed feature branch
-  `codex/mobile-design-system-slice1`. It is also the base of the pushed story
-  branch `mobile-design-system/main`. Mobile `release-next` was restored to its
-  prior `d48a513` tip and pushed; no promotion merge has occurred.
+- Slice 1 was rebased onto promoted mobile `release-next` and is now pushed as
+  `6c14713` on `codex/mobile-design-system-slice1`. The story branch was
+  rebuilt from the promoted release-next and Slice 1 was merged into it at
+  `68a04a9` on `mobile-design-system/main`.
   The paired Brain reports are
   `REPORTS/TASK-mobile-design-system-slice1-implementation.md` and
   `REPORTS/TASK-mobile-design-system-slice1-verification.md`.
@@ -971,23 +971,20 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 - Full format/lint remain baseline failures: five pre-existing Prettier files,
   and the legacy ESLint/AJV `missingRefs`/`defaultMeta` crash. Native device
   smoke and full NativeWind removal are still outside this gate.
-- Brain Verification Gate passed for the slice, but the feature branch remains
-  separate under `mobile-design-system/main`. Future slices must branch from
-  that story branch, verify independently, and merge back into it. Do not merge
-  or promote the story branch into mobile `release-next` without an explicit
-  promotion approval.
+- Brain Verification Gate passed for the rebased slice and story merge. Future
+  slices must branch from and merge back into `mobile-design-system/main`, then
+  require explicit approval before promotion to mobile `release-next`.
 
 ## Current continuation — cosmetic promotion gate (2026-09-21)
 
-- The proposed topology is: promote mobile `cosmetic` into `release-next`,
-  rebase Slice 1 onto the promoted tip, merge Slice 1 into
-  `mobile-design-system/main`, and branch future slices from that story.
-- Validation found `cosmetic` at `24ac7d2`, 74 commits ahead and 8 behind
-  `release-next` at `d48a513`, with 286 changed files. Slice 1 is not already
-  present there.
-- `git diff --check` passed, but cosmetic `bunx tsc --noEmit` failed with
-  route-generation, missing `bun:test` types, product-schema, and test-renderer
-  diagnostics. No merge or rebase was performed; mobile `release-next` was
-  restored cleanly to `d48a513`.
-- Evidence: `REPORTS/TASK-mobile-cosmetic-promotion-verification.md`. Repair
-  and verify cosmetic before retrying promotion.
+- Cosmetic TypeScript was repaired on cleanup commit `195f43d`, merged into
+  cosmetic at `68b97e2`, then promoted into mobile `release-next` at `75c4eb3`.
+  The promotion preserved release-next's typed contracts and security
+  overrides while omitting the known Metro-incompatible `image-size` v2 pin.
+- Cosmetic verification passed: frozen Bun install, TypeScript, 24 Bun tests,
+  focused TopBar Jest, touched-file formatting, and diff checks. Repository
+  lint remains blocked only by the recorded legacy ESLint/react integration
+  crash.
+- Durable continuation and next-slice rules are persisted in
+  `REPORTS/TASK-mobile-design-system-story-continuation-plan.md`; promotion
+  evidence is in `REPORTS/TASK-mobile-cosmetic-promotion-verification.md`.
