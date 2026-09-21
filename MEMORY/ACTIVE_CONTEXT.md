@@ -841,12 +841,12 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 
 ## P5 edit and publication UI completion (2026-09-21)
 
-- The previously deferred proof/UI layers are now complete. Backend commit
-  `d2303af` adds direct edit approval coverage plus the vendor draft-index
+- The previously deferred proof/UI layers are now complete. Backend commits
+  `d2303af` and `22f5f28` add direct edit approval coverage plus the vendor draft-index
   resume assertion; vendor commit `bed070a` adds the administrator-only
   publication route/action/control and response-shape/hydration fixes. Both
   are pushed on `codex/product-authoring-resumable-mutation-p2`.
-- ProductManagement passed 164 tests / 726 assertions. The direct edit test
+- ProductManagement passed 164 tests / 731 assertions. The direct edit test
   passed 1 / 11 assertions, including target UUID preservation, edited value,
   `PENDING` visibility, committed draft, and active-draft index resume.
   Vendor TypeScript, ESLint, Prettier, and production build passed.

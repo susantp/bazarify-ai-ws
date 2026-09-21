@@ -2,11 +2,11 @@
 
 ## Backend
 
-- ProductManagement suite: **164 tests / 726 assertions** passed.
+- ProductManagement suite: **164 tests / 731 assertions** passed.
 - Direct edit finalization/resume regression: **1 test / 11 assertions**
   passed.
 - Changed-scope Pint and PHPStan: passed with no errors.
-- Backend branches are pushed at `d2303af`.
+- Backend branch is pushed at `22f5f28` (including `d2303af`).
 
 ## Vendor
 

@@ -7,7 +7,7 @@
   the vendor draft index returns the edit target at `review`, approves it, and
   asserts the original product UUID is preserved while the edited product
   remains `PENDING` and the draft is committed.
-- Commit: `d2303af` on
+- Commits: `d2303af` and `22f5f28` on
   `codex/product-authoring-resumable-mutation-p2`.
 
 ## Vendor

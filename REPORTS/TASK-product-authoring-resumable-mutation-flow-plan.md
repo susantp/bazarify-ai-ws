@@ -413,7 +413,7 @@ implemented and verified in backend commits `3878bec` and `a3174d1`: only an
 administrator can transition `PENDING` to `ACTIVE`, and the generic status
 route cannot bypass that boundary. Direct edit finalization/resume coverage
 and the admin publication UI are now implemented and verified in backend
-commit `d2303af` and vendor commit `bed070a`; approval and review remain
+commits `d2303af`/`22f5f28` and vendor commit `bed070a`; approval and review remain
 non-public and decoupled from publication. The staged media boundary
 must remain recoverable until finalizer success or explicit abandon/expiry
 cleanup.

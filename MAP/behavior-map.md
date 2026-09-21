@@ -107,9 +107,9 @@ Implementation:
   and `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/components/client/product/ProductInspectionView.tsx`
 
 Proof:
-- Backend `d2303af` and vendor `bed070a` are pushed on
+- Backend `d2303af`/`22f5f28` and vendor `bed070a` are pushed on
   `codex/product-authoring-resumable-mutation-p2`.
-- ProductManagement passed 164 tests / 726 assertions; vendor TypeScript,
+- ProductManagement passed 164 tests / 731 assertions; vendor TypeScript,
   ESLint, Prettier, and production build passed.
 - In-app Browser verified admin publication success and non-admin Publish
   hiding. The edit UI advanced through Steps 1–4 and backend resume/index

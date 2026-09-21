@@ -1467,7 +1467,8 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   publication API is documented as a separate backend boundary; no vendor
   publication UI or Browser publication walkthrough was claimed.
 
-- 2026-09-21: closed the remaining P5 proof/UI slice. Backend `d2303af`
+- 2026-09-21: closed the remaining P5 proof/UI slice. Backend `d2303af` and
+  `22f5f28`
   verifies full private edit finalization and active-draft resume while
   preserving the target product UUID and non-public `PENDING` status. Vendor
   `bed070a` adds the admin-only Publish control over the existing publication
