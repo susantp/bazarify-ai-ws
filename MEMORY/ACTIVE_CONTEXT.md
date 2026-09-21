@@ -22,8 +22,8 @@
   full merge and cherry-pick were both rejected by that boundary, so only the
   authorized existing infra release-next line was pushed. The unclassified
   `origin/add-frontend-service` branch remains untouched.
-- Final release refs are aligned with their origins. Infra retains pre-existing
-  untracked operator files (`.DS_Store`, `.env.production`, `.github/`,
+- Final release refs are aligned with their origins. Infra retains untracked
+  operator files (`.DS_Store`, `.env.production`, `.github/`,
   `nginx/sites/wordpress.conf.bak`, `postgres/`, `redis/`, `terraform/`);
   they were not changed or committed during recovery.
 
