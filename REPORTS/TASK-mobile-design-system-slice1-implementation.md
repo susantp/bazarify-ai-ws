@@ -5,6 +5,7 @@ Mode: IMPLEMENTATION
 Repository: `/Users/apache/techbizz/bazzarify/src/mobile`
 Base: `release-next` at `d48a513`
 Feature branch: `codex/mobile-design-system-slice1` at `2f0b98b`
+Story branch: `mobile-design-system/main` at `2f0b98b`
 
 ## Scope
 

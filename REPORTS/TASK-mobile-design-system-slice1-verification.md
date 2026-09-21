@@ -4,6 +4,7 @@ Date: 2026-09-21
 Repository: `/Users/apache/techbizz/bazzarify/src/mobile`
 Base: `release-next` at `d48a513`
 Feature branch: `codex/mobile-design-system-slice1` at `2f0b98b`
+Story branch: `mobile-design-system/main` at `2f0b98b`
 
 ## Passed
 
@@ -52,6 +53,8 @@ Feature branch: `codex/mobile-design-system-slice1` at `2f0b98b`
 
 Verification is complete for this slice. The mobile implementation is committed
 and pushed only on `codex/mobile-design-system-slice1`; mobile `release-next`
-remains at `d48a513`. No promotion merge has been performed. The next action is
-an explicit promotion gate before merging this feature branch or starting the
-next NativeWind-removal slice.
+remains at `d48a513`. The commit is now also the base of the story branch
+`mobile-design-system/main`; no promotion merge has been performed. Future
+slices must branch from and merge back into that story branch after verification.
+The next action is an explicit promotion gate before merging the story branch
+into `release-next`.

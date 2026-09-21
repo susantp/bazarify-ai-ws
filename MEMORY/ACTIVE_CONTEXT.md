@@ -954,8 +954,9 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 ## Current continuation — mobile design-system Slice 1 verification (2026-09-21)
 
 - Slice 1 is committed as mobile `2f0b98b` on the pushed feature branch
-  `codex/mobile-design-system-slice1`. Mobile `release-next` was restored to
-  its prior `d48a513` tip and pushed; no promotion merge has occurred.
+  `codex/mobile-design-system-slice1`. It is also the base of the pushed story
+  branch `mobile-design-system/main`. Mobile `release-next` was restored to its
+  prior `d48a513` tip and pushed; no promotion merge has occurred.
   The paired Brain reports are
   `REPORTS/TASK-mobile-design-system-slice1-implementation.md` and
   `REPORTS/TASK-mobile-design-system-slice1-verification.md`.
@@ -971,5 +972,7 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   and the legacy ESLint/AJV `missingRefs`/`defaultMeta` crash. Native device
   smoke and full NativeWind removal are still outside this gate.
 - Brain Verification Gate passed for the slice, but the feature branch remains
-  separate. Do not merge or promote it into mobile `release-next` without an
-  explicit promotion approval.
+  separate under `mobile-design-system/main`. Future slices must branch from
+  that story branch, verify independently, and merge back into it. Do not merge
+  or promote the story branch into mobile `release-next` without an explicit
+  promotion approval.
