@@ -2,14 +2,17 @@
 
 ## Release-next topology recovery (2026-09-21)
 
-- The documented completed release work has been promoted to each sibling's
-  `release-next` and pushed. Backend is `b172be5` (security remediation merge;
-  the P8 and TD-PA-004 refs were already ancestors). Vendor is `62a920e`
+- The documented completed release work has been promoted to the application
+  siblings' `release-next` branches and pushed. This recovery topology applies
+  only to backend, vendor, consumer, and mobile. Backend is `b172be5`
+  (security remediation merge; the P8 and TD-PA-004 refs were already
+  ancestors). Vendor is `62a920e`
   (security remediation, P8 operational evidence, and TD-PA-005 runtime-health
   merges). Consumer is `d251e5e` (security remediation and P7 contract-gate
   merges). Mobile is `d48a513` (security remediation and P7 contract-gate
-  merges). Infra `release-next` is pushed at `bd675b2`, including its existing
-  local release-next commit as requested.
+  merges). Infra remains outside this application release-next topology; its
+  existing `release-next` line was pushed at `bd675b2` only because that push
+  was separately authorized.
 - Consumer and mobile merge conflicts were resolved by retaining the typed P7
   proxy-contract implementations and regenerating their Bun lockfiles from the
   merged manifests. Vendor retained its release-next browser assertions while

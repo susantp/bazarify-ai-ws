@@ -2,11 +2,13 @@
 
 ## 2026-09-21 — Recovered completed work onto sibling release-next refs
 
-- Promoted and pushed the documented completed branches into release-next:
-  backend `b172be5`, vendor `62a920e`, consumer `d251e5e`, and mobile
-  `d48a513`. The merges cover the security remediations plus the recorded P7,
-  P8, TD-PA-004, and TD-PA-005 work that was not already reachable.
-- Pushed infra `release-next` at `bd675b2` as authorized. The queue-worker
+- Promoted and pushed the documented completed branches into the application
+  release-next topology: backend `b172be5`, vendor `62a920e`, consumer
+  `d251e5e`, and mobile `d48a513`. The merges cover the security remediations
+  plus the recorded P7, P8, TD-PA-004, and TD-PA-005 work that was not already
+  reachable.
+- Infra remains outside that application topology. Its `release-next` was
+  pushed at `bd675b2` only as separately authorized. The queue-worker
   healthcheck commit `b1c6963` remains on `bazzarify-config` because that branch
   targets a dev Compose file absent from release-next; importing its unrelated
   history would change the infra topology. The unclassified frontend-service
