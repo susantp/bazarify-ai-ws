@@ -1,5 +1,21 @@
 # Memory Change Log
 
+## 2026-09-21 — Recovered completed work onto sibling release-next refs
+
+- Promoted and pushed the documented completed branches into release-next:
+  backend `b172be5`, vendor `62a920e`, consumer `d251e5e`, and mobile
+  `d48a513`. The merges cover the security remediations plus the recorded P7,
+  P8, TD-PA-004, and TD-PA-005 work that was not already reachable.
+- Pushed infra `release-next` at `bd675b2` as authorized. The queue-worker
+  healthcheck commit `b1c6963` remains on `bazzarify-config` because that branch
+  targets a dev Compose file absent from release-next; importing its unrelated
+  history would change the infra topology. The unclassified frontend-service
+  experiment remains excluded.
+- Post-recovery ancestry checks passed for every documented source ref, and
+  vendor, consumer, and mobile TypeScript checks passed on their recovered
+  release-next refs. The Brain reconciliation records this boundary in
+  `MEMORY/ACTIVE_CONTEXT.md`.
+
 ## 2026-09-21 — Merged and pushed the verified P5 story branches
 
 - The verified resumable create/edit and publication phase was merged into the

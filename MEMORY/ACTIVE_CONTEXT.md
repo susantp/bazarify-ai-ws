@@ -1,5 +1,32 @@
 # Active Task
 
+## Release-next topology recovery (2026-09-21)
+
+- The documented completed release work has been promoted to each sibling's
+  `release-next` and pushed. Backend is `b172be5` (security remediation merge;
+  the P8 and TD-PA-004 refs were already ancestors). Vendor is `62a920e`
+  (security remediation, P8 operational evidence, and TD-PA-005 runtime-health
+  merges). Consumer is `d251e5e` (security remediation and P7 contract-gate
+  merges). Mobile is `d48a513` (security remediation and P7 contract-gate
+  merges). Infra `release-next` is pushed at `bd675b2`, including its existing
+  local release-next commit as requested.
+- Consumer and mobile merge conflicts were resolved by retaining the typed P7
+  proxy-contract implementations and regenerating their Bun lockfiles from the
+  merged manifests. Vendor retained its release-next browser assertions while
+  taking the Playwright executable fallback. All three web/native typechecks
+  passed after the merge; ancestry checks confirm every documented source ref
+  is reachable from its sibling's origin/release-next.
+- Infra `origin/bazzarify-config` remains separate: it contains a long,
+  incompatible compose history and its queue-worker fix targets
+  `docker-compose-dev.yaml`, which infra `release-next` does not contain. A
+  full merge and cherry-pick were both rejected by that boundary, so only the
+  authorized existing infra release-next line was pushed. The unclassified
+  `origin/add-frontend-service` branch remains untouched.
+- Final release refs are aligned with their origins. Infra retains pre-existing
+  untracked operator files (`.DS_Store`, `.env.production`, `.github/`,
+  `nginx/sites/wordpress.conf.bak`, `postgres/`, `redis/`, `terraform/`);
+  they were not changed or committed during recovery.
+
 ## Codex project hook verification (2026-09-19)
 
 - Brain `.codex/hooks.json` is committed and pushed on `main` as `b9ec553`.
