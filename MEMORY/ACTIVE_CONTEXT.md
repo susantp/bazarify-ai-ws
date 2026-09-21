@@ -953,7 +953,9 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 
 ## Current continuation — mobile design-system Slice 1 verification (2026-09-21)
 
-- Slice 1 is implemented but uncommitted in the mobile `release-next` checkout.
+- Slice 1 is committed as mobile `2f0b98b` on the pushed feature branch
+  `codex/mobile-design-system-slice1`. Mobile `release-next` was restored to
+  its prior `d48a513` tip and pushed; no promotion merge has occurred.
   The paired Brain reports are
   `REPORTS/TASK-mobile-design-system-slice1-implementation.md` and
   `REPORTS/TASK-mobile-design-system-slice1-verification.md`.
@@ -968,5 +970,6 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 - Full format/lint remain baseline failures: five pre-existing Prettier files,
   and the legacy ESLint/AJV `missingRefs`/`defaultMeta` crash. Native device
   smoke and full NativeWind removal are still outside this gate.
-- Brain Verification Gate is pending user review. Do not commit, clean up, or
-  push the mobile changes until the gate is explicitly approved.
+- Brain Verification Gate passed for the slice, but the feature branch remains
+  separate. Do not merge or promote it into mobile `release-next` without an
+  explicit promotion approval.
