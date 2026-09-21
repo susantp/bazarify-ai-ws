@@ -1,5 +1,25 @@
 # Active Task
 
+## Infra runtime interface correction (2026-09-21)
+
+- Infra is the developer-facing Compose control point. The current infra
+  `release-next` checkout uses `docker-compose.yaml` with services `nginx`,
+  `app`, `mysql`, `test_db`, `pma`, and `mailhog`.
+- The infra helper now accepts an explicit service list for `up`, `build`, and
+  `stop`; no service list preserves full-stack behavior. Qualified builds skip
+  automatic application bootstrap because omitted dependencies may be
+  intentional.
+- Compose interpolation now comes from `infra/env/.infra/.env`; app, MySQL,
+  test database, and phpMyAdmin receive service-specific env files under
+  `infra/env/.<service>/`. Sibling application env files remain in their own
+  repositories.
+- The selective helper run no longer emits the `APP_SRC` warning. The full
+  `./prepare_context.sh up` run reached image builds but the app image failed
+  on pre-existing Debian Bullseye security-package `404` responses in
+  `php-fpm/Dockerfile`; no containers remained running.
+- Brain route guidance and the infra README now use the infra root and current
+  Compose interface. Backend application Git ownership remains separate.
+
 ## Release-next topology recovery (2026-09-21)
 
 - The documented completed release work has been promoted to the application
@@ -904,3 +924,49 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 - No standalone state-machine framework was introduced. Temporary marker
   products and drafts were absent after cleanup. Paired evidence is in
   `REPORTS/TASK-product-authoring-p5-edit-publication-ui-{analysis,implementation,verification}.md`.
+
+## Current continuation — mobile design-system audit and refactor plan (2026-09-21)
+
+- Mobile intake was reconciled from the canonical route and repository root
+  `/Users/apache/techbizz/bazzarify/src/mobile`. The checkout is clean on
+  `release-next` at `d48a513`, matching `origin/release-next`.
+- The complete audit and chunked plan are persisted in
+  `REPORTS/TASK-mobile-design-system-audit-and-refactor-plan.md`. No mobile
+  source, dependency, lockfile, or runtime configuration has been changed.
+- Confirmed baseline: 48 Expo routes, 77 `components` TSX files, 33 module UI
+  TSX files, 120 NativeWind className files, 33 inline-style files, five
+  `StyleSheet.create` files, no semantic Tailwind tokens, and no mounted
+  React Native Paper provider. `components/common` and the split component vs
+  module folders mix primitives, screen compositions, fixtures, and domain UI.
+- Library decision: remove NativeWind/Tailwind from the mobile styling path.
+  Build an owned Bazarify design-system layer on React Native primitives and
+  typed `StyleSheet` tokens, with selected Paper controls behind local
+  adapters; screens must consume Bazarify contracts. The same contracts and
+  components should remain React Native Web-compatible for a future customer
+  website. Do not add Restyle or Tamagui in the first slice. Third-party source
+  may be copied only as the smallest needed MIT-licensed unit with attribution.
+- Next action is Slice 1 (typed tokens and provider boundary) only after the
+  user explicitly approves applying the plan. The user has now approved
+  implementation. Slice 1 is the owned native token/theme foundation and root
+  provider; implementation remains chunked, and each slice stops at the Brain
+  Verification Gate before commit or cleanup.
+
+## Current continuation — mobile design-system Slice 1 verification (2026-09-21)
+
+- Slice 1 is implemented but uncommitted in the mobile `release-next` checkout.
+  The paired Brain reports are
+  `REPORTS/TASK-mobile-design-system-slice1-implementation.md` and
+  `REPORTS/TASK-mobile-design-system-slice1-verification.md`.
+- The slice adds typed Bazarify theme tokens/provider, an owned FlatList-based
+  carousel replacing native-only pager view, a pure cross-platform Lexical
+  description converter, and Metro/Jotai web compatibility corrections. The
+  existing NativeWind/Tailwind call sites remain for the next bounded slice.
+- Focused TypeScript, Jest (4 tests), touched-file formatting, diff checks, and
+  a fresh in-app Browser home-route smoke pass. Browser console errors are
+  empty; only existing Reanimated reduced-motion and deprecated pointerEvents
+  warnings remain. The declared Expo web process was stopped after the smoke.
+- Full format/lint remain baseline failures: five pre-existing Prettier files,
+  and the legacy ESLint/AJV `missingRefs`/`defaultMeta` crash. Native device
+  smoke and full NativeWind removal are still outside this gate.
+- Brain Verification Gate is pending user review. Do not commit, clean up, or
+  push the mobile changes until the gate is explicitly approved.

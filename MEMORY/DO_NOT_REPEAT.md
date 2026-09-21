@@ -26,6 +26,8 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-18: Attempting persona browser login before reconciling seeded database state
 - M-19: Calibrating from stale evidence or treating recency as authority
 - M-20: Probing GitHub network access from the restricted shell first
+- M-21: Stopping at the first in-app Browser connection refusal
+- M-22: Treating the backend checkout as the Compose control point
 
 ---
 
@@ -199,3 +201,14 @@ environment issue, and retry once before recording a limitation. See
 `RUNBOOKS/vendor-runtime-verification.md` → Browser connection-refusal
 recovery. Do not create or report a fixture until this recovery sequence has
 been attempted and its result is recorded.
+
+## M-22: Treating the backend checkout as the Compose control point
+
+**Mistake:** Started or described ecosystem runtime commands from the backend
+Git root, even though infra owns the Compose interface and the developer may
+need only a selected subset of services.
+
+**Rule:** Run Compose lifecycle and service commands from
+`/Users/apache/techbizz/bazzarify/infra`. Pass explicit service names for
+selective execution; omit them only when the full stack is intended. Keep
+backend Git operations in the separate backend root.
