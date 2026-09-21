@@ -121,8 +121,11 @@ Proof:
   zero after the check.
 - After story-branch merge, ProductManagement passed 164 tests / 731
   assertions; Pint passed 667 files; PHPStan reported no errors; and vendor
-  TypeScript, ESLint, Prettier, and production build passed. Release promotion
-  remains a separate approval boundary.
+  TypeScript, ESLint, Prettier, and production build passed before the approved
+  release promotion below.
+- The approved release promotion is complete: backend `release-next` is at
+  `c532c40` and vendor `release-next` is at `811550d`. Post-promotion backend
+  tests (164 / 731) and vendor production build passed.
 
 ## Product Image Storage and Serving
 

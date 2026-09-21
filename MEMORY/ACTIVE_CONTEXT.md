@@ -849,13 +849,17 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
 - The verified phase was then merged into the product-authoring story branches:
   backend `product-authoring-pluggable-families/main` at `2a85bcf` and vendor
   `product-authoring-pluggable-families` at `9df96cb`, both pushed. Backend
-  `release-next` remains `df7fa7f` and vendor `release-next` remains `ba17fba`;
-  neither release branch was changed.
+  At that story-branch checkpoint, backend `release-next` was `df7fa7f` and
+  vendor `release-next` was `ba17fba`.
 - Post-merge story-branch validation is green: ProductManagement 164 tests /
   731 assertions, Pint 667 files, PHPStan no errors, vendor TypeScript,
   ESLint, Prettier, and production build all passed. The temporary Compose
-  services were stopped after validation. Release-next promotion is the next
-  explicit approval boundary.
+  services were stopped after validation; promotion followed with explicit
+  approval below.
+- Promotion was approved and completed: backend `release-next` is pushed at
+  `c532c40`, vendor `release-next` is pushed at `811550d`. Post-promotion
+  ProductManagement again passed 164 tests / 731 assertions and the vendor
+  production build passed; temporary Compose services were stopped afterward.
 - ProductManagement passed 164 tests / 731 assertions. The direct edit test
   passed 1 / 11 assertions, including target UUID preservation, edited value,
   `PENDING` visibility, committed draft, and active-draft index resume.

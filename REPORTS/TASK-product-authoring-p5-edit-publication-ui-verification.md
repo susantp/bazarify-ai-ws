@@ -36,8 +36,15 @@
   ProductManagement suite: 164 tests / 731 assertions.
 - Containerized Pint passed 667 files and PHPStan reported no errors. The vendor
   story passed TypeScript, ESLint, Prettier, and the production build.
-- Backend and vendor `release-next` refs were left unchanged. Promotion is a
-  separate explicit approval boundary.
+- At the story-branch gate, backend and vendor `release-next` refs were still
+  `df7fa7f` and `ba17fba`; promotion followed after explicit approval.
+
+## Release-next promotion
+
+- After explicit approval, backend `release-next` was promoted and pushed at
+  `c532c40`; vendor `release-next` was promoted and pushed at `811550d`.
+- Post-promotion checks passed: ProductManagement 164 tests / 731 assertions
+  and the vendor production build. Temporary Compose services were stopped.
 
 ## Cleanup
 
