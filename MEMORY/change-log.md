@@ -1,5 +1,13 @@
 # Memory Change Log
 
+## 2026-09-21 — Merged and pushed the verified P5 story branches
+
+- The verified resumable create/edit and publication phase was merged into the
+  backend story branch as `2a85bcf` and the vendor story branch as `9df96cb`.
+- Backend `release-next` remains `df7fa7f` and vendor `release-next` remains
+  `ba17fba`; no release merge was performed. Brain remains pushed at
+  `8b46aa9`.
+
 ## 2026-09-20 — Wired and verified draft media in the vendor authoring UI
 
 - Connected the existing `useProductDraft` upload/delete callbacks to the

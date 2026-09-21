@@ -846,6 +846,11 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   resume assertion; vendor commit `bed070a` adds the administrator-only
   publication route/action/control and response-shape/hydration fixes. Both
   are pushed on `codex/product-authoring-resumable-mutation-p2`.
+- The verified phase was then merged into the product-authoring story branches:
+  backend `product-authoring-pluggable-families/main` at `2a85bcf` and vendor
+  `product-authoring-pluggable-families` at `9df96cb`, both pushed. Backend
+  `release-next` remains `df7fa7f` and vendor `release-next` remains `ba17fba`;
+  neither release branch was changed.
 - ProductManagement passed 164 tests / 731 assertions. The direct edit test
   passed 1 / 11 assertions, including target UUID preservation, edited value,
   `PENDING` visibility, committed draft, and active-draft index resume.

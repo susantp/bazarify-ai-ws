@@ -20,3 +20,10 @@
   the inspection view and made timestamps hydration-stable.
 - Commit: `bed070a` on
   `codex/product-authoring-resumable-mutation-p2`.
+
+## Story-branch delivery
+
+- The verified phase was merged and pushed to backend story branch
+  `product-authoring-pluggable-families/main` as `2a85bcf` and vendor story
+  branch `product-authoring-pluggable-families` as `9df96cb`.
+- The `release-next` branches were intentionally left unchanged.

@@ -108,7 +108,9 @@ Implementation:
 
 Proof:
 - Backend `d2303af`/`22f5f28` and vendor `bed070a` are pushed on
-  `codex/product-authoring-resumable-mutation-p2`.
+  `codex/product-authoring-resumable-mutation-p2`; the verified phase is merged
+  into backend story `product-authoring-pluggable-families/main` at `2a85bcf`
+  and vendor story `product-authoring-pluggable-families` at `9df96cb`.
 - ProductManagement passed 164 tests / 731 assertions; vendor TypeScript,
   ESLint, Prettier, and production build passed.
 - In-app Browser verified admin publication success and non-admin Publish
