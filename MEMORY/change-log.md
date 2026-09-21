@@ -1466,3 +1466,14 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   targeted PHPStan, Pint, route, Octane, and residue checks green. The
   publication API is documented as a separate backend boundary; no vendor
   publication UI or Browser publication walkthrough was claimed.
+
+- 2026-09-21: closed the remaining P5 proof/UI slice. Backend `d2303af`
+  verifies full private edit finalization and active-draft resume while
+  preserving the target product UUID and non-public `PENDING` status. Vendor
+  `bed070a` adds the admin-only Publish control over the existing publication
+  endpoint, preserves non-admin visibility boundaries, and handles partial
+  publication responses safely. ProductManagement passed 164 tests / 726
+  assertions; vendor TypeScript, lint, format, build, and in-app Browser
+  admin/non-admin checks passed. Exact fresh-tab edit reload remains a smoke
+  evidence follow-up; the backend resume contract is covered. No standalone
+  state machine was added.

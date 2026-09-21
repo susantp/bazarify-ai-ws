@@ -19,5 +19,6 @@
 - `a3174d1` — block the direct pending-publication bypass, pushed to the same
   backend phase branch.
 
-No vendor source or database migration changed in this slice. Approval remains
-non-public and the reusable ticket boundary remains unchanged.
+Approval remains non-public and the reusable ticket boundary remains unchanged.
+The admin-facing vendor control is documented in the paired
+`TASK-product-authoring-p5-edit-publication-ui-*` reports.

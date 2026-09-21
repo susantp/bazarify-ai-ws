@@ -21,5 +21,5 @@ so admin review remains decoupled from draft create/edit and publication.
 
 This slice owns the backend publication contract and regression coverage. The
 vendor review UI remains responsible for review-state transitions; it does not
-silently publish approved products. A dedicated admin publication UI and its
-browser walkthrough remain a later bounded slice if product owners require one.
+silently publish approved products. The follow-up admin publication UI now
+consumes this contract in the paired edit/publication UI slice.

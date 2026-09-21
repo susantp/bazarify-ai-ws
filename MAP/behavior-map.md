@@ -83,6 +83,39 @@ Proof:
 - In-app Browser verifies the administrator queue and ticket detail surface
   with no console errors; the temporary fixture was removed after verification.
 
+## Product Authoring Resume and Publication Boundary (2026-09-21)
+
+Intent:
+- Keep private create/edit drafts resumable while separating administrator
+  review approval from the final public publication action.
+
+Must preserve:
+- Edit approval updates the existing product identity through the common
+  finalizer and leaves the resulting product `PENDING`.
+- The vendor draft index returns the owner's active edit draft, target product,
+  current step, and saved payload so a resumed edit can reopen its last step.
+- Only administrators see and can invoke `PENDING -> ACTIVE` Publish; the
+  generic status route cannot bypass the dedicated publication endpoint.
+- Review, create/edit, and publication remain separate boundaries. No
+  standalone state-machine framework is introduced.
+
+Implementation:
+- Backend edit regression:
+  `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/tests/Feature/Http/Controllers/Product/ProductDraftControllerTest.php`
+- Vendor publication action/view:
+  `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/actions/product.ts`
+  and `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/components/client/product/ProductInspectionView.tsx`
+
+Proof:
+- Backend `d2303af` and vendor `bed070a` are pushed on
+  `codex/product-authoring-resumable-mutation-p2`.
+- ProductManagement passed 164 tests / 726 assertions; vendor TypeScript,
+  ESLint, Prettier, and production build passed.
+- In-app Browser verified admin publication success and non-admin Publish
+  hiding. The edit UI advanced through Steps 1–4 and backend resume/index
+  assertions passed; exact fresh-tab edit reload remains a smoke-evidence
+  follow-up after fixture cleanup.
+
 ## Product Image Storage and Serving
 
 Mapped files / patterns:

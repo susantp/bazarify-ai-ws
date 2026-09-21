@@ -17,12 +17,12 @@
 
 The in-app Browser verification for this workstream covered the vendor admin
 review queue/detail and review-state projection in the already pushed vendor
-slice; console warnings and errors were empty and its temporary fixture was
-removed. Publication itself is an API-only backend action in this slice, so no
-publication browser walkthrough or vendor publication control was claimed.
+slice. The paired edit/publication UI slice then verified admin publication
+success and non-admin Publish hiding; its exact evidence is in
+`TASK-product-authoring-p5-edit-publication-ui-verification.md`.
 
 ## Scope boundary
 
 Approved products remain `PENDING` until an authorized administrator calls the
-dedicated publication action. A future admin publication UI can consume this
+dedicated publication action. The vendor admin publication UI consumes this
 contract without coupling publication back into create/edit or review routing.

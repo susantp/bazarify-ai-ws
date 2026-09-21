@@ -838,6 +838,23 @@ On 2026-09-14 all repositories were moved under /Users/apache/techbizz/bazzarify
   `REPORTS/TASK-product-authoring-p5-publication-analysis.md`,
   `REPORTS/TASK-product-authoring-p5-publication-implementation.md`, and
   `REPORTS/TASK-product-authoring-p5-publication-verification.md`.
-- Remaining scope is direct happy-path edit coverage and, if required, a
-  separately authorized admin publication UI. No publication browser
-  walkthrough is claimed for this API-only slice.
+
+## P5 edit and publication UI completion (2026-09-21)
+
+- The previously deferred proof/UI layers are now complete. Backend commit
+  `d2303af` adds direct edit approval coverage plus the vendor draft-index
+  resume assertion; vendor commit `bed070a` adds the administrator-only
+  publication route/action/control and response-shape/hydration fixes. Both
+  are pushed on `codex/product-authoring-resumable-mutation-p2`.
+- ProductManagement passed 164 tests / 726 assertions. The direct edit test
+  passed 1 / 11 assertions, including target UUID preservation, edited value,
+  `PENDING` visibility, committed draft, and active-draft index resume.
+  Vendor TypeScript, ESLint, Prettier, and production build passed.
+- In-app Browser verified admin publication success and non-admin Publish
+  hiding. The edit UI advanced through Steps 1–4 and backend persistence
+  returned the draft at `review` with progress counts. Exact fresh-tab visual
+  reload was not repeated after fixture cleanup; the backend resume assertion
+  is the authoritative proof for this slice.
+- No standalone state-machine framework was introduced. Temporary marker
+  products and drafts were absent after cleanup. Paired evidence is in
+  `REPORTS/TASK-product-authoring-p5-edit-publication-ui-{analysis,implementation,verification}.md`.
