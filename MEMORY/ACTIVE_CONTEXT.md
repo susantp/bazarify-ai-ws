@@ -1,5 +1,26 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 75 (2026-09-23)
+
+- Slice 75 migrated `AddressSettingScreen` from the legacy `ContentWrapper`,
+  `ThemedText`, and NativeWind link styling to owned `PageContent`, `Box`, and
+  `Button` boundaries. The address-list handoff, create-address route, and
+  update callback flow remain preserved.
+- Feature commit `a6c280b` was pushed on
+  `codex/mobile-design-system-slice75-address-settings` and merged/pushed to
+  the story at `dcec2ff` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused AddressSetting Jest, TypeScript, touched-file
+  Prettier, and `git diff --check`. The focused test retains the existing
+  FlatList/Jest open-handle warning and was run with `--forceExit` after passing.
+  Touched-file ESLint remains blocked by the pre-existing ESLint 9/AJV
+  `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 42.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice75-address-settings-{implementation,verification}.md`.
+- Continue with the next cohesive surface; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 74 (2026-09-23)
 
 - Slice 74 migrated permission settings from NativeWind and direct native

@@ -50,7 +50,28 @@ Current refs:
   `3bcd09d`; Slice 68 is merged at `a522ff7`; Slice 69 is merged at
   `6c27afa`; Slice 70 is merged at `59be281`; Slice 71 is merged at
   `e11970c`; Slice 72 is merged at `aa302b4`; Slice 73 is merged at
-  `418624d`; Slice 74 is merged at `f6b2c45`.
+  `418624d`; Slice 74 is merged at `f6b2c45`; Slice 75 is merged at
+  `dcec2ff`.
+
+## Completed Slice 75
+
+Slice 75 migrated `AddressSettingScreen` from the legacy `ContentWrapper`,
+`ThemedText`, and NativeWind link styling to owned `PageContent`, `Box`, and
+`Button` boundaries. The address-list handoff, create-address route, and update
+callback flow remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice75-address-settings` at `a6c280b`, pushed,
+and merged into the story at `dcec2ff`.
+
+Verification passed: focused AddressSetting Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. The focused test retains the existing
+FlatList/Jest open-handle warning and was run with `--forceExit` after passing.
+Touched-file ESLint remains blocked by the pre-existing ESLint 9/AJV
+`missingRefs`/`defaultMeta` crash. The remaining audited NativeWind file count
+is 42.
+
+The next slice remains selected from the remaining surfaces.
 
 ## Completed Slice 74
 
