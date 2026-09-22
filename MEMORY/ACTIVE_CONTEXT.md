@@ -1,6 +1,27 @@
 # Active Task
 
-## Current continuation — mobile design-system Slice 3 (2026-09-22)
+## Current continuation — mobile design-system Slice 10 (2026-09-23)
+
+- Slice 10 migrated the Messages center to the owned design-system
+  primitives and a reusable, data-driven `MessageTimeline`. Message banner
+  and action presentation no longer use NativeWind; message content is kept
+  in dedicated data modules and the existing routes and navigation remain
+  unchanged.
+- Feature commit `74f2880` was pushed on
+  `codex/mobile-design-system-slice10-message-center` and merged/pushed to the
+  story at `2977741` on `mobile-design-system/main`. `release-next` remains
+  unchanged.
+- Verification passed: TypeScript, 6 focused Jest suites / 8 tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+  The existing host loaded in the in-app Browser with no console warnings or
+  errors; a fresh unauthenticated tab redirected the private Messages route to
+  the public Home shell, so authenticated Messages rendering remains a
+  follow-up verification boundary.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice10-message-center-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
 
 - Slice 2 was committed as `0c20291` on
   `codex/mobile-design-system-slice2-primitives`, pushed, verified on the

@@ -15,12 +15,13 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `a4f9759` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `2977741` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
   `1ef5844`; the ExpoMaps runtime repair is merged at `51cfed7`; Slice 9 is
-  merged at `a4f9759`. This remains separate from `release-next`.
+  merged at `a4f9759`; Slice 10 is merged at `2977741`. This remains separate
+  from `release-next`.
 
 ## Completed Slice 2
 
@@ -129,6 +130,26 @@ was committed on `codex/mobile-design-system-slice9-message-feeds` at
 
 Verification passed on the merged story: TypeScript, 8 focused suites / 11
 tests, touched-file Prettier, and diff checks.
+
+## Completed Slice 10
+
+Slice 10 migrated the Messages center route to the owned `PageContent`,
+`Box`, `Text`, and `Icon` contracts. `MessageBanner` and `MessageAction` now
+use token-backed native primitives, while `MessageTimeline` and its data
+module provide a reusable mixed activity/promotion feed. Existing route paths,
+navigation callbacks, content, and message types remain unchanged.
+
+It was committed on
+`codex/mobile-design-system-slice10-message-center` at `74f2880`, pushed, and
+merged into the story at `2977741`.
+
+Verification passed on the merged story: TypeScript, 6 focused Jest suites / 8
+tests, touched-file Prettier, and `git diff --check`. Touched-file ESLint is
+blocked by the repository's pre-existing ESLint 9/AJV integration crash. The
+existing mobile host loaded in the in-app Browser with no console warnings or
+errors; a fresh unauthenticated tab redirected the private Messages route to
+the public Home shell, so authenticated Messages rendering remains a follow-up
+verification boundary.
 
 ## Completed Slice 1
 
