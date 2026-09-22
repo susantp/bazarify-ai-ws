@@ -1,5 +1,27 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 21 (2026-09-23)
+
+- Slice 21 migrated the shared `ProductCard` used by Home, vendor, and search
+  surfaces to owned `Pressable`, `Box`, `Text`, and `Image` contracts. Product
+  navigation, responsive columns, inventory messages, free-delivery slot, and
+  unavailable opacity remain preserved while colors and spacing use the theme.
+- Feature commit `5fc2b11` was pushed on
+  `codex/mobile-design-system-slice21-product-card` and merged/pushed to the
+  story at `c8b04d2` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 2 focused Jest suites
+  / 2 tests, touched-file Prettier, and `git diff --check`. Touched-file
+  ESLint remains blocked by the pre-existing ESLint 9/AJV
+  `missingRefs`/`defaultMeta` crash. The existing host rendered Home with no
+  console errors; only the known Reanimated reduced-motion and deprecated
+  `pointerEvents` development warnings appeared.
+- The remaining audited NativeWind file count is 100.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice21-product-card-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 20 (2026-09-23)
 
 - Slice 20 migrated the Home `FlashDealsProductCard` to owned `Pressable`,
