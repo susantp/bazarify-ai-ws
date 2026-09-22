@@ -15,8 +15,32 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `68a04a9` — story rebuilt from the
-  promoted release-next and Slice 1 merged into it.
+- `origin/mobile-design-system/main`: `bfcd80f` — Slice 1, Slice 2, and Slice
+  3 are merged and pushed to the story branch. This remains separate from
+  `release-next`.
+
+## Completed Slice 2
+
+Slice 2 added cohesive typed primitives, controls, feedback states, and media
+adapters under the owned design-system boundary. It was committed on
+`codex/mobile-design-system-slice2-primitives` at `0c20291`, pushed, and merged
+into the story at `feadf9c`.
+
+Verification passed on the merged story: TypeScript, the focused design-system
+contract suite (3 tests), touched-file Prettier, and diff checks. Targeted
+ESLint remains blocked by the recorded repository-wide ESLint 9/AJV crash.
+
+## Completed Slice 3
+
+Slice 3 routes the legacy `ThemedText` and `ThemedView` compatibility adapters
+through the owned Bazarify primitives, adds semantic compact typography tokens,
+and verifies legacy variants and custom colors. It was committed on
+`codex/mobile-design-system-slice3-compatibility` at `bbde36f`, pushed, and
+merged into the story at `bfcd80f`.
+
+Verification passed on the merged story: TypeScript, both focused suites (5
+tests total), touched-file Prettier, and diff checks. Host edits to
+`package.json` and `scripts/android-build-steps-dev.sh` were left uncommitted.
 
 ## Completed Slice 1
 
@@ -36,8 +60,8 @@ Verification on the rebased slice/story:
 
 ## Next slices
 
-1. Extract typed primitives and layout components from the audited mobile UI,
-   keeping React Native and React Native Web-compatible contracts.
+1. Add owned page/content layout compositions and migrate one bounded screen
+   boundary, keeping React Native and React Native Web-compatible contracts.
 2. Migrate bounded NativeWind call sites to the owned tokens/primitives while
    preserving screen behavior and route contracts.
 3. Move remaining domain UI to reusable data-driven components and remove

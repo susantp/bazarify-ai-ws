@@ -1,6 +1,27 @@
 # Active Task
 
-## Current continuation — mobile design-system Slice 2 (2026-09-22)
+## Current continuation — mobile design-system Slice 3 (2026-09-22)
+
+- Slice 2 was committed as `0c20291` on
+  `codex/mobile-design-system-slice2-primitives`, pushed, verified on the
+  merged story, and merged/pushed to `mobile-design-system/main` at
+  `feadf9c`.
+- Slice 3 was then branched from `feadf9c` as
+  `codex/mobile-design-system-slice3-compatibility`. It routes the legacy
+  `ThemedText` and `ThemedView` adapters through the owned Bazarify primitives,
+  adds semantic compact typography tokens, and adds compatibility tests. It was
+  committed as `bbde36f`, pushed, verified, and merged/pushed to the story at
+  `bfcd80f`.
+- Story verification after the Slice 3 merge: TypeScript passed; both focused
+  suites passed (2 suites / 5 tests); touched-file Prettier and diff checks
+  passed. The host's unrelated edits to `package.json` and
+  `scripts/android-build-steps-dev.sh` remain uncommitted and were excluded.
+- The next bounded slice is layout compatibility: introduce owned page/content
+  composition adapters and migrate a small screen boundary without broad
+  route rewrites. Continue branching from and merging into the story; do not
+  promote to `release-next` without explicit approval.
+
+## Completed mobile design-system Slice 2 (2026-09-22)
 
 - Slice 2 is implemented but not committed on
   `codex/mobile-design-system-slice2-primitives`, based on story commit
@@ -20,8 +41,9 @@
   available in Expo Go.
 - TypeScript, focused Jest (1 suite / 3 tests), Prettier, and diff checks pass.
   Targeted ESLint is blocked by the existing ESLint 9/AJV integration crash.
-- The branch is at the Verification Gate. Commit/cleanup require explicit
-  approval, and the story branch remains untouched.
+- Slice 2 was at the Verification Gate before the approved commit/merge cycle;
+  its paired Brain reports are the implementation and verification reports
+  immediately below this checkpoint.
 
 ## Laravel Cloud ext-http removal (2026-09-21)
 
