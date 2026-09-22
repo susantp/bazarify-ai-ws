@@ -43,7 +43,26 @@ Current refs:
   Slice 53 is merged at `00d8afa`; Slice 54 is merged at `feb4649`; Slice 55
   is merged at `b8314e2`; Slice 56 is merged at `10b10a5`; Slice 57 is merged
   at `378bb58`; Slice 58 is merged at `b442836`; Slice 59 is merged at
-  `6ea73fa`.
+  `6ea73fa`; Slice 60 is merged at `a915de0`.
+
+## Completed Slice 60
+
+Slice 60 migrated `CODPaymentBottomActionView` from NativeWind, ThemedText,
+and the platform Pressable to owned `Box`, `Text`, and `Button` contracts. The
+subtotal, cash-payment fee, total, action label, and submit callback remain
+preserved.
+
+It was committed on
+`codex/mobile-design-system-slice60-cod-payment-action` at `2c35b7c`, pushed,
+and merged into the story at `a915de0`.
+
+Verification passed: TypeScript, the focused COD-payment-action Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 58.
+
+The next slice remains selected from the remaining checkout/payment/shared
+surfaces.
 
 ## Completed Slice 59
 

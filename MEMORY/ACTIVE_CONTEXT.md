@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 60 (2026-09-23)
+
+- Slice 60 migrated `CODPaymentBottomActionView` from NativeWind, ThemedText,
+  and the platform Pressable to owned `Box`, `Text`, and `Button` contracts.
+  The subtotal, cash-payment fee, total, action label, and submit callback
+  remain preserved.
+- Feature commit `2c35b7c` was pushed on
+  `codex/mobile-design-system-slice60-cod-payment-action` and merged/pushed to
+  the story at `a915de0` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused COD-payment-action Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 58.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice60-cod-payment-action-{implementation,verification}.md`.
+- Continue with the next bounded checkout/payment/shared slice; do not promote
+  to `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 59 (2026-09-23)
 
 - Slice 59 migrated `ImePayPaymentBottomActionView` from NativeWind and the
