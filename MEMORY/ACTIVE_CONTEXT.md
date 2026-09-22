@@ -1,5 +1,26 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 85 (2026-09-23)
+
+- Slice 85 migrated `CategoryBrowseScreen` from NativeWind header/list wrappers
+  and legacy `ThemedText`/color styling to owned `Box` and `Text` contracts.
+  Query-backed category refinement, nested route resolution, product rendering,
+  loading, and empty-state behavior remain preserved.
+- Feature commit `5a19851` was pushed on
+  `codex/mobile-design-system-slice85-category-browse` and merged/pushed to the
+  story at `a576a17` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused CategoryBrowseScreen Jest (1 test),
+  TypeScript, touched-file Prettier, and `git diff --check`. Jest retained its
+  existing open-handle warning after the passing assertion. Touched-file ESLint
+  remains blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta`
+  crash.
+- The remaining audited NativeWind file count is 28.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice85-category-browse-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 84 (2026-09-23)
 
 - Slice 84 migrated `TopBar` from NativeWind/className layout and

@@ -55,7 +55,27 @@ Current refs:
   `e430ad3`; Slice 78 is merged at `dd28a5d`; Slice 79 is merged at
   `7fc2e74`; Slice 80 is merged at `867f6be`; Slice 81 is merged at
   `6b1eac7`; Slice 82 is merged at `6d058c0`; Slice 83 is merged at
-  `0a777c8`; Slice 84 is merged at `eefd208`.
+  `0a777c8`; Slice 84 is merged at `eefd208`; Slice 85 is merged at
+  `a576a17`.
+
+## Completed Slice 85
+
+Slice 85 migrated `CategoryBrowseScreen` from NativeWind header/list wrappers
+and legacy `ThemedText`/color styling to owned `Box` and `Text` contracts.
+Query-backed category refinement, nested route resolution, product rendering,
+loading, and empty-state behavior remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice85-category-browse` at `5a19851`, pushed, and
+merged into the story at `a576a17`.
+
+Verification passed: focused CategoryBrowseScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Jest retained its existing
+open-handle warning after the passing assertion. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+remaining audited NativeWind file count is 28.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 84
 
