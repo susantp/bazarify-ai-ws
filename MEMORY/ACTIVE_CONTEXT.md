@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 64 (2026-09-23)
+
+- Slice 64 migrated the shared `DemoModalComponent` shell from NativeWind and
+  legacy color constants to owned `Box`, `Icon`, `Text`, theme, and native
+  `Pressable` contracts. Bottom/center presentation, backdrop behavior, close
+  actions, safe-area handling, and children remain preserved.
+- Feature commit `1e0d703` was pushed on
+  `codex/mobile-design-system-slice64-demo-modal` and merged/pushed to the
+  story at `4b64419` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused modal Jest tests, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 54.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice64-demo-modal-{implementation,verification}.md`.
+- Continue with the next bounded shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 63 (2026-09-23)
 
 - Slice 63 migrated the reusable `PolygonButton` from NativeWind and

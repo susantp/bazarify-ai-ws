@@ -45,7 +45,25 @@ Current refs:
   at `378bb58`; Slice 58 is merged at `b442836`; Slice 59 is merged at
   `6ea73fa`; Slice 60 is merged at `a915de0`; Slice 61 is merged at
   `5fe43f2`; Slice 62 is merged at `a5a5f12`; Slice 63 is merged at
-  `bbe3f04`.
+  `bbe3f04`; Slice 64 is merged at `4b64419`.
+
+## Completed Slice 64
+
+Slice 64 migrated the shared `DemoModalComponent` shell from NativeWind and
+legacy color constants to owned `Box`, `Icon`, `Text`, theme, and native
+`Pressable` contracts. Bottom/center presentation, backdrop behavior, close
+actions, safe-area handling, and children remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice64-demo-modal` at `1e0d703`, pushed, and
+merged into the story at `4b64419`.
+
+Verification passed: TypeScript, the focused modal Jest suite, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV integration crash. The remaining audited NativeWind
+file count is 54.
+
+The next slice remains selected from the remaining shared surfaces.
 
 ## Completed Slice 63
 
