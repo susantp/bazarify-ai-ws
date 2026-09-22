@@ -23,6 +23,26 @@
 - Continue with the next bounded story slice; do not promote to `release-next`
   without explicit approval.
 
+## Current continuation — mobile design-system Slice 15 (2026-09-23)
+
+- Slice 15 migrated the shared `TopBarIcons` heart/cart action cluster to
+  owned `Box` and `Icon` contracts. Cart routing and item-count badge behavior
+  remain preserved for the home and search headers.
+- Feature commit `7d007f0` was pushed on
+  `codex/mobile-design-system-slice15-topbar-actions` and merged/pushed to the
+  story at `76e4b4d` on `mobile-design-system/main`. `release-next` remains
+  unchanged.
+- Verification passed: TypeScript, 11 focused Jest suites / 13 tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+  The public Home route rendered the heart and cart controls in the existing
+  host with no console errors; only the known Reanimated reduced-motion and
+  deprecated `pointerEvents` development warnings appeared.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice15-topbar-actions-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 14 (2026-09-23)
 
 - Slice 14 migrated shared `SectionHeader` and `PageTitle` typography/layout
