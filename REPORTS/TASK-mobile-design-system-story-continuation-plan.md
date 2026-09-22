@@ -17,8 +17,8 @@ Current refs:
   the promoted release-next and verified.
 - `origin/mobile-design-system/main`: `bfcd80f` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
-  `7d5f118`; Slice 5 is now merged at `bff2066`. This remains separate from
-  `release-next`.
+  `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
+  `21091a0`. This remains separate from `release-next`.
 
 ## Completed Slice 2
 
@@ -70,6 +70,17 @@ tests total), touched-file Prettier, and diff checks. Host edits to
 `package.json`, `bun.lock`, and `scripts/android-build-steps-dev.sh` remain
 outside the story commits.
 
+## Completed Slice 6
+
+Slice 6 migrated the account settings route to the owned `PageContent` and
+`Button` contracts. The settings data, navigation, and logout hook remain
+unchanged; only raw layout/action primitives were replaced. It was committed
+on `codex/mobile-design-system-slice6-settings-migration` at `3837903`, pushed,
+and merged into the story at `21091a0`.
+
+Verification passed on the merged story: TypeScript, four focused suites (7
+tests total), the migrated route's Prettier check, and its diff check.
+
 ## Completed Slice 1
 
 Slice 1 owns typed Bazarify tokens and the theme provider, adds an owned
@@ -88,8 +99,9 @@ Verification on the rebased slice/story:
 
 ## Next slices
 
-1. Migrate one bounded screen boundary to the owned page/content compositions,
-   keeping React Native and React Native Web-compatible contracts.
+1. Migrate the next bounded screen boundary to the owned page/content and
+   control compositions, keeping React Native and React Native Web-compatible
+   contracts.
 2. Migrate bounded NativeWind call sites to the owned tokens/primitives while
    preserving screen behavior and route contracts.
 3. Move remaining domain UI to reusable data-driven components and remove

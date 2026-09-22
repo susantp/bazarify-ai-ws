@@ -31,6 +31,12 @@
   existing className layout callers. Feature commit `994de30` was pushed and
   merged into the story at `bff2066`. The merged story passed TypeScript, 4
   focused suites / 7 tests, touched-file Prettier, and diff checks.
+- Slice 6 is now complete: the account settings route consumes `PageContent`
+  and the owned `Button` for logout, removing its raw action/text primitives
+  without changing the settings data, navigation, or logout hook. Feature
+  commit `3837903` was pushed and merged into the story at `21091a0`. The
+  merged story passed TypeScript, 4 focused suites / 7 tests, route Prettier,
+  and diff checks.
 - Continue branching from and merging into the story; do not promote to
   `release-next` without explicit approval. Host edits to `package.json`,
   `bun.lock`, and `scripts/android-build-steps-dev.sh` remain uncommitted and
