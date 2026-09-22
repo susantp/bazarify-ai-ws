@@ -1,5 +1,29 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 18 (2026-09-23)
+
+- Slice 18 migrated the Home delivery/location bar to the owned `Box`, `Text`,
+  `Icon`, and `Pressable` contracts. The existing location error, refresh
+  action, address text, and chooser modal behavior remain intact; the existing
+  Home caller now uses a style contract.
+- Slice 18 also added a semantic `locationBar` theme color token so the
+  existing blue location surface is represented by the owned design system.
+- Feature commit `d6cd1e6` was pushed on
+  `codex/mobile-design-system-slice18-delivery-bar` and merged/pushed to the
+  story at `aae4f86` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 3 focused Jest suites
+  / 5 tests, touched-file Prettier, and `git diff --check`. Touched-file
+  ESLint remains blocked by the pre-existing ESLint 9/AJV
+  `missingRefs`/`defaultMeta` crash. The existing host rendered the Home
+  location bar and refresh action with no console errors; only the known
+  Reanimated reduced-motion and deprecated `pointerEvents` development
+  warnings appeared.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice18-delivery-bar-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 17 (2026-09-23)
 
 - Slice 17 extracted the home search launcher into the owned, cross-platform
