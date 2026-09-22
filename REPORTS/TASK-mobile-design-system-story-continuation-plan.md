@@ -49,7 +49,25 @@ Current refs:
   `2a74ab5`; Slice 66 is merged at `5aade38`; Slice 67 is merged at
   `3bcd09d`; Slice 68 is merged at `a522ff7`; Slice 69 is merged at
   `6c27afa`; Slice 70 is merged at `59be281`; Slice 71 is merged at
-  `e11970c`.
+  `e11970c`; Slice 72 is merged at `aa302b4`.
+
+## Completed Slice 72
+
+Slice 72 migrated the language settings list from NativeWind and direct native
+image/text/view styling to owned `PageContent`, `Box`, `Text`, `Image`, theme,
+and typed native styles. The data-driven language list and one-default-language
+switch behavior remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice72-language-settings` at `b21bb76`, pushed,
+and merged into the story at `aa302b4`.
+
+Verification passed: focused LanguageSetting Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 45.
+
+The next slice is the next cohesive settings surface.
 
 ## Completed Slice 71
 

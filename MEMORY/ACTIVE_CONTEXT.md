@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 72 (2026-09-23)
+
+- Slice 72 migrated the language settings list from NativeWind and direct
+  native image/text/view styling to owned `PageContent`, `Box`, `Text`,
+  `Image`, theme, and typed native styles. The data-driven language list and
+  one-default-language switch behavior remain preserved.
+- Feature commit `b21bb76` was pushed on
+  `codex/mobile-design-system-slice72-language-settings` and merged/pushed to
+  the story at `aa302b4` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused LanguageSetting Jest, TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 45.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice72-language-settings-{implementation,verification}.md`.
+- Continue with Slice 73 on the next cohesive settings surface; do not promote
+  to `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 71 (2026-09-23)
 
 - Slice 71 migrated `TermsPolicyScreen` from NativeWind, `TouchableOpacity`,
