@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 34 (2026-09-23)
+
+- Slice 34 migrated `AskQuestionBox` to owned `Box`, `Text`, and `Pressable`
+  contracts. The inline question SVG, panel border/spacing, question heading,
+  and sign-in prompt remain preserved.
+- Feature commit `78bdc27` was pushed on
+  `codex/mobile-design-system-slice34-question-box` and merged/pushed to the
+  story at `e401e14` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 3 focused Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 86.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice34-question-box-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 33 (2026-09-23)
 
 - Slice 33 migrated `SpecialSaleBanner` to owned `Box` and `Text` contracts.
