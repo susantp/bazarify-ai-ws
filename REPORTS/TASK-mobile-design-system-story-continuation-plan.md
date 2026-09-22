@@ -48,7 +48,25 @@ Current refs:
   `bbe3f04`; Slice 64 is merged at `4b64419`; Slice 65 is merged at
   `2a74ab5`; Slice 66 is merged at `5aade38`; Slice 67 is merged at
   `3bcd09d`; Slice 68 is merged at `a522ff7`; Slice 69 is merged at
-  `6c27afa`.
+  `6c27afa`; Slice 70 is merged at `59be281`.
+
+## Completed Slice 70
+
+Slice 70 migrated `FaqScreen` from NativeWind and direct native text/view
+styling to owned `PageContent`, `Box`, `Text`, `Icon`, theme, and typed native
+styles. The data-driven FAQ accordion and per-item toggle behavior remain
+preserved.
+
+It was committed on
+`codex/mobile-design-system-slice70-faq-screen` at `6d21414`, pushed, and
+merged into the story at `59be281`.
+
+Verification passed: focused FAQ Jest, TypeScript, touched-file Prettier, and
+`git diff --check`. Touched-file ESLint remains blocked by the pre-existing
+ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining audited
+NativeWind file count is 47.
+
+The next slice is the next cohesive settings surface.
 
 ## Completed Slice 69
 

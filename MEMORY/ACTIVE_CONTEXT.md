@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 70 (2026-09-23)
+
+- Slice 70 migrated `FaqScreen` from NativeWind and direct native text/view
+  styling to owned `PageContent`, `Box`, `Text`, `Icon`, theme, and typed
+  native styles. The data-driven FAQ accordion and per-item toggle behavior
+  remain preserved.
+- Feature commit `6d21414` was pushed on
+  `codex/mobile-design-system-slice70-faq-screen` and merged/pushed to the
+  story at `59be281` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused FAQ Jest, TypeScript, touched-file Prettier,
+  and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 47.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice70-faq-screen-{implementation,verification}.md`.
+- Continue with Slice 71 on the next cohesive settings surface; do not promote
+  to `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 69 (2026-09-23)
 
 - Slice 69 migrated `AddressListComponent` from NativeWind and direct native
