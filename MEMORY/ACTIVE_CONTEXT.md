@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 81 (2026-09-23)
+
+- Slice 81 migrated `VendorBanner` from NativeWind and direct native touchable,
+  text, and icon styling to owned `Box`, `Text`, `Icon`, theme, and native
+  `Pressable` boundaries. Query-backed store identity and the Follow/Chat
+  actions remain preserved.
+- Feature commit `2b7641a` was pushed on
+  `codex/mobile-design-system-slice81-vendor-banner` and merged/pushed to the
+  story at `6b1eac7` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused VendorBanner Jest, TypeScript, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 36.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice81-vendor-banner-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 80 (2026-09-23)
 
 - Slice 80 migrated the standalone `FullNameInput` helper from NativeWind and

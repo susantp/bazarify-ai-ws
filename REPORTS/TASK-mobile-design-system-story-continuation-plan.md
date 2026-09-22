@@ -53,7 +53,26 @@ Current refs:
   `418624d`; Slice 74 is merged at `f6b2c45`; Slice 75 is merged at
   `dcec2ff`; Slice 76 is merged at `46c10ab`; Slice 77 is merged at
   `e430ad3`; Slice 78 is merged at `dd28a5d`; Slice 79 is merged at
-  `7fc2e74`; Slice 80 is merged at `867f6be`.
+  `7fc2e74`; Slice 80 is merged at `867f6be`; Slice 81 is merged at
+  `6b1eac7`.
+
+## Completed Slice 81
+
+Slice 81 migrated `VendorBanner` from NativeWind and direct native touchable,
+text, and icon styling to owned `Box`, `Text`, `Icon`, theme, and native
+`Pressable` boundaries. Query-backed store identity and the Follow/Chat actions
+remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice81-vendor-banner` at `2b7641a`, pushed, and
+merged into the story at `6b1eac7`.
+
+Verification passed: focused VendorBanner Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 36.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 80
 
