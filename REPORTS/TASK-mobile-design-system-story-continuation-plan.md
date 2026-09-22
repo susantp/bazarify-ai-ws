@@ -15,7 +15,7 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `3ba8f9c` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `e650088` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
@@ -33,7 +33,23 @@ Current refs:
   is merged at `b0a4fcb`; Slice 32 is merged at `247d834`. This remains
   separate from `release-next`; Slice 33 is merged at `9ad0671`; Slice 34 is
   merged at `e401e14`; Slice 35 is merged at `ee79fd2`; Slice 36 is merged at
-  `3ba8f9c`.
+  `3ba8f9c`; Slice 37 is merged at `e650088`.
+
+## Completed Slice 37
+
+Slice 37 migrated `ProductReviewBox` to a data-driven review collection
+rendered with owned `Box`, `Image`, `Text`, and `Icon` contracts. Review
+content, ratings, horizontal carousel behavior, and visible copy remain
+preserved; unstable `randomUUID()` keys were replaced with stable IDs.
+
+It was committed on
+`codex/mobile-design-system-slice37-product-reviews` at `cc6792b`, pushed, and
+merged into the story at `e650088`.
+
+Verification passed on the merged story: TypeScript, 3 focused Jest tests,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 84.
 
 ## Completed Slice 36
 
