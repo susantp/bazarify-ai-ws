@@ -15,7 +15,7 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `8fcee8f` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `1f3fdb8` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
@@ -27,7 +27,8 @@ Current refs:
   at `aae4f86`; Slice 19 is merged at `58d25bd`; Slice 20 is merged at
   `2af63d0`; Slice 21 is merged at `c8b04d2`; Slice 22 is merged at
   `f21b6ff`; Slice 23 is merged at `69d61d3`; Slice 24 is merged at
-  `8fcee8f`. This remains separate from `release-next`.
+  `8fcee8f`; Slice 25 is merged at `1f3fdb8`. This remains separate from
+  `release-next`.
 
 ## Completed Slice 2
 
@@ -399,6 +400,23 @@ composable price panel remain preserved while layout and colors use the theme.
 It was committed on
 `codex/mobile-design-system-slice24-product-details` at `fef1ad1`, pushed, and
 merged into the story at `8fcee8f`.
+
+Verification passed on the merged story: TypeScript, two focused Jest suites /
+two tests, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+is blocked by the repository's existing ESLint 9/AJV integration crash. The
+existing product route shell loaded with no console errors; only the known
+Reanimated reduced-motion and deprecated `pointerEvents` development warnings
+appeared. The remaining audited NativeWind file count is 98.
+
+## Completed Slice 25
+
+Slice 25 migrated `ProductDescription` to owned `Box` and `Text` contracts.
+The Lexical content boundary remains intact; description title, content, panel
+border/spacing, and See more affordance remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice25-product-description` at `a02f010`, pushed,
+and merged into the story at `1f3fdb8`.
 
 Verification passed on the merged story: TypeScript, two focused Jest suites /
 two tests, touched-file Prettier, and `git diff --check`. Touched-file ESLint
