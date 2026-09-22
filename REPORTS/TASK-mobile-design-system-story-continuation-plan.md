@@ -44,7 +44,26 @@ Current refs:
   is merged at `b8314e2`; Slice 56 is merged at `10b10a5`; Slice 57 is merged
   at `378bb58`; Slice 58 is merged at `b442836`; Slice 59 is merged at
   `6ea73fa`; Slice 60 is merged at `a915de0`; Slice 61 is merged at
-  `5fe43f2`; Slice 62 is merged at `a5a5f12`.
+  `5fe43f2`; Slice 62 is merged at `a5a5f12`; Slice 63 is merged at
+  `bbe3f04`.
+
+## Completed Slice 63
+
+Slice 63 migrated the reusable `PolygonButton` from NativeWind and
+`TouchableOpacity` to owned `Text`, theme, and native `Pressable` contracts.
+Its SVG geometry, disabled state, press callback, labels, and existing caller
+spacing remain preserved; the guest-auth caller now passes native style data.
+
+It was committed on
+`codex/mobile-design-system-slice63-polygon-button` at `edc1255`, pushed, and
+merged into the story at `bbe3f04`.
+
+Verification passed: TypeScript, the focused polygon-button Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 55.
+
+The next slice remains selected from the remaining shared surfaces.
 
 ## Completed Slice 62
 

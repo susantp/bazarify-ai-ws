@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 63 (2026-09-23)
+
+- Slice 63 migrated the reusable `PolygonButton` from NativeWind and
+  `TouchableOpacity` to owned `Text`, theme, and native `Pressable` contracts.
+  Its SVG geometry, disabled state, press callback, labels, and existing caller
+  spacing remain preserved; the guest-auth caller now passes native style data.
+- Feature commit `edc1255` was pushed on
+  `codex/mobile-design-system-slice63-polygon-button` and merged/pushed to the
+  story at `bbe3f04` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused polygon-button Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 55.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice63-polygon-button-{implementation,verification}.md`.
+- Continue with the next bounded shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 62 (2026-09-23)
 
 - Slice 62 migrated `ChooseAddressComponent` from NativeWind and
