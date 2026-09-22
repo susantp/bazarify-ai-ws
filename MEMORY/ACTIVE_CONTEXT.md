@@ -1,5 +1,28 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 17 (2026-09-23)
+
+- Slice 17 extracted the home search launcher into the owned, cross-platform
+  `SearchLauncher` composition. The search pill, branded image, back overlay,
+  theme-backed surface, and callback contract are now reusable; the existing
+  `SearchBox` remains a thin route-aware adapter and `TopBar` navigation is
+  unchanged.
+- Feature commit `091365a` was pushed on
+  `codex/mobile-design-system-slice17-search-launcher` and merged/pushed to
+  the story at `cd06f91` on `mobile-design-system/main`. `release-next`
+  remains unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 4 focused Jest suites
+  / 5 tests, touched-file Prettier, and `git diff --check`. Touched-file
+  ESLint remains blocked by the pre-existing ESLint 9/AJV
+  `missingRefs`/`defaultMeta` crash. The existing host rendered the Home
+  search launcher, navigated to `/search`, and exposed the back control with no
+  console errors; only the known Reanimated reduced-motion and deprecated
+  `pointerEvents` development warnings appeared.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice17-search-launcher-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 10 (2026-09-23)
 
 - Slice 10 migrated the Messages center to the owned design-system
