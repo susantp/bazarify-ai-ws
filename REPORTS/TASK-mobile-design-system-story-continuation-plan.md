@@ -15,13 +15,13 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `2977741` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `56a09a4` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
   `1ef5844`; the ExpoMaps runtime repair is merged at `51cfed7`; Slice 9 is
-  merged at `a4f9759`; Slice 10 is merged at `2977741`. This remains separate
-  from `release-next`.
+  merged at `a4f9759`; Slice 10 is merged at `2977741`; Slice 11 is merged at
+  `56a09a4`. This remains separate from `release-next`.
 
 ## Completed Slice 2
 
@@ -150,6 +150,24 @@ existing mobile host loaded in the in-app Browser with no console warnings or
 errors; a fresh unauthenticated tab redirected the private Messages route to
 the public Home shell, so authenticated Messages rendering remains a follow-up
 verification boundary.
+
+## Completed Slice 11
+
+Slice 11 extracted the private Chat inbox into a typed `ChatList` component and
+dedicated chat data. The route now consumes the owned `PageContent`, `Image`,
+`Text`, `Box`, and `Pressable` contracts. Chat content, route paths, and the
+optional item-selection callback remain unchanged.
+
+It was committed on
+`codex/mobile-design-system-slice11-chat-inbox` at `731b4a9`, pushed, and
+merged into the story at `56a09a4`.
+
+Verification passed on the merged story: TypeScript, 7 focused Jest suites / 9
+tests, touched-file Prettier, and `git diff --check`. Touched-file ESLint is
+blocked by the repository's existing ESLint 9/AJV integration crash. The
+existing host was reachable; a fresh unauthenticated browser tab redirected
+the private Chat inbox to Home and showed only the known Reanimated
+reduced-motion and deprecated `pointerEvents` development warnings.
 
 ## Completed Slice 1
 

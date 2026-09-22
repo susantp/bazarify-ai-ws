@@ -23,6 +23,28 @@
 - Continue with the next bounded story slice; do not promote to `release-next`
   without explicit approval.
 
+## Current continuation — mobile design-system Slice 11 (2026-09-23)
+
+- Slice 11 extracted the Chat inbox into a typed, reusable `ChatList` and
+  dedicated chat data. The private inbox route now uses `PageContent` and the
+  owned image, text, box, and pressable contracts while preserving its route,
+  content, and selection behavior.
+- Feature commit `731b4a9` was pushed on
+  `codex/mobile-design-system-slice11-chat-inbox` and merged/pushed to the
+  story at `56a09a4` on `mobile-design-system/main`. `release-next` remains
+  unchanged.
+- Verification passed: TypeScript, 7 focused Jest suites / 9 tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+  The existing host was reachable; a fresh unauthenticated browser tab
+  redirected the private Chat inbox to Home and showed only the known
+  Reanimated reduced-motion and deprecated `pointerEvents` development
+  warnings.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice11-chat-inbox-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 - Slice 2 was committed as `0c20291` on
   `codex/mobile-design-system-slice2-primitives`, pushed, verified on the
   merged story, and merged/pushed to `mobile-design-system/main` at
