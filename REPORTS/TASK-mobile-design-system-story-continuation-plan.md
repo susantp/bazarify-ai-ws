@@ -50,7 +50,25 @@ Current refs:
   `3bcd09d`; Slice 68 is merged at `a522ff7`; Slice 69 is merged at
   `6c27afa`; Slice 70 is merged at `59be281`; Slice 71 is merged at
   `e11970c`; Slice 72 is merged at `aa302b4`; Slice 73 is merged at
-  `418624d`.
+  `418624d`; Slice 74 is merged at `f6b2c45`.
+
+## Completed Slice 74
+
+Slice 74 migrated permission settings from NativeWind and direct native
+text/view styling to owned `PageContent`, `Box`, `Text`, theme, and typed native
+styles. The data-driven permission list and per-permission toggle behavior
+remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice74-permissions` at `8f2c23a`, pushed, and
+merged into the story at `f6b2c45`.
+
+Verification passed: focused PermissionSetting Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 43.
+
+The next slice remains selected from the remaining settings surfaces.
 
 ## Completed Slice 73
 
