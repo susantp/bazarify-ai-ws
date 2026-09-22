@@ -37,6 +37,11 @@
   commit `3837903` was pushed and merged into the story at `21091a0`. The
   merged story passed TypeScript, 4 focused suites / 7 tests, route Prettier,
   and diff checks.
+- Slice 7 is now complete: the reusable `TextInputV1` compatibility adapter
+  delegates to the owned `Input` while preserving its legacy `legend` prop and
+  ref/native input contract. Feature commit `598bae4` was pushed and merged
+  into the story at `11f097e`. The merged story passed TypeScript, 5 focused
+  suites / 8 tests, touched-file Prettier, and diff checks.
 - Continue branching from and merging into the story; do not promote to
   `release-next` without explicit approval. Host edits to `package.json`,
   `bun.lock`, and `scripts/android-build-steps-dev.sh` remain uncommitted and
