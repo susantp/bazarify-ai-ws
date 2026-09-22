@@ -23,6 +23,27 @@
 - Continue with the next bounded story slice; do not promote to `release-next`
   without explicit approval.
 
+## Current continuation — mobile design-system Slice 13 (2026-09-23)
+
+- Slice 13 introduced the owned `SearchAppBar` composition and routed the
+  shared `NormalTopBar` adapter through it. Search input, submit behavior, back
+  navigation, and top-bar action rendering remain preserved for both search
+  routes.
+- Feature commit `9d61b58` was pushed on
+  `codex/mobile-design-system-slice13-search-header` and merged/pushed to the
+  story at `9b3066f` on `mobile-design-system/main`. `release-next` remains
+  unchanged.
+- Verification passed: TypeScript, 9 focused Jest suites / 11 tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+  The public `/search` route rendered the new textbox and search history in
+  the existing host; only the known Reanimated reduced-motion and deprecated
+  `pointerEvents` development warnings appeared.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice13-search-header-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 12 (2026-09-23)
 
 - Slice 12 introduced the owned `AppBar` composition and routed the shared
