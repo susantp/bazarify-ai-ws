@@ -38,7 +38,24 @@ Current refs:
   merged at `22eb0d7`; Slice 42 is merged at `202c1fa`; Slice 43 is merged at
   `03e1b12`; Slice 44 is merged at `1e17c75`; Slice 45 is merged at `4b50b1b`;
   Slice 46 is merged at `2fe0b6f`; Slice 47 is merged at `916302d`; Slice 48 is
-  merged at `0c5d3cc`.
+  merged at `0c5d3cc`; Slice 49 is merged at `7e4e3ce`.
+
+## Completed Slice 49
+
+Slice 49 migrated `CheckoutBottomActionView` from NativeWind and Paper to owned
+`Box`, `Text`, and `Button` contracts. Total/delivery fee copy, submit
+callback, disabled state, and helper feedback remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice49-checkout-action` at `49b1819`, pushed, and
+merged into the story at `7e4e3ce`.
+
+Verification passed: TypeScript, the focused checkout-action Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 69.
+
+The next slice remains selected from the remaining checkout/shared surfaces.
 
 ## Completed Slice 48
 

@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 49 (2026-09-23)
+
+- Slice 49 migrated `CheckoutBottomActionView` from NativeWind and Paper to
+  owned `Box`, `Text`, and `Button` contracts. Total/delivery fee copy,
+  submit callback, disabled state, and helper feedback remain preserved.
+- Feature commit `49b1819` was pushed on
+  `codex/mobile-design-system-slice49-checkout-action` and merged/pushed to the
+  story at `7e4e3ce` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused checkout-action Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 69.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice49-checkout-action-{implementation,verification}.md`.
+- Continue with the next bounded checkout/shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 48 (2026-09-23)
 
 - Slice 48 migrated `CartItem` from NativeWind to owned `Box`, `Image`, `Text`,
