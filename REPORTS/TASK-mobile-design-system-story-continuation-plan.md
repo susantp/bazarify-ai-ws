@@ -53,7 +53,25 @@ Current refs:
   `418624d`; Slice 74 is merged at `f6b2c45`; Slice 75 is merged at
   `dcec2ff`; Slice 76 is merged at `46c10ab`; Slice 77 is merged at
   `e430ad3`; Slice 78 is merged at `dd28a5d`; Slice 79 is merged at
-  `7fc2e74`.
+  `7fc2e74`; Slice 80 is merged at `867f6be`.
+
+## Completed Slice 80
+
+Slice 80 migrated the standalone `FullNameInput` helper from NativeWind and
+direct native input/view styling to owned `Input`, `Box`, `Icon`, theme, and
+typed native styles. Its default value, placeholder, icon, and optional
+padding override remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice80-full-name-input` at `5a31311`, pushed, and
+merged into the story at `867f6be`.
+
+Verification passed: focused FullNameInput Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 37.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 79
 
