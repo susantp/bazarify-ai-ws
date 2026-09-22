@@ -15,13 +15,14 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `56a09a4` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `e1892e4` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
   `1ef5844`; the ExpoMaps runtime repair is merged at `51cfed7`; Slice 9 is
   merged at `a4f9759`; Slice 10 is merged at `2977741`; Slice 11 is merged at
-  `56a09a4`. This remains separate from `release-next`.
+  `56a09a4`; Slice 12 is merged at `e1892e4`. This remains separate from
+  `release-next`.
 
 ## Completed Slice 2
 
@@ -168,6 +169,24 @@ blocked by the repository's existing ESLint 9/AJV integration crash. The
 existing host was reachable; a fresh unauthenticated browser tab redirected
 the private Chat inbox to Home and showed only the known Reanimated
 reduced-motion and deprecated `pointerEvents` development warnings.
+
+## Completed Slice 12
+
+Slice 12 introduced the owned `AppBar` composition and routed the shared
+`ScreenHeader` adapter through it. Existing back behavior, title behavior,
+route usage, and customized callers remain preserved while header layout and
+icon/text presentation now use design-system contracts.
+
+It was committed on
+`codex/mobile-design-system-slice12-screen-header` at `f1d2d83`, pushed, and
+merged into the story at `e1892e4`.
+
+Verification passed on the merged story: TypeScript, 8 focused Jest suites / 10
+tests, touched-file Prettier, and `git diff --check`. Touched-file ESLint is
+blocked by the repository's existing ESLint 9/AJV integration crash. The
+public Categories route rendered the new header in the existing host; only the
+known Reanimated reduced-motion and deprecated `pointerEvents` development
+warnings appeared.
 
 ## Completed Slice 1
 

@@ -23,6 +23,27 @@
 - Continue with the next bounded story slice; do not promote to `release-next`
   without explicit approval.
 
+## Current continuation — mobile design-system Slice 12 (2026-09-23)
+
+- Slice 12 introduced the owned `AppBar` composition and routed the shared
+  `ScreenHeader` adapter through it. Existing back behavior, title behavior,
+  route usage, and the two customized callers remain preserved while header
+  layout and icon/text presentation now use design-system contracts.
+- Feature commit `f1d2d83` was pushed on
+  `codex/mobile-design-system-slice12-screen-header` and merged/pushed to the
+  story at `e1892e4` on `mobile-design-system/main`. `release-next` remains
+  unchanged.
+- Verification passed: TypeScript, 8 focused Jest suites / 10 tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+  The public Categories route rendered the new header in the existing host;
+  only the known Reanimated reduced-motion and deprecated `pointerEvents`
+  development warnings appeared.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice12-screen-header-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 11 (2026-09-23)
 
 - Slice 11 extracted the Chat inbox into a typed, reusable `ChatList` and
