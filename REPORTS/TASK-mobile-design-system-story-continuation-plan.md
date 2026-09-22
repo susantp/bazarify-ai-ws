@@ -52,7 +52,24 @@ Current refs:
   `e11970c`; Slice 72 is merged at `aa302b4`; Slice 73 is merged at
   `418624d`; Slice 74 is merged at `f6b2c45`; Slice 75 is merged at
   `dcec2ff`; Slice 76 is merged at `46c10ab`; Slice 77 is merged at
-  `e430ad3`.
+  `e430ad3`; Slice 78 is merged at `dd28a5d`.
+
+## Completed Slice 78
+
+Slice 78 migrated `UsernameInput` to the owned `Input`, `Box`, `Icon`, and
+theme contracts. Placeholder/default value handling, email/phone callbacks,
+validation feedback, and the Login caller remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice78-username-input` at `fc6c941`, pushed, and
+merged into the story at `dd28a5d`.
+
+Verification passed: focused UsernameInput Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 39.
+
+The next slice remains selected from the remaining input surfaces.
 
 ## Completed Slice 77
 
