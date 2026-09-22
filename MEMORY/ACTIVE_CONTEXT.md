@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 27 (2026-09-23)
+
+- Slice 27 migrated `ProductSpecification` to owned `Box` and `Text` contracts.
+  The Lexical highlights boundary, specification heading, panel border, and
+  spacing remain preserved.
+- Feature commit `2200606` was pushed on
+  `codex/mobile-design-system-slice27-product-specification` and merged/pushed
+  to the story at `8356310` on `mobile-design-system/main`. `release-next`
+  remains unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript and 2 focused Jest
+  suites / 2 tests. The earlier feature gate also passed touched-file
+  Prettier and `git diff --check`; touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 98.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice27-product-specification-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 26 (2026-09-23)
 
 - Slice 26 migrated `ProductVendorDetails` to owned `Box`, `Text`, `Icon`, and
