@@ -48,7 +48,26 @@ Current refs:
   `bbe3f04`; Slice 64 is merged at `4b64419`; Slice 65 is merged at
   `2a74ab5`; Slice 66 is merged at `5aade38`; Slice 67 is merged at
   `3bcd09d`; Slice 68 is merged at `a522ff7`; Slice 69 is merged at
-  `6c27afa`; Slice 70 is merged at `59be281`.
+  `6c27afa`; Slice 70 is merged at `59be281`; Slice 71 is merged at
+  `e11970c`.
+
+## Completed Slice 71
+
+Slice 71 migrated `TermsPolicyScreen` from NativeWind, `TouchableOpacity`, and
+direct native text/view styling to owned `PageContent`, `Box`, `Text`, theme,
+and typed native styles. The data-driven active tab and policy content
+selection remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice71-terms-policy` at `935ae5d`, pushed, and
+merged into the story at `e11970c`.
+
+Verification passed: focused TermsPolicy Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 46.
+
+The next slice is the language settings list.
 
 ## Completed Slice 70
 

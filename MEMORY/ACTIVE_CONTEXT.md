@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 71 (2026-09-23)
+
+- Slice 71 migrated `TermsPolicyScreen` from NativeWind, `TouchableOpacity`,
+  and direct native text/view styling to owned `PageContent`, `Box`, `Text`,
+  theme, and typed native styles. The data-driven active tab and policy content
+  selection remain preserved.
+- Feature commit `935ae5d` was pushed on
+  `codex/mobile-design-system-slice71-terms-policy` and merged/pushed to the
+  story at `e11970c` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused TermsPolicy Jest, TypeScript, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 46.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice71-terms-policy-{implementation,verification}.md`.
+- Continue with Slice 72 on the language settings list; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 70 (2026-09-23)
 
 - Slice 70 migrated `FaqScreen` from NativeWind and direct native text/view
