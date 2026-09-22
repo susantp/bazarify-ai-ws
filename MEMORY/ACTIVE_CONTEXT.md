@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 39 (2026-09-23)
+
+- Slice 39 removed stale commented NativeWind implementations from
+  `RelatedProducts` and `ProductPriceComponent`. No live behavior changed.
+- Feature commit `06ed12f` was pushed on
+  `codex/mobile-design-system-slice39-product-residue` and merged/pushed to the
+  story at `0af6ef6` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, the related-products contract suite,
+  touched-file Prettier, `git diff --check`, and the product-surface residue
+  scan. Product components now have zero remaining `className` files.
+- Touched-file ESLint remains blocked by the pre-existing ESLint 9/AJV
+  `missingRefs`/`defaultMeta` crash.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice39-product-residue-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 38 (2026-09-23)
 
 - Slice 38 migrated the active `CustomFilterComponent` surface to owned `Box`,
