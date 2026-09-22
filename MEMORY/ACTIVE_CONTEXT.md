@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 54 (2026-09-23)
+
+- Slice 54 migrated `PaymentMethodView` from NativeWind and the legacy Colors
+  constant to owned `Box`, `Icon`, `Text`, theme, and native `Pressable`
+  contracts. Method-specific icons, labels, link navigation, and row borders
+  remain preserved.
+- Feature commit `7adacb9` was pushed on
+  `codex/mobile-design-system-slice54-payment-method` and merged/pushed to the
+  story at `feb4649` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused payment-method Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 64.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice54-payment-method-{implementation,verification}.md`.
+- Continue with the next bounded payment slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 53 (2026-09-23)
 
 - Slice 53 migrated the shared `ShippingCoupon` card from NativeWind to owned

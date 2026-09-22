@@ -40,7 +40,25 @@ Current refs:
   Slice 46 is merged at `2fe0b6f`; Slice 47 is merged at `916302d`; Slice 48 is
   merged at `0c5d3cc`; Slice 49 is merged at `7e4e3ce`; Slice 50 is merged at
   `60b8ca5`; Slice 51 is merged at `59046c8`; Slice 52 is merged at `ede94eb`;
-  Slice 53 is merged at `00d8afa`.
+  Slice 53 is merged at `00d8afa`; Slice 54 is merged at `feb4649`.
+
+## Completed Slice 54
+
+Slice 54 migrated `PaymentMethodView` from NativeWind and the legacy Colors
+constant to owned `Box`, `Icon`, `Text`, theme, and native `Pressable`
+contracts. Method-specific icons, labels, link navigation, and row borders
+remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice54-payment-method` at `7adacb9`, pushed, and
+merged into the story at `feb4649`.
+
+Verification passed: TypeScript, the focused payment-method Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 64.
+
+The next slice remains selected from the remaining payment surfaces.
 
 ## Completed Slice 53
 
