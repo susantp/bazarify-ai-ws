@@ -1,5 +1,27 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 19 (2026-09-23)
+
+- Slice 19 centralized the shared Home/vendor `GridWrapper` section surface in
+  the owned `Box` composition. Repeated NativeWind section strings were
+  removed from the Home and vendor card families; title and list content remain
+  unchanged.
+- Feature commit `378a948` was pushed on
+  `codex/mobile-design-system-slice19-grid-wrapper` and merged/pushed to the
+  story at `58d25bd` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 3 focused Jest suites
+  / 4 tests, touched-file Prettier, and `git diff --check`. Touched-file
+  ESLint remains blocked by the pre-existing ESLint 9/AJV
+  `missingRefs`/`defaultMeta` crash. The existing host rendered Home with the
+  shared section shell and no console errors; only the known Reanimated
+  reduced-motion and deprecated `pointerEvents` development warnings appeared.
+- The remaining audited NativeWind file count is 102.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice19-grid-wrapper-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 18 (2026-09-23)
 
 - Slice 18 migrated the Home delivery/location bar to the owned `Box`, `Text`,
