@@ -15,7 +15,7 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `5b89b41` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `b0a4fcb` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
@@ -29,8 +29,25 @@ Current refs:
   `f21b6ff`; Slice 23 is merged at `69d61d3`; Slice 24 is merged at
   `8fcee8f`; Slice 25 is merged at `1f3fdb8`; Slice 26 is merged at
   `4143545`; Slice 27 is merged at `8356310`; Slice 28 is merged at `1a128f9`;
-  Slice 29 is merged at `05973f7`; Slice 30 is merged at `5b89b41`. This
-  remains separate from `release-next`.
+  Slice 29 is merged at `05973f7`; Slice 30 is merged at `5b89b41`; Slice 31
+  is merged at `b0a4fcb`. This remains separate from `release-next`.
+
+## Completed Slice 31
+
+Slice 31 migrated `ProductVariantSelector` to owned `Box`, `Text`, `Image`, and
+`Pressable` contracts. Option labels, selected styling, unavailable guards,
+variant image lookup, and the existing selection callback remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice31-variant-selector` at `d70e487`, pushed,
+and merged into the story at `b0a4fcb`.
+
+Verification passed on the merged story: TypeScript, 3 focused Jest tests,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The existing host
+at `localhost:8082` rendered Home after reload; captured errors were the
+existing unauthenticated API `Network Error` fetch boundary while backend data
+was unavailable. The remaining audited NativeWind file count is 89.
 
 ## Completed Slice 30
 
