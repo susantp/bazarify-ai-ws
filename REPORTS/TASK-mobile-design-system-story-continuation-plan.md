@@ -54,7 +54,26 @@ Current refs:
   `dcec2ff`; Slice 76 is merged at `46c10ab`; Slice 77 is merged at
   `e430ad3`; Slice 78 is merged at `dd28a5d`; Slice 79 is merged at
   `7fc2e74`; Slice 80 is merged at `867f6be`; Slice 81 is merged at
-  `6b1eac7`; Slice 82 is merged at `6d058c0`.
+  `6b1eac7`; Slice 82 is merged at `6d058c0`; Slice 83 is merged at
+  `0a777c8`.
+
+## Completed Slice 83
+
+Slice 83 migrated `ProductPageBottomView` from NativeWind and direct native
+text/touchable styling to owned `Box`, `Text`, `Icon`, theme, and native
+`Pressable` boundaries. Inventory messaging, store press, guest gating, and
+authenticated purchase actions remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice83-product-page-bottom` at `aa9dc3e`, pushed,
+and merged into the story at `0a777c8`.
+
+Verification passed: focused ProductPageBottomView Jest, TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+remaining audited NativeWind file count is 34.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 82
 

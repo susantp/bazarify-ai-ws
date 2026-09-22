@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 83 (2026-09-23)
+
+- Slice 83 migrated `ProductPageBottomView` from NativeWind and direct native
+  text/touchable styling to owned `Box`, `Text`, `Icon`, theme, and native
+  `Pressable` boundaries. Inventory messaging, store press, guest gating, and
+  authenticated purchase actions remain preserved.
+- Feature commit `aa9dc3e` was pushed on
+  `codex/mobile-design-system-slice83-product-page-bottom` and merged/pushed to
+  the story at `0a777c8` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused ProductPageBottomView Jest, TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 34.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice83-product-page-bottom-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 82 (2026-09-23)
 
 - Slice 82 migrated `OrderedItem` from NativeWind and direct native image,
