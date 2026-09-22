@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 66 (2026-09-23)
+
+- Slice 66 migrated `SafeAreaWrapper` from NativeWind to the owned `Box` and
+  `PageShell` contracts. Its direct category, voucher, flash-deal, and map
+  callers now pass native styles while preserving page sizing and backgrounds.
+- Feature commit `d23e619` was pushed on
+  `codex/mobile-design-system-slice66-safe-area` and merged/pushed to the story
+  at `5aade38` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused safe-area Jest tests, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 51.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice66-safe-area-{implementation,verification}.md`.
+- Continue with the next bounded shared slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 65 (2026-09-23)
 
 - Slice 65 migrated the shared `BottomActionView` from NativeWind to owned

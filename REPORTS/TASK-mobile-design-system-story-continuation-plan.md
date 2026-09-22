@@ -46,7 +46,24 @@ Current refs:
   `6ea73fa`; Slice 60 is merged at `a915de0`; Slice 61 is merged at
   `5fe43f2`; Slice 62 is merged at `a5a5f12`; Slice 63 is merged at
   `bbe3f04`; Slice 64 is merged at `4b64419`; Slice 65 is merged at
-  `2a74ab5`.
+  `2a74ab5`; Slice 66 is merged at `5aade38`.
+
+## Completed Slice 66
+
+Slice 66 migrated `SafeAreaWrapper` from NativeWind to the owned `Box` and
+`PageShell` contracts. Its direct category, voucher, flash-deal, and map
+callers now pass native styles while preserving page sizing and backgrounds.
+
+It was committed on
+`codex/mobile-design-system-slice66-safe-area` at `d23e619`, pushed, and merged
+into the story at `5aade38`.
+
+Verification passed: TypeScript, the focused safe-area Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 51.
+
+The next slice remains selected from the remaining shared surfaces.
 
 ## Completed Slice 65
 
