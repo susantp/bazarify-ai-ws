@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 79 (2026-09-23)
+
+- Slice 79 migrated `NameInput` to the owned `Input`, `Box`, `Icon`, and theme
+  contracts. Name placeholder/default value handling, callbacks, validation
+  feedback, and the registration caller remain preserved.
+- Feature commit `b547623` was pushed on
+  `codex/mobile-design-system-slice79-name-input` and merged/pushed to the
+  story at `7fc2e74` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused NameInput Jest, TypeScript, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 38.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice79-name-input-{implementation,verification}.md`.
+- Continue with the next bounded input surface; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 78 (2026-09-23)
 
 - Slice 78 migrated `UsernameInput` to the owned `Input`, `Box`, `Icon`, and

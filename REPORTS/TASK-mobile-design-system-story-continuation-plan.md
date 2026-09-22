@@ -52,7 +52,25 @@ Current refs:
   `e11970c`; Slice 72 is merged at `aa302b4`; Slice 73 is merged at
   `418624d`; Slice 74 is merged at `f6b2c45`; Slice 75 is merged at
   `dcec2ff`; Slice 76 is merged at `46c10ab`; Slice 77 is merged at
-  `e430ad3`; Slice 78 is merged at `dd28a5d`.
+  `e430ad3`; Slice 78 is merged at `dd28a5d`; Slice 79 is merged at
+  `7fc2e74`.
+
+## Completed Slice 79
+
+Slice 79 migrated `NameInput` to the owned `Input`, `Box`, `Icon`, and theme
+contracts. Name placeholder/default value handling, callbacks, validation
+feedback, and the registration caller remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice79-name-input` at `b547623`, pushed, and
+merged into the story at `7fc2e74`.
+
+Verification passed: focused NameInput Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 38.
+
+The next slice remains selected from the remaining input surfaces.
 
 ## Completed Slice 78
 
