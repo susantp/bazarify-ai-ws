@@ -15,15 +15,15 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `76e4b4d` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `f503850` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
   `1ef5844`; the ExpoMaps runtime repair is merged at `51cfed7`; Slice 9 is
   merged at `a4f9759`; Slice 10 is merged at `2977741`; Slice 11 is merged at
   `56a09a4`; Slice 12 is merged at `e1892e4`; Slice 13 is merged at `9b3066f`;
-  Slice 14 is merged at `a45bea7`; Slice 15 is merged at `76e4b4d`. This
-  remains separate from `release-next`.
+  Slice 14 is merged at `a45bea7`; Slice 15 is merged at `76e4b4d`; Slice 16
+  is merged at `f503850`. This remains separate from `release-next`.
 
 ## Completed Slice 2
 
@@ -240,6 +240,23 @@ is blocked by the repository's existing ESLint 9/AJV integration crash. The
 public Home route rendered the heart and cart controls in the existing host
 with no console errors; only the known Reanimated reduced-motion and
 deprecated `pointerEvents` development warnings appeared.
+
+## Completed Slice 16
+
+Slice 16 migrated the shared core `FetchingErrorComponent` and `ThemedLoader`
+adapters to the owned `ErrorState` and `Loader` contracts. Existing error
+messages and large-loader presentation remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice16-feedback-states` at `0711bc7`, pushed, and
+merged into the story at `f503850`.
+
+Verification passed on the merged story: TypeScript, 12 focused Jest suites /
+14 tests, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+is blocked by the repository's existing ESLint 9/AJV integration crash. The
+public Home route rendered the owned `Loading` feedback surface with no
+console errors; only the known Reanimated reduced-motion and deprecated
+`pointerEvents` development warnings appeared.
 
 ## Completed Slice 1
 

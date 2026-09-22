@@ -23,6 +23,26 @@
 - Continue with the next bounded story slice; do not promote to `release-next`
   without explicit approval.
 
+## Current continuation — mobile design-system Slice 16 (2026-09-23)
+
+- Slice 16 migrated the shared core `FetchingErrorComponent` and
+  `ThemedLoader` adapters to the owned `ErrorState` and `Loader` contracts.
+  Existing error messages and large-loader presentation remain preserved.
+- Feature commit `0711bc7` was pushed on
+  `codex/mobile-design-system-slice16-feedback-states` and merged/pushed to the
+  story at `f503850` on `mobile-design-system/main`. `release-next` remains
+  unchanged.
+- Verification passed: TypeScript, 12 focused Jest suites / 14 tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+  The public Home route rendered the owned `Loading` feedback surface with no
+  console errors; only the known Reanimated reduced-motion and deprecated
+  `pointerEvents` development warnings appeared.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice16-feedback-states-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 15 (2026-09-23)
 
 - Slice 15 migrated the shared `TopBarIcons` heart/cart action cluster to
