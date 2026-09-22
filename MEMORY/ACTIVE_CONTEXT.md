@@ -1,5 +1,27 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 30 (2026-09-23)
+
+- Slice 30 migrated the product image slider action shell to owned `Box`,
+  `Icon`, and `Pressable` contracts. The existing `ImageSlider`/Carousel,
+  product image fallback, favorite state, and share affordance remain
+  preserved.
+- Feature commit `75317bf` was pushed on
+  `codex/mobile-design-system-slice30-product-slider` and merged/pushed to the
+  story at `5b89b41` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 3 focused Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+  The existing host at `localhost:8082` rendered Home after reload; captured
+  errors were the existing unauthenticated API `Network Error` fetch boundary
+  while backend data was unavailable.
+- The remaining audited NativeWind file count is 90.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice30-product-slider-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 29 (2026-09-23)
 
 - Slice 29 migrated the product shell and coupon message to owned `Box` and
