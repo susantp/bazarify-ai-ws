@@ -1,5 +1,27 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 23 (2026-09-23)
+
+- Slice 23 migrated `ProductPriceComponent` to owned `Box` and `Text`
+  contracts. Currency formatting, selected-variant availability labels, and
+  selection-required fallback behavior remain preserved while colors and
+  spacing use the theme.
+- Feature commit `ebd7b8d` was pushed on
+  `codex/mobile-design-system-slice23-product-price` and merged/pushed to the
+  story at `69d61d3` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 2 focused Jest suites
+  / 3 tests, touched-file Prettier, and `git diff --check`. Touched-file
+  ESLint remains blocked by the pre-existing ESLint 9/AJV
+  `missingRefs`/`defaultMeta` crash. The existing product route shell loaded
+  with no console errors; only the known Reanimated reduced-motion and
+  deprecated `pointerEvents` development warnings appeared.
+- The remaining audited NativeWind file count is 98.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice23-product-price-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 22 (2026-09-23)
 
 - Slice 22 migrated category presentation (`CategoryAvatar`, `CategoryCard`,
