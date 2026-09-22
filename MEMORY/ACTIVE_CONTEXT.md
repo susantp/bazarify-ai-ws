@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 58 (2026-09-23)
+
+- Slice 58 migrated `CardPaymentBottomActionView` from NativeWind and the
+  platform Button/Colors pair to owned `Box`, `Text`, and `Button` contracts.
+  Subtotal, total amount, currency copy, and action label remain preserved.
+- Feature commit `c0bc849` was pushed on
+  `codex/mobile-design-system-slice58-card-payment-action` and merged/pushed to
+  the story at `b442836` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused card-payment-action Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 60.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice58-card-payment-action-{implementation,verification}.md`.
+- Continue with the next bounded payment action slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 57 (2026-09-23)
 
 - Slice 57 migrated `CardPaymentComponent` from NativeWind and direct native

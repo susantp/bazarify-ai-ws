@@ -42,7 +42,24 @@ Current refs:
   `60b8ca5`; Slice 51 is merged at `59046c8`; Slice 52 is merged at `ede94eb`;
   Slice 53 is merged at `00d8afa`; Slice 54 is merged at `feb4649`; Slice 55
   is merged at `b8314e2`; Slice 56 is merged at `10b10a5`; Slice 57 is merged
-  at `378bb58`.
+  at `378bb58`; Slice 58 is merged at `b442836`.
+
+## Completed Slice 58
+
+Slice 58 migrated `CardPaymentBottomActionView` from NativeWind and the
+platform Button/Colors pair to owned `Box`, `Text`, and `Button` contracts.
+Subtotal, total amount, currency copy, and action label remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice58-card-payment-action` at `c0bc849`, pushed,
+and merged into the story at `b442836`.
+
+Verification passed: TypeScript, the focused card-payment-action Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 60.
+
+The next slice remains selected from the remaining payment action surfaces.
 
 ## Completed Slice 57
 
