@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 67 (2026-09-23)
+
+- Slice 67 migrated the shared `ControlledInput` wrapper from NativeWind to an
+  owned `Box` style boundary and converted all auth-form wrapper spacing callers
+  to typed native styles. React Hook Form control/render behavior remains
+  preserved.
+- Feature commit `f802e1c` was pushed on
+  `codex/mobile-design-system-slice67-controlled-input` and merged/pushed to
+  the story at `3bcd09d` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused controlled-input Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 50.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice67-controlled-input-{implementation,verification}.md`.
+- Continue with the next bounded shared form slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 66 (2026-09-23)
 
 - Slice 66 migrated `SafeAreaWrapper` from NativeWind to the owned `Box` and

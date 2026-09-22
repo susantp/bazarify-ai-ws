@@ -46,7 +46,26 @@ Current refs:
   `6ea73fa`; Slice 60 is merged at `a915de0`; Slice 61 is merged at
   `5fe43f2`; Slice 62 is merged at `a5a5f12`; Slice 63 is merged at
   `bbe3f04`; Slice 64 is merged at `4b64419`; Slice 65 is merged at
-  `2a74ab5`; Slice 66 is merged at `5aade38`.
+  `2a74ab5`; Slice 66 is merged at `5aade38`; Slice 67 is merged at
+  `3bcd09d`.
+
+## Completed Slice 67
+
+Slice 67 migrated the shared `ControlledInput` wrapper from NativeWind to an
+owned `Box` style boundary and converted all auth-form wrapper spacing callers
+to typed native styles. React Hook Form control/render behavior remains
+preserved.
+
+It was committed on
+`codex/mobile-design-system-slice67-controlled-input` at `f802e1c`, pushed, and
+merged into the story at `3bcd09d`.
+
+Verification passed: TypeScript, the focused controlled-input Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 50.
+
+The next slice remains selected from the remaining shared form surfaces.
 
 ## Completed Slice 66
 
