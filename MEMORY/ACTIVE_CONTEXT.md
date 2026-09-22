@@ -1,5 +1,26 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 29 (2026-09-23)
+
+- Slice 29 migrated the product shell and coupon message to owned `Box` and
+  `Text` contracts. Product-screen composition, the product container spacing
+  and background, and the coupon copy remain preserved.
+- Feature commit `df89f74` was pushed on
+  `codex/mobile-design-system-slice29-product-shell` and merged/pushed to the
+  story at `05973f7` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 3 focused Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+  The existing host at `localhost:8082` loaded; its console showed only the
+  existing unauthenticated API `Network Error` fetch boundary while product
+  data was unavailable.
+- The remaining audited NativeWind file count is 91.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice29-product-shell-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 28 (2026-09-23)
 
 - Slice 28 migrated `ProductDeliveryDetails` to the owned `Box`, `Text`,

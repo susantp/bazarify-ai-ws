@@ -15,7 +15,7 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `1a128f9` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `05973f7` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
@@ -28,8 +28,25 @@ Current refs:
   `2af63d0`; Slice 21 is merged at `c8b04d2`; Slice 22 is merged at
   `f21b6ff`; Slice 23 is merged at `69d61d3`; Slice 24 is merged at
   `8fcee8f`; Slice 25 is merged at `1f3fdb8`; Slice 26 is merged at
-  `4143545`; Slice 27 is merged at `8356310`; Slice 28 is merged at `1a128f9`.
-  This remains separate from `release-next`.
+  `4143545`; Slice 27 is merged at `8356310`; Slice 28 is merged at `1a128f9`;
+  Slice 29 is merged at `05973f7`. This remains separate from `release-next`.
+
+## Completed Slice 29
+
+Slice 29 migrated the product shell and coupon message to owned `Box` and
+`Text` contracts. Product-screen composition, container spacing/background, and
+coupon copy remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice29-product-shell` at `df89f74`, pushed, and
+merged into the story at `05973f7`.
+
+Verification passed on the merged story: TypeScript, 3 focused Jest tests,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The existing host
+at `localhost:8082` loaded; its console showed only the existing
+unauthenticated API `Network Error` fetch boundary while product data was
+unavailable. The remaining audited NativeWind file count is 91.
 
 ## Completed Slice 28
 
