@@ -42,6 +42,12 @@
   ref/native input contract. Feature commit `598bae4` was pushed and merged
   into the story at `11f097e`. The merged story passed TypeScript, 5 focused
   suites / 8 tests, touched-file Prettier, and diff checks.
+- Slice 8 is now complete: the edit-profile route uses owned `Text` and
+  `Icon` contracts plus the owned `Button` for its visible actions, while
+  retaining the existing profile inputs and update callback. Feature commit
+  `1d1acbd` was pushed and merged into the story at `1ef5844`. The merged story
+  passed TypeScript, 5 focused suites / 8 tests, route Prettier, and diff
+  checks.
 - Continue branching from and merging into the story; do not promote to
   `release-next` without explicit approval. Host edits to `package.json`,
   `bun.lock`, and `scripts/android-build-steps-dev.sh` remain uncommitted and

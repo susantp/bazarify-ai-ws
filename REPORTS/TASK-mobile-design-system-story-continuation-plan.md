@@ -18,8 +18,8 @@ Current refs:
 - `origin/mobile-design-system/main`: `bfcd80f` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
-  `21091a0`; Slice 7 is now merged at `11f097e`. This remains separate from
-  `release-next`.
+  `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
+  `1ef5844`. This remains separate from `release-next`.
 
 ## Completed Slice 2
 
@@ -92,6 +92,17 @@ and merged into the story at `11f097e`.
 
 Verification passed on the merged story: TypeScript, five focused suites (8
 tests total), touched-file Prettier, and diff checks.
+
+## Completed Slice 8
+
+Slice 8 migrated the edit-profile route's visible title, icon, and update
+action to the owned `Text`, `Icon`, and `Button` contracts. Existing profile
+inputs and the update callback remain unchanged. It was committed on
+`codex/mobile-design-system-slice8-edit-profile-actions` at `1d1acbd`, pushed,
+and merged into the story at `1ef5844`.
+
+Verification passed on the merged story: TypeScript, five focused suites (8
+tests total), the migrated route's Prettier check, and its diff check.
 
 ## Completed Slice 1
 
