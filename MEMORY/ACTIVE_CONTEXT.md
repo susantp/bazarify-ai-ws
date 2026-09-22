@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 56 (2026-09-23)
+
+- Slice 56 migrated `ImePayPaymentComponent` from NativeWind to owned `Box`,
+  `Icon`, `Text`, theme, and native style contracts. The IME Pay icon, account
+  instructions, numbered steps, and muted information panel remain preserved.
+- Feature commit `c7629d0` was pushed on
+  `codex/mobile-design-system-slice56-imepay-payment` and merged/pushed to the
+  story at `10b10a5` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused IME Pay Jest tests, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 62.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice56-imepay-payment-{implementation,verification}.md`.
+- Continue with the card-payment form; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 55 (2026-09-23)
 
 - Slice 55 migrated `CODPaymentComponent` from NativeWind to owned `Box`,

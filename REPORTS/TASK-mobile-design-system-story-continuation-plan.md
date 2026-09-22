@@ -41,7 +41,24 @@ Current refs:
   merged at `0c5d3cc`; Slice 49 is merged at `7e4e3ce`; Slice 50 is merged at
   `60b8ca5`; Slice 51 is merged at `59046c8`; Slice 52 is merged at `ede94eb`;
   Slice 53 is merged at `00d8afa`; Slice 54 is merged at `feb4649`; Slice 55
-  is merged at `b8314e2`.
+  is merged at `b8314e2`; Slice 56 is merged at `10b10a5`.
+
+## Completed Slice 56
+
+Slice 56 migrated `ImePayPaymentComponent` from NativeWind to owned `Box`,
+`Icon`, `Text`, theme, and native style contracts. The IME Pay icon, account
+instructions, numbered steps, and muted information panel remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice56-imepay-payment` at `c7629d0`, pushed, and
+merged into the story at `10b10a5`.
+
+Verification passed: TypeScript, the focused IME Pay Jest suite, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV integration crash. The remaining audited NativeWind
+file count is 62.
+
+The next slice is the card-payment form.
 
 ## Completed Slice 55
 
