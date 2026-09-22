@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 35 (2026-09-23)
+
+- Slice 35 migrated `RelatedProducts` to owned `Box` and `Text` contracts.
+  The section heading, See more label, spacing, and placeholder boundary remain
+  preserved.
+- Feature commit `c2819d5` was pushed on
+  `codex/mobile-design-system-slice35-related-products` and merged/pushed to
+  the story at `ee79fd2` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 3 focused Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 86; this file's remaining
+  class strings are only in commented placeholder markup.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice35-related-products-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 34 (2026-09-23)
 
 - Slice 34 migrated `AskQuestionBox` to owned `Box`, `Text`, and `Pressable`
