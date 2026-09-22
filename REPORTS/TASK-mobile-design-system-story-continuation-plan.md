@@ -37,7 +37,26 @@ Current refs:
   Slice 39 is merged at `0af6ef6`; Slice 40 is merged at `ddf9137`; Slice 41 is
   merged at `22eb0d7`; Slice 42 is merged at `202c1fa`; Slice 43 is merged at
   `03e1b12`; Slice 44 is merged at `1e17c75`; Slice 45 is merged at `4b50b1b`;
-  Slice 46 is merged at `2fe0b6f`; Slice 47 is merged at `916302d`.
+  Slice 46 is merged at `2fe0b6f`; Slice 47 is merged at `916302d`; Slice 48 is
+  merged at `0c5d3cc`.
+
+## Completed Slice 48
+
+Slice 48 migrated `CartItem` from NativeWind to owned `Box`, `Image`, `Text`,
+`Icon`, and theme contracts with labelled native quantity/remove pressables.
+Variant labels, inventory messaging, price/discount copy, and callbacks remain
+preserved.
+
+It was committed on
+`codex/mobile-design-system-slice48-cart-item` at `2680acf`, pushed, and merged
+into the story at `0c5d3cc`.
+
+Verification passed: TypeScript, the focused cart-item Jest suite, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV integration crash. The remaining audited NativeWind
+file count is 70.
+
+The next slice remains selected from the remaining cart/shared surfaces.
 
 ## Completed Slice 47
 
