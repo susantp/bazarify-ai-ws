@@ -1,5 +1,28 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 2 (2026-09-22)
+
+- Slice 2 is implemented but not committed on
+  `codex/mobile-design-system-slice2-primitives`, based on story commit
+  `68a04a9`.
+- The slice adds typed Bazarify primitives, controls, feedback, and media
+  adapters plus dimensions tokens. The files are separated by responsibility
+  (`primitives`, `controls`, `feedback`, `media`); existing NativeWind call
+  sites and routes remain unchanged. Contract tests live under the design-system
+  `__tests__` boundary rather than inside a production component folder.
+- The existing media barrel remains Carousel-only so unused Expo Image/Icon
+  adapters do not enter the current Android bundle before migration consumes
+  them. The host Android server was already using port 8082; no replacement
+  server was started.
+- The supplied Android red screen is a pre-existing `expo-maps` native-client
+  mismatch at `MapView.tsx:2` (`ExpoMaps` is absent from the installed client),
+  not a Slice 2 import. `expo-maps` requires a development build and is not
+  available in Expo Go.
+- TypeScript, focused Jest (1 suite / 3 tests), Prettier, and diff checks pass.
+  Targeted ESLint is blocked by the existing ESLint 9/AJV integration crash.
+- The branch is at the Verification Gate. Commit/cleanup require explicit
+  approval, and the story branch remains untouched.
+
 ## Laravel Cloud ext-http removal (2026-09-21)
 
 - Backend `release-next` had a stale root Composer requirement for unavailable
