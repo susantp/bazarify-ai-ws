@@ -16,8 +16,8 @@ Current refs:
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
 - `origin/mobile-design-system/main`: `bfcd80f` — Slice 1, Slice 2, and Slice
-  3 are merged and pushed to the story branch. This remains separate from
-  `release-next`.
+  3 are merged and pushed to the story branch. Slice 4 is now merged at
+  `7d5f118`. This remains separate from `release-next`.
 
 ## Completed Slice 2
 
@@ -42,6 +42,20 @@ Verification passed on the merged story: TypeScript, both focused suites (5
 tests total), touched-file Prettier, and diff checks. Host edits to
 `package.json` and `scripts/android-build-steps-dev.sh` were left uncommitted.
 
+## Completed Slice 4
+
+Slice 4 introduced the owned `PageShell` composition for gesture-root,
+safe-area, and token-backed page surfaces. The existing `SafeAreaWrapper` now
+delegates to it while preserving current `className` callers, so route files do
+not need a broad rewrite. It was committed on
+`codex/mobile-design-system-slice4-page-shell` at `d6eb0ac`, pushed, and merged
+into the story at `7d5f118`.
+
+Verification passed on the merged story: TypeScript, three focused suites (6
+tests total), touched-file Prettier, and diff checks. Native provider behavior
+was not replaced; only the test harness supplies local mocks for the native
+gesture and safe-area providers.
+
 ## Completed Slice 1
 
 Slice 1 owns typed Bazarify tokens and the theme provider, adds an owned
@@ -60,8 +74,8 @@ Verification on the rebased slice/story:
 
 ## Next slices
 
-1. Add owned page/content layout compositions and migrate one bounded screen
-   boundary, keeping React Native and React Native Web-compatible contracts.
+1. Add the owned content composition and migrate one bounded screen boundary,
+   keeping React Native and React Native Web-compatible contracts.
 2. Migrate bounded NativeWind call sites to the owned tokens/primitives while
    preserving screen behavior and route contracts.
 3. Move remaining domain UI to reusable data-driven components and remove

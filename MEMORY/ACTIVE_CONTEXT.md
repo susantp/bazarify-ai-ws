@@ -18,7 +18,14 @@
   `scripts/android-build-steps-dev.sh` remain uncommitted and were excluded.
 - The next bounded slice is layout compatibility: introduce owned page/content
   composition adapters and migrate a small screen boundary without broad
-  route rewrites. Continue branching from and merging into the story; do not
+  route rewrites. Slice 4 is now complete: `PageShell` owns the gesture root,
+  safe-area provider, and token-backed page surface; `SafeAreaWrapper` delegates
+  to it while preserving existing className callers. Feature commit `d6eb0ac`
+  was pushed and merged into the story at `7d5f118`.
+- Slice 4 verification on the merged story passed TypeScript, 3 focused suites
+  / 6 tests, touched-file Prettier, and diff checks. The test uses local mocks
+  for native gesture/safe-area providers; no native implementation is mocked in
+  production. Continue branching from and merging into the story; do not
   promote to `release-next` without explicit approval.
 
 ## Completed mobile design-system Slice 2 (2026-09-22)
