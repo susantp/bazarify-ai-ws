@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 45 (2026-09-23)
+
+- Slice 45 migrated the profile identity block from NativeWind to owned `Box`,
+  `Image`, `Text`, `Icon`, and theme contracts. The user fallback, verified
+  status, counters, avatar asset, and edit-profile link remain preserved.
+- Feature commit `5e5b6d5` was pushed on
+  `codex/mobile-design-system-slice45-profile-info` and merged/pushed to the
+  story at `4b50b1b` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused profile-info Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 74.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice45-profile-info-{implementation,verification}.md`.
+- Continue with the next bounded account/shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 44 (2026-09-23)
 
 - Slice 44 migrated the profile `OrderStatus` strip from NativeWind and Paper
