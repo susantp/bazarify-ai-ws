@@ -15,14 +15,14 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `9b3066f` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `a45bea7` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
   `1ef5844`; the ExpoMaps runtime repair is merged at `51cfed7`; Slice 9 is
   merged at `a4f9759`; Slice 10 is merged at `2977741`; Slice 11 is merged at
-  `56a09a4`; Slice 12 is merged at `e1892e4`; Slice 13 is merged at `9b3066f`.
-  This remains separate from `release-next`.
+  `56a09a4`; Slice 12 is merged at `e1892e4`; Slice 13 is merged at `9b3066f`;
+  Slice 14 is merged at `a45bea7`. This remains separate from `release-next`.
 
 ## Completed Slice 2
 
@@ -205,6 +205,23 @@ blocked by the repository's existing ESLint 9/AJV integration crash. The
 public `/search` route rendered the new textbox and search history in the
 existing host; only the known Reanimated reduced-motion and deprecated
 `pointerEvents` development warnings appeared.
+
+## Completed Slice 14
+
+Slice 14 migrated shared `SectionHeader` and `PageTitle` typography/layout
+surfaces to the owned `Box` and `Text` contracts. Existing titles, optional
+“See More” links, and route usage remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice14-section-typography` at `29e878e`, pushed,
+and merged into the story at `a45bea7`.
+
+Verification passed on the merged story: TypeScript, 10 focused Jest suites /
+12 tests, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+is blocked by the repository's existing ESLint 9/AJV integration crash. The
+public Home route rendered through the existing host with no console errors;
+only the known Reanimated reduced-motion and deprecated `pointerEvents`
+development warnings appeared.
 
 ## Completed Slice 1
 

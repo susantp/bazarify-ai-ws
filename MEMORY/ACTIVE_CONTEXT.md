@@ -23,6 +23,26 @@
 - Continue with the next bounded story slice; do not promote to `release-next`
   without explicit approval.
 
+## Current continuation — mobile design-system Slice 14 (2026-09-23)
+
+- Slice 14 migrated shared `SectionHeader` and `PageTitle` typography/layout
+  surfaces to the owned `Box` and `Text` contracts. Existing titles, optional
+  “See More” links, and route usage remain preserved.
+- Feature commit `29e878e` was pushed on
+  `codex/mobile-design-system-slice14-section-typography` and merged/pushed to
+  the story at `a45bea7` on `mobile-design-system/main`. `release-next` remains
+  unchanged.
+- Verification passed: TypeScript, 10 focused Jest suites / 12 tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+  The public Home route rendered through the existing host with no console
+  errors; only the known Reanimated reduced-motion and deprecated
+  `pointerEvents` development warnings appeared.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice14-section-typography-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 13 (2026-09-23)
 
 - Slice 13 introduced the owned `SearchAppBar` composition and routed the
