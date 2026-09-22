@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 73 (2026-09-23)
+
+- Slice 73 migrated notification settings from NativeWind and direct native
+  text/view styling to owned `PageContent`, `Box`, `Text`, theme, and typed
+  native styles. The data-driven notification list and per-setting toggle
+  behavior remain preserved.
+- Feature commit `8d53b33` was pushed on
+  `codex/mobile-design-system-slice73-notifications` and merged/pushed to the
+  story at `418624d` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused NotificationSetting Jest, TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 44.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice73-notifications-{implementation,verification}.md`.
+- Continue with Slice 74 on permission settings; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 72 (2026-09-23)
 
 - Slice 72 migrated the language settings list from NativeWind and direct

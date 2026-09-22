@@ -49,7 +49,26 @@ Current refs:
   `2a74ab5`; Slice 66 is merged at `5aade38`; Slice 67 is merged at
   `3bcd09d`; Slice 68 is merged at `a522ff7`; Slice 69 is merged at
   `6c27afa`; Slice 70 is merged at `59be281`; Slice 71 is merged at
-  `e11970c`; Slice 72 is merged at `aa302b4`.
+  `e11970c`; Slice 72 is merged at `aa302b4`; Slice 73 is merged at
+  `418624d`.
+
+## Completed Slice 73
+
+Slice 73 migrated notification settings from NativeWind and direct native
+text/view styling to owned `PageContent`, `Box`, `Text`, theme, and typed native
+styles. The data-driven notification list and per-setting toggle behavior
+remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice73-notifications` at `8d53b33`, pushed, and
+merged into the story at `418624d`.
+
+Verification passed: focused NotificationSetting Jest, TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+remaining audited NativeWind file count is 44.
+
+The next slice is permission settings.
 
 ## Completed Slice 72
 
