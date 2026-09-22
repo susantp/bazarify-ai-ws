@@ -1,5 +1,27 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 28 (2026-09-23)
+
+- Slice 28 migrated `ProductDeliveryDetails` to the owned `Box`, `Text`,
+  `Icon`, and `Pressable` contracts. Address formatting, change callback,
+  delivery-date calculation, return/warranty copy, delivery fee, and the
+  existing inline `ParcelIcon` boundary remain preserved.
+- Feature commit `5cbe3cb` was pushed on
+  `codex/mobile-design-system-slice28-product-delivery` and merged/pushed to
+  the story at `1a128f9` on `mobile-design-system/main`. `release-next`
+  remains unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 3 focused Jest tests
+  across delivery/specification/description, touched-file Prettier, and
+  `git diff --check`. Touched-file ESLint remains blocked by the pre-existing
+  ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The existing host at
+  `localhost:8082` loaded with no console errors; only the known location and
+  loading state appeared in the unauthenticated shell.
+- The remaining audited NativeWind file count is 93.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice28-product-delivery-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 27 (2026-09-23)
 
 - Slice 27 migrated `ProductSpecification` to owned `Box` and `Text` contracts.
