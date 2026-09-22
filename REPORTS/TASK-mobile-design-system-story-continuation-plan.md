@@ -15,7 +15,7 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `58d25bd` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `2af63d0` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
@@ -24,8 +24,8 @@ Current refs:
   `56a09a4`; Slice 12 is merged at `e1892e4`; Slice 13 is merged at `9b3066f`;
   Slice 14 is merged at `a45bea7`; Slice 15 is merged at `76e4b4d`; Slice 16
   is merged at `f503850`; Slice 17 is merged at `cd06f91`; Slice 18 is merged
-  at `aae4f86`; Slice 19 is merged at `58d25bd`. This remains separate from
-  `release-next`.
+  at `aae4f86`; Slice 19 is merged at `58d25bd`; Slice 20 is merged at
+  `2af63d0`. This remains separate from `release-next`.
 
 ## Completed Slice 2
 
@@ -314,6 +314,24 @@ existing host rendered Home with the shared section shell and no console errors;
 only the known Reanimated reduced-motion and deprecated `pointerEvents`
 development warnings appeared. The remaining audited NativeWind file count is
 102.
+
+## Completed Slice 20
+
+Slice 20 migrated the Home `FlashDealsProductCard` to owned `Pressable`, `Box`,
+`Text`, and `Image` contracts. Product routing, responsive card dimensions,
+discount badge, inventory message, and unavailable opacity remain preserved;
+colors and spacing now come from the theme.
+
+It was committed on
+`codex/mobile-design-system-slice20-flash-deal-card` at `8a8fa4e`, pushed, and
+merged into the story at `2af63d0`.
+
+Verification passed on the merged story: TypeScript, two focused Jest suites /
+two tests, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+is blocked by the repository's existing ESLint 9/AJV integration crash. The
+existing host rendered Home with no console errors; only the known Reanimated
+reduced-motion and deprecated `pointerEvents` development warnings appeared.
+The remaining audited NativeWind file count is 101.
 
 ## Completed Slice 1
 
