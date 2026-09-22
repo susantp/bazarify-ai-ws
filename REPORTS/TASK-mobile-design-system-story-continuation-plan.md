@@ -38,7 +38,25 @@ Current refs:
   merged at `22eb0d7`; Slice 42 is merged at `202c1fa`; Slice 43 is merged at
   `03e1b12`; Slice 44 is merged at `1e17c75`; Slice 45 is merged at `4b50b1b`;
   Slice 46 is merged at `2fe0b6f`; Slice 47 is merged at `916302d`; Slice 48 is
-  merged at `0c5d3cc`; Slice 49 is merged at `7e4e3ce`.
+  merged at `0c5d3cc`; Slice 49 is merged at `7e4e3ce`; Slice 50 is merged at
+  `60b8ca5`.
+
+## Completed Slice 50
+
+Slice 50 migrated checkout `OrderItem` from NativeWind to owned `Box`, `Image`,
+and `Text` contracts. Item mapping, product image, name, vendor copy, unit
+price, and quantity remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice50-checkout-order-item` at `b51fdfc`, pushed,
+and merged into the story at `60b8ca5`.
+
+Verification passed: TypeScript, the focused checkout-order-item Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 68.
+
+The next slice remains selected from the remaining checkout/shared surfaces.
 
 ## Completed Slice 49
 

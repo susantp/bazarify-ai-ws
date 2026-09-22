@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 50 (2026-09-23)
+
+- Slice 50 migrated checkout `OrderItem` from NativeWind to owned `Box`,
+  `Image`, and `Text` contracts. Item mapping, product image, name, vendor
+  copy, unit price, and quantity remain preserved.
+- Feature commit `b51fdfc` was pushed on
+  `codex/mobile-design-system-slice50-checkout-order-item` and merged/pushed to
+  the story at `60b8ca5` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused checkout-order-item Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 68.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice50-checkout-order-item-{implementation,verification}.md`.
+- Continue with the next bounded checkout/shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 49 (2026-09-23)
 
 - Slice 49 migrated `CheckoutBottomActionView` from NativeWind and Paper to
