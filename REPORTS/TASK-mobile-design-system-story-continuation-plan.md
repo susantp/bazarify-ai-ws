@@ -47,7 +47,26 @@ Current refs:
   `5fe43f2`; Slice 62 is merged at `a5a5f12`; Slice 63 is merged at
   `bbe3f04`; Slice 64 is merged at `4b64419`; Slice 65 is merged at
   `2a74ab5`; Slice 66 is merged at `5aade38`; Slice 67 is merged at
-  `3bcd09d`; Slice 68 is merged at `a522ff7`.
+  `3bcd09d`; Slice 68 is merged at `a522ff7`; Slice 69 is merged at
+  `6c27afa`.
+
+## Completed Slice 69
+
+Slice 69 migrated `AddressListComponent` from NativeWind and direct native
+text/view styling to owned `Box` and `Text` contracts with theme-driven switch
+and edit-link colors. The address summary, default-switch payload, and edit
+route remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice69-address-list` at `562cfe8`, pushed, and
+merged into the story at `6c27afa`.
+
+Verification passed: focused AddressList Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 48.
+
+The next slice is the next cohesive settings surface.
 
 ## Completed Slice 68
 
