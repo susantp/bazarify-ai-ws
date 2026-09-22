@@ -45,7 +45,26 @@ Current refs:
   at `378bb58`; Slice 58 is merged at `b442836`; Slice 59 is merged at
   `6ea73fa`; Slice 60 is merged at `a915de0`; Slice 61 is merged at
   `5fe43f2`; Slice 62 is merged at `a5a5f12`; Slice 63 is merged at
-  `bbe3f04`; Slice 64 is merged at `4b64419`.
+  `bbe3f04`; Slice 64 is merged at `4b64419`; Slice 65 is merged at
+  `2a74ab5`.
+
+## Completed Slice 65
+
+Slice 65 migrated the shared `BottomActionView` from NativeWind to owned `Box`
+and theme contracts. Its reverse-column layout, border/surface treatment,
+children boundary, and product-page custom spacing remain preserved through a
+typed style prop.
+
+It was committed on
+`codex/mobile-design-system-slice65-bottom-action` at `ab36af7`, pushed, and
+merged into the story at `2a74ab5`.
+
+Verification passed: TypeScript, the focused bottom-action Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 53.
+
+The next slice remains selected from the remaining shared surfaces.
 
 ## Completed Slice 64
 
