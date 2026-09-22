@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 47 (2026-09-23)
+
+- Slice 47 migrated `CartHeader` from NativeWind to owned `Box` and `Text`
+  contracts with a native labelled `Pressable`. The cart title,
+  `ScreenHeader`, address pill, and address callback remain preserved.
+- Feature commit `ccd4dc9` was pushed on
+  `codex/mobile-design-system-slice47-cart-header` and merged/pushed to the
+  story at `916302d` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused cart-header Jest tests, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 71.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice47-cart-header-{implementation,verification}.md`.
+- Continue with the next bounded cart slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 46 (2026-09-23)
 
 - Slice 46 migrated `TimelineItem` and `DeliveryMileStones` to owned `Box`,

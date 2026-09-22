@@ -37,7 +37,24 @@ Current refs:
   Slice 39 is merged at `0af6ef6`; Slice 40 is merged at `ddf9137`; Slice 41 is
   merged at `22eb0d7`; Slice 42 is merged at `202c1fa`; Slice 43 is merged at
   `03e1b12`; Slice 44 is merged at `1e17c75`; Slice 45 is merged at `4b50b1b`;
-  Slice 46 is merged at `2fe0b6f`.
+  Slice 46 is merged at `2fe0b6f`; Slice 47 is merged at `916302d`.
+
+## Completed Slice 47
+
+Slice 47 migrated `CartHeader` from NativeWind to owned `Box` and `Text`
+contracts with a native labelled `Pressable`. The cart title, `ScreenHeader`,
+address pill, and address callback remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice47-cart-header` at `ccd4dc9`, pushed, and
+merged into the story at `916302d`.
+
+Verification passed: TypeScript, the focused cart-header Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 71.
+
+The next slice is the cart line-item surface.
 
 ## Completed Slice 46
 
