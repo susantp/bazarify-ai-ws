@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 36 (2026-09-23)
+
+- Slice 36 migrated `TopSellingComponent` to a data-driven item list rendered
+  with owned `Box`, `Image`, and `Text` contracts. Product names, prices,
+  repeated rows, image sizing, and the section heading remain preserved.
+- Feature commit `f3957db` was pushed on
+  `codex/mobile-design-system-slice36-top-selling` and merged/pushed to the
+  story at `3ba8f9c` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 3 focused Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 85.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice36-top-selling-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 35 (2026-09-23)
 
 - Slice 35 migrated `RelatedProducts` to owned `Box` and `Text` contracts.
