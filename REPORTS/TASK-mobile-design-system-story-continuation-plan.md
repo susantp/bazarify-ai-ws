@@ -39,7 +39,24 @@ Current refs:
   `03e1b12`; Slice 44 is merged at `1e17c75`; Slice 45 is merged at `4b50b1b`;
   Slice 46 is merged at `2fe0b6f`; Slice 47 is merged at `916302d`; Slice 48 is
   merged at `0c5d3cc`; Slice 49 is merged at `7e4e3ce`; Slice 50 is merged at
-  `60b8ca5`.
+  `60b8ca5`; Slice 51 is merged at `59046c8`.
+
+## Completed Slice 51
+
+Slice 51 migrated `OrderDetailsComponent` from NativeWind and ThemedText to
+owned `Box` and `Text` contracts. Inventory notices, variant labels, stock
+feedback, row totals, discounts, and delivery charges remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice51-order-details` at `9b92466`, pushed, and
+merged into the story at `59046c8`.
+
+Verification passed: TypeScript, the focused order-details Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 67.
+
+The next slice remains selected from the remaining checkout/shared surfaces.
 
 ## Completed Slice 50
 
