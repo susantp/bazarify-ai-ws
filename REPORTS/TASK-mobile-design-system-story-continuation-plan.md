@@ -36,7 +36,25 @@ Current refs:
   `3ba8f9c`; Slice 37 is merged at `e650088`; Slice 38 is merged at `8385a99`;
   Slice 39 is merged at `0af6ef6`; Slice 40 is merged at `ddf9137`; Slice 41 is
   merged at `22eb0d7`; Slice 42 is merged at `202c1fa`; Slice 43 is merged at
-  `03e1b12`.
+  `03e1b12`; Slice 44 is merged at `1e17c75`.
+
+## Completed Slice 44
+
+Slice 44 migrated the profile `OrderStatus` strip from NativeWind and Paper
+badge styling to owned `Box` and `Text` contracts with native `Pressable` cards.
+The preview selector, aggregate counts, View all action, and status callbacks
+remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice44-order-status` at `af0f09a`, pushed, and
+merged into the story at `1e17c75`.
+
+Verification passed: TypeScript, the focused order-status Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 75.
+
+The next slice is selected from the remaining account/shared surfaces.
 
 ## Completed Slice 43
 

@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 44 (2026-09-23)
+
+- Slice 44 migrated the profile `OrderStatus` strip from NativeWind and Paper
+  badge styling to owned `Box` and `Text` contracts with native `Pressable`
+  cards. The preview selector, aggregate counts, View all action, and status
+  callbacks remain preserved.
+- Feature commit `af0f09a` was pushed on
+  `codex/mobile-design-system-slice44-order-status` and merged/pushed to the
+  story at `1e17c75` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused order-status Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 75.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice44-order-status-{implementation,verification}.md`.
+- Continue with the next bounded account/shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 43 (2026-09-23)
 
 - Slice 43 migrated the account header shell from NativeWind to owned `Box`,
