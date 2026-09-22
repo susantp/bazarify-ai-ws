@@ -42,7 +42,25 @@ Current refs:
   `60b8ca5`; Slice 51 is merged at `59046c8`; Slice 52 is merged at `ede94eb`;
   Slice 53 is merged at `00d8afa`; Slice 54 is merged at `feb4649`; Slice 55
   is merged at `b8314e2`; Slice 56 is merged at `10b10a5`; Slice 57 is merged
-  at `378bb58`; Slice 58 is merged at `b442836`.
+  at `378bb58`; Slice 58 is merged at `b442836`; Slice 59 is merged at
+  `6ea73fa`.
+
+## Completed Slice 59
+
+Slice 59 migrated `ImePayPaymentBottomActionView` from NativeWind and the
+platform Button/Colors pair to owned `Box`, `Text`, and `Button` contracts.
+Subtotal, total amount, currency copy, and action label remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice59-imepay-payment-action` at `1a09102`,
+pushed, and merged into the story at `6ea73fa`.
+
+Verification passed: TypeScript, the focused IME Pay action Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 59.
+
+The next slice remains selected from the remaining payment action surfaces.
 
 ## Completed Slice 58
 
