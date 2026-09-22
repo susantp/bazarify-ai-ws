@@ -51,7 +51,25 @@ Current refs:
   `6c27afa`; Slice 70 is merged at `59be281`; Slice 71 is merged at
   `e11970c`; Slice 72 is merged at `aa302b4`; Slice 73 is merged at
   `418624d`; Slice 74 is merged at `f6b2c45`; Slice 75 is merged at
-  `dcec2ff`.
+  `dcec2ff`; Slice 76 is merged at `46c10ab`.
+
+## Completed Slice 76
+
+Slice 76 migrated `UserPasswordInput` to the owned `Input`, `Box`, `Icon`,
+theme, and native `Pressable` contracts. Password visibility, validation
+feedback, and all auth caller behavior remain preserved; the three callers no
+longer pass NativeWind classes into the component.
+
+It was committed on
+`codex/mobile-design-system-slice76-password-input` at `6371408`, pushed, and
+merged into the story at `46c10ab`.
+
+Verification passed: focused UserPasswordInput Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 41.
+
+The next slice remains selected from the remaining input surfaces.
 
 ## Completed Slice 75
 
