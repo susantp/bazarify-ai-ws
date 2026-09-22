@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 53 (2026-09-23)
+
+- Slice 53 migrated the shared `ShippingCoupon` card from NativeWind to owned
+  `Box`, `Text`, and theme contracts. Coupon copy, full-height card layout,
+  border/background semantics, and existing voucher consumers remain
+  preserved.
+- Feature commit `e2272ed` was pushed on
+  `codex/mobile-design-system-slice53-coupon-card` and merged/pushed to the
+  story at `00d8afa` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused coupon-card Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 65.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice53-coupon-card-{implementation,verification}.md`.
+- Continue with the next bounded checkout/payment/shared slice; do not promote
+  to `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 52 (2026-09-23)
 
 - Slice 52 migrated `VoucherList` from NativeWind to owned `Box` and `Text`

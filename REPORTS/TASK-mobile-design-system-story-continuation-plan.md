@@ -39,7 +39,27 @@ Current refs:
   `03e1b12`; Slice 44 is merged at `1e17c75`; Slice 45 is merged at `4b50b1b`;
   Slice 46 is merged at `2fe0b6f`; Slice 47 is merged at `916302d`; Slice 48 is
   merged at `0c5d3cc`; Slice 49 is merged at `7e4e3ce`; Slice 50 is merged at
-  `60b8ca5`; Slice 51 is merged at `59046c8`; Slice 52 is merged at `ede94eb`.
+  `60b8ca5`; Slice 51 is merged at `59046c8`; Slice 52 is merged at `ede94eb`;
+  Slice 53 is merged at `00d8afa`.
+
+## Completed Slice 53
+
+Slice 53 migrated the shared `ShippingCoupon` card from NativeWind to the
+owned `Box`, `Text`, and theme contracts. Coupon copy, full-height card layout,
+border/background semantics, and the existing voucher consumers remain
+preserved.
+
+It was committed on
+`codex/mobile-design-system-slice53-coupon-card` at `e2272ed`, pushed, and
+merged into the story at `00d8afa`.
+
+Verification passed: TypeScript, the focused coupon-card Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 65.
+
+The next slice remains selected from the remaining checkout/payment/shared
+surfaces.
 
 ## Completed Slice 52
 
