@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 82 (2026-09-23)
+
+- Slice 82 migrated `OrderedItem` from NativeWind and direct native image,
+  text, and touchable styling to owned `Image`, `Box`, `Text`, theme, and native
+  `Pressable` boundaries. Order display, date formatting, and tracking/return
+  route behavior remain preserved.
+- Feature commit `06e039f` was pushed on
+  `codex/mobile-design-system-slice82-ordered-item` and merged/pushed to the
+  story at `6d058c0` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused OrderedItem Jest, TypeScript, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 35.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice82-ordered-item-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 81 (2026-09-23)
 
 - Slice 81 migrated `VendorBanner` from NativeWind and direct native touchable,

@@ -54,7 +54,25 @@ Current refs:
   `dcec2ff`; Slice 76 is merged at `46c10ab`; Slice 77 is merged at
   `e430ad3`; Slice 78 is merged at `dd28a5d`; Slice 79 is merged at
   `7fc2e74`; Slice 80 is merged at `867f6be`; Slice 81 is merged at
-  `6b1eac7`.
+  `6b1eac7`; Slice 82 is merged at `6d058c0`.
+
+## Completed Slice 82
+
+Slice 82 migrated `OrderedItem` from NativeWind and direct native image, text,
+and touchable styling to owned `Image`, `Box`, `Text`, theme, and native
+`Pressable` boundaries. Order display, date formatting, and tracking/return
+route behavior remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice82-ordered-item` at `06e039f`, pushed, and
+merged into the story at `6d058c0`.
+
+Verification passed: focused OrderedItem Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 35.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 81
 
