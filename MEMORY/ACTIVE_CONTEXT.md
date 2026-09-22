@@ -1,5 +1,25 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 38 (2026-09-23)
+
+- Slice 38 migrated the active `CustomFilterComponent` surface to owned `Box`,
+  `Text`, and `Pressable` contracts. Metadata-driven categories/attributes,
+  price range inputs, chip removal, reset behavior, selected counts, and Done
+  persistence remain preserved.
+- Feature commit `7a2f272` was pushed on
+  `codex/mobile-design-system-slice38-custom-filter` and merged/pushed to the
+  story at `8385a99` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed on the merged story: TypeScript, 3 focused Jest tests,
+  touched-file Prettier, and `git diff --check`. Jest still prints the existing
+  open-handle warning; touched-file ESLint remains blocked by the pre-existing
+  ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 83.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice38-custom-filter-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 37 (2026-09-23)
 
 - Slice 37 migrated `ProductReviewBox` to a data-driven review collection
