@@ -17,7 +17,8 @@ Current refs:
   the promoted release-next and verified.
 - `origin/mobile-design-system/main`: `bfcd80f` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
-  `7d5f118`. This remains separate from `release-next`.
+  `7d5f118`; Slice 5 is now merged at `bff2066`. This remains separate from
+  `release-next`.
 
 ## Completed Slice 2
 
@@ -56,6 +57,19 @@ tests total), touched-file Prettier, and diff checks. Native provider behavior
 was not replaced; only the test harness supplies local mocks for the native
 gesture and safe-area providers.
 
+## Completed Slice 5
+
+Slice 5 introduced the owned `PageContent` composition for token-backed
+content surfaces and flex behavior. `ContentWrapper` now delegates to it while
+preserving existing className layout callers. It was committed on
+`codex/mobile-design-system-slice5-page-content` at `994de30`, pushed, and
+merged into the story at `bff2066`.
+
+Verification passed on the merged story: TypeScript, four focused suites (7
+tests total), touched-file Prettier, and diff checks. Host edits to
+`package.json`, `bun.lock`, and `scripts/android-build-steps-dev.sh` remain
+outside the story commits.
+
 ## Completed Slice 1
 
 Slice 1 owns typed Bazarify tokens and the theme provider, adds an owned
@@ -74,7 +88,7 @@ Verification on the rebased slice/story:
 
 ## Next slices
 
-1. Add the owned content composition and migrate one bounded screen boundary,
+1. Migrate one bounded screen boundary to the owned page/content compositions,
    keeping React Native and React Native Web-compatible contracts.
 2. Migrate bounded NativeWind call sites to the owned tokens/primitives while
    preserving screen behavior and route contracts.

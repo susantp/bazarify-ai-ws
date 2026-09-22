@@ -25,8 +25,16 @@
 - Slice 4 verification on the merged story passed TypeScript, 3 focused suites
   / 6 tests, touched-file Prettier, and diff checks. The test uses local mocks
   for native gesture/safe-area providers; no native implementation is mocked in
-  production. Continue branching from and merging into the story; do not
-  promote to `release-next` without explicit approval.
+  production.
+- Slice 5 is now complete: `PageContent` owns the token-backed content surface
+  and flex contract, while `ContentWrapper` delegates to it and preserves
+  existing className layout callers. Feature commit `994de30` was pushed and
+  merged into the story at `bff2066`. The merged story passed TypeScript, 4
+  focused suites / 7 tests, touched-file Prettier, and diff checks.
+- Continue branching from and merging into the story; do not promote to
+  `release-next` without explicit approval. Host edits to `package.json`,
+  `bun.lock`, and `scripts/android-build-steps-dev.sh` remain uncommitted and
+  excluded.
 
 ## Completed mobile design-system Slice 2 (2026-09-22)
 
