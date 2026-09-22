@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 46 (2026-09-23)
+
+- Slice 46 migrated `TimelineItem` and `DeliveryMileStones` to owned `Box`,
+  `Text`, `Icon`, and theme contracts. Timeline active/inactive rendering,
+  backend status normalization, four milestone labels, and icon sequence remain
+  preserved.
+- Feature commit `317bdfc` was pushed on
+  `codex/mobile-design-system-slice46-order-tracking` and merged/pushed to the
+  story at `2fe0b6f` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused order-tracking Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 72.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice46-order-tracking-{implementation,verification}.md`.
+- Continue with the next bounded account/shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 45 (2026-09-23)
 
 - Slice 45 migrated the profile identity block from NativeWind to owned `Box`,
