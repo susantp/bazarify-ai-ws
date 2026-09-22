@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 62 (2026-09-23)
+
+- Slice 62 migrated `ChooseAddressComponent` from NativeWind and
+  `TouchableOpacity` to owned `Box`, `Text`, and `Button` contracts. The
+  delivery location heading, explanatory copy, and sign-in action remain
+  preserved.
+- Feature commit `76ed53e` was pushed on
+  `codex/mobile-design-system-slice62-choose-address` and merged/pushed to the
+  story at `a5a5f12` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused choose-address Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 56.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice62-choose-address-{implementation,verification}.md`.
+- Continue with the next bounded shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 61 (2026-09-23)
 
 - Slice 61 migrated `CheckoutAddressComponent` from NativeWind and

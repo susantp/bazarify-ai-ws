@@ -44,7 +44,24 @@ Current refs:
   is merged at `b8314e2`; Slice 56 is merged at `10b10a5`; Slice 57 is merged
   at `378bb58`; Slice 58 is merged at `b442836`; Slice 59 is merged at
   `6ea73fa`; Slice 60 is merged at `a915de0`; Slice 61 is merged at
-  `5fe43f2`.
+  `5fe43f2`; Slice 62 is merged at `a5a5f12`.
+
+## Completed Slice 62
+
+Slice 62 migrated `ChooseAddressComponent` from NativeWind and
+`TouchableOpacity` to owned `Box`, `Text`, and `Button` contracts. The delivery
+location heading, explanatory copy, and sign-in action remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice62-choose-address` at `76ed53e`, pushed, and
+merged into the story at `a5a5f12`.
+
+Verification passed: TypeScript, the focused choose-address Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 56.
+
+The next slice remains selected from the remaining shared surfaces.
 
 ## Completed Slice 61
 
