@@ -15,7 +15,7 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `0af6ef6` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `ddf9137` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
@@ -34,7 +34,21 @@ Current refs:
   separate from `release-next`; Slice 33 is merged at `9ad0671`; Slice 34 is
   merged at `e401e14`; Slice 35 is merged at `ee79fd2`; Slice 36 is merged at
   `3ba8f9c`; Slice 37 is merged at `e650088`; Slice 38 is merged at `8385a99`;
-  Slice 39 is merged at `0af6ef6`.
+  Slice 39 is merged at `0af6ef6`; Slice 40 is merged at `ddf9137`.
+
+## Completed Slice 40
+
+Slice 40 removed the orphaned `components/home/SliderItem.tsx` export, which
+had no call sites and retained a NativeWind dependency outside the owned
+Carousel path.
+
+It was committed on
+`codex/mobile-design-system-slice40-home-slider-item` at `0cdcfcc`, pushed,
+and merged into the story at `ddf9137`.
+
+Verification passed: no remaining `SliderItem` references, TypeScript, two
+focused Home Jest suites, and `git diff --check`. The remaining audited
+NativeWind file count is 80.
 
 ## Completed Slice 39
 

@@ -1,5 +1,22 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 40 (2026-09-23)
+
+- Slice 40 removed the orphaned `components/home/SliderItem.tsx` export, which
+  had no call sites and retained a NativeWind dependency outside the owned
+  Carousel path.
+- Feature commit `0cdcfcc` was pushed on
+  `codex/mobile-design-system-slice40-home-slider-item` and merged/pushed to
+  the story at `ddf9137` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: no remaining `SliderItem` references, TypeScript, two
+  focused Home Jest suites, and `git diff --check`.
+- The remaining audited NativeWind file count is 80.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice40-home-slider-item-{implementation,verification}.md`.
+- Continue with the next bounded story slice; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 39 (2026-09-23)
 
 - Slice 39 removed stale commented NativeWind implementations from
