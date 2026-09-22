@@ -43,7 +43,26 @@ Current refs:
   Slice 53 is merged at `00d8afa`; Slice 54 is merged at `feb4649`; Slice 55
   is merged at `b8314e2`; Slice 56 is merged at `10b10a5`; Slice 57 is merged
   at `378bb58`; Slice 58 is merged at `b442836`; Slice 59 is merged at
-  `6ea73fa`; Slice 60 is merged at `a915de0`.
+  `6ea73fa`; Slice 60 is merged at `a915de0`; Slice 61 is merged at
+  `5fe43f2`.
+
+## Completed Slice 61
+
+Slice 61 migrated `CheckoutAddressComponent` from NativeWind and
+`TouchableOpacity` to owned `Box`, `Icon`, `Text`, theme, and native
+`Pressable` contracts. Address formatting, phone fallback, change affordance,
+and modal/picker behavior remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice61-checkout-address` at `dd5ef16`, pushed,
+and merged into the story at `5fe43f2`.
+
+Verification passed: TypeScript, the focused checkout-address Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 57.
+
+The next slice remains selected from the remaining checkout/shared surfaces.
 
 ## Completed Slice 60
 
