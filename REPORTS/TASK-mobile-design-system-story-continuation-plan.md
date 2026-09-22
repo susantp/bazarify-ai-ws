@@ -41,7 +41,26 @@ Current refs:
   merged at `0c5d3cc`; Slice 49 is merged at `7e4e3ce`; Slice 50 is merged at
   `60b8ca5`; Slice 51 is merged at `59046c8`; Slice 52 is merged at `ede94eb`;
   Slice 53 is merged at `00d8afa`; Slice 54 is merged at `feb4649`; Slice 55
-  is merged at `b8314e2`; Slice 56 is merged at `10b10a5`.
+  is merged at `b8314e2`; Slice 56 is merged at `10b10a5`; Slice 57 is merged
+  at `378bb58`.
+
+## Completed Slice 57
+
+Slice 57 migrated `CardPaymentComponent` from NativeWind and direct native
+`TextInput` styling to the owned `Input`, `Box`, `Icon`, theme, and native
+style contracts. Card number, expiry, CVV, and name fields plus the card icon
+remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice57-card-payment` at `6f7b49b`, pushed, and
+merged into the story at `378bb58`.
+
+Verification passed: TypeScript, the focused card-payment Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 61.
+
+The next slice remains selected from the remaining payment action surfaces.
 
 ## Completed Slice 56
 
