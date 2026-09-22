@@ -39,7 +39,24 @@ Current refs:
   `03e1b12`; Slice 44 is merged at `1e17c75`; Slice 45 is merged at `4b50b1b`;
   Slice 46 is merged at `2fe0b6f`; Slice 47 is merged at `916302d`; Slice 48 is
   merged at `0c5d3cc`; Slice 49 is merged at `7e4e3ce`; Slice 50 is merged at
-  `60b8ca5`; Slice 51 is merged at `59046c8`.
+  `60b8ca5`; Slice 51 is merged at `59046c8`; Slice 52 is merged at `ede94eb`.
+
+## Completed Slice 52
+
+Slice 52 migrated `VoucherList` from NativeWind to owned `Box` and `Text`
+contracts, added theme border tokens, and gave the horizontal voucher list
+stable item identities. The Voucher heading and three coupon cards remain.
+
+It was committed on
+`codex/mobile-design-system-slice52-voucher-list` at `afefde8`, pushed, and
+merged into the story at `ede94eb`.
+
+Verification passed: TypeScript, the focused voucher-list Jest suite,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV integration crash. The remaining
+audited NativeWind file count is 66.
+
+The next slice remains selected from the remaining checkout/shared surfaces.
 
 ## Completed Slice 51
 

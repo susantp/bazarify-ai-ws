@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 52 (2026-09-23)
+
+- Slice 52 migrated `VoucherList` from NativeWind to owned `Box` and `Text`
+  contracts, added theme border tokens, and gave the horizontal voucher list
+  stable item identities. The Voucher heading and three coupon cards remain.
+- Feature commit `afefde8` was pushed on
+  `codex/mobile-design-system-slice52-voucher-list` and merged/pushed to the
+  story at `ede94eb` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused voucher-list Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 66.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice52-voucher-list-{implementation,verification}.md`.
+- Continue with the next bounded checkout/shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 51 (2026-09-23)
 
 - Slice 51 migrated `OrderDetailsComponent` from NativeWind and ThemedText to
