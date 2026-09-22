@@ -55,7 +55,25 @@ Current refs:
   `e430ad3`; Slice 78 is merged at `dd28a5d`; Slice 79 is merged at
   `7fc2e74`; Slice 80 is merged at `867f6be`; Slice 81 is merged at
   `6b1eac7`; Slice 82 is merged at `6d058c0`; Slice 83 is merged at
-  `0a777c8`.
+  `0a777c8`; Slice 84 is merged at `eefd208`.
+
+## Completed Slice 84
+
+Slice 84 migrated `TopBar` from NativeWind/className layout and direct native
+touchables to the owned `Box`, theme, and native `Pressable` boundaries. Search,
+favorites, cart routing, cart-count badge, and the existing vendor/home/product
+spacing contracts remain preserved through typed native styles.
+
+It was committed on
+`codex/mobile-design-system-slice84-top-bar` at `24cad2c`, pushed, and merged
+into the story at `eefd208`.
+
+Verification passed: focused TopBar Jest (3 tests), TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 29.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 83
 

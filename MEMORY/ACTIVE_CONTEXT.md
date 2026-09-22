@@ -1,5 +1,26 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 84 (2026-09-23)
+
+- Slice 84 migrated `TopBar` from NativeWind/className layout and
+  `TouchableOpacity` actions to the owned `Box`, theme, and native `Pressable`
+  boundaries. Search, favorites, cart routing, cart-count badge, and the
+  existing vendor/home/product spacing contracts remain preserved through
+  typed native styles.
+- Feature commit `24cad2c` was pushed on
+  `codex/mobile-design-system-slice84-top-bar` and merged/pushed to the story
+  at `eefd208` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused TopBar Jest (3 tests), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 29 after removing the five
+  TopBar caller className usages.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice84-top-bar-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 83 (2026-09-23)
 
 - Slice 83 migrated `ProductPageBottomView` from NativeWind and direct native
