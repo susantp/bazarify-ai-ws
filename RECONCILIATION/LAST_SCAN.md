@@ -1,5 +1,56 @@
 # LAST_SCAN
 
+## Calibration refresh — 2026-09-22
+
+- **Execution context:** Local Codex. Fetched `origin` for all five configured
+  sibling repositories before resolving current authority.
+- **Brain — CONFIRMED:** clean `main` at `adbd424`.
+- **Backend — CONFIRMED:** clean `release-next` at `1081041`, matching
+  `origin/release-next`. The latest change removes Laravel Cloud's unavailable
+  Composer `ext-http` platform requirement; this is a deployment fix, not a
+  product-flow change.
+- **Vendor — CONFIRMED:** clean `release-next` at `84a2ffc`, matching origin.
+  The latest authoring change moves progress into side navigation. The next
+  recorded follow-up is data-driven field navigation: expand fields beneath
+  the active step, keep the list visible while scrolling, and synchronize field
+  clicks with form focus.
+- **Consumer — CONFIRMED:** clean `release-next` at `d251e5e`, matching the
+  fetched release ref.
+- **Mobile — CONFIRMED:** clean story branch `mobile-design-system/main` at
+  `68a04a9`, matching origin. Slice One is the current owned design-system
+  foundation; future slices remain on that story branch before promotion.
+- **Infra — DRIFT / OPERATOR STATE:** tracked checkout is at `b1c6963` on
+  `bazzarify-config`, matching origin, with local untracked operator files in
+  `mysql/` and `nginx/sites/main-site.conf`. They were not changed.
+
+### Original workstream recovered
+
+The original product work was the resumable vendor product-authoring flow:
+
+1. Persist a private create/edit draft and current step.
+2. Save explicitly and resume the exact step and values later.
+3. Keep category-driven authoring, media staging, review tickets/comments,
+   approval finalization, and separate administrator publication boundaries.
+4. Keep approved products non-public at `PENDING` until an authorized publish.
+5. Make the vendor UI modular and progressively navigable without introducing
+   a standalone state-machine framework.
+
+That product-authoring program is promoted through backend and vendor
+`release-next`. Its immediate UI continuation is the side-navigation follow-up
+in `REPORTS/TASK-product-authoring-side-navigation-followup-note.md`.
+
+The mobile design-system audit/refactor is a separate continuation: owned typed
+React Native tokens/components, bounded NativeWind removal, and React Native
+Web compatibility. Slice One is complete on its story branch; it is separate
+from the Composer fix.
+
+### Unresolved
+
+- Laravel Cloud's post-push deployment job/status is not observable from the
+  available local Git/runtime tools; the backend push is the configured deploy
+  handoff.
+- Infra's untracked operator files remain intentionally outside Git scope.
+
 - **timestamp:** 2026-08-17
 - **purpose:** Sibling repository refresh and brain drift reconciliation
 - **brain structure:** **observed** on this checkout
