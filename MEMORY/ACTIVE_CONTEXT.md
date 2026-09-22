@@ -58,6 +58,11 @@
   Prettier, diff checks, and an Expo web export of all 135 static routes. The
   explicitly authorized unrelated edits to `package.json`, `bun.lock`, and
   `scripts/android-build-steps-dev.sh` were discarded before the repair.
+- Slice 9 is now complete: activities and promotions use a reusable,
+  data-driven `MessageFeed` with dedicated feed data instead of duplicating
+  banner markup. Feature commit `9a4c649` was pushed and merged into the story
+  at `a4f9759`. The merged story passed TypeScript, 8 focused suites / 11
+  tests, touched-file Prettier, and diff checks.
 - Continue branching from and merging into the story; do not promote to
   `release-next` without explicit approval. Host edits to `package.json`,
   `bun.lock`, and `scripts/android-build-steps-dev.sh` remain uncommitted and

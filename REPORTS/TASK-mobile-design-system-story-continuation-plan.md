@@ -15,12 +15,12 @@ Current refs:
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
   the promoted release-next and verified.
-- `origin/mobile-design-system/main`: `bfcd80f` — Slice 1, Slice 2, and Slice
+- `origin/mobile-design-system/main`: `a4f9759` — Slice 1, Slice 2, and Slice
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
-  `1ef5844`; the ExpoMaps runtime repair is now merged at `51cfed7`. This
-  remains separate from `release-next`.
+  `1ef5844`; the ExpoMaps runtime repair is merged at `51cfed7`; Slice 9 is
+  merged at `a4f9759`. This remains separate from `release-next`.
 
 ## Completed Slice 2
 
@@ -118,6 +118,17 @@ Verification passed: TypeScript, 7 focused suites / 10 tests, touched-file
 Prettier, diff checks, and Expo web export with 135 static routes. The
 previously uncommitted dependency and build-script edits were explicitly
 discarded before this repair.
+
+## Completed Slice 9
+
+Slice 9 extracted a reusable, data-driven `MessageFeed` domain component and
+dedicated activity/promotion feed data. The activities and promotions routes
+now consume the same feed contract instead of duplicating banner markup. It
+was committed on `codex/mobile-design-system-slice9-message-feeds` at
+`9a4c649`, pushed, and merged into the story at `a4f9759`.
+
+Verification passed on the merged story: TypeScript, 8 focused suites / 11
+tests, touched-file Prettier, and diff checks.
 
 ## Completed Slice 1
 
