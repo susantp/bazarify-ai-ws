@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 68 (2026-09-23)
+
+- Slice 68 migrated `AddressFormComponent` actions and list spacing from
+  NativeWind and `TouchableOpacity` to the owned `Button` contract and typed
+  native styles. The data-driven field list, address initialization, field
+  updates, and submit forwarding remain preserved.
+- Feature commit `574274c` was pushed on
+  `codex/mobile-design-system-slice68-address-form` and merged/pushed to the
+  story at `a522ff7` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused AddressForm Jest, TypeScript, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 49.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice68-address-form-{implementation,verification}.md`.
+- Continue with Slice 69 on the cohesive address-list surface; do not promote
+  to `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 67 (2026-09-23)
 
 - Slice 67 migrated the shared `ControlledInput` wrapper from NativeWind to an

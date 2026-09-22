@@ -47,7 +47,25 @@ Current refs:
   `5fe43f2`; Slice 62 is merged at `a5a5f12`; Slice 63 is merged at
   `bbe3f04`; Slice 64 is merged at `4b64419`; Slice 65 is merged at
   `2a74ab5`; Slice 66 is merged at `5aade38`; Slice 67 is merged at
-  `3bcd09d`.
+  `3bcd09d`; Slice 68 is merged at `a522ff7`.
+
+## Completed Slice 68
+
+Slice 68 migrated `AddressFormComponent` actions and list spacing from
+NativeWind and `TouchableOpacity` to the owned `Button` contract and typed
+native styles. The data-driven fields, address initialization, field updates,
+and submit forwarding remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice68-address-form` at `574274c`, pushed, and
+merged into the story at `a522ff7`.
+
+Verification passed: focused AddressForm Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 49.
+
+The next slice is the cohesive address-list surface.
 
 ## Completed Slice 67
 
