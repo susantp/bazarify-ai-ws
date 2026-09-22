@@ -34,7 +34,26 @@ Current refs:
   separate from `release-next`; Slice 33 is merged at `9ad0671`; Slice 34 is
   merged at `e401e14`; Slice 35 is merged at `ee79fd2`; Slice 36 is merged at
   `3ba8f9c`; Slice 37 is merged at `e650088`; Slice 38 is merged at `8385a99`;
-  Slice 39 is merged at `0af6ef6`; Slice 40 is merged at `ddf9137`.
+  Slice 39 is merged at `0af6ef6`; Slice 40 is merged at `ddf9137`; Slice 41 is
+  merged at `22eb0d7`.
+
+## Completed Slice 41
+
+Slice 41 migrated the shared `SocialLoginButton` and `LoginFormHelperText`
+components to owned `Box`, `Text`, `Icon`, theme, and native `Pressable`
+contracts. Provider labels/icons, remember-me state, and password-reset
+navigation remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice41-auth-actions` at `b903cbf`, pushed, and
+merged into the story at `22eb0d7`.
+
+Verification passed: TypeScript, the focused auth-action Jest suite, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV integration crash. The remaining audited NativeWind
+file count is 78.
+
+The next slice is selected from the remaining account/shared surfaces.
 
 ## Completed Slice 40
 

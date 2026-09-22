@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 41 (2026-09-23)
+
+- Slice 41 migrated the shared auth action components
+  `SocialLoginButton` and `LoginFormHelperText` from NativeWind to the owned
+  design-system contracts. Provider labels/icons remain data-driven through
+  `providerMap`; remember-me state and password-reset navigation are preserved.
+- Feature commit `b903cbf` was pushed on
+  `codex/mobile-design-system-slice41-auth-actions` and merged/pushed to the
+  story at `22eb0d7` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused auth-action Jest tests, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 78.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice41-auth-actions-{implementation,verification}.md`.
+- Continue with the next bounded account/shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 40 (2026-09-23)
 
 - Slice 40 removed the orphaned `components/home/SliderItem.tsx` export, which
