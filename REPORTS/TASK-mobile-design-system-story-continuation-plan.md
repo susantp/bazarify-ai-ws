@@ -51,7 +51,25 @@ Current refs:
   `6c27afa`; Slice 70 is merged at `59be281`; Slice 71 is merged at
   `e11970c`; Slice 72 is merged at `aa302b4`; Slice 73 is merged at
   `418624d`; Slice 74 is merged at `f6b2c45`; Slice 75 is merged at
-  `dcec2ff`; Slice 76 is merged at `46c10ab`.
+  `dcec2ff`; Slice 76 is merged at `46c10ab`; Slice 77 is merged at
+  `e430ad3`.
+
+## Completed Slice 77
+
+Slice 77 migrated `NumberInput` to the owned `Input` and `Box` contracts.
+Number-pad behavior, icon placement, validation feedback, and the password
+reset caller remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice77-number-input` at `8c9434b`, pushed, and
+merged into the story at `e430ad3`.
+
+Verification passed: focused NumberInput Jest, TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The remaining
+audited NativeWind file count is 40.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 76
 

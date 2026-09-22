@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 77 (2026-09-23)
+
+- Slice 77 migrated `NumberInput` to the owned `Input` and `Box` contracts.
+  Number-pad behavior, icon placement, validation feedback, and the password
+  reset caller remain preserved.
+- Feature commit `8c9434b` was pushed on
+  `codex/mobile-design-system-slice77-number-input` and merged/pushed to the
+  story at `e430ad3` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused NumberInput Jest, TypeScript, touched-file
+  Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+  pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 40.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice77-number-input-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 76 (2026-09-23)
 
 - Slice 76 migrated `UserPasswordInput` to the owned `Input`, `Box`, `Icon`,
