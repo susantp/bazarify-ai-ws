@@ -48,6 +48,16 @@
   `1d1acbd` was pushed and merged into the story at `1ef5844`. The merged story
   passed TypeScript, 5 focused suites / 8 tests, route Prettier, and diff
   checks.
+- ExpoMaps runtime repair is now complete on
+  `codex/mobile-expo-maps-runtime-guard`: the native module is loaded through
+  a guarded adapter, MapView renders the existing reusable `EmptyState` when
+  the installed client lacks ExpoMaps, and type-only consumers no longer load
+  the native module. Commit `6942b67` was pushed and merged into the story at
+  `51cfed7`.
+- The repair passed TypeScript, 7 focused suites / 10 tests, touched-file
+  Prettier, diff checks, and an Expo web export of all 135 static routes. The
+  explicitly authorized unrelated edits to `package.json`, `bun.lock`, and
+  `scripts/android-build-steps-dev.sh` were discarded before the repair.
 - Continue branching from and merging into the story; do not promote to
   `release-next` without explicit approval. Host edits to `package.json`,
   `bun.lock`, and `scripts/android-build-steps-dev.sh` remain uncommitted and

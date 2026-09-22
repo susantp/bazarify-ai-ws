@@ -19,7 +19,8 @@ Current refs:
   3 are merged and pushed to the story branch. Slice 4 is now merged at
   `7d5f118`; Slice 5 is now merged at `bff2066`; Slice 6 is now merged at
   `21091a0`; Slice 7 is now merged at `11f097e`; Slice 8 is now merged at
-  `1ef5844`. This remains separate from `release-next`.
+  `1ef5844`; the ExpoMaps runtime repair is now merged at `51cfed7`. This
+  remains separate from `release-next`.
 
 ## Completed Slice 2
 
@@ -103,6 +104,20 @@ and merged into the story at `1ef5844`.
 
 Verification passed on the merged story: TypeScript, five focused suites (8
 tests total), the migrated route's Prettier check, and its diff check.
+
+## Completed ExpoMaps runtime repair
+
+The mobile app no longer statically loads `expo-maps` when the installed client
+does not contain its native module. A guarded runtime adapter returns `null`,
+MapView reuses the existing design-system `EmptyState`, and type-only map
+imports remain available to callers. The repair was committed on
+`codex/mobile-expo-maps-runtime-guard` at `6942b67`, pushed, and merged into
+the story at `51cfed7`.
+
+Verification passed: TypeScript, 7 focused suites / 10 tests, touched-file
+Prettier, diff checks, and Expo web export with 135 static routes. The
+previously uncommitted dependency and build-script edits were explicitly
+discarded before this repair.
 
 ## Completed Slice 1
 
