@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 42 (2026-09-23)
+
+- Slice 42 migrated the shared `FullWidthActionBtn` from NativeWind to owned
+  `Box` and `Text` contracts with a native `Pressable`. Its callback, label,
+  full-width pill layout, and disabled submission behavior remain preserved.
+- Feature commit `3ba775a` was pushed on
+  `codex/mobile-design-system-slice42-full-width-action` and merged/pushed to
+  the story at `202c1fa` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: TypeScript, focused action-button Jest tests,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 77.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice42-full-width-action-{implementation,verification}.md`.
+- Continue with the next bounded account/shared slice; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 41 (2026-09-23)
 
 - Slice 41 migrated the shared auth action components
