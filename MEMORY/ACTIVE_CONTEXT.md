@@ -1,5 +1,25 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 91 (2026-09-23)
+
+- Slice 91 migrated `GuestAccountLandingScreen` from NativeWind/direct native
+  layout and touchables to owned `Box`, `Text`, theme, and native `Pressable`
+  boundaries. Login/register actions, guest-menu labels, button dimensions,
+  and route behavior remain preserved.
+- Feature commit `3b3b04e` was pushed on
+  `codex/mobile-design-system-slice91-guest-account` and merged/pushed to the
+  story at `faff8d6` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused GuestAccountLandingScreen Jest (1 test),
+  TypeScript, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+  remains blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta`
+  crash.
+- The audited NativeWind file count is 22.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice91-guest-account-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 90 (2026-09-23)
 
 - Slice 90 migrated `LoginScreen` from NativeWind/direct native layout and

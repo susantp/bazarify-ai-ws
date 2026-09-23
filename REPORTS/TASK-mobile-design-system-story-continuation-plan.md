@@ -58,7 +58,26 @@ Current refs:
   `0a777c8`; Slice 84 is merged at `eefd208`; Slice 85 is merged at
   `a576a17`; Slice 86 is merged at `9189d19`; Slice 87 is merged at
   `e924d4d`; Slice 88 is merged at `f463ee5`; Slice 89 is merged at
-  `cfa527a`; Slice 90 is merged at `8bfa173`.
+  `cfa527a`; Slice 90 is merged at `8bfa173`; Slice 91 is merged at
+  `faff8d6`.
+
+## Completed Slice 91
+
+Slice 91 migrated `GuestAccountLandingScreen` from NativeWind/direct native
+layout and touchables to owned `Box`, `Text`, theme, and native `Pressable`
+boundaries. Login/register actions, guest-menu labels, button dimensions, and
+route behavior remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice91-guest-account` at `3b3b04e`, pushed, and
+merged into the story at `faff8d6`.
+
+Verification passed: focused GuestAccountLandingScreen Jest (1 test),
+TypeScript, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+remains blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta`
+crash. The audited NativeWind file count is 22.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 90
 
