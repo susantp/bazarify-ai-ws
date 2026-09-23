@@ -61,7 +61,25 @@ Current refs:
   `cfa527a`; Slice 90 is merged at `8bfa173`; Slice 91 is merged at
   `faff8d6`; Slice 92 is merged at `c817901`; Slice 93 is merged at
   `8ac7c83`; Slice 94 is merged at `8d9e14d`; Slice 95 is merged at
-  `f127103`.
+  `f127103`; Slice 96 is merged at `7872e11`.
+
+## Completed Slice 96
+
+Slice 96 migrated the popular-category header from NativeWind and direct
+native styling to owned `Box` and `Icon` contracts with typed native styles.
+The existing title and filter affordance remain preserved, and dead commented
+grid code was removed.
+
+It was committed on
+`codex/mobile-design-system-slice96-popular-category` at `194cd1b`, pushed, and
+merged into the story at `7872e11`.
+
+Verification passed: focused PopularCategoryScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 17.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 95
 
