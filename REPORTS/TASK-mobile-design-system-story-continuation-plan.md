@@ -71,7 +71,28 @@ Current refs:
   Slice 108 is merged at `99226f9`; Slice 109 is merged at `d1e2e33`.
   Slice 110 is merged at `79c5965`.
   Slice 111 is merged at `6a72e93`; Slice 112 is merged at `d2784af`; Slice
-  113 is merged at `24e2609`.
+  113 is merged at `24e2609`; Slice 114 is merged at `ac70a4f`.
+
+## Completed Slice 114 — NativeWind runtime removal
+
+Slice 114 completed the NativeWind removal that Slice 113's zero `className`
+inventory did not cover. It removed NativeWind and Tailwind runtime/configuration,
+stylesheets, helper code, generated types, unused dependencies, stale component
+`className` APIs, and the outdated guideline.
+
+It was committed on
+`codex/mobile-design-system-slice114-remove-nativewind-runtime` at `9361c05`,
+pushed, and merged into the story at `ac70a4f`.
+
+Verification passed: TypeScript, touched-file Prettier, `git diff --check`, Expo
+config resolution, and Expo static export for Android, iOS, and web. The
+temporary export output was removed. The post-merge repository search found no
+NativeWind, Tailwind, or `className` references outside dependencies/build
+output, and the Bun lockfile contains no NativeWind or Tailwind packages. No
+tests were added or run for this configuration/dependency cleanup.
+
+The mobile design-system story is complete for the requested NativeWind
+removal. `release-next` remains separate and unchanged.
 
 ## Completed Slice 113
 
@@ -87,11 +108,9 @@ and merged into the story at `24e2609`.
 Verification passed: focused ContentWrapper Jest (1 test), TypeScript,
 touched-file Prettier, `git diff --check`, zero `className=` inventory, and zero
 live `ContentWrapper className` callers. Touched-file ESLint remains blocked by
-the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The audited
-NativeWind file count is now zero.
-
-The story branch is complete for this migration and awaits explicit promotion
-approval; `release-next` remains unchanged at `75c4eb3`.
+the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. This closed
+the NativeWind `className` inventory; Slice 114 removed the remaining runtime
+and configuration residue.
 
 ## Completed Slice 112
 

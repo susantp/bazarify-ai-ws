@@ -1,5 +1,27 @@
 # Active Task
 
+## Completed continuation — mobile design-system Slice 114 (2026-09-23)
+
+- Slice 114 completed the NativeWind removal that Slice 113's zero
+  `className` inventory did not cover. It removed NativeWind and Tailwind
+  runtime/configuration, stylesheets, helper code, generated types, unused
+  dependencies, stale component `className` APIs, and the outdated guideline.
+- Feature commit `9361c05` was pushed on
+  `codex/mobile-design-system-slice114-remove-nativewind-runtime` and merged/
+  pushed to the story at `ac70a4f` on `mobile-design-system/main`.
+- Verification passed: TypeScript, touched-file Prettier, `git diff --check`,
+  Expo config resolution, and Expo static export for Android, iOS, and web.
+  Generated export output was written under `/tmp` and removed. No tests were
+  added or run for this configuration and dependency cleanup.
+- A repository search after the merge returned no NativeWind, Tailwind, or
+  `className` references outside dependencies/build output. The Bun lockfile
+  contains no NativeWind or Tailwind package references.
+- `release-next` was not changed. The mobile design-system story is complete
+  for the requested NativeWind removal; the remaining ESLint tooling crash is
+  unrelated and recorded in earlier slice evidence.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice114-remove-nativewind-runtime-{implementation,verification}.md`.
+
 ## Completed continuation — mobile design-system Slice 113 (2026-09-23)
 
 - Slice 113 removed the final NativeWind contract from
@@ -15,9 +37,9 @@
   touched-file Prettier, `git diff --check`, zero `className=` inventory, and
   zero live `ContentWrapper className` callers. Touched-file ESLint remains
   blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
-- The mobile design-system story's NativeWind migration inventory is now zero.
-  The story branch is clean and is ready for explicit promotion review; do not
-  promote to `release-next` without explicit approval.
+- The `className` component inventory reached zero in this slice. A later
+  audit found NativeWind runtime/configuration residue, removed by Slice 114.
+- Do not promote to `release-next` without explicit approval.
 - Paired Brain evidence is in
   `REPORTS/TASK-mobile-design-system-slice113-content-wrapper-{implementation,verification}.md`.
 
