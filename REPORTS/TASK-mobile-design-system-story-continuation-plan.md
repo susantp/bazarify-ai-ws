@@ -68,7 +68,25 @@ Current refs:
   `2c70a72`; Slice 104 is merged at `e0fd6af`.
   Slice 105 is merged at `0c77422`; Slice 106 is merged at `0615f02`; Slice
   107 is merged at `40d92a4`.
-  Slice 108 is merged at `99226f9`.
+  Slice 108 is merged at `99226f9`; Slice 109 is merged at `d1e2e33`.
+
+## Completed Slice 109
+
+Slice 109 migrated the public home route's empty state and popup artwork from
+NativeWind/direct native styling to owned `Text` and `Image` contracts with
+native animated styles. Home cards, refresh, location, and popup behavior
+remain preserved; dead update-modal code was removed.
+
+It was committed on
+`codex/mobile-design-system-slice109-home` at `fb57be2`, pushed, and merged
+into the story at `d1e2e33`.
+
+Verification passed: focused HomeScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 4.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 108
 
