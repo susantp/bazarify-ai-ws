@@ -66,6 +66,25 @@ Current refs:
   `757d5f6`; Slice 100 is merged at `62d09bf`; Slice 101 is merged at
   `b6a86b5`; Slice 102 is merged at `c9d0546`; Slice 103 is merged at
   `2c70a72`; Slice 104 is merged at `e0fd6af`.
+  Slice 105 is merged at `0c77422`.
+
+## Completed Slice 105
+
+Slice 105 migrated the order-return form from its NativeWind wrapper and direct
+native styling to owned themed `PageContent`, `Box`, `Text`, and native
+`Pressable` contracts. Reason selection, optional detail input, validation,
+alerts, and submit behavior remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice105-order-return` at `ce8cb3f`, pushed, and
+merged into the story at `0c77422`.
+
+Verification passed: focused ReturnForm Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 8.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 104
 

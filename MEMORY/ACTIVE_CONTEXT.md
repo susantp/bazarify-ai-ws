@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 105 (2026-09-23)
+
+- Slice 105 migrated the order-return form from its NativeWind wrapper and
+  direct native styling to owned themed `PageContent`, `Box`, `Text`, and
+  native `Pressable` contracts. Reason selection, optional detail input,
+  validation, alerts, and submit behavior remain preserved.
+- Feature commit `ce8cb3f` was pushed on
+  `codex/mobile-design-system-slice105-order-return` and merged/pushed to the
+  story at `0c77422` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused ReturnForm Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 8.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice105-order-return-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 104 (2026-09-23)
 
 - Slice 104 migrated the order-tracking route from NativeWind wrappers, direct
