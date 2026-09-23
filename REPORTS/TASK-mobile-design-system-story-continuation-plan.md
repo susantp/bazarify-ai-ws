@@ -57,7 +57,27 @@ Current refs:
   `6b1eac7`; Slice 82 is merged at `6d058c0`; Slice 83 is merged at
   `0a777c8`; Slice 84 is merged at `eefd208`; Slice 85 is merged at
   `a576a17`; Slice 86 is merged at `9189d19`; Slice 87 is merged at
-  `e924d4d`; Slice 88 is merged at `f463ee5`.
+  `e924d4d`; Slice 88 is merged at `f463ee5`; Slice 89 is merged at
+  `cfa527a`.
+
+## Completed Slice 89
+
+Slice 89 migrated the home-hook loading card from legacy `ThemedText` to the
+owned `Text` contract and removed the dead commented NativeWind sample from the
+cart-card hook. Home query orchestration, slider/card selection, refresh
+behavior, and cart card behavior remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice89-home-hook` at `7a635ad`, pushed, and merged
+into the story at `cfa527a`.
+
+Verification passed: focused home-hook and cart-hook Jest (2 tests), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 24; the prior commented cart residue is
+removed.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 88
 

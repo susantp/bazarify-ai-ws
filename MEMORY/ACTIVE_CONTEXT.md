@@ -1,5 +1,26 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 89 (2026-09-23)
+
+- Slice 89 migrated the home-hook loading card from legacy `ThemedText` to the
+  owned `Text` contract and removed the dead commented NativeWind sample from
+  the cart-card hook. Home query orchestration, slider/card selection, refresh
+  behavior, and cart card behavior remain preserved.
+- Feature commit `7a635ad` was pushed on
+  `codex/mobile-design-system-slice89-home-hook` and merged/pushed to the story
+  at `cfa527a` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused home-hook and cart-hook Jest (2 tests),
+  TypeScript, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+  remains blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta`
+  crash.
+- The audited NativeWind file count is 24; the prior commented cart residue is
+  removed.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice89-home-hook-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 88 (2026-09-23)
 
 - Slice 88 migrated `useCartCardsHook` from NativeWind and a direct Paper Card
