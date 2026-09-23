@@ -64,7 +64,25 @@ Current refs:
   `f127103`; Slice 96 is merged at `7872e11`; Slice 97 is merged at
   `1bff206`; Slice 98 is merged at `210bf2f`; Slice 99 is merged at
   `757d5f6`; Slice 100 is merged at `62d09bf`; Slice 101 is merged at
-  `b6a86b5`.
+  `b6a86b5`; Slice 102 is merged at `c9d0546`.
+
+## Completed Slice 102
+
+Slice 102 migrated the edit-profile screen from NativeWind wrappers and direct
+native layout/touchable styling to owned themed `ScrollView`, `Box`, `Image`,
+`Text`, `Icon`, and native `Pressable` boundaries. Profile values, inputs,
+password fields, update action, and image affordance remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice102-edit-profile` at `5c54c51`, pushed, and
+merged into the story at `c9d0546`.
+
+Verification passed: focused EditProfileScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 11.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 101
 
