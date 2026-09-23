@@ -59,7 +59,26 @@ Current refs:
   `a576a17`; Slice 86 is merged at `9189d19`; Slice 87 is merged at
   `e924d4d`; Slice 88 is merged at `f463ee5`; Slice 89 is merged at
   `cfa527a`; Slice 90 is merged at `8bfa173`; Slice 91 is merged at
-  `faff8d6`; Slice 92 is merged at `c817901`.
+  `faff8d6`; Slice 92 is merged at `c817901`; Slice 93 is merged at
+  `8ac7c83`.
+
+## Completed Slice 93
+
+Slice 93 migrated `VerifyPasswordResetScreen` from the remaining NativeWind
+screen wrapper to the owned `Box` boundary. Verification form fields, password
+visibility, validation feedback, API submission, and login redirect behavior
+remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice93-verify-reset` at `15b2fd6`, pushed, and
+merged into the story at `8ac7c83`.
+
+Verification passed: focused VerifyPasswordResetScreen Jest (1 test),
+TypeScript, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+remains blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta`
+crash. The audited NativeWind file count is 20.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 92
 

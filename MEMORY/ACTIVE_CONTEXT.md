@@ -1,5 +1,25 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 93 (2026-09-23)
+
+- Slice 93 migrated `VerifyPasswordResetScreen` from the remaining NativeWind
+  screen wrapper to the owned `Box` boundary. Verification form fields,
+  password visibility, validation feedback, API submission, and login redirect
+  behavior remain preserved.
+- Feature commit `15b2fd6` was pushed on
+  `codex/mobile-design-system-slice93-verify-reset` and merged/pushed to the
+  story at `8ac7c83` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused VerifyPasswordResetScreen Jest (1 test),
+  TypeScript, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+  remains blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta`
+  crash.
+- The audited NativeWind file count is 20.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice93-verify-reset-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 92 (2026-09-23)
 
 - Slice 92 migrated `RegisterScreen` from NativeWind/direct native layout and
