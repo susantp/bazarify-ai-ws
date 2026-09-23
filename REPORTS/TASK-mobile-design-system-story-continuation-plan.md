@@ -65,7 +65,26 @@ Current refs:
   `1bff206`; Slice 98 is merged at `210bf2f`; Slice 99 is merged at
   `757d5f6`; Slice 100 is merged at `62d09bf`; Slice 101 is merged at
   `b6a86b5`; Slice 102 is merged at `c9d0546`; Slice 103 is merged at
-  `2c70a72`.
+  `2c70a72`; Slice 104 is merged at `e0fd6af`.
+
+## Completed Slice 104
+
+Slice 104 migrated the order-tracking route from NativeWind wrappers,
+direct native state styling, and `contentContainerClassName` to owned themed
+`PageContent`, `Box`, `Text`, `Icon`, and native list/pressable contracts.
+Tracking details, loading/error/empty states, retry behavior, and timeline
+composition remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice104-order-tracking` at `d17fac3`, pushed, and
+merged into the story at `e0fd6af`.
+
+Verification passed: focused TrackOrderPage Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 9.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 103
 

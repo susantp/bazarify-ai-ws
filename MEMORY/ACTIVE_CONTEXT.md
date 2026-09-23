@@ -1,5 +1,25 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 104 (2026-09-23)
+
+- Slice 104 migrated the order-tracking route from NativeWind wrappers, direct
+  native state styling, and `contentContainerClassName` to owned themed
+  `PageContent`, `Box`, `Text`, `Icon`, and native list/pressable contracts.
+  Tracking details, loading/error/empty states, retry behavior, and timeline
+  composition remain preserved.
+- Feature commit `d17fac3` was pushed on
+  `codex/mobile-design-system-slice104-order-tracking` and merged/pushed to the
+  story at `e0fd6af` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused TrackOrderPage Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 9.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice104-order-tracking-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 103 (2026-09-23)
 
 - Slice 103 migrated the order-detail route from its NativeWind content
