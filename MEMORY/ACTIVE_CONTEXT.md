@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 107 (2026-09-23)
+
+- Slice 107 migrated the order-list route from its NativeWind wrapper, scroll
+  classes, status-chip classes, and direct order-card styling to owned themed
+  `PageContent`, `Box`, `Text`, and native `Pressable`/scroll contracts. Status
+  selection, refresh, filtering, and order navigation remain preserved.
+- Feature commit `27f34ca` was pushed on
+  `codex/mobile-design-system-slice107-order-list` and merged/pushed to the
+  story at `40d92a4` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused OrderListPage Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 6.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice107-order-list-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 106 (2026-09-23)
 
 - Slice 106 migrated the public search-history route from its NativeWind
