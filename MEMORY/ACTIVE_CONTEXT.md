@@ -1,5 +1,26 @@
 # Active Task
 
+## Completed continuation — mobile design-system Slice 113 (2026-09-23)
+
+- Slice 113 removed the final NativeWind contract from
+  `components/common/ContentWrapper.tsx`, replacing the inner native wrapper
+  with owned `Box` while preserving `PageContent` spacing and the existing
+  `styles` API. A focused wrapper regression test was added.
+- Feature commit `f56f528` was pushed on
+  `codex/mobile-design-system-slice113-content-wrapper` and merged/pushed to
+  the story at `24e2609` on `mobile-design-system/main`.
+- Remote verification: `origin/mobile-design-system/main` is `24e2609` and
+  `origin/release-next` remains unchanged at `75c4eb3`.
+- Verification passed: focused ContentWrapper Jest (1 test), TypeScript,
+  touched-file Prettier, `git diff --check`, zero `className=` inventory, and
+  zero live `ContentWrapper className` callers. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The mobile design-system story's NativeWind migration inventory is now zero.
+  The story branch is clean and is ready for explicit promotion review; do not
+  promote to `release-next` without explicit approval.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice113-content-wrapper-{implementation,verification}.md`.
+
 ## Current continuation — mobile design-system Slice 112 (2026-09-23)
 
 - Slice 112 migrated `DeliveryAddressPicker` from direct/native presentation

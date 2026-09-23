@@ -70,7 +70,28 @@ Current refs:
   107 is merged at `40d92a4`.
   Slice 108 is merged at `99226f9`; Slice 109 is merged at `d1e2e33`.
   Slice 110 is merged at `79c5965`.
-  Slice 111 is merged at `6a72e93`; Slice 112 is merged at `d2784af`.
+  Slice 111 is merged at `6a72e93`; Slice 112 is merged at `d2784af`; Slice
+  113 is merged at `24e2609`.
+
+## Completed Slice 113
+
+Slice 113 removed the final NativeWind contract from
+`components/common/ContentWrapper.tsx`, replacing the inner native wrapper
+with owned `Box` while preserving `PageContent` spacing and the existing
+`styles` API. A focused wrapper regression test was added.
+
+It was committed on
+`codex/mobile-design-system-slice113-content-wrapper` at `f56f528`, pushed,
+and merged into the story at `24e2609`.
+
+Verification passed: focused ContentWrapper Jest (1 test), TypeScript,
+touched-file Prettier, `git diff --check`, zero `className=` inventory, and zero
+live `ContentWrapper className` callers. Touched-file ESLint remains blocked by
+the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The audited
+NativeWind file count is now zero.
+
+The story branch is complete for this migration and awaits explicit promotion
+approval; `release-next` remains unchanged at `75c4eb3`.
 
 ## Completed Slice 112
 
