@@ -60,7 +60,26 @@ Current refs:
   `e924d4d`; Slice 88 is merged at `f463ee5`; Slice 89 is merged at
   `cfa527a`; Slice 90 is merged at `8bfa173`; Slice 91 is merged at
   `faff8d6`; Slice 92 is merged at `c817901`; Slice 93 is merged at
-  `8ac7c83`; Slice 94 is merged at `8d9e14d`.
+  `8ac7c83`; Slice 94 is merged at `8d9e14d`; Slice 95 is merged at
+  `f127103`.
+
+## Completed Slice 95
+
+Slice 95 migrated `VoucherCenter` from NativeWind and direct React Native
+layout/image/text styling to owned `Box`, `Image`, `Text`, and theme contracts.
+Voucher data, product loading, coupon rendering, and navigation remain
+preserved; dead commented NativeWind sample code was removed.
+
+It was committed on
+`codex/mobile-design-system-slice95-voucher-center` at `977ce24`, pushed, and
+merged into the story at `f127103`.
+
+Verification passed: focused VoucherCenter Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 18.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 94
 

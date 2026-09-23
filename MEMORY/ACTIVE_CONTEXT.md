@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 95 (2026-09-23)
+
+- Slice 95 migrated `VoucherCenter` from NativeWind and direct layout/image/text
+  styling to owned `Box`, `Image`, `Text`, and theme contracts. Voucher data,
+  product loading, coupon rendering, and navigation remain preserved; dead
+  commented NativeWind sample code was removed.
+- Feature commit `977ce24` was pushed on
+  `codex/mobile-design-system-slice95-voucher-center` and merged/pushed to the
+  story at `f127103` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused VoucherCenter Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 18.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice95-voucher-center-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 94 (2026-09-23)
 
 - Slice 94 migrated `RequestPasswordResetScreen` from the remaining NativeWind
