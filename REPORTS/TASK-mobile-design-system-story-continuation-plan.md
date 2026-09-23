@@ -68,6 +68,26 @@ Current refs:
   `2c70a72`; Slice 104 is merged at `e0fd6af`.
   Slice 105 is merged at `0c77422`; Slice 106 is merged at `0615f02`; Slice
   107 is merged at `40d92a4`.
+  Slice 108 is merged at `99226f9`.
+
+## Completed Slice 108
+
+Slice 108 migrated the flash-deal route from NativeWind wrappers, direct
+native styling, and hardcoded presentation to owned `PageContent`, `Box`,
+`Image`, `Text`, `Icon`, theme, and native `Pressable` contracts. Discount
+selection, timer display, filter affordance, and bubble artwork remain
+preserved; dead grid code was removed.
+
+It was committed on
+`codex/mobile-design-system-slice108-flash-deal` at `98f4a51`, pushed, and
+merged into the story at `99226f9`.
+
+Verification passed: focused FlashDealPage Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 5.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 107
 
