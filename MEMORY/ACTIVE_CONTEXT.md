@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 90 (2026-09-23)
+
+- Slice 90 migrated `LoginScreen` from NativeWind/direct native layout and
+  touchables to owned `Box`, `Text`, theme, and native `Pressable` boundaries.
+  Form validation wiring, credential/OAuth handlers, password visibility,
+  signup navigation, loading label, and decorative layout remain preserved.
+- Feature commit `e1c8085` was pushed on
+  `codex/mobile-design-system-slice90-login-screen` and merged/pushed to the
+  story at `8bfa173` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused LoginScreen Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 23.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice90-login-screen-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 89 (2026-09-23)
 
 - Slice 89 migrated the home-hook loading card from legacy `ThemedText` to the

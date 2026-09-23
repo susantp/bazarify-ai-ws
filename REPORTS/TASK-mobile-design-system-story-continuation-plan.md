@@ -58,7 +58,25 @@ Current refs:
   `0a777c8`; Slice 84 is merged at `eefd208`; Slice 85 is merged at
   `a576a17`; Slice 86 is merged at `9189d19`; Slice 87 is merged at
   `e924d4d`; Slice 88 is merged at `f463ee5`; Slice 89 is merged at
-  `cfa527a`.
+  `cfa527a`; Slice 90 is merged at `8bfa173`.
+
+## Completed Slice 90
+
+Slice 90 migrated `LoginScreen` from NativeWind/direct native layout and
+touchables to owned `Box`, `Text`, theme, and native `Pressable` boundaries.
+Form validation wiring, credential/OAuth handlers, password visibility, signup
+navigation, loading label, and decorative layout remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice90-login-screen` at `e1c8085`, pushed, and
+merged into the story at `8bfa173`.
+
+Verification passed: focused LoginScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 23.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 89
 
