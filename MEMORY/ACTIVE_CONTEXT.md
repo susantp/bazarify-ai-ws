@@ -1,5 +1,25 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 94 (2026-09-23)
+
+- Slice 94 migrated `RequestPasswordResetScreen` from the remaining NativeWind
+  form wrapper and a legacy `NumberInput` className prop to the owned `Box`
+  boundary. Email/phone fields, validation feedback, OTP request payload,
+  toast/Sentry handling, and verification route behavior remain preserved.
+- Feature commit `ff83d87` was pushed on
+  `codex/mobile-design-system-slice94-request-reset` and merged/pushed to the
+  story at `8d9e14d` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused RequestPasswordResetScreen Jest (1 test),
+  TypeScript, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+  remains blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta`
+  crash.
+- The audited NativeWind file count is 19.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice94-request-reset-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 93 (2026-09-23)
 
 - Slice 93 migrated `VerifyPasswordResetScreen` from the remaining NativeWind
