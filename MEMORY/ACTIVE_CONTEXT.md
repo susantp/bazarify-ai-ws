@@ -1,5 +1,25 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 106 (2026-09-23)
+
+- Slice 106 migrated the public search-history route from its NativeWind
+  wrapper and direct layout/icon/touchable styling to owned `PageContent`,
+  `Box`, `Text`, `Icon`, theme, and native `Pressable` contracts. History
+  mutations, search navigation, and actor-specific empty-state copy remain
+  preserved.
+- Feature commit `e173679` was pushed on
+  `codex/mobile-design-system-slice106-search` and merged/pushed to the story
+  at `0615f02` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused SearchPage Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 7.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice106-search-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 105 (2026-09-23)
 
 - Slice 105 migrated the order-return form from its NativeWind wrapper and

@@ -66,7 +66,25 @@ Current refs:
   `757d5f6`; Slice 100 is merged at `62d09bf`; Slice 101 is merged at
   `b6a86b5`; Slice 102 is merged at `c9d0546`; Slice 103 is merged at
   `2c70a72`; Slice 104 is merged at `e0fd6af`.
-  Slice 105 is merged at `0c77422`.
+  Slice 105 is merged at `0c77422`; Slice 106 is merged at `0615f02`.
+
+## Completed Slice 106
+
+Slice 106 migrated the public search-history route from its NativeWind wrapper
+and direct layout/icon/touchable styling to owned `PageContent`, `Box`, `Text`,
+`Icon`, theme, and native `Pressable` contracts. History mutations, search
+navigation, and actor-specific empty-state copy remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice106-search` at `e173679`, pushed, and merged
+into the story at `0615f02`.
+
+Verification passed: focused SearchPage Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 7.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 105
 
