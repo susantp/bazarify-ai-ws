@@ -63,6 +63,24 @@ Current refs:
   `8ac7c83`; Slice 94 is merged at `8d9e14d`; Slice 95 is merged at
   `f127103`; Slice 96 is merged at `7872e11`; Slice 97 is merged at
   `1bff206`; Slice 98 is merged at `210bf2f`.
+  Slice 99 is merged at `757d5f6`.
+
+## Completed Slice 99
+
+Slice 99 migrated the public cart list surface from its final NativeWind class
+to the owned Bazarify theme. Cart data, card rendering, checkout, address
+modal, and bottom-action behavior remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice99-public-cart` at `5b14043`, pushed, and
+merged into the story at `757d5f6`.
+
+Verification passed: focused CartScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 14.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 98
 

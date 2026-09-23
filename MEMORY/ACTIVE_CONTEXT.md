@@ -1,5 +1,23 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 99 (2026-09-23)
+
+- Slice 99 migrated the public cart list surface from its final NativeWind
+  class to the owned Bazarify theme. Cart data, card rendering, checkout,
+  address modal, and bottom-action behavior remain preserved.
+- Feature commit `5b14043` was pushed on
+  `codex/mobile-design-system-slice99-public-cart` and merged/pushed to the
+  story at `757d5f6` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused CartScreen Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 14.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice99-public-cart-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 98 (2026-09-23)
 
 - Slice 98 migrated the legacy order-status redirect route from the
