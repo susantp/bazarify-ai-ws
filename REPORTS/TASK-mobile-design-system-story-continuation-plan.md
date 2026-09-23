@@ -70,7 +70,26 @@ Current refs:
   107 is merged at `40d92a4`.
   Slice 108 is merged at `99226f9`; Slice 109 is merged at `d1e2e33`.
   Slice 110 is merged at `79c5965`.
-  Slice 111 is merged at `6a72e93`.
+  Slice 111 is merged at `6a72e93`; Slice 112 is merged at `d2784af`.
+
+## Completed Slice 112
+
+Slice 112 migrated `DeliveryAddressPicker` from direct/native presentation to
+owned themed `Box` and `Text` contracts with native `Pressable` and list
+boundaries. Address selection, create-address navigation, location picker, map
+confirmation, loading indicator, and protected navigation behavior remain
+preserved.
+
+It was committed on
+`codex/mobile-design-system-slice112-delivery-address` at `f425d03`, pushed,
+and merged into the story at `d2784af`.
+
+Verification passed: focused DeliveryAddressPicker Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 1.
+
+Slice 113 is the final bounded cleanup of `components/common/ContentWrapper.tsx`.
 
 ## Completed Slice 111
 

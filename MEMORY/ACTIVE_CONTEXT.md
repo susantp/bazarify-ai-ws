@@ -1,5 +1,26 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 112 (2026-09-23)
+
+- Slice 112 migrated `DeliveryAddressPicker` from direct/native presentation
+  to owned themed `Box` and `Text` contracts with native `Pressable` and list
+  boundaries. Address selection, create-address navigation, location picker,
+  map confirmation, loading indicator, and protected navigation behavior remain
+  preserved.
+- Feature commit `f425d03` was pushed on
+  `codex/mobile-design-system-slice112-delivery-address` and merged/pushed to
+  the story at `d2784af` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused DeliveryAddressPicker Jest (1 test),
+  TypeScript, touched-file Prettier, and `git diff --check`. Touched-file
+  ESLint remains blocked by the pre-existing ESLint 9/AJV
+  `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 1: `components/common/ContentWrapper.tsx`.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice112-delivery-address-{implementation,verification}.md`.
+- Continue with Slice 113, the final NativeWind cleanup; do not promote to
+  `release-next` without explicit approval.
+
 ## Current continuation — mobile design-system Slice 111 (2026-09-23)
 
 - Slice 111 migrated the product-detail route from its remaining NativeWind
