@@ -1,5 +1,26 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 88 (2026-09-23)
+
+- Slice 88 migrated `useCartCardsHook` from NativeWind and a direct Paper Card
+  wrapper to owned `Box`, `Text`, theme, and typed native styles. The spacer,
+  cart item list, empty-cart message, and all cart mutation callbacks remain
+  preserved.
+- Feature commit `ecc10c6` was pushed on
+  `codex/mobile-design-system-slice88-cart-cards` and merged/pushed to the
+  story at `f463ee5` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused cart-card Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count remains 26 because the hook still contains
+  a legacy commented-out NativeWind example block; the live cart-card code no
+  longer uses NativeWind. That comment residue is the next cleanup boundary.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice88-cart-cards-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 87 (2026-09-23)
 
 - Slice 87 migrated `AccountProfileScreen` from NativeWind and direct native

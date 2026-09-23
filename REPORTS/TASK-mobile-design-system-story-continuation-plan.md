@@ -57,7 +57,25 @@ Current refs:
   `6b1eac7`; Slice 82 is merged at `6d058c0`; Slice 83 is merged at
   `0a777c8`; Slice 84 is merged at `eefd208`; Slice 85 is merged at
   `a576a17`; Slice 86 is merged at `9189d19`; Slice 87 is merged at
-  `e924d4d`.
+  `e924d4d`; Slice 88 is merged at `f463ee5`.
+
+## Completed Slice 88
+
+Slice 88 migrated `useCartCardsHook` from NativeWind and a direct Paper Card
+wrapper to owned `Box`, `Text`, theme, and typed native styles. The spacer, cart
+item list, empty-cart message, and all cart mutation callbacks remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice88-cart-cards` at `ecc10c6`, pushed, and
+merged into the story at `f463ee5`.
+
+Verification passed: focused cart-card Jest (1 test), TypeScript, touched-file
+Prettier, and `git diff --check`. Touched-file ESLint remains blocked by the
+pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The audited
+NativeWind file count remains 26 because the hook retains a legacy commented-out
+NativeWind example block; the live cart-card code no longer uses NativeWind.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 87
 
