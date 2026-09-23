@@ -59,7 +59,25 @@ Current refs:
   `a576a17`; Slice 86 is merged at `9189d19`; Slice 87 is merged at
   `e924d4d`; Slice 88 is merged at `f463ee5`; Slice 89 is merged at
   `cfa527a`; Slice 90 is merged at `8bfa173`; Slice 91 is merged at
-  `faff8d6`.
+  `faff8d6`; Slice 92 is merged at `c817901`.
+
+## Completed Slice 92
+
+Slice 92 migrated `RegisterScreen` from NativeWind/direct native layout and
+touchables to owned `Box`, `Text`, theme, and native `Pressable` boundaries.
+Registration fields, validation feedback, session establishment, password
+visibility, provider choices, and sign-in link behavior remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice92-register-screen` at `ce8d78f`, pushed, and
+merged into the story at `c817901`.
+
+Verification passed: focused RegisterScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 21.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 91
 

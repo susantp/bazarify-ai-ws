@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 92 (2026-09-23)
+
+- Slice 92 migrated `RegisterScreen` from NativeWind/direct native layout and
+  touchables to owned `Box`, `Text`, theme, and native `Pressable` boundaries.
+  Registration fields, validation feedback, session establishment, password
+  visibility, provider choices, and sign-in link behavior remain preserved.
+- Feature commit `ce8d78f` was pushed on
+  `codex/mobile-design-system-slice92-register-screen` and merged/pushed to the
+  story at `c817901` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused RegisterScreen Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 21.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice92-register-screen-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 91 (2026-09-23)
 
 - Slice 91 migrated `GuestAccountLandingScreen` from NativeWind/direct native
