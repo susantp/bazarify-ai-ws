@@ -62,6 +62,25 @@ Current refs:
   `faff8d6`; Slice 92 is merged at `c817901`; Slice 93 is merged at
   `8ac7c83`; Slice 94 is merged at `8d9e14d`; Slice 95 is merged at
   `f127103`; Slice 96 is merged at `7872e11`.
+  Slice 97 is merged at `1bff206`.
+
+## Completed Slice 97
+
+Slice 97 migrated the payment-confirmation route from the `ContentWrapper`
+NativeWind class contract and direct native voucher-message styling to owned
+`PageContent`, `Box`, `Text`, and `Icon` contracts. Payment method resolution,
+voucher messaging, and dynamic component-map rendering remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice97-payment-confirmation` at `cfbbdc0`, pushed,
+and merged into the story at `1bff206`.
+
+Verification passed: focused PaymentConfirmationScreen Jest (1 test),
+TypeScript, touched-file Prettier, and `git diff --check`. Touched-file ESLint
+remains blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta`
+crash. The audited NativeWind file count is 16.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 96
 
