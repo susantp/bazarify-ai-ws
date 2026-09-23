@@ -56,7 +56,29 @@ Current refs:
   `7fc2e74`; Slice 80 is merged at `867f6be`; Slice 81 is merged at
   `6b1eac7`; Slice 82 is merged at `6d058c0`; Slice 83 is merged at
   `0a777c8`; Slice 84 is merged at `eefd208`; Slice 85 is merged at
-  `a576a17`; Slice 86 is merged at `9189d19`.
+  `a576a17`; Slice 86 is merged at `9189d19`; Slice 87 is merged at
+  `e924d4d`.
+
+## Completed Slice 87
+
+Slice 87 migrated `AccountProfileScreen` from NativeWind and direct native
+text/view/touchable styling to owned `Box`, `Text`, `Icon`, theme, and native
+`Pressable` boundaries. Profile content, recent-order route payloads, order
+status handoff, pull-to-refresh, and the earn-with-Bazzarify external link
+remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice87-account-profile` at `13e94b8`, pushed, and
+merged into the story at `e924d4d`.
+
+Verification passed: focused AccountProfileScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Jest emitted existing
+overlapping-`act` and open-handle warnings after the passing assertion.
+Touched-file ESLint remains blocked by the pre-existing ESLint 9/AJV
+`missingRefs`/`defaultMeta` crash. The remaining audited NativeWind file count
+is 26.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 86
 
