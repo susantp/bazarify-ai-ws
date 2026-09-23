@@ -70,6 +70,25 @@ Current refs:
   107 is merged at `40d92a4`.
   Slice 108 is merged at `99226f9`; Slice 109 is merged at `d1e2e33`.
   Slice 110 is merged at `79c5965`.
+  Slice 111 is merged at `6a72e93`.
+
+## Completed Slice 111
+
+Slice 111 migrated the product-detail route from its remaining NativeWind
+container class to owned themed `PageContent` spacing and removed dead
+commented presentation blocks. Product query, variant, delivery, address,
+cart, error, loader, and bottom-action behavior remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice111-product-detail` at `285da04`, pushed, and
+merged into the story at `6a72e93`.
+
+Verification passed: focused ProductScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 2.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 110
 
