@@ -56,7 +56,27 @@ Current refs:
   `7fc2e74`; Slice 80 is merged at `867f6be`; Slice 81 is merged at
   `6b1eac7`; Slice 82 is merged at `6d058c0`; Slice 83 is merged at
   `0a777c8`; Slice 84 is merged at `eefd208`; Slice 85 is merged at
-  `a576a17`.
+  `a576a17`; Slice 86 is merged at `9189d19`.
+
+## Completed Slice 86
+
+Slice 86 migrated the settings-row renderer in `useSettingScreen` from
+NativeWind and direct native touchables/text/image styling to owned `Box`,
+`Text`, `Image`, theme, and native `Pressable` boundaries. Language preview,
+setting-id navigation, logout state, and default-language projection remain
+preserved.
+
+It was committed on
+`codex/mobile-design-system-slice86-settings-screen` at `af7fb1c`, pushed, and
+merged into the story at `9189d19`.
+
+Verification passed: focused settings-row Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Jest retained its existing
+open-handle warning after the passing assertion. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+remaining audited NativeWind file count is 27.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 85
 

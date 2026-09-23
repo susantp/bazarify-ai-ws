@@ -1,5 +1,26 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 86 (2026-09-23)
+
+- Slice 86 migrated the settings-row renderer in `useSettingScreen` from
+  NativeWind and direct native touchables/text/image styling to owned `Box`,
+  `Text`, `Image`, theme, and native `Pressable` boundaries. Language preview,
+  setting-id navigation, logout state, and default-language projection remain
+  preserved.
+- Feature commit `af7fb1c` was pushed on
+  `codex/mobile-design-system-slice86-settings-screen` and merged/pushed to the
+  story at `9189d19` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused settings-row Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Jest retained its existing
+  open-handle warning after the passing assertion. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The remaining audited NativeWind file count is 27.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice86-settings-screen-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 85 (2026-09-23)
 
 - Slice 85 migrated `CategoryBrowseScreen` from NativeWind header/list wrappers
