@@ -62,8 +62,25 @@ Current refs:
   `faff8d6`; Slice 92 is merged at `c817901`; Slice 93 is merged at
   `8ac7c83`; Slice 94 is merged at `8d9e14d`; Slice 95 is merged at
   `f127103`; Slice 96 is merged at `7872e11`; Slice 97 is merged at
-  `1bff206`; Slice 98 is merged at `210bf2f`.
-  Slice 99 is merged at `757d5f6`.
+  `1bff206`; Slice 98 is merged at `210bf2f`; Slice 99 is merged at
+  `757d5f6`; Slice 100 is merged at `62d09bf`.
+
+## Completed Slice 100
+
+Slice 100 migrated the private checkout surface from its NativeWind wrapper
+and list class to owned `PageContent` and theme contracts. Checkout cards,
+inventory guards, and bottom actions remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice100-checkout` at `ffabfe3`, pushed, and merged
+into the story at `62d09bf`.
+
+Verification passed: focused CheckoutScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 13.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 99
 
