@@ -64,7 +64,26 @@ Current refs:
   `f127103`; Slice 96 is merged at `7872e11`; Slice 97 is merged at
   `1bff206`; Slice 98 is merged at `210bf2f`; Slice 99 is merged at
   `757d5f6`; Slice 100 is merged at `62d09bf`; Slice 101 is merged at
-  `b6a86b5`; Slice 102 is merged at `c9d0546`.
+  `b6a86b5`; Slice 102 is merged at `c9d0546`; Slice 103 is merged at
+  `2c70a72`.
+
+## Completed Slice 103
+
+Slice 103 migrated the order-detail route from its NativeWind content wrapper
+and direct fallback/tracking-button styling to owned `PageContent`, `Box`,
+`Text`, and native `Pressable` contracts. Order lookup, status projection,
+item rendering, and tracking navigation remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice103-order-detail` at `73f11e6`, pushed, and
+merged into the story at `2c70a72`.
+
+Verification passed: focused OrderDetailsPage Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 10.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 102
 

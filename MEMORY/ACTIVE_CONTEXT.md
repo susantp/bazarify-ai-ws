@@ -1,5 +1,24 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 103 (2026-09-23)
+
+- Slice 103 migrated the order-detail route from its NativeWind content
+  wrapper and direct fallback/tracking-button styling to owned `PageContent`,
+  `Box`, `Text`, and native `Pressable` contracts. Order lookup, status
+  projection, item rendering, and tracking navigation remain preserved.
+- Feature commit `73f11e6` was pushed on
+  `codex/mobile-design-system-slice103-order-detail` and merged/pushed to the
+  story at `2c70a72` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused OrderDetailsPage Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 10.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice103-order-detail-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 102 (2026-09-23)
 
 - Slice 102 migrated the edit-profile screen from NativeWind wrappers and
