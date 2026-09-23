@@ -69,6 +69,24 @@ Current refs:
   Slice 105 is merged at `0c77422`; Slice 106 is merged at `0615f02`; Slice
   107 is merged at `40d92a4`.
   Slice 108 is merged at `99226f9`; Slice 109 is merged at `d1e2e33`.
+  Slice 110 is merged at `79c5965`.
+
+## Completed Slice 110
+
+Slice 110 migrated the search-results route's remaining NativeWind filter
+wrapper and legacy error text to owned `Box` and `Text` contracts. Search query,
+filter state, sheet behavior, and result-grid composition remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice110-search-results` at `c89db83`, pushed, and
+merged into the story at `79c5965`.
+
+Verification passed: focused SearchResultsPage Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 3.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 109
 
