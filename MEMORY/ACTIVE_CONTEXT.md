@@ -1,5 +1,25 @@
 # Active Task
 
+## Current continuation — mobile design-system Slice 98 (2026-09-23)
+
+- Slice 98 migrated the legacy order-status redirect route from the
+  `ContentWrapper` NativeWind class contract and direct native fallback styling
+  to owned `PageContent`, `Box`, `Text`, and theme contracts. Parameter
+  normalization, redirect behavior, and the missing-order fallback remain
+  preserved.
+- Feature commit `b80668b` was pushed on
+  `codex/mobile-design-system-slice98-order-status` and merged/pushed to the
+  story at `210bf2f` on `mobile-design-system/main`. `release-next` remains
+  unchanged at `75c4eb3`.
+- Verification passed: focused OrderStatusScreen Jest (1 test), TypeScript,
+  touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+  blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash.
+- The audited NativeWind file count is 15.
+- Paired Brain evidence is in
+  `REPORTS/TASK-mobile-design-system-slice98-order-status-{implementation,verification}.md`.
+- Continue with the next bounded component; do not promote to `release-next`
+  without explicit approval.
+
 ## Current continuation — mobile design-system Slice 97 (2026-09-23)
 
 - Slice 97 migrated the payment-confirmation route from the `ContentWrapper`

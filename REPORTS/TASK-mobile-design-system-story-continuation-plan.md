@@ -61,8 +61,27 @@ Current refs:
   `cfa527a`; Slice 90 is merged at `8bfa173`; Slice 91 is merged at
   `faff8d6`; Slice 92 is merged at `c817901`; Slice 93 is merged at
   `8ac7c83`; Slice 94 is merged at `8d9e14d`; Slice 95 is merged at
-  `f127103`; Slice 96 is merged at `7872e11`.
-  Slice 97 is merged at `1bff206`.
+  `f127103`; Slice 96 is merged at `7872e11`; Slice 97 is merged at
+  `1bff206`; Slice 98 is merged at `210bf2f`.
+
+## Completed Slice 98
+
+Slice 98 migrated the legacy order-status redirect route from the
+`ContentWrapper` NativeWind class contract and direct native fallback styling
+to owned `PageContent`, `Box`, `Text`, and theme contracts. Parameter
+normalization, redirect behavior, and the missing-order fallback remain
+preserved.
+
+It was committed on
+`codex/mobile-design-system-slice98-order-status` at `b80668b`, pushed, and
+merged into the story at `210bf2f`.
+
+Verification passed: focused OrderStatusScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 15.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 97
 
