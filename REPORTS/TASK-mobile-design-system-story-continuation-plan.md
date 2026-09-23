@@ -63,7 +63,26 @@ Current refs:
   `8ac7c83`; Slice 94 is merged at `8d9e14d`; Slice 95 is merged at
   `f127103`; Slice 96 is merged at `7872e11`; Slice 97 is merged at
   `1bff206`; Slice 98 is merged at `210bf2f`; Slice 99 is merged at
-  `757d5f6`; Slice 100 is merged at `62d09bf`.
+  `757d5f6`; Slice 100 is merged at `62d09bf`; Slice 101 is merged at
+  `b6a86b5`.
+
+## Completed Slice 101
+
+Slice 101 migrated the private payment-method route from NativeWind wrappers
+and direct native warning, section, and totals styling to owned `PageContent`,
+`Box`, `Text`, and theme contracts. Payment method navigation, inventory
+warnings, and totals remain preserved.
+
+It was committed on
+`codex/mobile-design-system-slice101-payment-list` at `1d7ec89`, pushed, and
+merged into the story at `b6a86b5`.
+
+Verification passed: focused PaymentScreen Jest (1 test), TypeScript,
+touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
+blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
+audited NativeWind file count is 12.
+
+The next slice remains selected from the remaining components.
 
 ## Completed Slice 100
 
