@@ -26,7 +26,7 @@ Date: 2026-09-23
   adds no exports, aliases, TODO/FIXME markers, or placeholder routes. The
   story repository has no tracked modifications.
 
-## Active task — native runtime and ecosystem regression
+## Active task — mobile runtime and ecosystem regression
 
 Date: 2026-09-24. This work is underway on feature branches; do not promote the
 mobile story to `release-next` without a separate explicit approval.
@@ -65,13 +65,26 @@ Completed and pushed:
   category attempt failed on the BFF 502 above; the repeated navigation after
   its fix reached Products.
 - `bunx expo install --check` passed. `bunx expo-doctor` reported 15/18 checks;
-  this is not an all-green result. Although the command was launched with
-  `bunx`, Expo Doctor 1.20.4 itself invoked `npm explain` and returned nonzero
-  for absent legacy packages (`@unimodules/react-native-adapter`, `expo-cli`).
-  Separate Bun `bun pm why` checks confirmed neither package exists in the
-  project lockfile. The React Native Directory check also reported metadata
-  and support warnings. Do not describe Expo Doctor as passing; the native
-  builds and runtime checks passed independently.
+  that initial result exposed a conflicting `@babel/core` direct range and
+  stale or unmaintained packages. Those causes were fixed in mobile commit
+  `8737b3283fad023e4a9cc84ec7f043b05f3563b8`: Babel ranges now agree; unused
+  Heroicons, proposal plugin, and Underscore dependencies were removed;
+  Markdown uses the maintained Ron Radtke fork; AJV overrides are scoped to
+  compatible major ranges; and Jest-discovered tests use Jest APIs. Expo
+  Doctor now passes 18/18.
+- The Doctor cleanup feature branch `codex/mobile-expo-doctor-cleanup` was
+  pushed, fast-forwarded into `mobile-design-system/main`, and pushed at
+  `8737b32`. The mobile story working tree is clean. The story has not been
+  promoted to `release-next`.
+- Final cleanup verification passed: 124 Jest suites / 162 tests, TypeScript,
+  Expo install check, Expo Doctor 18/18, lint with zero errors (14 warnings),
+  touched-file Prettier, diff check, and Android/iOS/web Expo export for 135
+  routes. The already-running Android emulator displayed Home over the existing
+  Metro server; filtered logs showed no matching app exception. No fresh native
+  binary build was needed for this JS/dependency-only slice.
+- Residue audit passed: no new exported symbols, touched-file unused-local or
+  unused-type diagnostics, TODO/FIXME markers, or placeholder stubs. Paired
+  implementation and verification reports are recorded in Brain.
 - Backend remains clean on `release-next`. Mobile `release-next` remains
   `75c4eb3`; consumer `release-next` remains `d251e5e`; neither was changed.
 - Verification details and the schema root cause are recorded in
@@ -79,12 +92,11 @@ Completed and pushed:
 
 Remaining next actions:
 
-1. Resolve or explicitly disposition the Expo Doctor 15/18 dependency-tree
-   failures and React Native Directory warnings; do not call that tool green.
-2. The consumer fix remains pushed on `codex/consumer-home-sliders-proxy` and
-   has not been merged to consumer `release-next`.
-3. Mobile runtime feature is now in the mobile story branch. Keep every
-   `release-next` branch untouched until its promotion is separately approved.
+1. Mobile `release-next` remains at `75c4eb3`; promotion from
+   `mobile-design-system/main` requires the user's separate explicit approval.
+2. Consumer changes remain pushed on `codex/consumer-home-sliders-proxy` and
+   have not been merged to consumer `release-next`; handle through that repo's
+   own story/release gates.
 
 The mobile local `.env` remains ignored local configuration and must not be
 committed or copied into Brain.
