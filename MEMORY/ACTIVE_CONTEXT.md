@@ -86,8 +86,10 @@ Completed and pushed:
 - Residue audit passed: no new exported symbols, touched-file unused-local or
   unused-type diagnostics, TODO/FIXME markers, or placeholder stubs. Paired
   implementation and verification reports are recorded in Brain.
-- Backend remains clean on `release-next`. Mobile `release-next` remains
-  `75c4eb3`; consumer `release-next` remains `d251e5e`; neither was changed.
+- Backend remains clean on `release-next`. At this earlier ecosystem
+  regression checkpoint, mobile `release-next` was `75c4eb3`; theme cohesion
+  reconciliation later found mobile `release-next` at `8737b32`. Consumer
+  `release-next` was recorded as `d251e5e` at that earlier checkpoint.
 - Verification details and the schema root cause are recorded in
   `REPORTS/TASK-mobile-native-runtime-ecosystem-regression-verification.md`.
 
@@ -99,3 +101,55 @@ Remaining next actions:
 
 The mobile local `.env` remains ignored local configuration and must not be
 committed or copied into Brain.
+
+## Completed task — Expo SDK 57 / Xcode 27 compatibility
+
+Date: 2026-09-24. This task was verified and delivered on its feature branch;
+do not promote it to `release-next` without a separate explicit approval.
+
+- Mobile dependency/config changes were committed as `5f91c4a` and pushed to
+  `origin/codex/mobile-theme-cohesion`; `release-next` remains unchanged.
+- The user's theme edits were excluded from the SDK upgrade commit and handled
+  as the separate mobile theme cohesion task below.
+- Expo was upgraded from SDK 54 / CLI 54.0.27 to SDK 57 / React Native 0.86.3.
+- Ignored iOS and Android projects were regenerated with CNG and CocoaPods
+  installed successfully.
+- The first Xcode 27 build installed but the app quit immediately because the
+  generated project lacked the iOS scene lifecycle required by the SDK. The
+  durable correction is `expo-build-properties` with
+  `ios.enableSceneSupport: true`; `expo prebuild --clean` regenerated the
+  ignored native projects with `UIApplicationSceneManifest` and
+  `EXExpoAppSceneDelegate`.
+- The first post-fix Metro run exposed the separate SDK 57 Expo Router rule
+  rejecting application imports from `@react-navigation/*`. Those three
+  imports were repointed to `expo-router/react-navigation` and
+  `expo-router/js-tabs`.
+- Final verification passed: Metro bundled 3,590 modules; the
+  `bun run start` → `i` flow opened through Device Hub; the iPhone 18 Pro
+  simulator remained alive and visibly rendered Bazarify; no new crash report
+  appeared. TypeScript, Expo install check, Prettier, diff check, and the full
+  Jest suite (124 suites / 162 tests) passed; lint has zero errors and 15
+  warnings.
+- Implementation and verification evidence:
+  `REPORTS/TASK-mobile-expo-sdk-57-xcode27-upgrade-implementation.md` and
+  `REPORTS/TASK-mobile-expo-sdk-57-xcode27-upgrade-verification.md`.
+- The task-specific branch `codex/mobile-expo-sdk57-xcode27` exists at the same
+  clean base.
+
+## Completed task — mobile theme cohesion
+
+Date: 2026-09-24. Verified, committed, and pushed on the feature branch.
+
+- Mobile `codex/mobile-theme-cohesion` is at
+  `1e83934116f1041ce75953a80c22e639b5f37340`, pushed to origin. It contains the
+  SDK 57 base commit `5f91c4a` and theme fix `1e83934`.
+- Remote `mobile-design-system/main` and mobile `release-next` both remain at
+  `8737b3283fad023e4a9cc84ec7f043b05f3563b8`; neither contains the feature-only
+  commits yet.
+- Theme fix verified on iOS and Android in system light and dark modes. Android
+  native debug build succeeded; implementation and verification reports are
+  paired at `REPORTS/TASK-mobile-theme-cohesion-implementation.md` and
+  `REPORTS/TASK-mobile-theme-cohesion-verification.md`.
+- Next action: obtain separate merge approval, then merge the feature branch
+  into `mobile-design-system/main` and push the story branch. Do not merge the
+  story into `release-next` without its separate approval.
