@@ -29,17 +29,21 @@ Date: 2026-09-23
 ## Active task — native runtime and ecosystem regression
 
 Date: 2026-09-24. This work is underway on feature branches; do not promote the
-mobile story to `release-next` until native runtime verification is complete.
+mobile story to `release-next` without a separate explicit approval.
 
 Completed and pushed:
 
 - Mobile feature branch `codex/mobile-runtime-ecosystem-fix`, commit
   `263166f4f7f8f55a20276d8a5e8405dba17cc8a8`. The iOS helper now uses Bun,
   selects the generated `Bazarify` workspace, stops if prebuild did not create
-  it, and builds at the supported iOS 15 minimum.
+  it, and builds at the supported iOS 15 minimum. After native verification,
+  this commit was fast-forwarded into `mobile-design-system/main` and pushed;
+  that story branch now points to `263166f`.
 - Consumer feature branch `codex/consumer-home-sliders-proxy`, commit
-  `fc78747971d8f499d81073532d33e1f5029986b1`. Adds the mobile home-sliders BFF
-  route, payload schemas, and focused route tests.
+  `fbf6909a265f510a71bb3c14143d0e5762aaf0dc` (includes prior
+  `fc78747971d8f499d81073532d33e1f5029986b1`). Adds the mobile home-sliders BFF
+  route and payload schemas, and accepts the backend's valid `parent: null` for
+  root categories. A focused BFF regression test covers the root category.
 - iOS prebuild cleared and regenerated the ignored native project; fresh
   CocoaPods installation succeeded with ExpoMaps and Reanimated 4.1.7 present.
   Xcode build passed, the app installed and launched on the already-booted iOS
@@ -47,24 +51,40 @@ Completed and pushed:
   prompt.
 - Consumer verification passed: 2 route tests, TypeScript, touched-file
   Prettier, diff check, and live BFF request (HTTP 200 with the expected
-  paginated slider payload).
+  paginated slider payload). The category screen initially exposed a second
+  live error: the BFF returned 502 because its Zod schema rejected the
+  root-category `parent: null`. After widening the schema and pushing consumer
+  commit `fbf6909`, the same live category request returned HTTP 200 and the
+  existing Android app navigated from Home through Mens Fashion to Products.
+  The screen left Loading and no new Metro errors appeared after the repeat.
+- Android native rebuild used the already-running AVD and existing Metro port.
+  The first Gradle attempt exposed host JDK 27, unsupported by the Kotlin
+  settings plugin; a scoped JDK 17 selection made the declared Android helper
+  complete (`BUILD SUCCESSFUL`). The APK installed and launched; ExpoMaps was
+  autolinked and the buyer Home and category screens rendered. The first
+  category attempt failed on the BFF 502 above; the repeated navigation after
+  its fix reached Products.
 - `bunx expo install --check` passed. `bunx expo-doctor` reported 15/18 checks;
-  two lookups failed because Expo Doctor 1.20.4 shells out to `npm explain` for
-  absent legacy packages (`@unimodules/react-native-adapter`, `expo-cli`), and
-  the React Native Directory check reported package metadata/support warnings.
-  Bun `bun pm why` confirmed both legacy packages are absent from the lockfile.
-- Backend remains clean on `release-next`. Mobile story is still `ac70a4f`,
-  mobile `release-next` is still `75c4eb3`, and consumer `release-next` is still
-  `d251e5e`; none were changed by the feature pushes.
+  this is not an all-green result. Although the command was launched with
+  `bunx`, Expo Doctor 1.20.4 itself invoked `npm explain` and returned nonzero
+  for absent legacy packages (`@unimodules/react-native-adapter`, `expo-cli`).
+  Separate Bun `bun pm why` checks confirmed neither package exists in the
+  project lockfile. The React Native Directory check also reported metadata
+  and support warnings. Do not describe Expo Doctor as passing; the native
+  builds and runtime checks passed independently.
+- Backend remains clean on `release-next`. Mobile `release-next` remains
+  `75c4eb3`; consumer `release-next` remains `d251e5e`; neither was changed.
+- Verification details and the schema root cause are recorded in
+  `REPORTS/TASK-mobile-native-runtime-ecosystem-regression-verification.md`.
 
 Remaining next actions:
 
-1. Build/install/launch on the existing Android AVD and complete a basic native
-   buyer-flow smoke on Android and iOS; inspect logs for regressions.
-2. Recheck the full mobile → consumer → backend slider response on-device if
-   needed, without restarting already-running services unnecessarily.
-3. Present the verified gate before merging feature work into the story. Keep
-   `release-next` untouched until the story promotion is separately approved.
+1. Resolve or explicitly disposition the Expo Doctor 15/18 dependency-tree
+   failures and React Native Directory warnings; do not call that tool green.
+2. The consumer fix remains pushed on `codex/consumer-home-sliders-proxy` and
+   has not been merged to consumer `release-next`.
+3. Mobile runtime feature is now in the mobile story branch. Keep every
+   `release-next` branch untouched until its promotion is separately approved.
 
 The mobile local `.env` remains ignored local configuration and must not be
 committed or copied into Brain.
