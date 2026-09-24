@@ -35,10 +35,10 @@ Date: 2026-09-25
 
 ## Next action
 
-If the user accepts the simulator deep-link confirmation, capture the Search
-surface and update the verification boundary. Otherwise keep the native visual
-limitation explicit, verify Brain report status, and push the checkpoint. Do
-not promote mobile `mobile-design-system/main` to `release-next`.
+Brain checkpoint commit `19c676b` is pushed to `origin/main`. If the user
+accepts the simulator deep-link confirmation, capture the Search surface and
+update the verification boundary. Otherwise keep the native visual limitation
+explicit. Do not promote mobile `mobile-design-system/main` to `release-next`.
 
 ## Completed work
 
