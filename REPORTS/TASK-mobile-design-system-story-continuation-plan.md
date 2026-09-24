@@ -29,6 +29,30 @@ story merge is promoted to `release-next` only with an explicit approval.
   have no empty state; home “Just For You” retains random/index product keys
   and no error state. These remain separately bounded follow-ups.
 
+## Remaining planned slices after Slice 116 — implementation deferred
+
+The ordered roadmap and per-slice acceptance checks are maintained in
+`REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`.
+The known continuation is:
+
+1. Slice 117: VendorBanner initial-query error/retry, preserving cached content
+   after failed background refresh.
+2. Slice 118: vendor category error/empty feedback using the owned components;
+   remove raw transport error text.
+3. Slice 119: Just For You empty/error/retry and stable product identity; remove
+   generated and positional keys.
+4. Slice 120: search empty/error/retry and stable product identity; preserve
+   filter and query behavior while removing positional keys.
+5. Slice 121: final read-only design-system and delivery reconciliation for the
+   scope of Slices 117–120, including route-mapped residue and report/ref checks.
+
+The user requested planning only for this checkpoint. No Slice 117 application
+work is active. On resumption, branch each implementation from the latest
+`mobile-design-system/main`, verify and merge each slice to that story, and
+leave `release-next` unchanged absent separate explicit approval. A new in-scope
+gap found by Slice 121 must be bounded in a plan before it is implemented; do
+not label the story complete while such a gap remains.
+
 Initial reference snapshot (2026-09-21):
 
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.

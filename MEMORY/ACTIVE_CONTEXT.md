@@ -2,6 +2,25 @@
 
 Date: 2026-09-23
 
+## Current task — remaining mobile design-system slices planned, implementation paused
+
+Date: 2026-09-24. The user requested a complete plan for the remaining slices
+and asked to defer implementation until later.
+
+- Mobile story checkout is clean on `mobile-design-system/main` at `6b075b3`,
+  matching `origin/mobile-design-system/main`. Mobile `release-next` remains
+  `8737b32`.
+- The temporary empty Slice 117 feature branch was deleted after returning the
+  checkout to the story branch. No Slice 117 application change is active.
+- Confirmed post-Slice-116 work is sequenced as Slices 117–120 for VendorBanner,
+  vendor categories, home recommendations, and search feedback/identity, then
+  Slice 121 for final reconciliation. Detailed scope and acceptance checks are
+  in `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`;
+  the story ledger is in
+  `REPORTS/TASK-mobile-design-system-story-continuation-plan.md`.
+- No application implementation, commit, push, merge, or `release-next`
+  promotion is part of this planning-only task.
+
 ## Completed work
 
 - Mobile design-system Slice 114 removed the NativeWind/Tailwind runtime,
