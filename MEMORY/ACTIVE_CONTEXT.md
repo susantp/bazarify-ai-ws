@@ -74,8 +74,9 @@ Completed and pushed:
   Doctor now passes 18/18.
 - The Doctor cleanup feature branch `codex/mobile-expo-doctor-cleanup` was
   pushed, fast-forwarded into `mobile-design-system/main`, and pushed at
-  `8737b32`. The mobile story working tree is clean. The story has not been
-  promoted to `release-next`.
+  `8737b32`. With explicit approval, `mobile-design-system/main` was
+  fast-forwarded into mobile `release-next`; both remote refs now point to
+  `8737b3283fad023e4a9cc84ec7f043b05f3563b8`. The mobile checkout is clean.
 - Final cleanup verification passed: 124 Jest suites / 162 tests, TypeScript,
   Expo install check, Expo Doctor 18/18, lint with zero errors (14 warnings),
   touched-file Prettier, diff check, and Android/iOS/web Expo export for 135
@@ -92,9 +93,7 @@ Completed and pushed:
 
 Remaining next actions:
 
-1. Mobile `release-next` remains at `75c4eb3`; promotion from
-   `mobile-design-system/main` requires the user's separate explicit approval.
-2. Consumer changes remain pushed on `codex/consumer-home-sliders-proxy` and
+1. Consumer changes remain pushed on `codex/consumer-home-sliders-proxy` and
    have not been merged to consumer `release-next`; handle through that repo's
    own story/release gates.
 

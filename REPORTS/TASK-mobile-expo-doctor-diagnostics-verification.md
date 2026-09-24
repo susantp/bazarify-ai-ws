@@ -68,3 +68,14 @@ existing native runtime.
   diagnostics; no new exports, TODO/FIXME markers, or placeholder stubs were
   introduced. Temporary verification outputs and mobile `.DS_Store` files
   were removed; `.env` and generated native directories were left untouched.
+
+## Promotion addendum — 2026-09-24
+
+- After explicit approval, mobile `release-next` was fast-forwarded from
+  `75c4eb3e2104c0963da8d70414da85d00473ee84` to the story tip
+  `8737b3283fad023e4a9cc84ec7f043b05f3563b8` and pushed to origin.
+- The fast-forward included the complete mobile design-system story: 233
+  commits and 308 changed files relative to the prior release tip.
+- Final fetch confirmed `origin/release-next` and
+  `origin/mobile-design-system/main` both resolve to `8737b32`; the local
+  mobile checkout is clean.
