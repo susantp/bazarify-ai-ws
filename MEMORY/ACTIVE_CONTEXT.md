@@ -2,7 +2,7 @@
 
 Date: 2026-09-24
 
-## Current checkpoint — Slice 118 delivered; Slice 119 next
+## Current checkpoint — Slice 119 delivered; Slice 120 next
 
 - Slice 117 is committed and pushed on feature branch
   `codex/mobile-design-system-slice117-vendor-banner-query-feedback` at
@@ -21,6 +21,24 @@ Date: 2026-09-24
   `REPORTS/TASK-mobile-design-system-slice118-vendor-category-feedback-implementation.md`
   and
   `REPORTS/TASK-mobile-design-system-slice118-vendor-category-feedback-verification.md`.
+- Slice 119 is committed and pushed on feature branch
+  `codex/mobile-design-system-slice119-just-for-you-feedback` at `294353f`,
+  then fast-forwarded and pushed to `mobile-design-system/main` at the same
+  commit. The story tree is clean and `release-next` remains at `8737b32`.
+- Slice 119 implementation and verification reports:
+  `REPORTS/TASK-mobile-design-system-slice119-just-for-you-feedback-implementation.md`
+  and
+  `REPORTS/TASK-mobile-design-system-slice119-just-for-you-feedback-verification.md`.
+- Slice 119 combined Jest (4 suites / 13 tests), TypeScript, lint, Prettier,
+  diff, and session-residue checks passed, including no touched-path unused
+  locals/types. Existing Consumer and Metro endpoints returned HTTP 200. An iOS
+  screenshot shows Home behind a location prompt; the lower Just For You
+  section was not visually verified because macOS is locked.
+- Continue with Slice 120 from the latest story tip. The ordered scope and
+  acceptance checks remain in
+  `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`;
+  story delivery history is in
+  `REPORTS/TASK-mobile-design-system-story-continuation-plan.md`.
 - Focused and combined Jest (4 suites / 12 tests), TypeScript, lint, Prettier,
   residue, and diff checks pass.
 - The existing Metro server and Consumer BFF are running. The local BFF home
