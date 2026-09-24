@@ -36,10 +36,11 @@ available.
 
 No Slice 120 test, type, lint, formatting, or live valid-query failure was
 found. The direct native search screen could not be opened because iOS displayed
-an `Open in Bazarify?` system confirmation after the deep link. `simctl` can
-capture the simulator but this host has no launchable Simulator GUI or tap
-control. The simulator's prior undecided location-permission state was restored
-after a temporary denial used to clear its original prompt.
+an `Open in Bazarify?` system confirmation after the deep link. The
+DeviceHub/Computer Use bridge reports the Mac is locked and cannot expose or
+operate the simulator until the user unlocks the host. The simulator's prior
+undecided location-permission state was restored after a temporary denial used
+to clear its original prompt.
 
 ## Affected modules
 
@@ -75,5 +76,5 @@ a duplicate.
 - Consumer HTTP 200, Metro `/status` HTTP 200, mobile env IP equality, and valid
   category-filtered search BFF HTTP 200 were confirmed.
 - Native Home rendering is visible in the simulator screenshot. Search-screen
-  visual inspection remains unverified because the system confirmation cannot
-  be activated from this host. No claim of a native Search screenshot is made.
+  visual inspection remains unverified because DeviceHub reports the Mac is
+  locked. No claim of a native Search screenshot is made.

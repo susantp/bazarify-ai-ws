@@ -144,7 +144,7 @@ lint and Prettier, diff check, Consumer and Metro HTTP checks, mobile host-IP
 comparison, and a valid category-filtered Consumer search request. The native
 Home screen renders in the booted simulator. The Search screen itself is not
 visually verified: iOS is waiting for an `Open in Bazarify?` confirmation and
-this host has no launchable Simulator GUI or tap-control tool. The simulator's
+the DeviceHub/Computer Use bridge reports the Mac is locked. The simulator's
 original undecided location permission was restored after the attempted
 recovery. This boundary is recorded; it is not reported as a successful visual
 check.
@@ -162,8 +162,8 @@ story checks pass, source has no NativeWind/Tailwind/className residue, and the
 feature/story remote refs agree. The existing Consumer vendor-category route
 still returns 404 and remains a separate cross-repository integration finding.
 The iOS Search screen could not be visually inspected because the simulator is
-waiting on an `Open in Bazarify?` system confirmation and this host has no
-Simulator GUI or tap-control tool. The report does not claim that screenshot
+waiting on an `Open in Bazarify?` system confirmation and the host is locked.
+The report does not claim that screenshot
 verification passed.
 
 ## Assumptions and non-goals

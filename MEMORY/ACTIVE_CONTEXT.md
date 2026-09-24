@@ -21,10 +21,10 @@ Date: 2026-09-25
   and report-pair reconciliation is complete. Source has no NativeWind,
   Tailwind, or `className` matches.
 - Native visual boundary: the iPhone 17 Pro displays Home, but the Search deep
-  link is waiting at an iOS `Open in Bazarify?` confirmation. `simctl` can
-  capture the screen but this host has no launchable Simulator GUI or tap
-  control. Search-screen screenshot verification is not claimed. Simulator
-  location permission was restored to its prior undecided state.
+  link is waiting at an iOS `Open in Bazarify?` confirmation. DeviceHub's
+  Computer Use bridge reports the Mac is locked, so Search-screen screenshot
+  verification is not claimed. Simulator location permission was restored to
+  its prior undecided state.
 - Separate existing integration finding: Consumer has no vendor-category proxy
   route and that request returns 404. Slice 118 records this; it is outside the
   Slice 117–120 mobile UI changes and must remain visible in final reporting.
@@ -35,10 +35,11 @@ Date: 2026-09-25
 
 ## Next action
 
-Brain checkpoint commit `19c676b` is pushed to `origin/main`. If the user
-accepts the simulator deep-link confirmation, capture the Search surface and
-update the verification boundary. Otherwise keep the native visual limitation
-explicit. Do not promote mobile `mobile-design-system/main` to `release-next`.
+Brain checkpoint commits `19c676b` and `fbb5e3d` are pushed to `origin/main`.
+The remaining Search-screen visual check needs the user to unlock the Mac; then
+use DeviceHub/Computer Use to accept the visible `Open in Bazarify?`
+confirmation and capture the native Search screen. Do not promote mobile
+`mobile-design-system/main` to `release-next`.
 
 ## Completed work
 

@@ -44,9 +44,9 @@ findings separately.
 The scoped feedback and list-identity defects are fixed. The remaining
 verification limitation is access to the simulator's system confirmation: the
 booted app displays Home, but iOS requires an `Open in Bazarify?` confirmation
-before the Search deep link is shown. `simctl` captures the screen but cannot
-activate that control on this host. The Simulator GUI is not installed at the
-selected Xcode path and no tap-control tool is available.
+before the Search deep link is shown. The DeviceHub/Computer Use bridge reports
+the Mac is locked and cannot expose or operate the simulator until the user
+unlocks the host.
 
 ## Affected modules
 
@@ -86,9 +86,9 @@ starting another process.
   because this Consumer checkout has no matching route; Slice 118 records this
   cross-repository integration boundary.
 - The iPhone simulator screenshot proves the existing app renders Home, but
-  the Search surface itself remains visually unverified pending acceptance of
-  the iOS deep-link confirmation. This is stated as a verification boundary,
-  not a successful visual check.
+  the Search surface itself remains visually unverified pending host unlock and
+  acceptance of the iOS deep-link confirmation. This is stated as a verification
+  boundary, not a successful visual check.
 
 ## Audit outcome
 
