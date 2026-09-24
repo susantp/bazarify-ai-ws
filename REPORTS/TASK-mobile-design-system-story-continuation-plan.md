@@ -10,7 +10,21 @@ long-running story branch. Every future slice branches from the story branch,
 passes the Brain Verification Gate, and merges back into the story branch. A
 story merge is promoted to `release-next` only with an explicit approval.
 
-## Current continuation checkpoint — 2026-09-24
+## Current continuation checkpoint — 2026-09-24 (updated after Slice 117)
+
+- Slice 117 feature branch `codex/mobile-design-system-slice117-vendor-banner-query-feedback`
+  is pushed at `f08f2e2` and fast-forwarded into the story branch at the same
+  commit. Its paired implementation and verification reports record the
+  behavior, verification, and Android UI-smoke boundary.
+- `origin/mobile-design-system/main` is now at `f08f2e2`.
+- `origin/release-next` remains at `8737b32`; Slice 117 was not promoted.
+- Slice 118 is next: vendor category error/empty feedback using the owned
+  components and no raw transport error text. Slices 119, 120, and 121 remain
+  in the order and scope below.
+
+The checkpoint below records the state before Slice 117 delivery.
+
+### Prior checkpoint — before Slice 117
 
 - `origin/mobile-design-system/main` is at `6b075b3`, including Slices 115 and 116.
 - Feature branch `codex/mobile-design-system-slice115-vendor-product-identities`
@@ -29,29 +43,27 @@ story merge is promoted to `release-next` only with an explicit approval.
   have no empty state; home “Just For You” retains random/index product keys
   and no error state. These remain separately bounded follow-ups.
 
-## Remaining planned slices after Slice 116 — implementation deferred
+## Remaining slices after Slice 117
 
 The ordered roadmap and per-slice acceptance checks are maintained in
 `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`.
-The known continuation is:
+The approved continuation is:
 
-1. Slice 117: VendorBanner initial-query error/retry, preserving cached content
-   after failed background refresh.
-2. Slice 118: vendor category error/empty feedback using the owned components;
+1. Slice 118: vendor category error/empty feedback using the owned components;
    remove raw transport error text.
-3. Slice 119: Just For You empty/error/retry and stable product identity; remove
+2. Slice 119: Just For You empty/error/retry and stable product identity; remove
    generated and positional keys.
-4. Slice 120: search empty/error/retry and stable product identity; preserve
+3. Slice 120: search empty/error/retry and stable product identity; preserve
    filter and query behavior while removing positional keys.
-5. Slice 121: final read-only design-system and delivery reconciliation for the
+4. Slice 121: final read-only design-system and delivery reconciliation for the
    scope of Slices 117–120, including route-mapped residue and report/ref checks.
 
-The user requested planning only for this checkpoint. No Slice 117 application
-work is active. On resumption, branch each implementation from the latest
-`mobile-design-system/main`, verify and merge each slice to that story, and
-leave `release-next` unchanged absent separate explicit approval. A new in-scope
-gap found by Slice 121 must be bounded in a plan before it is implemented; do
-not label the story complete while such a gap remains.
+The user explicitly approved the full continuation through Slice 121, including
+committing and pushing each verified feature and fast-forwarding it into
+`mobile-design-system/main`. Leave `release-next` unchanged. Branch each
+implementation from the latest story tip. A new in-scope gap found by Slice 121
+must be bounded in a plan before it is implemented; do not label the story
+complete while such a gap remains.
 
 Initial reference snapshot (2026-09-21):
 

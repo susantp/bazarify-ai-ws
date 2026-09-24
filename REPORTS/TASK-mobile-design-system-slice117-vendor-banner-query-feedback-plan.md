@@ -114,9 +114,10 @@ verification failures within the slice scope instead of recording them as
 unresolved excuses.
 
 At each slice gate, record touched files, checks, runtime evidence and boundary,
-then follow Brain's verification/approval and residue rules before commit and
-merge. Update the story checkpoint after each merge. Stop after Slice 121; the
-user requested planning now and will resume implementation later.
+then follow Brain's verification and residue rules before commit and merge.
+The user has explicitly approved committing, pushing, and merging each slice
+after verification. Update the story checkpoint after each merge. Stop after
+Slice 121.
 
 ## Assumptions and non-goals
 

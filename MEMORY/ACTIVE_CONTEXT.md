@@ -1,25 +1,27 @@
-# Active Context — mobile design-system closeout
+# Active Context — mobile design-system continuation through Slice 121
 
-Date: 2026-09-23
+Date: 2026-09-24
 
-## Current task — remaining mobile design-system slices planned, implementation paused
+## Current checkpoint — Slice 117 delivered; Slice 118 next
 
-Date: 2026-09-24. The user requested a complete plan for the remaining slices
-and asked to defer implementation until later.
-
-- Mobile story checkout is clean on `mobile-design-system/main` at `6b075b3`,
-  matching `origin/mobile-design-system/main`. Mobile `release-next` remains
-  `8737b32`.
-- The temporary empty Slice 117 feature branch was deleted after returning the
-  checkout to the story branch. No Slice 117 application change is active.
-- Confirmed post-Slice-116 work is sequenced as Slices 117–120 for VendorBanner,
-  vendor categories, home recommendations, and search feedback/identity, then
-  Slice 121 for final reconciliation. Detailed scope and acceptance checks are
-  in `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`;
-  the story ledger is in
+- Slice 117 is committed and pushed on feature branch
+  `codex/mobile-design-system-slice117-vendor-banner-query-feedback` at
+  `f08f2e2`, then fast-forwarded and pushed to `mobile-design-system/main` at
+  the same commit. The story working tree is clean.
+- Mobile `release-next` remains at `8737b32`; no promotion is part of this
+  continuation.
+- Slice 117 implementation and verification reports:
+  `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-implementation.md`
+  and
+  `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-verification.md`.
+- Continue with Slice 118, vendor category query error/empty feedback, from the
+  refreshed story tip. Then complete Slice 119, Slice 120, and final read-only
+  reconciliation in Slice 121, each with paired Brain reports and a story
+  merge after verification.
+- The ordered scope and acceptance checks remain in
+  `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`;
+  delivery history remains in
   `REPORTS/TASK-mobile-design-system-story-continuation-plan.md`.
-- No application implementation, commit, push, merge, or `release-next`
-  promotion is part of this planning-only task.
 
 ## Completed work
 
@@ -215,17 +217,3 @@ Date: 2026-09-24. Feature branch
   cached banner content after failed background refreshes.
 - The home “Just For You” card also has no visible query error state and uses
   generated and positional product keys. This is a separate follow-up.
-
-## Next planned mobile design-system Slice 117 — vendor banner query feedback
-
-Date: 2026-09-24. Current story checkpoint is `mobile-design-system/main` at
-`6b075b3`; mobile `release-next` remains at `8737b32`.
-
-- Plan: `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`.
-- Start from the story branch, then show an owned retryable error state for a
-  failed VendorBanner query only when no cached store data is available.
-- Preserve the current banner when cached data remains after a failed
-  background refresh; leave query keys, API shape, and successful rendering
-  unchanged.
-- After Slice 117, handle the remaining vendor category empty/error states and
-  the home “Just For You” list identity/error follow-up as separate slices.
