@@ -1,60 +1,44 @@
 # Active Context — mobile design-system continuation through Slice 121
 
-Date: 2026-09-24
+Date: 2026-09-25
 
-## Current checkpoint — Slice 119 delivered; Slice 120 next
+## Current checkpoint — Slice 120 delivered; Slice 121 audit recorded
 
-- Slice 117 is committed and pushed on feature branch
-  `codex/mobile-design-system-slice117-vendor-banner-query-feedback` at
-  `f08f2e2`, then fast-forwarded and pushed to `mobile-design-system/main` at
-  the same commit. The story working tree is clean.
-- Mobile `release-next` remains at `8737b32`; no promotion is part of this
-  continuation.
-- Slice 117 implementation and verification reports:
-  `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-implementation.md`
-  and
-  `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-verification.md`.
-- Slice 118 is committed and pushed on feature branch
-  `codex/mobile-design-system-slice118-vendor-category-feedback`, based on
-  `f08f2e2` and delivered at `c03a9fb`; it is fast-forwarded and pushed to
-  `mobile-design-system/main` at the same commit. Its paired reports are
-  `REPORTS/TASK-mobile-design-system-slice118-vendor-category-feedback-implementation.md`
-  and
-  `REPORTS/TASK-mobile-design-system-slice118-vendor-category-feedback-verification.md`.
-- Slice 119 is committed and pushed on feature branch
-  `codex/mobile-design-system-slice119-just-for-you-feedback` at `294353f`,
-  then fast-forwarded and pushed to `mobile-design-system/main` at the same
-  commit. The story tree is clean and `release-next` remains at `8737b32`.
-- Slice 119 implementation and verification reports:
-  `REPORTS/TASK-mobile-design-system-slice119-just-for-you-feedback-implementation.md`
-  and
-  `REPORTS/TASK-mobile-design-system-slice119-just-for-you-feedback-verification.md`.
-- Slice 119 combined Jest (4 suites / 13 tests), TypeScript, lint, Prettier,
-  diff, and session-residue checks passed, including no touched-path unused
-  locals/types. Existing Consumer and Metro endpoints returned HTTP 200. An iOS
-  screenshot shows Home behind a location prompt; the lower Just For You
-  section was not visually verified because macOS is locked.
-- Continue with Slice 120 from the latest story tip. The ordered scope and
-  acceptance checks remain in
+- Mobile feature branch `codex/mobile-design-system-slice120-search-feedback`
+  and story branch `mobile-design-system/main` are both pushed at `8bba91c`.
+  The story worktree is clean. Mobile `release-next` remains `8737b32` and was
+  not changed.
+- Slice 120 adds owned empty/error feedback to the search result grid, retries
+  with the existing query refetch, preserves active query/filter state, and
+  uses product UUID list identity. Its implementation/verification reports
+  are paired under `REPORTS/TASK-mobile-design-system-slice120-search-feedback-*`.
+- On the merged story, the focused suite passes 5 suites / 16 tests; TypeScript,
+  touched-file lint, Prettier, diff, and source-residue checks pass. The mobile
+  `.env` IP matches the host. Existing Consumer and Metro return HTTP 200; a
+  valid category-filtered search through Consumer returns HTTP 200.
+- Slice 121 audit report:
+  `REPORTS/TASK-mobile-design-system-slice121-final-audit.md`. Its final remote
+  and report-pair reconciliation is complete. Source has no NativeWind,
+  Tailwind, or `className` matches.
+- Native visual boundary: the iPhone 17 Pro displays Home, but the Search deep
+  link is waiting at an iOS `Open in Bazarify?` confirmation. `simctl` can
+  capture the screen but this host has no launchable Simulator GUI or tap
+  control. Search-screen screenshot verification is not claimed. Simulator
+  location permission was restored to its prior undecided state.
+- Separate existing integration finding: Consumer has no vendor-category proxy
+  route and that request returns 404. Slice 118 records this; it is outside the
+  Slice 117–120 mobile UI changes and must remain visible in final reporting.
+- The ordered scope and closeout evidence are in
   `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`;
-  story delivery history is in
+  overall delivery history is in
   `REPORTS/TASK-mobile-design-system-story-continuation-plan.md`.
-- Focused and combined Jest (4 suites / 12 tests), TypeScript, lint, Prettier,
-  residue, and diff checks pass.
-- The existing Metro server and Consumer BFF are running. The local BFF home
-  categories route returns ten categories; the vendor categories path used by
-  mobile returns 404 because this Consumer checkout has no matching proxy
-  route. Record this as a separate cross-repository integration finding; do not
-  claim a successful live vendor query.
-- The booted iPhone 17 Pro simulator is showing the app Home screen beneath a
-  location permission sheet. Computer Use reports the Mac is locked. The user
-  has been asked to unlock it so the changed vendor route can be inspected.
-- Continue with Slice 119 from the refreshed story tip, then Slice 120 and
-  final reconciliation in Slice 121 under the user's standing approval.
-- The ordered scope and acceptance checks remain in
-  `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`;
-  delivery history remains in
-  `REPORTS/TASK-mobile-design-system-story-continuation-plan.md`.
+
+## Next action
+
+If the user accepts the simulator deep-link confirmation, capture the Search
+surface and update the verification boundary. Otherwise keep the native visual
+limitation explicit, verify Brain report status, and push the checkpoint. Do
+not promote mobile `mobile-design-system/main` to `release-next`.
 
 ## Completed work
 
@@ -80,7 +64,7 @@ Date: 2026-09-24
   adds no exports, aliases, TODO/FIXME markers, or placeholder routes. The
   story repository has no tracked modifications.
 
-## Active task — mobile runtime and ecosystem regression
+## Completed task — mobile runtime and ecosystem regression
 
 Date: 2026-09-24. This work is underway on feature branches; do not promote the
 mobile story to `release-next` without a separate explicit approval.
@@ -147,11 +131,9 @@ Completed and pushed:
 - Verification details and the schema root cause are recorded in
   `REPORTS/TASK-mobile-native-runtime-ecosystem-regression-verification.md`.
 
-Remaining next actions:
-
-1. Consumer changes remain pushed on `codex/consumer-home-sliders-proxy` and
-   have not been merged to consumer `release-next`; handle through that repo's
-   own story/release gates.
+Historical follow-up at this checkpoint: Consumer changes remained on
+`codex/consumer-home-sliders-proxy`; see the task report for that repository's
+separate delivery status.
 
 The mobile local `.env` remains ignored local configuration and must not be
 committed or copied into Brain.
@@ -244,9 +226,6 @@ Date: 2026-09-24. Feature branch
   `REPORTS/TASK-mobile-design-system-slice116-product-grid-feedback-implementation.md`
   and
   `REPORTS/TASK-mobile-design-system-slice116-product-grid-feedback-verification.md`.
-- The remaining vendor boundary audit found that `VendorBanner` discards the
-  store query error and shows an `N/A` fallback. Slice 117 will show an owned
-  retryable error state when there is no cached store data, while preserving
-  cached banner content after failed background refreshes.
-- The home “Just For You” card also has no visible query error state and uses
-  generated and positional product keys. This is a separate follow-up.
+- The remaining vendor, home, and search feedback findings from this slice
+  checkpoint were handled in Slices 117–120; see the continuation plan and
+  paired reports above.

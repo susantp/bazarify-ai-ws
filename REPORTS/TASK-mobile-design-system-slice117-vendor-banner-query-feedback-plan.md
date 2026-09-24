@@ -126,6 +126,46 @@ The user has explicitly approved committing, pushing, and merging each slice
 after verification. Update the story checkpoint after each merge. Stop after
 Slice 121.
 
+## Completed Slice 120 — search result feedback and identity
+
+Implementation and verification reports are paired at:
+
+- `REPORTS/TASK-mobile-design-system-slice120-search-feedback-implementation.md`
+- `REPORTS/TASK-mobile-design-system-slice120-search-feedback-verification.md`
+
+The search route now uses the owned empty/error states through
+`InfiniteProductGrid`, retries through the existing query's `refetch`, and
+uses product UUID identity. Focused tests also prove the active query and
+selected filter survive the error/retry path. No query hook, API, Consumer,
+schema, pagination, or filter-sheet behavior was changed.
+
+Verification passed: five focused suites / 16 tests, TypeScript, touched-file
+lint and Prettier, diff check, Consumer and Metro HTTP checks, mobile host-IP
+comparison, and a valid category-filtered Consumer search request. The native
+Home screen renders in the booted simulator. The Search screen itself is not
+visually verified: iOS is waiting for an `Open in Bazarify?` confirmation and
+this host has no launchable Simulator GUI or tap-control tool. The simulator's
+original undecided location permission was restored after the attempted
+recovery. This boundary is recorded; it is not reported as a successful visual
+check.
+
+Feature commit `8bba91c` is pushed on
+`codex/mobile-design-system-slice120-search-feedback` and fast-forwarded and
+pushed to `mobile-design-system/main` at the same commit. Mobile
+`release-next` remains `8737b32`.
+
+## Slice 121 audit outcome
+
+The final audit report is `REPORTS/TASK-mobile-design-system-slice121-final-audit.md`.
+Slices 117–120 have paired implementation/verification reports, the merged
+story checks pass, source has no NativeWind/Tailwind/className residue, and the
+feature/story remote refs agree. The existing Consumer vendor-category route
+still returns 404 and remains a separate cross-repository integration finding.
+The iOS Search screen could not be visually inspected because the simulator is
+waiting on an `Open in Bazarify?` system confirmation and this host has no
+Simulator GUI or tap-control tool. The report does not claim that screenshot
+verification passed.
+
 ## Assumptions and non-goals
 
 - Existing query keys, endpoints, schemas, authorization, and backend behavior
