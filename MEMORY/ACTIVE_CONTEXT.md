@@ -26,34 +26,45 @@ Date: 2026-09-23
   adds no exports, aliases, TODO/FIXME markers, or placeholder routes. The
   story repository has no tracked modifications.
 
-## Next task — native runtime and ecosystem regression
+## Active task — native runtime and ecosystem regression
 
-This is a separate, not-yet-started task. First create and agree its concrete
-plan, then make the app boot and verify the already-running ecosystem without
-restarting existing services unnecessarily.
+Date: 2026-09-24. This work is underway on feature branches; do not promote the
+mobile story to `release-next` until native runtime verification is complete.
 
-Known observations to investigate and repair:
+Completed and pushed:
 
-1. The installed iOS development client reports `Cannot find native module
-   'ExpoMaps'` from `MapView.tsx`; use the declared mobile package scripts and
-   rebuild/install the correct development client, then confirm it opens the
-   app rather than stopping at the development-server list or error screen.
-2. Native Reanimated reports C++ 4.1.3 while JavaScript is 4.1.7; establish the
-   intended dependency/native-client pairing and repair or rebuild it.
-3. Mobile home requests `getHomeSliders`, which returns a consumer-BFF 404 even
-   though the backend marketing-sliders endpoint exists; reconcile the BFF
-   route/contract and verify the full mobile → consumer → backend response.
-4. Complete a native buyer-flow smoke on available iOS and Android runtimes and
-   inspect runtime logs for remaining errors. Static Expo export alone does not
-   close this task.
-5. Use the existing Docker backend and running consumer services as found; do
-   not invent parallel servers or restart the user's processes without need.
-   The mobile local `.env` uses the current host address `192.168.11.65` and is
-   ignored/local configuration, not a repository change. The declared mobile
-   `bun run start` session is currently active on port 8082 (exec session
-   80660); inspect it before starting another Metro process.
+- Mobile feature branch `codex/mobile-runtime-ecosystem-fix`, commit
+  `263166f4f7f8f55a20276d8a5e8405dba17cc8a8`. The iOS helper now uses Bun,
+  selects the generated `Bazarify` workspace, stops if prebuild did not create
+  it, and builds at the supported iOS 15 minimum.
+- Consumer feature branch `codex/consumer-home-sliders-proxy`, commit
+  `fc78747971d8f499d81073532d33e1f5029986b1`. Adds the mobile home-sliders BFF
+  route, payload schemas, and focused route tests.
+- iOS prebuild cleared and regenerated the ignored native project; fresh
+  CocoaPods installation succeeded with ExpoMaps and Reanimated 4.1.7 present.
+  Xcode build passed, the app installed and launched on the already-booted iOS
+  simulator, and the buyer home UI appeared behind the location-permission
+  prompt.
+- Consumer verification passed: 2 route tests, TypeScript, touched-file
+  Prettier, diff check, and live BFF request (HTTP 200 with the expected
+  paginated slider payload).
+- `bunx expo install --check` passed. `bunx expo-doctor` reported 15/18 checks;
+  two lookups failed because Expo Doctor 1.20.4 shells out to `npm explain` for
+  absent legacy packages (`@unimodules/react-native-adapter`, `expo-cli`), and
+  the React Native Directory check reported package metadata/support warnings.
+  Bun `bun pm why` confirmed both legacy packages are absent from the lockfile.
+- Backend remains clean on `release-next`. Mobile story is still `ac70a4f`,
+  mobile `release-next` is still `75c4eb3`, and consumer `release-next` is still
+  `d251e5e`; none were changed by the feature pushes.
 
-The app repository remains on the `mobile-design-system/main` story topology.
-Any implementation should use a slice branch from this story, merge back only
-at the verified gate, and leave `release-next` untouched until separately
-approved for promotion.
+Remaining next actions:
+
+1. Build/install/launch on the existing Android AVD and complete a basic native
+   buyer-flow smoke on Android and iOS; inspect logs for regressions.
+2. Recheck the full mobile → consumer → backend slider response on-device if
+   needed, without restarting already-running services unnecessarily.
+3. Present the verified gate before merging feature work into the story. Keep
+   `release-next` untouched until the story promotion is separately approved.
+
+The mobile local `.env` remains ignored local configuration and must not be
+committed or copied into Brain.
