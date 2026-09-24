@@ -143,13 +143,13 @@ Date: 2026-09-24. Verified, committed, and pushed on the feature branch.
 - Mobile `codex/mobile-theme-cohesion` is at
   `1e83934116f1041ce75953a80c22e639b5f37340`, pushed to origin. It contains the
   SDK 57 base commit `5f91c4a` and theme fix `1e83934`.
-- Remote `mobile-design-system/main` and mobile `release-next` both remain at
-  `8737b3283fad023e4a9cc84ec7f043b05f3563b8`; neither contains the feature-only
-  commits yet.
+- Remote `mobile-design-system/main` was fast-forwarded and pushed to
+  `1e83934116f1041ce75953a80c22e639b5f37340`. Mobile `release-next` remains at
+  `8737b3283fad023e4a9cc84ec7f043b05f3563b8`.
 - Theme fix verified on iOS and Android in system light and dark modes. Android
   native debug build succeeded; implementation and verification reports are
   paired at `REPORTS/TASK-mobile-theme-cohesion-implementation.md` and
   `REPORTS/TASK-mobile-theme-cohesion-verification.md`.
-- Next action: obtain separate merge approval, then merge the feature branch
-  into `mobile-design-system/main` and push the story branch. Do not merge the
-  story into `release-next` without its separate approval.
+- The feature and story branches both point to `1e83934`; the story contains
+  SDK 57 base `5f91c4a` and theme fix `1e83934`. Story-to-release promotion
+  remains pending its separate approval.

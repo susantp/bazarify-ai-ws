@@ -87,8 +87,8 @@ Android's development launcher displayed a warning about an earlier app crash be
 ## Delivery checkpoint
 
 - Theme implementation committed as `1e83934116f1041ce75953a80c22e639b5f37340` (`Make mobile navigation follow system theme`) and pushed to `origin/codex/mobile-theme-cohesion`.
-- Remote refs were checked after the push. `mobile-design-system/main` and `release-next` both point to `8737b3283fad023e4a9cc84ec7f043b05f3563b8`; the theme feature branch is two commits ahead of that shared base (`5f91c4a`, `1e83934`).
-- The feature commit has not been merged to the story branch or `release-next`.
+- Remote refs were checked before and after delivery. The approved fast-forward moved `mobile-design-system/main` from `8737b32` to `1e83934`; the story branch was pushed. Mobile `release-next` remains at `8737b3283fad023e4a9cc84ec7f043b05f3563b8` and was not changed.
+- The feature branch and story branch both now point at `1e83934`; the story contains SDK 57 base `5f91c4a` plus theme fix `1e83934`. Promotion from story to `release-next` still requires its separate approval.
 
 ## Gate
 
