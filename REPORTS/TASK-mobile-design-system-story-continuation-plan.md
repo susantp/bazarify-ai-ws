@@ -10,17 +10,24 @@ long-running story branch. Every future slice branches from the story branch,
 passes the Brain Verification Gate, and merges back into the story branch. A
 story merge is promoted to `release-next` only with an explicit approval.
 
-## Current continuation checkpoint — 2026-09-24 (updated after Slice 117)
+## Current continuation checkpoint — 2026-09-24 (updated after Slice 118)
 
 - Slice 117 feature branch `codex/mobile-design-system-slice117-vendor-banner-query-feedback`
-  is pushed at `f08f2e2` and fast-forwarded into the story branch at the same
-  commit. Its paired implementation and verification reports record the
-  behavior, verification, and Android UI-smoke boundary.
-- `origin/mobile-design-system/main` is now at `f08f2e2`.
-- `origin/release-next` remains at `8737b32`; Slice 117 was not promoted.
-- Slice 118 is next: vendor category error/empty feedback using the owned
-  components and no raw transport error text. Slices 119, 120, and 121 remain
-  in the order and scope below.
+  is pushed at `f08f2e2` and fast-forwarded into the story branch; its paired
+  reports record behavior, verification, and the Android UI-smoke boundary.
+- Slice 118 feature branch `codex/mobile-design-system-slice118-vendor-category-feedback`
+  is pushed at `c03a9fb` and fast-forwarded into the story branch at the same
+  commit. Its reports record feedback behavior, checks, and the locked-simulator
+  boundary.
+- `origin/mobile-design-system/main` is now at `c03a9fb`.
+- `origin/release-next` remains at `8737b32`; neither slice was promoted.
+- The live local mobile vendor-category request returns 404 because the current
+  Consumer checkout has no matching proxy route. Slice 118's owned error UI
+  handles the failure; the Consumer route is a separate integration issue and
+  is recorded in the Slice 118 reports and roadmap.
+- Slice 119 is next: Just For You empty/error/retry and stable product identity;
+  remove generated and positional keys. Slices 120 and 121 remain in the order
+  and scope below.
 
 The checkpoint below records the state before Slice 117 delivery.
 
@@ -43,19 +50,17 @@ The checkpoint below records the state before Slice 117 delivery.
   have no empty state; home “Just For You” retains random/index product keys
   and no error state. These remain separately bounded follow-ups.
 
-## Remaining slices after Slice 117
+## Remaining slices after Slice 118
 
 The ordered roadmap and per-slice acceptance checks are maintained in
 `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`.
 The approved continuation is:
 
-1. Slice 118: vendor category error/empty feedback using the owned components;
-   remove raw transport error text.
-2. Slice 119: Just For You empty/error/retry and stable product identity; remove
+1. Slice 119: Just For You empty/error/retry and stable product identity; remove
    generated and positional keys.
-3. Slice 120: search empty/error/retry and stable product identity; preserve
+2. Slice 120: search empty/error/retry and stable product identity; preserve
    filter and query behavior while removing positional keys.
-4. Slice 121: final read-only design-system and delivery reconciliation for the
+3. Slice 121: final read-only design-system and delivery reconciliation for the
    scope of Slices 117–120, including route-mapped residue and report/ref checks.
 
 The user explicitly approved the full continuation through Slice 121, including

@@ -59,6 +59,13 @@ Acceptance: tests cover loading, failed query without leaking raw transport
 messages, retry, successful empty response, populated response, and category
 navigation callback.
 
+Runtime finding (2026-09-24): the local Consumer BFF checkout has no
+`/api/v1/consumers/vendors/{vendorUuid}/categories` route, and the mobile
+request returns 404. Slice 118 preserves its planned mobile-only boundary and
+does not claim live vendor-category success. Reconcile this Consumer
+integration dependency separately before claiming the complete vendor
+categories journey works through the local stack.
+
 ### Slice 119 — home recommendations identity and feedback
 
 Reuse `InfiniteProductGrid` and the owned feedback composition for Just For You.

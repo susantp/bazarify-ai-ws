@@ -2,7 +2,7 @@
 
 Date: 2026-09-24
 
-## Current checkpoint — Slice 117 delivered; Slice 118 next
+## Current checkpoint — Slice 118 delivered; Slice 119 next
 
 - Slice 117 is committed and pushed on feature branch
   `codex/mobile-design-system-slice117-vendor-banner-query-feedback` at
@@ -14,10 +14,25 @@ Date: 2026-09-24
   `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-implementation.md`
   and
   `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-verification.md`.
-- Continue with Slice 118, vendor category query error/empty feedback, from the
-  refreshed story tip. Then complete Slice 119, Slice 120, and final read-only
-  reconciliation in Slice 121, each with paired Brain reports and a story
-  merge after verification.
+- Slice 118 is committed and pushed on feature branch
+  `codex/mobile-design-system-slice118-vendor-category-feedback`, based on
+  `f08f2e2` and delivered at `c03a9fb`; it is fast-forwarded and pushed to
+  `mobile-design-system/main` at the same commit. Its paired reports are
+  `REPORTS/TASK-mobile-design-system-slice118-vendor-category-feedback-implementation.md`
+  and
+  `REPORTS/TASK-mobile-design-system-slice118-vendor-category-feedback-verification.md`.
+- Focused and combined Jest (4 suites / 12 tests), TypeScript, lint, Prettier,
+  residue, and diff checks pass.
+- The existing Metro server and Consumer BFF are running. The local BFF home
+  categories route returns ten categories; the vendor categories path used by
+  mobile returns 404 because this Consumer checkout has no matching proxy
+  route. Record this as a separate cross-repository integration finding; do not
+  claim a successful live vendor query.
+- The booted iPhone 17 Pro simulator is showing the app Home screen beneath a
+  location permission sheet. Computer Use reports the Mac is locked. The user
+  has been asked to unlock it so the changed vendor route can be inspected.
+- Continue with Slice 119 from the refreshed story tip, then Slice 120 and
+  final reconciliation in Slice 121 under the user's standing approval.
 - The ordered scope and acceptance checks remain in
   `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`;
   delivery history remains in
