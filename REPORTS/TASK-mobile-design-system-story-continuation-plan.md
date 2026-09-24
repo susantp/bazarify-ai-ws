@@ -10,7 +10,26 @@ long-running story branch. Every future slice branches from the story branch,
 passes the Brain Verification Gate, and merges back into the story branch. A
 story merge is promoted to `release-next` only with an explicit approval.
 
-Current refs:
+## Current continuation checkpoint — 2026-09-24
+
+- `origin/mobile-design-system/main` is at `6b075b3`, including Slices 115 and 116.
+- Feature branch `codex/mobile-design-system-slice115-vendor-product-identities`
+  is pushed at `6546f9e` and merged into the story branch.
+- `origin/release-next` remains at `8737b32`; no promotion is part of the
+  current slice cycle.
+- Feature branch `codex/mobile-design-system-slice116-product-grid-feedback`
+  was pushed at `6b075b3` and fast-forwarded into the story.
+- Slice 116 adds visible vendor product-list empty/error feedback and retry.
+  Its implementation and verification reports record the checks and runtime
+  boundary.
+- Slice 117 is planned for the vendor store banner's failed initial query:
+  display the owned retryable error state when no cached store data exists and
+  preserve the existing banner when cached data survives a failed refresh.
+- Subsequent audit: vendor categories still render raw query-error text and
+  have no empty state; home “Just For You” retains random/index product keys
+  and no error state. These remain separately bounded follow-ups.
+
+Initial reference snapshot (2026-09-21):
 
 - `origin/release-next`: `75c4eb3` — repaired cosmetic baseline promoted.
 - `origin/codex/mobile-design-system-slice1`: `6c14713` — Slice 1 rebased onto
@@ -129,7 +148,7 @@ touched-file Prettier, and `git diff --check`. Touched-file ESLint remains
 blocked by the pre-existing ESLint 9/AJV `missingRefs`/`defaultMeta` crash. The
 audited NativeWind file count is 1.
 
-Slice 113 is the final bounded cleanup of `components/common/ContentWrapper.tsx`.
+  Slice 113 is the final bounded cleanup of `components/common/ContentWrapper.tsx`.
 
 ## Completed Slice 111
 

@@ -153,3 +153,60 @@ Date: 2026-09-24. Verified, committed, and pushed on the feature branch.
 - The feature and story branches both point to `1e83934`; the story contains
   SDK 57 base `5f91c4a` and theme fix `1e83934`. Story-to-release promotion
   remains pending its separate approval.
+
+## Completed mobile design-system Slice 115 — vendor product identities
+
+Date: 2026-09-24.
+
+- Feature commit `6546f9e` and story merge are pushed. Feature and
+  `mobile-design-system/main` both point to `6546f9e`; mobile `release-next`
+  remains at `8737b32`.
+- `VendorProducts` and `VendorTopProducts` now use required product UUIDs as
+  list identities and no longer add positional card keys.
+- Verification passed: TypeScript, focused lint, touched-file Prettier, and
+  `git diff --check`. The UI and data behavior are unchanged.
+- Reports:
+  `REPORTS/TASK-mobile-design-system-slice115-vendor-product-identities-implementation.md`
+  and
+  `REPORTS/TASK-mobile-design-system-slice115-vendor-product-identities-verification.md`.
+
+## Completed mobile design-system Slice 116 — product-grid feedback
+
+Date: 2026-09-24. Feature branch
+`codex/mobile-design-system-slice116-product-grid-feedback` is pushed at
+`6b075b3` and merged into `mobile-design-system/main` at the same commit.
+`release-next` remains at `8737b32`.
+
+- Added opt-in error-state rendering to `InfiniteProductGrid` and a shared
+  vendor composition using the owned EmptyState/ErrorState components.
+- Wired vendor product lists with caller-supplied empty/error copy and retry
+  through their existing React Query `refetch` methods. Search keeps its
+  route-level error handling; the home card is tracked as a follow-up.
+- Verification passed: 2 focused Jest suites / 4 tests, TypeScript, lint,
+  touched-file Prettier, and `git diff --check`.
+- The host Computer Use bridge timed out for Device Hub and Xcode. No native
+  module or build configuration changed; no new native build was run.
+- Reports:
+  `REPORTS/TASK-mobile-design-system-slice116-product-grid-feedback-implementation.md`
+  and
+  `REPORTS/TASK-mobile-design-system-slice116-product-grid-feedback-verification.md`.
+- The remaining vendor boundary audit found that `VendorBanner` discards the
+  store query error and shows an `N/A` fallback. Slice 117 will show an owned
+  retryable error state when there is no cached store data, while preserving
+  cached banner content after failed background refreshes.
+- The home “Just For You” card also has no visible query error state and uses
+  generated and positional product keys. This is a separate follow-up.
+
+## Next planned mobile design-system Slice 117 — vendor banner query feedback
+
+Date: 2026-09-24. Current story checkpoint is `mobile-design-system/main` at
+`6b075b3`; mobile `release-next` remains at `8737b32`.
+
+- Plan: `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`.
+- Start from the story branch, then show an owned retryable error state for a
+  failed VendorBanner query only when no cached store data is available.
+- Preserve the current banner when cached data remains after a failed
+  background refresh; leave query keys, API shape, and successful rendering
+  unchanged.
+- After Slice 117, handle the remaining vendor category empty/error states and
+  the home “Just For You” list identity/error follow-up as separate slices.
