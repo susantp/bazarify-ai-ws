@@ -41,12 +41,16 @@ findings separately.
 
 ## Root cause analysis
 
-The scoped feedback and list-identity defects are fixed. The remaining
-verification limitation is access to the simulator's system confirmation: the
-booted app displays Home, but iOS requires an `Open in Bazarify?` confirmation
-before the Search deep link is shown. The DeviceHub/Computer Use bridge reports
-the Mac is locked and cannot expose or operate the simulator until the user
-unlocks the host.
+The scoped feedback and list-identity defects are fixed. The iOS Search deep
+link required the system `Open in Bazarify?` confirmation; after the user
+accepted it, the Search History surface rendered in the iPhone 17 Pro
+simulator. Its empty history state is visible with no error overlay. The
+Search tab is intentionally hidden by the public tabs layout (`href: null` and
+`tabBarStyle.display: "none"`), so its absence on this route is expected. The
+DeviceHub/Computer Use bridge continued to time out, so the screenshot was
+captured through `xcrun simctl io booted screenshot` after the user opened the
+deep link. The screenshot is available in the current session but was not
+copied into Git or Drive.
 
 ## Affected modules
 
@@ -64,11 +68,10 @@ separate from this slice scope.
 
 ## Side effects
 
-No application code or data changed during the audit. The simulator location
-permission was restored to its prior undecided state after a temporary denial
-used during screen recovery; the deep-link confirmation remains on the display.
-The attempted Consumer startup found its existing listener and exited without
-starting another process.
+No application code or data changed during the audit. The user accepted the
+Search deep-link prompt. Simulator location permission remains at its prior
+undecided state. The attempted Consumer startup found its existing listener
+and exited without starting another process.
 
 ## Verification steps
 
@@ -85,16 +88,15 @@ starting another process.
   category UUID is HTTP 200. The vendor-category BFF route remains HTTP 404
   because this Consumer checkout has no matching route; Slice 118 records this
   cross-repository integration boundary.
-- The iPhone simulator screenshot proves the existing app renders Home, but
-  the Search surface itself remains visually unverified pending host unlock and
-  acceptance of the iOS deep-link confirmation. This is stated as a verification
-  boundary, not a successful visual check.
+- The iPhone 17 Pro simulator screenshot shows Search History and its empty
+  state after the user accepted the iOS deep-link prompt. The route hides the
+  tab bar by design. No error overlay is visible. The screenshot was captured
+  to a session-local file and was not uploaded or committed.
 
 ## Audit outcome
 
-The code, tests, report pairing, source-residue scan, and branch topology for
-Slices 117–120 are reconciled. There is no Slice 121 application-code change.
-The only remaining evidence request for this continuation is the Search-screen
-visual check after the simulator confirmation is accepted. The Consumer
-vendor-category 404 is an already recorded, separately owned integration
-finding.
+The code, tests, report pairing, source-residue scan, branch topology, and
+native Search-screen visual check for Slices 117–120 are reconciled. Slice 121
+is audit-only and has no application-code change or mobile merge commit. The
+Consumer vendor-category 404 is an already recorded, separately owned
+integration finding.

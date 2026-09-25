@@ -142,12 +142,12 @@ schema, pagination, or filter-sheet behavior was changed.
 Verification passed: five focused suites / 16 tests, TypeScript, touched-file
 lint and Prettier, diff check, Consumer and Metro HTTP checks, mobile host-IP
 comparison, and a valid category-filtered Consumer search request. The native
-Home screen renders in the booted simulator. The Search screen itself is not
-visually verified: iOS is waiting for an `Open in Bazarify?` confirmation and
-the DeviceHub/Computer Use bridge reports the Mac is locked. The simulator's
-original undecided location permission was restored after the attempted
-recovery. This boundary is recorded; it is not reported as a successful visual
-check.
+Search History screen rendered in the iPhone 17 Pro simulator after the user
+accepted the `Open in Bazarify?` prompt. Its empty state appeared without an
+error overlay. The public tab layout intentionally hides the tab bar on Search.
+The screenshot was captured to a session-local file and was not uploaded or
+committed. The simulator's original undecided location permission remains
+unchanged.
 
 Feature commit `8bba91c` is pushed on
 `codex/mobile-design-system-slice120-search-feedback` and fast-forwarded and
@@ -159,12 +159,11 @@ pushed to `mobile-design-system/main` at the same commit. Mobile
 The final audit report is `REPORTS/TASK-mobile-design-system-slice121-final-audit.md`.
 Slices 117–120 have paired implementation/verification reports, the merged
 story checks pass, source has no NativeWind/Tailwind/className residue, and the
-feature/story remote refs agree. The existing Consumer vendor-category route
-still returns 404 and remains a separate cross-repository integration finding.
-The iOS Search screen could not be visually inspected because the simulator is
-waiting on an `Open in Bazarify?` system confirmation and the host is locked.
-The report does not claim that screenshot
-verification passed.
+feature/story remote refs agree. The iPhone 17 Pro Search History screen and
+empty state were visually verified after the user accepted the system prompt.
+The Consumer vendor-category route still returns 404 and remains a separate
+cross-repository integration finding. Slice 121 found no in-scope work left;
+the final slice is audit-only and adds no mobile source or merge commit.
 
 ## Assumptions and non-goals
 

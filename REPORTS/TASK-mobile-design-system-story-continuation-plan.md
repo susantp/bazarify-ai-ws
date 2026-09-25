@@ -10,29 +10,25 @@ long-running story branch. Every future slice branches from the story branch,
 passes the Brain Verification Gate, and merges back into the story branch. A
 story merge is promoted to `release-next` only with an explicit approval.
 
-## Current continuation checkpoint — 2026-09-24 (updated after Slice 119)
+## Current continuation checkpoint — 2026-09-25 (Slice 121 complete)
 
-- Slice 117 feature branch `codex/mobile-design-system-slice117-vendor-banner-query-feedback`
-  is pushed at `f08f2e2` and fast-forwarded into the story branch; its paired
-  reports record behavior, verification, and the Android UI-smoke boundary.
-- Slice 118 feature branch `codex/mobile-design-system-slice118-vendor-category-feedback`
-  is pushed at `c03a9fb` and fast-forwarded into the story branch at the same
-  commit. Its reports record feedback behavior, checks, and the locked-simulator
-  boundary.
-- Slice 119 feature branch
-  `codex/mobile-design-system-slice119-just-for-you-feedback` is pushed at
-  `294353f` and fast-forwarded into the story branch at the same commit. Its
-  reports record nullable-row filtering, retry/empty feedback, UUID identity,
-  regression checks, and the simulator-dialog boundary.
-- `origin/mobile-design-system/main` is now at `294353f`.
-- `origin/release-next` remains at `8737b32`; neither slice was promoted.
-- The live local mobile vendor-category request returns 404 because the current
-  Consumer checkout has no matching proxy route. Slice 118's owned error UI
-  handles the failure; the Consumer route is a separate integration issue and
-  is recorded in the Slice 118 reports and roadmap.
-- Slice 120 is next: search empty/error/retry and stable product identity;
-  preserve filter/query behavior and remove positional keys. Slice 121 remains
-  the final reconciliation in the order and scope below.
+- Mobile story `mobile-design-system/main` and Slice 120 feature
+  `codex/mobile-design-system-slice120-search-feedback` are pushed at `8bba91c`.
+- Mobile `release-next` remains at `8737b32`; this continuation does not promote
+  the story branch.
+- Slices 117–120 have paired implementation and verification reports and are
+  merged into the story. Their ordered acceptance scope and the audit-only
+  Slice 121 closeout are recorded below.
+- Slice 121 reconciled the reports, residue checks, branch topology, and native
+  Search visual check. The iPhone 17 Pro displays Search History and its empty
+  state without an error overlay. The Search tab is intentionally hidden by the
+  public tab layout. The screenshot was captured in the current session but was
+  not copied into Git or Drive.
+- The Consumer vendor-category route still returns 404 because the current
+  Consumer checkout has no matching proxy route. Slice 118 records it as a
+  separate cross-repository integration finding, outside this mobile scope.
+- Slice 121 is audit-only. No mobile source change or mobile merge commit was
+  required; the story remains clean at `8bba91c`.
 
 The checkpoint below records the state before Slice 117 delivery.
 
@@ -55,23 +51,24 @@ The checkpoint below records the state before Slice 117 delivery.
   have no empty state; home “Just For You” retains random/index product keys
   and no error state. These remain separately bounded follow-ups.
 
-## Remaining slices after Slice 119
+## Approved slice order and completion
 
 The ordered roadmap and per-slice acceptance checks are maintained in
 `REPORTS/TASK-mobile-design-system-slice117-vendor-banner-query-feedback-plan.md`.
-The approved continuation is:
+The approved continuation is complete:
 
 1. Slice 120: search empty/error/retry and stable product identity; preserve
-   filter and query behavior while removing positional keys.
+   filter and query behavior while removing positional keys — delivered and
+   merged into the story.
 2. Slice 121: final read-only design-system and delivery reconciliation for the
-   scope of Slices 117–120, including route-mapped residue and report/ref checks.
+   scope of Slices 117–120, including route-mapped residue and report/ref checks
+   — complete.
 
 The user explicitly approved the full continuation through Slice 121, including
 committing and pushing each verified feature and fast-forwarding it into
-`mobile-design-system/main`. Leave `release-next` unchanged. Branch each
-implementation from the latest story tip. A new in-scope gap found by Slice 121
-must be bounded in a plan before it is implemented; do not label the story
-complete while such a gap remains.
+`mobile-design-system/main`. All implementation slices in this continuation
+are on the story; the audit-only final slice has no mobile commit. Leave
+`release-next` unchanged. Slice 121 found no new in-scope behavior gap.
 
 Initial reference snapshot (2026-09-21):
 

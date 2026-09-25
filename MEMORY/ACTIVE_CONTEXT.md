@@ -2,7 +2,7 @@
 
 Date: 2026-09-25
 
-## Current checkpoint — Slice 120 delivered; Slice 121 audit recorded
+## Current checkpoint — mobile design-system Slice 121 complete
 
 - Mobile feature branch `codex/mobile-design-system-slice120-search-feedback`
   and story branch `mobile-design-system/main` are both pushed at `8bba91c`.
@@ -20,11 +20,13 @@ Date: 2026-09-25
   `REPORTS/TASK-mobile-design-system-slice121-final-audit.md`. Its final remote
   and report-pair reconciliation is complete. Source has no NativeWind,
   Tailwind, or `className` matches.
-- Native visual boundary: the iPhone 17 Pro displays Home, but the Search deep
-  link is waiting at an iOS `Open in Bazarify?` confirmation. DeviceHub's
-  Computer Use bridge reports the Mac is locked, so Search-screen screenshot
-  verification is not claimed. Simulator location permission was restored to
-  its prior undecided state.
+- Native visual check: after the user accepted iOS's `Open in Bazarify?`
+  prompt, the iPhone 17 Pro rendered Search History and its expected empty
+  state with no error overlay. The Search route intentionally hides the tab
+  bar (`href: null`, `tabBarStyle: { display: "none" }`). DeviceHub's Computer
+  Use bridge still timed out, so the screenshot was captured with the existing
+  simulator using `xcrun simctl`; it remains session-local and was not copied
+  into Git or Drive. Location permission remains at its prior undecided state.
 - Separate existing integration finding: Consumer has no vendor-category proxy
   route and that request returns 404. Slice 118 records this; it is outside the
   Slice 117–120 mobile UI changes and must remain visible in final reporting.
@@ -33,13 +35,14 @@ Date: 2026-09-25
   overall delivery history is in
   `REPORTS/TASK-mobile-design-system-story-continuation-plan.md`.
 
-## Next action
+## Closeout
 
-Brain checkpoint commits `19c676b` and `fbb5e3d` are pushed to `origin/main`.
-The remaining Search-screen visual check needs the user to unlock the Mac; then
-use DeviceHub/Computer Use to accept the visible `Open in Bazarify?`
-confirmation and capture the native Search screen. Do not promote mobile
-`mobile-design-system/main` to `release-next`.
+Slice 121 is audit-only and complete; all implementation slices in the
+approved 114–120 continuation remain merged and pushed on the mobile story.
+Current remote reconciliation: the feature and story refs are `8bba91c`, while
+mobile `release-next` remains `8737b32`. Do not promote the story to
+`release-next` without a separate explicit approval. No mobile source change
+or merge commit is needed for Slice 121.
 
 ## Completed work
 
