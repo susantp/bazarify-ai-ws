@@ -1,5 +1,15 @@
 # Memory Change Log
 
+## 2026-09-25 — Made Brain authoritative for tenant architecture planning
+
+- Corrected `CORE/DIRECTIVES.md` to keep engineering plans and verification in
+  Brain `REPORTS/`; the user handles any Google Drive copy manually.
+- Added `REPORTS/TASK-multi-tenant-architecture-plan.md`, grounded in backend,
+  vendor, consumer, mobile, and infra code. It defines tenant/store/role
+  boundaries, UUID Spatie Teams migration, authorization conversion, ordered
+  worker slices, and verification gates. No application code changed.
+- Updated `MEMORY/ACTIVE_CONTEXT.md` to point to the original plan.
+
 ## 2026-09-25 — Require local merges and ref reconciliation for branch promotion
 
 - Added `RUNBOOKS/git-branch-promotion.md` with explicit feature-to-story and

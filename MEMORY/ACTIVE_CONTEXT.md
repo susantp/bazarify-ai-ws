@@ -1,4 +1,8 @@
-# Active Context — Git branch promotion guidance correction
+# Active Context — multi tenant architecture planning
+
+Date: 2026-09-25. Current mode: PLAN_ONLY. The authoritative, code-grounded tenant architecture plan is `REPORTS/TASK-multi-tenant-architecture-plan.md`. Tenant means a business above multiple vendor stores, with tenant staff roles; platform categories and metadata stay global. The plan specifies backend tenant/membership and UUID Spatie Teams migrations, authorization conversion, vendor workspace UX, later subdomain routing, migration/verification gates, and ordered slices. Application code and sibling refs were not changed in this planning task. `CORE/DIRECTIVES.md` now keeps Brain `REPORTS/` as the original source of truth and leaves any Google Drive copy to the user. A rejected export attempt left no Drive artifact. Stop before APPLY until the user accepts the plan.
+
+## Previous checkpoint — Git branch promotion guidance correction
 
 Date: 2026-09-25
 
