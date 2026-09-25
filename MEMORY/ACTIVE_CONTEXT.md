@@ -2,12 +2,13 @@
 
 Date: 2026-09-25
 
-## Current checkpoint — mobile design-system Slice 121 complete
+## Current checkpoint — Slice 121 complete and story promoted
 
 - Mobile feature branch `codex/mobile-design-system-slice120-search-feedback`
-  and story branch `mobile-design-system/main` are both pushed at `8bba91c`.
-  The story worktree is clean. Mobile `release-next` remains `8737b32` and was
-  not changed.
+  and story branch `mobile-design-system/main` are pushed at `8bba91c`. After
+  the user's explicit promotion approval, mobile `release-next` was
+  fast-forwarded from `8737b32` to `8bba91c`; the three remote refs now match.
+  The story worktree is clean.
 - Slice 120 adds owned empty/error feedback to the search result grid, retries
   with the existing query refetch, preserves active query/filter state, and
   uses product UUID list identity. Its implementation/verification reports
@@ -38,11 +39,11 @@ Date: 2026-09-25
 ## Closeout
 
 Slice 121 is audit-only and complete; all implementation slices in the
-approved 114–120 continuation remain merged and pushed on the mobile story.
-Current remote reconciliation: the feature and story refs are `8bba91c`, while
-mobile `release-next` remains `8737b32`. Do not promote the story to
-`release-next` without a separate explicit approval. No mobile source change
-or merge commit is needed for Slice 121.
+approved 114–120 continuation are merged and pushed. On 2026-09-25, with the
+user's approval, `mobile-design-system/main` was fast-forwarded into
+`release-next`; remote verification confirms both refs at `8bba91c`. No mobile
+source change or merge commit was needed for Slice 121. Next follow-up is the
+separately scoped Consumer vendor-category proxy 404; it has not started.
 
 ## Completed work
 

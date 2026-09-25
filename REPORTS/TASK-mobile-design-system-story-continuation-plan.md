@@ -10,12 +10,13 @@ long-running story branch. Every future slice branches from the story branch,
 passes the Brain Verification Gate, and merges back into the story branch. A
 story merge is promoted to `release-next` only with an explicit approval.
 
-## Current continuation checkpoint — 2026-09-25 (Slice 121 complete)
+## Current continuation checkpoint — 2026-09-25 (Slice 121 complete; promoted)
 
 - Mobile story `mobile-design-system/main` and Slice 120 feature
   `codex/mobile-design-system-slice120-search-feedback` are pushed at `8bba91c`.
-- Mobile `release-next` remains at `8737b32`; this continuation does not promote
-  the story branch.
+- After explicit user approval, `release-next` was fast-forwarded from
+  `8737b32` to the story tip. Remote verification confirms story and
+  `release-next` both at `8bba91c`.
 - Slices 117–120 have paired implementation and verification reports and are
   merged into the story. Their ordered acceptance scope and the audit-only
   Slice 121 closeout are recorded below.
@@ -67,8 +68,10 @@ The approved continuation is complete:
 The user explicitly approved the full continuation through Slice 121, including
 committing and pushing each verified feature and fast-forwarding it into
 `mobile-design-system/main`. All implementation slices in this continuation
-are on the story; the audit-only final slice has no mobile commit. Leave
-`release-next` unchanged. Slice 121 found no new in-scope behavior gap.
+are on the story; the audit-only final slice has no mobile commit. After the
+continuation completed, the user separately approved promotion to
+`release-next`, which was fast-forwarded to the same story tip. Slice 121 found
+no new in-scope behavior gap.
 
 Initial reference snapshot (2026-09-21):
 
