@@ -1,34 +1,35 @@
-# Active Context — Mobile runtime guidance correction
+# Active Context — Git branch promotion guidance correction
 
 Date: 2026-09-25
 
 ## Current Brain task
 
-The user asked to convert repeated mobile design-system implementation and
-native-verification blockers into actionable, current agent guidance. The
-mobile app is on Expo SDK 57 / React Native 0.86.3 / React 19.2.3 / TypeScript
-6.0.3. Durable updates have been made to the mobile runtime runbook, the
-mobile source-of-truth version row, distilled cross-platform/runtime
-knowledge, and the mistake ledger. They are locally verified; commit and push
-remain behind the Brain Verification Gate. The Slice 121 story is already
-promoted to `release-next`; Consumer's vendor-category 404 remains a later
-separate task.
+The user asked to make branch promotion guidance explicit after a Mobile
+feature was pushed directly to remote story and `release-next` refs without
+local destination merges. The remote pushes advanced the refs, but local
+`mobile-design-system/main` and `release-next` remained at `8bba91c` and
+`8737b32`, respectively; both were later moved to `eebb0a7` with forced branch
+pointer updates rather than local fast-forward merges. The Mobile feature,
+story, and release refs now agree at `eebb0a7`; the only Mobile worktree is clean on
+`codex/mobile-runtime-helper-guidance`.
 
-The mobile helper-comment correction is on feature branch
-`codex/mobile-runtime-helper-guidance`, based on the verified
-`origin/release-next` tip `8bba91c`. Android and iOS shell syntax checks,
-stale-guidance scan, and `git diff --check` passed. The mobile change and Brain
-guidance remain uncommitted pending the Verification Gate.
+Brain now has a destination-branch merge and ref-reconciliation runbook, a
+binding pointer from `CORE/DIRECTIVES.md`, and M-25 in the mistake ledger. The
+active task report and verification are recorded in
+`REPORTS/TASK-git-branch-promotion-guidance-*`. Changes passed local
+verification and residue audit; the user approved Brain commit and push after
+the Verification Gate. The separate Consumer vendor-category 404 follow-up
+remains unstarted.
 
-## Completed mobile design-system checkpoint — Slice 121 and promotion
+## Historical mobile design-system checkpoint — Slice 121
 
-## Current checkpoint — Slice 121 complete and story promoted
+## Slice 121 audit evidence
 
-- Mobile feature branch `codex/mobile-design-system-slice120-search-feedback`
-  and story branch `mobile-design-system/main` are pushed at `8bba91c`. After
-  the user's explicit promotion approval, mobile `release-next` was
-  fast-forwarded from `8737b32` to `8bba91c`; the three remote refs now match.
-  The story worktree is clean.
+- At the Slice 121 checkpoint, feature branch
+  `codex/mobile-design-system-slice120-search-feedback` and story branch
+  `mobile-design-system/main` were at `8bba91c`; `release-next` was at
+  `8737b32`. A later approved runtime-helper promotion advanced feature,
+  story, and release remote refs to `eebb0a7`; see the current Brain task above.
 - Slice 120 adds owned empty/error feedback to the search result grid, retries
   with the existing query refetch, preserves active query/filter state, and
   uses product UUID list identity. Its implementation/verification reports
@@ -59,11 +60,11 @@ guidance remain uncommitted pending the Verification Gate.
 ## Closeout
 
 Slice 121 is audit-only and complete; all implementation slices in the
-approved 114–120 continuation are merged and pushed. On 2026-09-25, with the
-user's approval, `mobile-design-system/main` was fast-forwarded into
-`release-next`; remote verification confirms both refs at `8bba91c`. No mobile
-source change or merge commit was needed for Slice 121. Next follow-up is the
-separately scoped Consumer vendor-category proxy 404; it has not started.
+approved 114–120 continuation are merged and pushed. The later runtime-helper
+promotion advanced the remote story and `release-next` refs to `eebb0a7`; local
+refs have since been aligned to that commit. No mobile source change or merge
+commit was needed for Slice 121. Next follow-up is the separately scoped
+Consumer vendor-category proxy 404; it has not started.
 
 ## Completed work
 

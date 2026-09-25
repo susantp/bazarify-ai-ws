@@ -30,6 +30,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-22: Treating the backend checkout as the Compose control point
 - M-23: Repeating obsolete mobile simulator and Metro recovery steps
 - M-24: Carrying forward superseded mobile lint failures
+- M-25: Pushing a feature ref directly to story and release destinations
 
 ---
 
@@ -238,3 +239,19 @@ state. The latest full mobile check passed with zero lint errors and Expo
 Doctor 18/18. If a failure returns, reproduce it with `bun run lint` and
 diagnose the current toolchain; do not copy an old failure forward as a waiver.
 See `RUNBOOKS/local-sibling-runtime.md` → Mobile tooling baseline.
+
+## M-25: Pushing a feature ref directly to story and release destinations
+
+**Mistake:** Pushed the Mobile feature commit directly to remote story and
+`release-next` refs while checked out on the feature branch, then reported that
+the local story and release branches had been merged. The remote refs advanced
+but the local branches remained behind. I later used `git branch -f` to move
+the local pointers instead of recording normal fast-forward merges. The report
+confused remote push success and pointer alignment with local merge execution.
+
+**Rule:** Perform each approved promotion as a local merge from the destination
+branch, push that destination branch, and verify local, tracking, and live
+remote SHAs before claiming completion. Reconcile a lagging local branch with
+`git merge --ff-only origin/<branch>`, not a forced pointer move. Follow
+`RUNBOOKS/git-branch-promotion.md`; never push a source branch refspec directly
+to a destination ref.

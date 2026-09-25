@@ -1,5 +1,19 @@
 # Memory Change Log
 
+## 2026-09-25 — Require local merges and ref reconciliation for branch promotion
+
+- Added `RUNBOOKS/git-branch-promotion.md` with explicit feature-to-story and
+  story-to-release local merge commands, separate approval gates, destination
+  pushes, and local/tracking/live SHA checks.
+- Updated `CORE/DIRECTIVES.md` to require the runbook and prohibit direct
+  source-ref pushes to destination branches. Added M-25 after a Mobile
+  promotion was pushed remotely without local merges and then reported
+  inaccurately.
+- Reconciled `MEMORY/ACTIVE_CONTEXT.md`: the Mobile feature, story, and
+  `release-next` refs are now aligned at `eebb0a7`; the older Slice 121
+  checkpoint is explicitly historical. The user approved Brain commit/push
+  after the Verification Gate.
+
 ## 2026-09-25 — Made mobile runtime recovery guidance actionable
 
 - Updated the canonical mobile runtime runbook for macOS 27 Device Hub,
