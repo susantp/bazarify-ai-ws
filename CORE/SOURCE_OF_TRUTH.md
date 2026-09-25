@@ -21,7 +21,7 @@ The backend is its own Git repository under the workspace `src/` tree; it is not
 | `bazzarify-docker` | `/Users/apache/techbizz/bazzarify/infra` | `git@github.com:techbizz-nepal/deployment.git` | Docker orchestration / compose repo. Owns the active Compose file and infra configs. Touching `bazzarify-docker` is infra work, never backend application work. |
 | `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify/src/vendor` | `git@github.com:susantp/bazzarify-vendor.git` | Vendor portal. Stack: Next.js 16.x (App Router) / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x. |
 | `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify/src/consumer` | `git@github.com:susantp/bazzarify-consumer.git` | Consumer proxy/BFF and response-schema boundary for the native buyer app. Stack: Next.js 16.3.1 / React 19.2.8 / TypeScript 7.0.2 / Zod 4.4.3 / Tailwind 4.3.3. Proxies to `backend`; it is NOT the backend or the primary buyer UI. |
-| `bazzarify-app` | `/Users/apache/techbizz/bazzarify/src/mobile` | `git@github.com:susantp/bazzarify-app.git` | Consumer mobile app. Stack: Expo SDK 54.x / React Native 0.81.x / React 19.x / TypeScript 5.9.x / Zod 4.x + native Kotlin/Swift modules. |
+| `bazzarify-app` | `/Users/apache/techbizz/bazzarify/src/mobile` | `git@github.com:susantp/bazzarify-app.git` | Consumer mobile app. Stack: Expo SDK 57.x / React Native 0.86.x / React 19.2.x / TypeScript 6.x / Zod 4.x + native Kotlin/Swift modules. |
 
 Rules for use:
 - "Backend" always means the `backend` sibling above (`/Users/apache/techbizz/bazzarify/src/backend`, remote `susantp/ecommerce.git`), never `bazzarify-docker`.

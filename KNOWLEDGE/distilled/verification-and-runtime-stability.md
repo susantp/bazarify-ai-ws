@@ -15,6 +15,23 @@ Operational stability depends on environment-correct verification. Backend behav
 - Frontend lint/build commands drifting from actual framework/runtime expectations.
 - Treating verification blockers as isolated tooling issues when they hide domain regressions underneath.
 
+## Mobile Design-System Runtime Boundaries
+
+- The mobile design system targets React Native and React Native Web. A native
+  dependency is not automatically web-compatible because it is imported by a
+  React Native screen; keep platform-specific behavior behind an owned adapter
+  and verify the web import graph separately.
+- Slice 1's web export exposed three concrete boundaries: native-only
+  `react-native-pager-view`, Lexical's native runtime, and Expo Router's
+  `file.png` asset loading. The fixes use the owned Carousel, an isolated
+  runtime-neutral Lexical converter, and a Metro-compatible asset/dependency
+  selection. Treat those adapters as compatibility contracts during later
+  design-system work.
+- JS/style edits can use Metro reload. Changes to Expo SDK, native modules,
+  plugins, or generated native configuration require a rebuilt development
+  client before native verification. See
+  `RUNBOOKS/local-sibling-runtime.md` → Native rebuild boundary.
+
 ## Affected Repositories Or Modules
 - `backend` sibling (`/Users/apache/techbizz/bazzarify/src/backend`)
 - `bazzarify-vendor`
@@ -37,4 +54,8 @@ Operational stability depends on environment-correct verification. Backend behav
 - `MEMORY/behavioral-inconsistencies/vendor-lint-and-backend-pint-stabilization-2026-02-22.md`
 - `MAP/behavior-map.md`
 - `RUNBOOKS/backend-tests-runbook.md`
+- `RUNBOOKS/local-sibling-runtime.md`
+- `REPORTS/TASK-mobile-design-system-slice1-verification.md`
+- `REPORTS/TASK-mobile-expo-sdk-57-xcode27-upgrade-verification.md`
+- `REPORTS/TASK-mobile-native-runtime-ecosystem-regression-verification.md`
 - `RECONCILIATION/LAST_SCAN.md`

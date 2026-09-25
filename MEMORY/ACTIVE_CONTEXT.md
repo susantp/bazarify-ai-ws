@@ -1,6 +1,26 @@
-# Active Context — mobile design-system continuation through Slice 121
+# Active Context — Mobile runtime guidance correction
 
 Date: 2026-09-25
+
+## Current Brain task
+
+The user asked to convert repeated mobile design-system implementation and
+native-verification blockers into actionable, current agent guidance. The
+mobile app is on Expo SDK 57 / React Native 0.86.3 / React 19.2.3 / TypeScript
+6.0.3. Durable updates have been made to the mobile runtime runbook, the
+mobile source-of-truth version row, distilled cross-platform/runtime
+knowledge, and the mistake ledger. They are locally verified; commit and push
+remain behind the Brain Verification Gate. The Slice 121 story is already
+promoted to `release-next`; Consumer's vendor-category 404 remains a later
+separate task.
+
+The mobile helper-comment correction is on feature branch
+`codex/mobile-runtime-helper-guidance`, based on the verified
+`origin/release-next` tip `8bba91c`. Android and iOS shell syntax checks,
+stale-guidance scan, and `git diff --check` passed. The mobile change and Brain
+guidance remain uncommitted pending the Verification Gate.
+
+## Completed mobile design-system checkpoint — Slice 121 and promotion
 
 ## Current checkpoint — Slice 121 complete and story promoted
 

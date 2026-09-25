@@ -1,5 +1,22 @@
 # Memory Change Log
 
+## 2026-09-25 — Made mobile runtime recovery guidance actionable
+
+- Updated the canonical mobile runtime runbook for macOS 27 Device Hub,
+  reusing the existing Metro process and pressing `r` for JavaScript reloads,
+  and asking for one precise user action when a lock screen or OS prompt blocks
+  native visual verification.
+- Replaced the runbook's fixed host IP examples with dynamic placeholders and
+  instructions to validate the active local `.env` against the current host.
+- Recorded the native rebuild boundary, the verified Android JDK 17 requirement
+  for the native build, and the current Bun-based lint baseline. Corrected the
+  existing native helper comments to use Bun and Device Hub.
+- Updated mobile stack authority to Expo SDK 57 / React Native 0.86.x and
+  distilled the web/native compatibility lessons from design-system Slice 1.
+- Added M-23 and M-24 to prevent repeated Device Hub/Metro recovery loops and
+  propagation of the superseded ESLint 9/AJV failure. Evidence remains in the
+  Slice 1, SDK 57/Xcode 27, native runtime, and Expo Doctor reports.
+
 ## 2026-09-21 — Recovered completed work onto sibling release-next refs
 
 - Promoted and pushed the documented completed branches into the application

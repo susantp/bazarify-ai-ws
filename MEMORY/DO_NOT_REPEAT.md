@@ -28,6 +28,8 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-20: Probing GitHub network access from the restricted shell first
 - M-21: Stopping at the first in-app Browser connection refusal
 - M-22: Treating the backend checkout as the Compose control point
+- M-23: Repeating obsolete mobile simulator and Metro recovery steps
+- M-24: Carrying forward superseded mobile lint failures
 
 ---
 
@@ -212,3 +214,27 @@ need only a selected subset of services.
 `/Users/apache/techbizz/bazzarify/infra`. Pass explicit service names for
 selective execution; omit them only when the full stack is intended. Keep
 backend Git operations in the separate backend root.
+
+## M-23: Repeating obsolete mobile simulator and Metro recovery steps
+
+**Mistake:** After the host moved to macOS 27 Device Hub, searched for the old
+standalone Simulator app, started duplicate Metro processes, or kept retrying
+UI automation after the host reported locked.
+
+**Rule:** Follow `RUNBOOKS/local-sibling-runtime.md` → Reuse the running native
+runtime. Reuse Metro and press `r` for JavaScript changes; use Device Hub for
+the existing iOS device. If an OS prompt or locked host blocks inspection,
+request the specific user action once and resume. Keep a visual check
+unverified until the changed screen is actually visible.
+
+## M-24: Carrying forward superseded mobile lint failures
+
+**Mistake:** Repeated the historical ESLint 9/AJV `missingRefs` /
+`defaultMeta` failure as a current per-slice blocker, despite the later SDK 57
+full-lint result.
+
+**Rule:** Use the current Bun package script and current installed dependency
+state. The latest full mobile check passed with zero lint errors and Expo
+Doctor 18/18. If a failure returns, reproduce it with `bun run lint` and
+diagnose the current toolchain; do not copy an old failure forward as a waiver.
+See `RUNBOOKS/local-sibling-runtime.md` → Mobile tooling baseline.
