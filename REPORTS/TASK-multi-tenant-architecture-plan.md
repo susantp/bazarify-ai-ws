@@ -138,7 +138,8 @@ Slice G — whole-ecosystem closeout and promotion. From infra root use declared
   into the existing Core `register()` restored the domain parameter. See the
   paired Slice F reports. Existing infra-local `mysql/` and
   `nginx/sites/main-site.conf` artifacts remain untouched.
-- Slice G closeout is complete. Backend Slice F feature
+- Slice F code is delivered, but Slice G verification is still open. Backend
+  Slice F feature
   `a7e356fd34851eca4ec43e556d19bd48f0e6d951` is pushed; the local no-ff merge
   into backend `multi-tenant/main` is pushed at
   `d734feaaa8c2f03b0e044074e31ae8412019233f`. Vendor feature
@@ -150,9 +151,15 @@ Slice G — whole-ecosystem closeout and promotion. From infra root use declared
   `b1c69638fa203d7ec1b676718e8c539740e74e6c`. Local, tracking and live refs
   match. Backend/vendor `release-next` remain `108104180a83595ad1fdc7888717fedf1038b3a0`
   and `84a2ffccd8181cf5155acebcf36f518407f514dd`; no promotion was done.
-  The final ecosystem residue and regression evidence is in the paired Slice G
-  reports. The Bun-only rule was clarified in M-27; JavaScript/TypeScript tests
-  use `bun:test`, never Node assertion/test APIs.
+  Slice G's whole-ecosystem regression and delivery evidence is in its paired
+  reports. The audit found that Slice E's planned authenticated multi-store,
+  dual-tenant switching, and same-dashboard platform-view Browser gate was not
+  positively exercised: the seeded `vendor_ready` account has one store and is
+  not tenant-admin. Slice F's Browser smoke reached only the unauthenticated
+  login page. Create an isolated development verification fixture and complete
+  this gate before closing the plan. Do not replace the required Bun test API
+  with Node assertion/test modules; M-27 is authoritative. `release-next`
+  remains a separate explicit approval boundary.
 
 ## 8. Verification matrix and rollback
 Fixtures: platform super-admin/admin; tenant A admin/sales/operator/vendor; tenant B equivalents; one user in both A and B with different roles; two stores under A and one under B; operator assigned to only one of A's stores; buyer; inactive membership; orphan records only if a retained development dataset is converted. Test list and direct-ID reads, write denials, publication, admin-only ticket index/show/comment/review, authorized draft review-state projection, import/download, existing vendor/super-admin order fulfillment, dashboard totals/cache, category assignment, host mismatch and role switching. Assert B UUIDs never appear in A responses, that A staff cannot use B store UUID even if they know it, and that an operator cannot read an unassigned A store. Assert sales-manager/operator have no new order or inventory mutations, tenant staff/vendor cannot read raw tickets, and no refund API/authority is accidentally introduced. Test the shared dashboard under super-admin and platform admin for platform totals, tenant-admin/sales-manager for their tenant only, and operator/vendor for authorized stores only; verify server-authored section order, copy, KPI formats and arithmetic, tenant count/status and TopStores visibility, action destinations, finite renderer rejection of unknown descriptors, and cache isolation on tenant/store switch. Confirm product SKU uniqueness remains global, and store category gates remain per store. Test storeless vendor onboarding against the new tenant creation path and assert the old one-store session projection is absent. Validate request workers/jobs sequentially to catch permission-team leakage.

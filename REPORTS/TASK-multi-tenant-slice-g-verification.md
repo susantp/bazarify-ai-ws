@@ -44,9 +44,29 @@ Backend `release-next` remains
 `108104180a83595ad1fdc7888717fedf1038b3a0`; vendor `release-next` remains
 `84a2ffccd8181cf5155acebcf36f518407f514dd`. Neither was changed.
 
-## Remaining boundary
+## Remaining required verification
 
-The accepted APPLY slices are complete and delivered to their story branches.
-Story-to-`release-next` promotion is a separate gated action and was not
-performed. The Browser-authenticated tenant-admin proof and external wildcard
-DNS verification remain unclaimed, as specified by the Slice F report.
+Slice G is still open. The Slice E plan gate requires an authenticated Browser
+walkthrough proving: tenant-admin sees two authorized stores in tenant A; a
+dual-member user switches A/B without role or data leakage; a vendor sees only
+its owned store; and platform super-admin sees platform-wide metrics on the
+same dashboard page. The prior `vendor_ready` Browser persona has only one
+store and is not tenant-admin, so its redirect to `/` proves denial but not the
+positive gate. Slice F's Browser check only rendered the unauthenticated login
+page on a tenant-like hostname.
+
+Next action: create isolated local development fixtures for those authorized
+personas, use the existing vendor browser-auth check through Bun and the
+repository-declared script, and verify each workspace/dashboard transition.
+Do not seed or modify production data. Do not invoke Node or substitute its
+assertion/test modules. The current Browser skill's interaction bridge runs
+through a Node runtime; the Bun-only sibling tooling rule takes precedence.
+Use the repository's declared Bun browser-auth script (which uses the existing
+Playwright dependency) for this fixture-backed UI run, and record that surface
+choice as a necessary verification-path deviation from the in-app Browser
+wording in the plan.
+
+External wildcard DNS and TLS certificate installation are not part of local
+Slice G; deployed `TENANT_BASE_DOMAIN` must match the deployment DNS/cert.
+Story-to-`release-next` promotion remains a separate approval gate and was not
+performed.

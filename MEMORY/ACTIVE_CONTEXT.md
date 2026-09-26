@@ -1,8 +1,9 @@
 # Active Context — multi-tenant architecture
 
-Date: 2026-09-27. Current mode: APPLY closeout. The accepted undeployed
-multi-tenant redesign through Slice G is implemented, verified, and delivered
-to its existing feature/story branches. Restructure affected application
+Date: 2026-09-27. Current mode: APPLY. The accepted undeployed multi-tenant
+redesign is delivered through Slice F on its feature/story branches, but Slice
+G remains open because its audit found an unverified Slice E browser gate.
+Restructure affected application
 schemas/code without backfilling legacy development rows. The user's standing
 authorization covered feature commits/pushes and local no-ff merges/pushes to
 the existing `multi-tenant/main` story branches. `release-next` promotion still
@@ -46,8 +47,12 @@ and Mobile Bun-invoked Jest/types/lint pass. Both Compose configs validate, and
 the Nginx config had already passed its disposable syntax check. The exact
 results and proof boundaries are in the paired Slice F reports.
 
-Slice G closeout is complete. Backend feature `a7e356fd34851eca4ec43e556d19bd48f0e6d951`
-was locally no-ff merged and pushed to `multi-tenant/main` at
+The Slice F code delivery is complete; its feature/story SHAs below are
+verified. Slice G is not complete yet: the prior vendor Browser persona could
+not prove the Slice E multi-store tenant-admin and dual-tenant switch gate, and
+the Slice F Browser smoke reached only the unauthenticated login page. Backend
+feature `a7e356fd34851eca4ec43e556d19bd48f0e6d951` was locally no-ff merged
+and pushed to `multi-tenant/main` at
 `d734feaaa8c2f03b0e044074e31ae8412019233f`. Vendor feature
 `61aa5a0aa050cea4287c35ab25211d71ab3e7794` was locally no-ff merged and pushed
 to `multi-tenant/main` at `e19d7b0bbbc4e92f7fd3e781b3110c3bff06f887`. Infra
@@ -57,7 +62,11 @@ The local, tracking and live feature/story refs were reconciled. Backend and
 vendor `release-next` remain `108104180a83595ad1fdc7888717fedf1038b3a0` and
 `84a2ffccd8181cf5155acebcf36f518407f514dd`; neither was promoted. Local infra
 `mysql/` and `nginx/sites/main-site.conf` remain untracked and untouched.
-Implementation and verification are in the paired Slice G reports.
+Feature and story delivery are recorded in the Slice G implementation report.
+The exact remaining browser gate and next fixture-backed verification action
+are in the Slice G verification report. Do not mark the plan complete until
+that gate is closed or its code-backed reason is resolved. `release-next`
+remains the separate approval boundary.
 
 M-27 is the required Bun-only JavaScript/TypeScript rule: use declared Bun
 scripts and `bun:test`; do not use Node test/assert APIs or npm/npx/node
