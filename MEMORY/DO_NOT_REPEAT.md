@@ -31,6 +31,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-23: Repeating obsolete mobile simulator and Metro recovery steps
 - M-24: Carrying forward superseded mobile lint failures
 - M-25: Pushing a feature ref directly to story and release destinations
+- M-26: Running Compose with an incomplete env file or stale service names
 - M-27: Replacing Bun test APIs with Node test/assert modules
 
 ---
@@ -267,13 +268,24 @@ and the cited helper does not exist.
 `env/.infra/.env`, and inspect the selected Compose file for its actual service
 names. Use the commands in `CORE/SOURCE_OF_TRUTH.md`,
 `CORE/ROUTE_MAP_INFRA.md`, and the relevant runbook. Do not assume
-`prepare_context.sh` exists.
+`prepare_context.sh` exists. Before any `up`, identify which Compose file owns
+the already-running container: `docker-compose-dev.yaml` mounts the backend
+checkout at `/app`, while `docker-compose.yaml` uses the production image
+without that source mount. They share container names; using the wrong file can
+replace a healthy development container with one that cannot find `artisan`.
+For a targeted start that must preserve running dependencies, use the selected
+file with `--no-deps` and `--no-recreate` where the target container already
+exists, then verify every requested service's health and HTTP response.
 
 ## M-27: Replacing Bun test APIs with Node test/assert modules
 
 **Mistake:** Added `node:test` and `node:assert` to tests run by Bun, then
 treated Node compatibility as an acceptable substitute for the project's
-native test API.
+native test API. On 2026-09-27, the same mistake resurfaced as a proposed
+Node assertion API instead of Bun's test modules, despite this entry and the
+binding directive already existing. In this continuation, a `bun -e` runtime
+probe also used `process.exit` in its failure branch; Bun ran the command, but
+that Node-compatible global was unnecessary and violated the Bun-native rule.
 
 **Rule:** Use Bun's `bun:test` APIs and Bun-declared scripts for JavaScript and
 TypeScript tooling. Node-compatible test APIs are never an acceptable
@@ -285,6 +297,11 @@ Bun itself or read manifests as text. Check Bun's own `bun:test` API before
 claiming an assertion/test capability is missing; if an exact convenience API
 is absent, keep the test on `bun:test` and report the limitation rather than
 importing a Node compatibility module or inventing a package substitute.
+“Use a Node assertion” is the same prohibited substitution: do not use
+`node:assert`, `node:assert/strict`, bare `assert`, or an equivalent Node API
+inside a Bun test. Keep both test and assertion APIs in `bun:test`.
+When a Bun inline script needs to fail, use a thrown error or a Bun-native API;
+do not reach for Node-compatible globals such as `process.exit` as a shortcut.
 During the 2026-09-26 continuation, `node -e` was mistakenly used to inspect
 the vendor scripts; no project files were changed by that command. The
 correction is to use Bun-only commands from the start. See

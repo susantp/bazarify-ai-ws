@@ -1639,3 +1639,15 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   Node's bare `assert` module as well as `node:assert`/`node:test`; Slice F's
   vendor test uses `bun:test`. See paired Slice G implementation/verification
   reports.
+
+- 2026-09-27: completed a full-stack image/runtime follow-up for the
+  multi-tenant story. Vendor and Consumer Docker builds now use Bun 1.4.2 and
+  their existing declared build commands; the vendor image includes its patch
+  files before frozen install, and the Consumer lockfile uses Bun 1.4's
+  canonical format. Infra image-build failure handling was corrected; the
+  existing Nginx Docker ignore rules already protected local config and logs.
+  Vendor feature `241eaca` was merged and pushed to story `4e24c87`; Consumer
+  feature `4d3eb12` was pushed from the release-next base without promotion;
+  infra feature `ebff744` was pushed. The stack and host routes returned 200;
+  see `TASK-multi-tenant-slice-g-verification.md`. M-26 records the Compose
+  recovery, and M-27 records the Bun-only probe correction.

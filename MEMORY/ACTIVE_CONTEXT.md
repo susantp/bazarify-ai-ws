@@ -5,6 +5,23 @@ plan is complete through Slice G plus the final queued-import tenant-context
 closure. Feature/story commits are pushed and local/tracking/live refs agree.
 Do not promote story branches to `release-next` without separate approval.
 
+Full-stack image/runtime follow-up (2026-09-27): vendor, Consumer, and Nginx
+images built successfully; all long-running Compose services are Up, with
+FrankenPHP, PgBouncer, and Postgres healthy. FrankenPHP `/health`, vendor
+`/login`, Consumer categories, and both Nginx local host routes returned 200.
+The runtime check and the initial wrong-Compose-file recovery are recorded in
+`REPORTS/TASK-multi-tenant-slice-g-verification.md`. No migration or database
+data change occurred. The host HTTPS probe used `--insecure` because the local
+`.local` hostname is not covered by a trusted local certificate.
+
+Delivery: Vendor image commit `241eaca5fb966ae2ef58ba5117af97dfedc7183d`
+is locally no-ff merged and pushed to `multi-tenant/main` at
+`4e24c87dd0f44a105fb9f2105f4f0e4117d46f5a`. Consumer image commit
+`4d3eb129055319f5ae234fd9b31dd95b8456df2c` is pushed on a feature branch
+based on Consumer `release-next`; it is not merged. Infra build-helper commit
+`ebff74445bfdda4619d41e1fb5bde2117a360d1d` is pushed on the existing
+tenant-host feature. No `release-next` branch was changed.
+
 The queue-context closure feature is
 `codex/multi-tenant-queue-context-closure` at
 `84133dd76401cb539c4a5b851e175ffa82f30b0e`; its local no-ff merge is backend
@@ -36,7 +53,10 @@ trees.
 
 Slice G Browser proof covers tenant-admin multi-store visibility, dual-member
 switching without cross-tenant leakage, single-store vendor scope and the
-platform super-admin dashboard. Earlier slice/runtime verification and proof
+platform super-admin dashboard. These four cases were rerun in the Codex
+in-app Browser against the existing local vendor app on 2026-09-27; the direct
+Browser run had no console errors/warnings and its temporary QA session was
+signed out. Earlier slice/runtime verification and remaining deployment proof
 boundaries remain in their paired reports below.
 
 ## Previous checkpoint — Git branch promotion guidance correction

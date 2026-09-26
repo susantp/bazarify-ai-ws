@@ -72,3 +72,24 @@ branches remain outside the scope.
 
 The backend and vendor `release-next` branches were intentionally unchanged.
 Promotion from either story branch requires separate explicit approval.
+
+## Full-stack image delivery follow-up — 2026-09-27
+
+The Slice G ecosystem check exposed container-build defects without requiring
+tenant API changes. Vendor and Consumer Dockerfiles were updated to use Bun
+1.4.2 for dependency installation, build, and runtime. Vendor copies its patch
+directory before frozen install. Consumer uses the Bun 1.4 lockfile format
+and its repository-declared Webpack build path. Infra's image helper now
+returns a failing status when Docker build fails and quotes the image name in
+the removal command.
+
+| Repository | Feature delivery | Story delivery | Result |
+|---|---|---|---|
+| Vendor | `codex/multi-tenant-vendor-image-build-fix` / `241eacac` | `multi-tenant/main` / `4e24c87` | Feature pushed; local no-ff merge and story push completed |
+| Consumer | `codex/consumer-image-build-fix` / `4d3eb12` | None | Isolated feature pushed from current `release-next` base `d251e5e`; no tenant contract or destination merge |
+| Infra | `codex/multi-tenant-slice-f-infra` / `ebff744` | None | Existing tenant-host feature updated and pushed; infra has no story branch |
+
+No `release-next` branch was changed. The local Consumer branch created from
+the stale pre-release feature was not used; the delivered image fix starts at
+the current Consumer `release-next` and was built and routed successfully.
+Local infra MySQL and Nginx operator files were not staged or modified.

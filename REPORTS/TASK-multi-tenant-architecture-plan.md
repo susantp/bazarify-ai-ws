@@ -5,7 +5,7 @@ Status: IMPLEMENTATION_COMPLETE_ON_STORY; `release-next` promotion remains a sep
 A tenant is a business workspace above one or more stores/vendors. A tenant may have tenant-admin, sales-manager, and operator members. Existing vendor/store operations continue inside stores belonging to that tenant. A person may belong to more than one tenant, but each request has exactly one resolved tenant context. Platform super-admin and platform admin remain global roles and retain a platform-wide overview on the existing shared dashboard page; tenant and store users use that page with backend-selected sections and authorized data. Platform categories, attributes, specifications, authoring profiles, store types, and other shared catalog metadata remain platform scoped; store_categories continues to grant a store use of platform categories. Tenant subdomains such as tenant1.example.com are a later routing surface, supported by the context design from the outset. Buyer marketplace discovery remains cross-tenant unless a separate storefront product decision changes it.
 
 ## 2. Verified baseline and scope
-Read only investigation checkpoints: Brain main a91e597 at initial inspection, later Brain plan commit ee503dd; backend release-next 1081041; vendor release-next 84a2ffc; consumer codex/consumer-home-sliders-proxy fbf6909 (local release-next d251e5e); mobile codex/mobile-runtime-helper-guidance eebb0a7; infra bazzarify-config b1c6963 with ignored local mysql/ and nginx/sites/main-site.conf artifacts. The implementation worker must fetch and reconcile refs from each repository root before branching; these SHAs are historical checkpoints, not bases to assume. Backend owns tenant data and authorization; vendor owns the workspace UI/session transport; consumer/mobile are changed only where a real contract or buyer regression requires it, but every affected sibling must be updated in the same coherent slice. Infra/host routing is deferred to Slice F; no earlier slice may touch infra.
+Read only investigation checkpoints: Brain main a91e597 at initial inspection, later Brain plan commit ee503dd; backend release-next 1081041; vendor release-next 84a2ffc; consumer codex/consumer-home-sliders-proxy fbf6909 (local release-next d251e5e); mobile codex/mobile-runtime-helper-guidance eebb0a7; infra bazzarify-config b1c6963 with pre-existing local MySQL/Nginx operator artifacts. The implementation worker must fetch and reconcile refs from each repository root before branching; these SHAs are historical checkpoints, not bases to assume. Backend owns tenant data and authorization; vendor owns the workspace UI/session transport; consumer/mobile are changed only where a real contract or buyer regression requires it, but every affected sibling must be updated in the same coherent slice. Infra/host routing is deferred to Slice F; no earlier slice may touch infra.
 
 ## 3. Code facts that drive the design
 Backend Modules/AuthManagement/app/Models/User.php has Spatie HasRoles and a hasOne Store relation. Modules/AuthManagement/app/Enums/RoleType.php defines only super-admin, admin, vendor, consumer. config/permission.php declares team_foreign_key=team_uuid but teams=false. composer.lock pins spatie/laravel-permission 6.25.0. The already-run Modules/AuthManagement/database/migrations/2024_07_01_033203_create_permission_tables.php creates no team columns when teams=false; its team branch and the installed vendor migration stub use unsignedBigInteger in places despite this project using UUIDs. Therefore turning the flag on alone is unsafe. There is no tenant entity or membership authority in the inspected code.
@@ -150,10 +150,12 @@ Slice G — whole-ecosystem closeout and promotion. From infra root use declared
   authenticated Browser gate passes with isolated local fixtures for
   tenant-admin multi-store visibility, dual-tenant role/store isolation and
   persistent switching, single-store vendor scope, and the same-dashboard
-  platform super-admin view. The local-only fixture is excluded from general
-  seeding. Bun-only enforcement is in `CORE/DIRECTIVES.md` and M-27. Backend
-  and vendor `release-next` remain unchanged; story-to-release promotion is a
-  separate explicit approval boundary.
+  platform super-admin view. On 2026-09-27 these cases were also rechecked in
+  the Codex in-app Browser against the existing local app, closing the prior
+  proof-path gap. The local-only fixture is excluded from general seeding.
+  Bun-only enforcement is in `CORE/DIRECTIVES.md` and M-27. Backend and vendor
+  `release-next` remain unchanged; story-to-release promotion is a separate
+  explicit approval boundary.
 
 ### Final audit closure — queued job tenant context (2026-09-27)
 

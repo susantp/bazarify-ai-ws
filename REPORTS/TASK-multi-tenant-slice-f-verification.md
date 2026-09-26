@@ -91,6 +91,7 @@ separate values.
 - Consumer lint reports 29 warnings and Mobile lint reports 14 warnings, all
   with zero errors; these are current repository warnings, not Slice F
   failures.
-- Slice G remains active for final cross-repository residue audit, commit/push
-  of each feature branch, and local no-ff backend/vendor story merges. Do not
-  promote either story to `release-next` without separate approval.
+- At the original Slice F checkpoint, Slice G was still active. Slice G and
+  its backend/vendor story deliveries have since completed; see
+  `REPORTS/TASK-multi-tenant-slice-g-verification.md`. Story-to-`release-next`
+  promotion remains a separate approval boundary.
