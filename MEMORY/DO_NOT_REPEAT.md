@@ -255,3 +255,15 @@ remote SHAs before claiming completion. Reconcile a lagging local branch with
 `git merge --ff-only origin/<branch>`, not a forced pointer move. Follow
 `RUNBOOKS/git-branch-promotion.md`; never push a source branch refspec directly
 to a destination ref.
+
+## M-26: Running Compose with an incomplete env file or stale service names
+
+**Mistake:** Used `env/.infra/.env` alone and obsolete service/helper names from
+an outdated Brain route map. Compose could not interpolate required variables,
+and the cited helper does not exist.
+
+**Rule:** Start in the infra repository root, load `.env` followed by
+`env/.infra/.env`, and inspect the selected Compose file for its actual service
+names. Use the commands in `CORE/SOURCE_OF_TRUTH.md`,
+`CORE/ROUTE_MAP_INFRA.md`, and the relevant runbook. Do not assume
+`prepare_context.sh` exists.

@@ -2,6 +2,18 @@
 
 Date: 2026-09-26. Current mode: APPLY. The accepted scope is the undeployed multi-tenant redesign across affected application siblings: rewrite affected schema/code, discard legacy development rows without backfill, remove superseded paths, and defer infra/host routing to Slice F. The user authorized remaining slice feature commits/pushes and local no-ff merges/pushes into `multi-tenant/main`; separate approval is required before any `release-next` promotion.
 
+Fresh origin fetch on 2026-09-26 confirmed backend story/local/tracking at
+`72d35f27eef0bd5e30922b7fc06051a3839d7a85` and `release-next` local/tracking at
+`108104180a83595ad1fdc7888717fedf1038b3a0`; vendor story/local/tracking at
+`01576b78993beea4eee86c35348e5e7a7fa9704e` and `release-next` at
+`84a2ffccd8181cf5155acebcf36f518407f514dd`. Both story checkouts were clean.
+D2 feature branches are now checked out from those verified story tips:
+backend `codex/multi-tenant-slice-d2-backend`, vendor
+`codex/multi-tenant-slice-d2-vendor`. No application edits have started.
+Current Brain Compose/test guidance was reconciled with the active infra files;
+see the current `CORE/ROUTE_MAP_INFRA.md` and runbooks. These Brain edits are
+in progress and not yet committed.
+
 Slices A–D1 are complete. Backend story `multi-tenant/main` is `72d35f27eef0bd5e30922b7fc06051a3839d7a85`, matching local, tracking, and live refs. D1 feature `codex/multi-tenant-slice-d1-backend` is `4eb74e95196b5eaac69bed2cb16742f917490888`. Backend Slice C feature is `5efce03278837a7fa78056fd1555b83ebdf7165d`. Vendor story `multi-tenant/main` is `01576b78993beea4eee86c35348e5e7a7fa9704e`, matching local, tracking, and live refs; vendor Slice C feature is `7d3ade4c14667cb3667fad9b1aa52cbeaeeaac30`. Backend and vendor story worktrees are clean. Backend/vendor `release-next` remain unchanged at `108104180a83595ad1fdc7888717fedf1038b3a0` and `84a2ffccd8181cf5155acebcf36f518407f514dd`. Slice D1 scopes product, draft, import, media, category assignment and store selection through selected tenant authority; full backend suite: 335 passed, 3 skipped, 1,774 assertions; PHPStan 20/20; Pint on changed paths passed; Octane workers reloaded. Paired D1 evidence is in `TASK-multi-tenant-slice-d1-implementation.md` and `TASK-multi-tenant-slice-d1-verification.md`. Next: Slice D2 scoped orders, fulfillment, inventory, and the backend-authored dashboard surface, coordinated with its vendor schema/renderer contract slice. Do not promote to `release-next` without explicit approval. Brain is the original report authority; Drive copies are user-managed.
 
 ## Previous checkpoint — Git branch promotion guidance correction

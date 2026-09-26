@@ -12,16 +12,12 @@ Any change that widens a backend payload (new leaf, new envelope field, new enum
 
 ## Canonical Reload Command
 
-Works from any cwd:
+Run from the infra repository root. Load both Compose interpolation files; the
+infra-specific file alone is incomplete:
 
 ```
-docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp php artisan octane:reload
-```
-
-Fallback when `BAZZARIFY_DEV_PATH` is not set:
-
-```
-docker compose -f /Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml exec frankenphp php artisan octane:reload
+cd /Users/apache/techbizz/bazzarify/infra
+docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec frankenphp php artisan octane:reload
 ```
 
 ## Diagnostic Signature

@@ -290,7 +290,7 @@ Cross-stack: every backend on a persistent-worker runtime (Octane, Swoole, RoadR
 
 - Laravel Octane / FrankenPHP workers cache classes, controllers, container bindings, and serializer output across requests. A source edit to a controller, serializer, DTO, middleware, route, or model is NOT live until workers are explicitly reloaded.
 - Any change widening a backend payload requires `php artisan octane:reload` inside the backend container before asserting the matching client-schema change works end-to-end.
-- Canonical reload: `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp php artisan octane:reload`. If `BAZZARIFY_DEV_PATH` is unset, use the infra compose path recorded in `CORE/SOURCE_OF_TRUTH.md` -> `Sibling Repository Layout`.
+- Canonical reload procedure: `RUNBOOKS/octane-reload.md`. It defines the current infra-root working directory, Compose env files, and FrankenPHP service command.
 - Diagnostic signature: a client schema failure at a leaf that EXISTS in the current backend source but is missing at runtime is worker staleness, not contract drift. Reload first, re-reproduce. Never mask by making the new field `.optional()`.
 
 Runbook: `RUNBOOKS/octane-reload.md`.

@@ -1,5 +1,14 @@
 # Memory Change Log
 
+## 2026-09-26 — Correct current Compose and backend test guidance
+
+- Reconciled runtime commands with the current infra Compose files: load both
+  root `.env` and `env/.infra/.env`, use the declared FrankenPHP service, and
+  remove the nonexistent helper and obsolete service list from current docs.
+- Updated backend, Octane, and vendor runtime runbooks. Pint examples now pass
+  changed PHP paths because the FrankenPHP image does not include Git.
+- Added M-26 to prevent repeating the incomplete-env and stale-service failure.
+
 ## 2026-09-26 — Complete multi-tenant Slice C
 
 - Backend tenant context, membership/store validation and vendor workspace

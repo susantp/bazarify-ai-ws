@@ -25,7 +25,7 @@ enabled or copied into a production environment.
 
    ```bash
    cd /Users/apache/techbizz/bazzarify/infra
-   docker compose -f docker-compose-dev.yaml up -d frankenphp postgres pgbouncer redis
+   docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml up -d frankenphp postgres pgbouncer redis
    ```
 
    Start the queue service only when validating queued work such as bulk
@@ -36,9 +36,9 @@ enabled or copied into a production environment.
    local database, migrations precede the checks:
 
    ```bash
-   docker compose -f docker-compose-dev.yaml exec -T frankenphp php artisan migrate --force
-   docker compose -f docker-compose-dev.yaml exec -T frankenphp php artisan vendor:ensure-onboarding-bootstrap
-   docker compose -f docker-compose-dev.yaml exec -T frankenphp php artisan db:seed --class='Modules\Vendor\Database\Seeders\VendorVerificationPersonaSeeder' --force
+   docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec -T frankenphp php artisan migrate --force
+   docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec -T frankenphp php artisan vendor:ensure-onboarding-bootstrap
+   docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec -T frankenphp php artisan db:seed --class='Modules\Vendor\Database\Seeders\VendorVerificationPersonaSeeder' --force
    ```
 
    The onboarding bootstrap command is deployment data validation, not a
@@ -216,7 +216,7 @@ verification-environment debt item, not a product failure.
 - If limiter state was created before this bypass existed, clear it once locally:
 
 ```bash
-docker compose -f /Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml exec -T frankenphp php artisan cache:clear
+cd /Users/apache/techbizz/bazzarify/infra && docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec -T frankenphp php artisan cache:clear
 ```
 
 ## Ephemeral Fixture Rule

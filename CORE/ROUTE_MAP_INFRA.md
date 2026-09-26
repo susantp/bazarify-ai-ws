@@ -18,36 +18,30 @@ Docker Compose service operations, infra configs, nesting layout questions, and 
 ## Code / Config Anchors
 
 - Compose: `/Users/apache/techbizz/bazzarify/infra/docker-compose.yaml`
-- Infra helper: `/Users/apache/techbizz/bazzarify/infra/prepare_context.sh`
-- Infra project env: `/Users/apache/techbizz/bazzarify/infra/env/.infra/.env`
+- Compose interpolation files: `/Users/apache/techbizz/bazzarify/infra/.env` and `/Users/apache/techbizz/bazzarify/infra/env/.infra/.env`
 - Backend working tree (separate Git root): `/Users/apache/techbizz/bazzarify/src/backend`
 
 ## Canonical Runtime Pattern
 
 ```bash
 cd /Users/apache/techbizz/bazzarify/infra
-docker compose --env-file env/.infra/.env -f docker-compose.yaml <command> [service...]
+docker compose --env-file .env --env-file env/.infra/.env -f docker-compose.yaml <command> [service...]
 ```
 
-The current Compose services are `nginx`, `app`, `mysql`, `test_db`, `pma`, and
-`mailhog`. Name only the services needed for the task; omitting the service
-list preserves full-stack Compose behavior. Compose starts declared
-dependencies unless `--no-deps` is passed.
+The current canonical Compose services are `postgres`, `pgbouncer`, `redis`,
+`queue-worker`, `frankenphp`, `vendor`, `consumer`, and `nginx`. The development
+Compose file additionally declares `storage-link` and `static-runner` and
+omits the application frontends. The infra env file is not sufficient alone;
+load both files in the order shown. Name only the services needed for the task;
+omitting the service list preserves full-stack Compose behavior. Compose starts
+declared dependencies unless `--no-deps` is passed.
 
 Examples:
 
 ```bash
-docker compose --env-file env/.infra/.env -f docker-compose.yaml up -d app mysql
-docker compose --env-file env/.infra/.env -f docker-compose.yaml exec app <command>
-docker compose --env-file env/.infra/.env -f docker-compose.yaml stop app mysql
-```
-
-The helper exposes the same selective interface:
-
-```bash
-./prepare_context.sh up app mysql
-./prepare_context.sh build app mysql
-./prepare_context.sh stop app mysql
+docker compose --env-file .env --env-file env/.infra/.env -f docker-compose.yaml up -d frankenphp postgres
+docker compose --env-file .env --env-file env/.infra/.env -f docker-compose.yaml exec frankenphp <command>
+docker compose --env-file .env --env-file env/.infra/.env -f docker-compose.yaml stop frankenphp postgres
 ```
 
 ## Subroutes

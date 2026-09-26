@@ -10,7 +10,7 @@ This runbook covers the explicit vendor onboarding state machine, its legacy-dat
 
 The backend command is the only authority for reconciling legacy vendor/store/category facts.
 
-    docker compose -f /Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml exec frankenphp php artisan vendor:backfill-onboarding --dry-run --report=/var/www/html/storage/app/reports/vendor-onboarding-backfill-dry-run.json
+    cd /Users/apache/techbizz/bazzarify/infra && docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec frankenphp php artisan vendor:backfill-onboarding --dry-run --report=/var/www/html/storage/app/reports/vendor-onboarding-backfill-dry-run.json
 
 Review the JSON report before applying. Confirm:
 
@@ -21,7 +21,7 @@ Review the JSON report before applying. Confirm:
 
 Apply only after the dry-run is clean.
 
-    docker compose -f /Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml exec frankenphp php artisan vendor:backfill-onboarding --report=/var/www/html/storage/app/reports/vendor-onboarding-backfill-apply.json
+    cd /Users/apache/techbizz/bazzarify/infra && docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec frankenphp php artisan vendor:backfill-onboarding --report=/var/www/html/storage/app/reports/vendor-onboarding-backfill-apply.json
 
 Run the command again after applying. A clean replay should report zero created, zero updated, and all reconciled rows unchanged.
 
@@ -36,11 +36,11 @@ The backend command `vendor:purge-abandoned-onboarding` is the only authority fo
 
 Preview candidates before a manual purge:
 
-    docker compose -f /Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml exec frankenphp php artisan vendor:purge-abandoned-onboarding --days=30 --dry-run
+    cd /Users/apache/techbizz/bazzarify/infra && docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec frankenphp php artisan vendor:purge-abandoned-onboarding --days=30 --dry-run
 
 Purge only after reviewing the candidate count and deployment/change-window context:
 
-    docker compose -f /Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml exec frankenphp php artisan vendor:purge-abandoned-onboarding --days=30
+    cd /Users/apache/techbizz/bazzarify/infra && docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec frankenphp php artisan vendor:purge-abandoned-onboarding --days=30
 
 The default retention window is 30 days and can be overridden with `--days`. The command permanently removes eligible rows because the onboarding table has a unique phone constraint; soft deletion would continue to block a later registration using the same phone. Verified, associated, newer, and non-pending rows are never eligible. The Vendor service provider schedules the command daily at 03:15 with `withoutOverlapping()` and `onOneServer()`.
 
@@ -78,6 +78,6 @@ If that product-import contract is migrated later, treat it as a separate API ch
 
 After any backend controller, model, serializer, command, or schema change, reload workers before runtime verification:
 
-    docker compose -f /Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml exec frankenphp php artisan octane:reload
+    cd /Users/apache/techbizz/bazzarify/infra && docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec frankenphp php artisan octane:reload
 
 Then run the focused onboarding tests and the relevant vendor runtime/browser check.

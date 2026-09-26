@@ -896,18 +896,12 @@ Proof:
 - Startup bootstrap evidence is recorded in `REPORTS/TASK-vendor-onboarding-bootstrap-startup-implementation.md`.
 - Deployment ownership and invocation evidence is recorded in the backend runbook `runbook/vendor-onboarding-bootstrap-deployment.md`.
 
-## Container Command Runbook (2026-02-16)
+## Container Command Runbook
 
-Backend PHP commands execute inside the infra container, not the host shell.
-
-Preferred execution root: `cd /Users/apache/techbizz/bazzarify/src/backend`.
-
-Preferred commands:
-- Test: `docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp php artisan test --filter=<TestName> --compact`.
-- Formatter: `docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp vendor/bin/pint --dirty --format agent`.
-- Octane reload (after backend PHP code / config changes): `docker compose -f ../../infra/docker-compose-dev.yaml exec frankenphp php artisan octane:reload`.
-
-Reason: host environment may not have `php`; runtime authority is containerized infra. Core API runtime is FrankenPHP Octane.
+Backend PHP commands run in the infra-controlled FrankenPHP service. Use
+`RUNBOOKS/backend-tests-runbook.md` for tests and Pint, and
+`RUNBOOKS/octane-reload.md` for worker reloads. Do not duplicate Compose
+commands here; the source-of-truth env files and service names can change.
 
 ## Frontend / Mobile Command Runbook (Consumer / Vendor / App) (2026-02-16)
 

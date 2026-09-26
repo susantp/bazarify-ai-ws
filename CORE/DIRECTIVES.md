@@ -81,7 +81,7 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 - Client/server identifier format parity (UUID generators, idempotency keys).
 - Public/runtime failures must emit developer-visible diagnostics with stable markers; generic user messaging is OK, invisible failures are not.
 - When only a generic fallback is visible, add narrow logs at the true failure boundary before speculative fixes.
-- Backend code changes in `backend` require containerized Pint before closeout: `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp vendor/bin/pint --dirty --format agent` (docs-only slices exempt).
+- Backend code changes in `backend` require containerized Pint before closeout; invoke Compose from the infra root with both env files and pass the changed PHP paths explicitly because the FrankenPHP image has no Git binary. See `CORE/ROUTE_MAP_BACKEND.md` (docs-only slices exempt).
 - Persistent-worker (Octane/FrankenPHP) edits are not live until reload — follow `RUNBOOKS/octane-reload.md`.
 - Run Session Residue audit (`SKILLS/residue-cleanup/SKILL.md`) before closeout.
 

@@ -27,7 +27,7 @@ Rules for use:
 - "Backend" always means the `backend` sibling above (`/Users/apache/techbizz/bazzarify/src/backend`, remote `susantp/ecommerce.git`), never `bazzarify-docker`.
 - Any list of siblings (enumerations in invariants, skills, runbooks, change-log entries) MUST include `backend` alongside `bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, and `bazzarify-docker`. Omitting `backend` from such a list is a brain defect.
 - Git operations (`git status`, `git log`, commits, hooks, `core.hooksPath`) for backend work target the `backend` repo at `/Users/apache/techbizz/bazzarify/src/backend`, not `bazzarify-docker`. The two repos have independent branches and remotes.
-- Runtime command execution starts from the infra sibling root, loads `env/.infra/.env`, and targets only the named services needed for the task: `cd /Users/apache/techbizz/bazzarify/infra && docker compose --env-file env/.infra/.env -f docker-compose.yaml <command> [service...]`. Inspect the active Compose file for branch-specific service names before execution.
+- Runtime command execution starts from the infra sibling root and loads both Compose interpolation files in order: `cd /Users/apache/techbizz/bazzarify/infra && docker compose --env-file .env --env-file env/.infra/.env -f <compose-file> <command> [service...]`. The root `.env` supplies the stack configuration; `env/.infra/.env` supplies infra overrides. The latter is incomplete by itself. Inspect the active Compose file for branch-specific service names before execution.
 - Adding a new sibling requires updating this table in the same change that introduces the reference.
 
 ## Workspace layout migration

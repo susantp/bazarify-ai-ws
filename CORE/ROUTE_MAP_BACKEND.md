@@ -29,7 +29,7 @@ Laravel/PHP API work, Modules, DTOs, Octane/FrankenPHP app code, backend tests, 
 ## Runtime (not git)
 
 Compose + FrankenPHP live under infra sibling — see `CORE/ROUTE_MAP_INFRA.md`.  
-Pint closeout: `docker compose -f "$BAZZARIFY_DEV_PATH/docker-compose-dev.yaml" exec frankenphp vendor/bin/pint --dirty --format agent`
+Pint closeout (from infra root; replace the path list with the changed PHP files): `docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec frankenphp vendor/bin/pint Modules/.../ChangedFile.php --format agent`. The FrankenPHP image has no Git binary, so `pint --dirty` cannot discover changed files there.
 
 ## Distilled
 
