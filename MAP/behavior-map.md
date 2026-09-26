@@ -23,6 +23,7 @@ Behavior to verify:
   - Vendor session authority is an encrypted httpOnly `session` cookie containing token + user UUID.
 - Auth middleware access level.
 - Unauthorized handling and redirect / session clear semantics.
+- Vendor selected workspace is stored server-side and forwarded as `X-Bazarify-Tenant` only for tenant routes; backend membership and store validation remains authoritative. Platform and buyer routes use explicit non-tenant contexts. Slice C proof: `REPORTS/TASK-multi-tenant-slice-c-verification.md`.
 
 ## Consumer Domain API Surface
 

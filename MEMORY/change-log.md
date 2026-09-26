@@ -1,5 +1,15 @@
 # Memory Change Log
 
+## 2026-09-26 — Complete multi-tenant Slice C
+
+- Backend tenant context, membership/store validation and vendor workspace
+  transport were implemented and merged into the backend/vendor
+  `multi-tenant/main` story branches. Both local, tracking and live refs were
+  reconciled; `release-next` remains untouched.
+- Added paired Slice C implementation and verification reports. Updated the
+  multi-tenant plan and active checkpoint; Slice D1 is next.
+- Recorded the tenant request-context invariant and Auth behavior-map anchor.
+
 ## 2026-09-25 — Made Brain authoritative for tenant architecture planning
 
 - Corrected `CORE/DIRECTIVES.md` to keep engineering plans and verification in

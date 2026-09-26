@@ -81,6 +81,12 @@ Cross-stack: every current and future Bazarify sibling, regardless of language o
 - Auth-entry routes may live inside the public shell but must not own authenticated capability; redirect away when authenticated.
 - Forgot-password flows only verify already-stored recovery factors; never enroll/replace/repair recovery data.
 
+## Tenant Request Context (2026-09-26)
+- A selected tenant UUID or `X-Bazarify-Tenant` header is untrusted context selection, never proof of access; the backend validates active membership and requested store ownership/assignment on each tenant request before resource authorization.
+- Platform requests resolve against the reserved platform permission scope; buyer marketplace requests remain cross-tenant and ignore vendor tenant selection for authority.
+- Permission-team context and loaded role/permission relations are reset at request and queued-job boundaries so persistent workers cannot leak one tenant's authority into another context.
+- Tenant scope for store-owned resources derives from authorized stores; do not infer tenant from a user's first store or add tenant IDs redundantly to every child record.
+
 ## Drift Guard
 - Source diff triggers verification only.
 - Behavior equivalence decides correctness: response schema, validation behavior, ordering, side effects, token propagation.
