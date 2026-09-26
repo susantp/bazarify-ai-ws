@@ -83,10 +83,24 @@ Slice G — whole-ecosystem closeout and promotion. From infra root use declared
   explicit scopes; the old one-store session projection is removed. Evidence
   is paired in `TASK-multi-tenant-slice-c-implementation.md` and
   `TASK-multi-tenant-slice-c-verification.md`.
-- Next: Slice D1, converting product, draft, import, media, category assignment
-  and store selection through `TenantAccess`. Preserve the policy boundaries in
-  sections 4–5. Infra remains deferred to Slice F. Do not promote either story
-  to `release-next` without separate approval.
+- Slice D1 is implemented and verified on backend feature
+  `codex/multi-tenant-slice-d1-backend` at
+  `4eb74e95196b5eaac69bed2cb16742f917490888`, then locally no-ff merged and
+  pushed to backend story `multi-tenant/main` at
+  `72d35f27eef0bd5e30922b7fc06051a3839d7a85`. Local, tracking and live story
+  refs match; backend `release-next` remains unchanged at
+  `108104180a83595ad1fdc7888717fedf1038b3a0`. Full backend suite: 335 passed,
+  3 skipped, 1,774 assertions; PHPStan 20/20; Pint passed on changed paths;
+  Octane workers reloaded. D1 removes owner-first product/store inference,
+  scopes product/draft/import/media/category/store operations through selected
+  tenant authority, and requires an explicit target store for backup restore.
+  Evidence: `TASK-multi-tenant-slice-d1-implementation.md` and
+  `TASK-multi-tenant-slice-d1-verification.md`.
+- Next: Slice D2, scoped orders, fulfillment, inventory, and the backend-authored
+  dashboard surface. Preserve the boundaries in sections 4–5; deliver the
+  backend dashboard producer with its vendor schema/renderer as one contract
+  sub-slice. Infra remains deferred to Slice F. Do not promote either story to
+  `release-next` without separate approval.
 
 ## 8. Verification matrix and rollback
 Fixtures: platform super-admin/admin; tenant A admin/sales/operator/vendor; tenant B equivalents; one user in both A and B with different roles; two stores under A and one under B; operator assigned to only one of A's stores; buyer; inactive membership; orphan records only if a retained development dataset is converted. Test list and direct-ID reads, write denials, publication, admin-only ticket index/show/comment/review, authorized draft review-state projection, import/download, existing vendor/super-admin order fulfillment, dashboard totals/cache, category assignment, host mismatch and role switching. Assert B UUIDs never appear in A responses, that A staff cannot use B store UUID even if they know it, and that an operator cannot read an unassigned A store. Assert sales-manager/operator have no new order or inventory mutations, tenant staff/vendor cannot read raw tickets, and no refund API/authority is accidentally introduced. Test the shared dashboard under super-admin and platform admin for platform totals, tenant-admin/sales-manager for their tenant only, and operator/vendor for authorized stores only; verify server-authored section order, copy, KPI formats and arithmetic, tenant count/status and TopStores visibility, action destinations, finite renderer rejection of unknown descriptors, and cache isolation on tenant/store switch. Confirm product SKU uniqueness remains global, and store category gates remain per store. Test storeless vendor onboarding against the new tenant creation path and assert the old one-store session projection is absent. Validate request workers/jobs sequentially to catch permission-team leakage.

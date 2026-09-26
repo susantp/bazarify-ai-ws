@@ -364,6 +364,15 @@ Behavior to verify:
 - Vendor category fetch in product flow remains store-scoped server-side via the assigned-category endpoint.
 - Product create / update continues enforcing selected category in the store-assigned set.
 - Store creation onboarding may bootstrap `store_categories`, but product / runtime authority still resolves from `store_categories`, not from onboarding-set tables directly.
+
+## Multi-Tenant Product Resource Scope (2026-09-26)
+
+- Product, draft, import, media, assigned-category, and store-selection access derives from the validated selected tenant context and its authorized store UUIDs. The client tenant header is a selector that the backend validates against active membership; it is never authority by itself.
+- Tenant administrator, sales manager, and operator product access is read-only and limited to stores authorized by the selected membership. Operators see assigned stores only. Product writes and category assignment retain their existing vendor/platform policy boundaries.
+- Vendor drafts remain private to their author and authorized store. Review projections and raw platform review-ticket authority remain separated; tenant staff do not receive raw ticket access.
+- Categories, attributes, specifications, and authoring profiles remain platform-scoped metadata. Store use of a category continues to come from `store_categories`.
+- Backup-product restoration requires an explicitly selected destination store; it must not infer a store from the product owner.
+- Implementation and verification evidence: `REPORTS/TASK-multi-tenant-slice-d1-implementation.md` and `REPORTS/TASK-multi-tenant-slice-d1-verification.md`.
 - Vendor store setup surfaces only store types that have an active onboarding set with categories.
 - Store creation snapshots the selected store type's active onboarding categories synchronously.
 - Store-scoped product-authoring entry uses prerequisite interruption flow regardless of host, instead of intent-losing redirect.
