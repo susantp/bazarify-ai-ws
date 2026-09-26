@@ -374,6 +374,7 @@ Behavior to verify:
 - Categories, attributes, specifications, and authoring profiles remain platform-scoped metadata. Store use of a category continues to come from `store_categories`.
 - Backup-product restoration requires an explicitly selected destination store; it must not infer a store from the product owner.
 - Implementation and verification evidence: `REPORTS/TASK-multi-tenant-slice-d1-implementation.md` and `REPORTS/TASK-multi-tenant-slice-d1-verification.md`.
+- Queued product-import processing carries the tenant UUID of its persisted target store, verifies that the queued scope still matches the store, runs under that Spatie team, and resets to platform scope even on failure. Sequential tenant jobs must not inherit each other's permission scope. Proof: `REPORTS/TASK-multi-tenant-queue-context-closure-verification.md`.
 - Vendor store setup surfaces only store types that have an active onboarding set with categories.
 - Store creation snapshots the selected store type's active onboarding categories synchronously.
 - Store-scoped product-authoring entry uses prerequisite interruption flow regardless of host, instead of intent-losing redirect.

@@ -1,85 +1,43 @@
 # Active Context — multi-tenant architecture
 
-Date: 2026-09-27. Current mode: APPLY. The accepted undeployed multi-tenant
-redesign is complete through Slice G on its feature/story branches. The
-authenticated Browser gate passes with isolated local fixtures; feature/story
-commits are pushed and final residue reconciliation is complete. Restructure
-affected application schemas/code without backfilling legacy development rows.
-The user's standing
-authorization covered feature commits/pushes and local no-ff merges/pushes to
-the existing `multi-tenant/main` story branches. `release-next` promotion still
-requires separate explicit approval.
+Date: 2026-09-27. Current mode: APPLY_COMPLETE. The multi-tenant architecture
+plan is complete through Slice G plus the final queued-import tenant-context
+closure. Feature/story commits are pushed and local/tracking/live refs agree.
+Do not promote story branches to `release-next` without separate approval.
 
-Slices A–E are complete. Slice E backend feature `e860daf366dfb864f182a389e9e31f9f84efc7cc`
-was locally no-ff merged and pushed to backend story `multi-tenant/main` at
-`a473dc427bb97bb3bebd6221b72acbdae2455be5`. Slice G backend feature
-`798b88f5285526ff72879572f8ace15083d885ec` is locally no-ff merged and pushed
-to backend `multi-tenant/main` at `0806e595a1e7474ac75a4400ec387063661151df`.
-Vendor Slice G feature
-`0b837deb3af41a1566c43329a4457fe3bf607ba2` was locally no-ff merged and pushed
-to vendor story at `8ef1b5eed9622fe5b6ff909232a08bd0eb887859`. Current backend
-and vendor story checkouts are clean on those merge commits and match their
-tracking refs. Backend `release-next` remains
-`108104180a83595ad1fdc7888717fedf1038b3a0`; vendor `release-next` remains
-`84a2ffccd8181cf5155acebcf36f518407f514dd`.
+The queue-context closure feature is
+`codex/multi-tenant-queue-context-closure` at
+`84133dd76401cb539c4a5b851e175ffa82f30b0e`; its local no-ff merge is backend
+`multi-tenant/main` at `837f5ff4358c5612e6513c9a0aac15a638c585ed`. The story
+worktree is clean and matches `origin/multi-tenant/main`; the feature is an
+ancestor. Backend `release-next` remains
+`108104180a83595ad1fdc7888717fedf1038b3a0`.
 
-Slice E backend adds authorized store filters to dashboard, orders and
-products. Vendor adds role-derived capability guards, workspace/store
-selection and tenant-member management. Verification is recorded in the
-paired Slice E reports: 31 backend tests / 148 assertions, PHPStan 20/20,
-Pint and worker health; vendor 18 Bun tests / 63 expectations, lint, TypeScript,
-production build, Browser smoke and touched-file formatting passed. The ready
-vendor Browser persona is not a tenant admin and has one store, so successful
-multi-store/member mutation UX was not positively Browser-tested. The existing
-port 3001 server was left alone; the declared Bun start script on port 3002
-verified built routes. No Node test/assert APIs or Node/npm/npx sibling
-commands are acceptable; use Bun scripts and `bun:test` only. The clarification
-is durable in `CORE/DIRECTIVES.md`, `RUNBOOKS/local-sibling-runtime.md`, and
-M-27.
+Verified live vendor story is `88f281007e9a5a0463b3d082a8bb9cc7a52629d5`,
+with feature `d5f60f11df664390893da38568a1fd76595fb959`; vendor `release-next`
+remains `84a2ffccd8181cf5155acebcf36f518407f514dd`. Neither release branch was
+changed. Infra tenant-host feature `9a9e8e65cc3061b80da3f83d13872d45d30b8925`
+remains pushed on its feature branch; infra has no story branch, and
+`bazzarify-config` remains `b1c69638fa203d7ec1b676718e8c539740e74e6c`.
+Local infra `mysql/` and `nginx/sites/main-site.conf` remain untouched.
 
-Slice F implementation and verification are recorded in the paired reports.
-The previous full backend run found 14 route-argument failures
-because `core.api_route_domain` was merged during Core `boot()`, after route
-providers had already registered empty-domain routes. The existing Core
-`register()` now merges the module config first. All 14 route regressions pass;
-the full backend suite passes 344 tests with 3 skips, and the final host-context
-suite asserts the real vendor-user `domains[]` response leaf. The additive
-tenant-domains migration is applied to the confirmed local database (batch 2),
-Octane workers are reloaded, and `/health` is healthy. Vendor Bun tests, types,
-lint/build and Browser login-host smoke pass. Consumer Bun tests/types/lint/build
-and Mobile Bun-invoked Jest/types/lint pass. Both Compose configs validate, and
-the Nginx config had already passed its disposable syntax check. The exact
-results and proof boundaries are in the paired Slice F reports.
+Queue context verification: job tests 3/3 (11 assertions), controller suite
+33/33 (181 assertions), Pint, PHPStan 20/20 and the existing queue-worker boot
+all pass. The complete test and delivery evidence is in
+`REPORTS/TASK-multi-tenant-queue-context-closure-implementation.md` and
+`REPORTS/TASK-multi-tenant-queue-context-closure-verification.md`.
 
-The Slice F code delivery is complete; its feature/story SHAs below are
-verified. Slice G backend feature `798b88f5285526ff72879572f8ace15083d885ec`
-is locally no-ff merged and pushed to `multi-tenant/main` at
-`0806e595a1e7474ac75a4400ec387063661151df`; vendor feature
-`d5f60f11df664390893da38568a1fd76595fb959` is locally no-ff merged and pushed
-to `multi-tenant/main` at `88f281007e9a5a0463b3d082a8bb9cc7a52629d5`.
-Feature, tracking and live refs match; both worktrees are clean. Backend
-`release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`; vendor
-`release-next` remains `84a2ffccd8181cf5155acebcf36f518407f514dd`. Neither
-was changed. Infra feature `9a9e8e65cc3061b80da3f83d13872d45d30b8925` is
-pushed; infra has no story branch, and `bazzarify-config` remains
-`b1c69638fa203d7ec1b676718e8c539740e74e6c`. Local infra `mysql/` and
-`nginx/sites/main-site.conf` remain untracked and untouched. Feature/story
-delivery is recorded in the Slice G implementation report.
-Slice G verification now covers tenant-admin multi-store visibility,
-dual-member role switching and persistence without cross-tenant store leakage,
-single-store vendor scope, and platform super-admin sections on the shared
-dashboard. A real stale in-place workspace switch was corrected in the vendor
-feature; the explicit local-only fixture seeder is idempotent. The exact
-implementation and proof are in the paired Slice G reports. The Bun-only rule
-is binding in `CORE/DIRECTIVES.md` and M-27: no Node.js commands/modules or
-Node-compatible test/assertion substitutes. Multi-tenant Slice G is complete;
-promotion to `release-next` remains a separate approval boundary.
+Bun-only JavaScript/TypeScript guidance is already binding in
+`CORE/DIRECTIVES.md` and M-27: use Bun scripts, Bun APIs and `bun:test`; do not
+use Node.js or Node-compatible test/assert substitutes, and check Bun's own
+API before claiming a capability is absent. The full-plan scan found no
+`node:test`, `node:assert`, or bare `assert` imports in application source/test
+trees.
 
-M-27 is the required Bun-only JavaScript/TypeScript rule: use declared Bun
-scripts, Bun APIs and `bun:test`; do not use Node.js commands/modules, npm/npx,
-or Node-compatible test/assertion substitutes. If a Bun convenience is absent,
-keep code on Bun and record the limitation instead of substituting a
-compatibility API. Slice F's new vendor test imports only `bun:test`.
+Slice G Browser proof covers tenant-admin multi-store visibility, dual-member
+switching without cross-tenant leakage, single-store vendor scope and the
+platform super-admin dashboard. Earlier slice/runtime verification and proof
+boundaries remain in their paired reports below.
 
 ## Previous checkpoint — Git branch promotion guidance correction
 

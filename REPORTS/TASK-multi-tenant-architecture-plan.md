@@ -1,5 +1,5 @@
 # Bazarify multi tenant architecture: worker ready plan
-Status: APPLY_IN_PROGRESS. Accepted for implementation on 2026-09-26. Sol owns this implementation; Luna is the designated implementation worker only if work is explicitly handed off. The plan remains authoritative; record verified deviations here before implementing them. Task-specific authorization: because this application has not been deployed, replace or restructure affected schema and code directly, remove superseded paths and residues, and reset/reseed development data. Do not backfill legacy development rows, preserve obsolete compatibility paths, or keep an old design solely to avoid changing existing files. Apply the replacement across every affected application sibling; infra/host routing remains deferred to Slice F. This is not a general permission for future tasks.
+Status: IMPLEMENTATION_COMPLETE_ON_STORY; `release-next` promotion remains a separate explicit approval. Accepted for implementation on 2026-09-26. Sol owns this implementation; Luna is the designated implementation worker only if work is explicitly handed off. The plan remains authoritative; record verified deviations here before implementing them. Task-specific authorization: because this application has not been deployed, replace or restructure affected schema and code directly, remove superseded paths and residues, and reset/reseed development data. Do not backfill legacy development rows, preserve obsolete compatibility paths, or keep an old design solely to avoid changing existing files. Apply the replacement across every affected application sibling; infra/host routing remains deferred to Slice F. This is not a general permission for future tasks.
 
 ## 1. Product contract
 A tenant is a business workspace above one or more stores/vendors. A tenant may have tenant-admin, sales-manager, and operator members. Existing vendor/store operations continue inside stores belonging to that tenant. A person may belong to more than one tenant, but each request has exactly one resolved tenant context. Platform super-admin and platform admin remain global roles and retain a platform-wide overview on the existing shared dashboard page; tenant and store users use that page with backend-selected sections and authorized data. Platform categories, attributes, specifications, authoring profiles, store types, and other shared catalog metadata remain platform scoped; store_categories continues to grant a store use of platform categories. Tenant subdomains such as tenant1.example.com are a later routing surface, supported by the context design from the outset. Buyer marketplace discovery remains cross-tenant unless a separate storefront product decision changes it.
@@ -138,32 +138,40 @@ Slice G — whole-ecosystem closeout and promotion. From infra root use declared
   into the existing Core `register()` restored the domain parameter. See the
   paired Slice F reports. Existing infra-local `mysql/` and
   `nginx/sites/main-site.conf` artifacts remain untouched.
-- Slice F code is delivered, but Slice G verification is still open. Backend
-  Slice F feature
-  `a7e356fd34851eca4ec43e556d19bd48f0e6d951` is pushed; the local no-ff merge
-  into backend `multi-tenant/main` is pushed at
-  `d734feaaa8c2f03b0e044074e31ae8412019233f`. Vendor feature
-  `61aa5a0aa050cea4287c35ab25211d71ab3e7794` is pushed; the local no-ff merge
-  into vendor `multi-tenant/main` is pushed at
+- Slice F and G delivery is complete. Backend Slice F feature
+  `a7e356fd34851eca4ec43e556d19bd48f0e6d951` is in story merge
+  `d734feaaa8c2f03b0e044074e31ae8412019233f`; vendor Slice F feature
+  `61aa5a0aa050cea4287c35ab25211d71ab3e7794` is in story merge
   `e19d7b0bbbc4e92f7fd3e781b3110c3bff06f887`. Infra feature
   `9a9e8e65cc3061b80da3f83d13872d45d30b8925` is pushed; infra has no story
   branch, and `bazzarify-config` remains at
-  `b1c69638fa203d7ec1b676718e8c539740e74e6c`. Local, tracking and live refs
-  match. Backend/vendor `release-next` remain `108104180a83595ad1fdc7888717fedf1038b3a0`
-  and `84a2ffccd8181cf5155acebcf36f518407f514dd`; no promotion was done.
-  Slice G's whole-ecosystem regression and delivery evidence is in its paired
-  reports. Its authenticated Browser gate now passes with isolated local
-  fixtures: tenant-admin multi-store visibility, dual-tenant role/store
-  isolation and persistent switching, single-store vendor scope, and the
-  same-dashboard platform super-admin view. The browser run also found and
-  fixed the stale in-place workspace UI update. The fixture is local-only and
-  excluded from the general database seeder. JavaScript/TypeScript checks use
-  Bun scripts and APIs only; do not use Node.js commands/modules, npm/npx, or
-  Node-compatible test/assertion substitutes. M-27 is authoritative.
-  Backend and vendor Slice G features are committed, pushed, locally no-ff
-  merged into their existing story branches, and pushed; exact refs are in the
-  paired implementation report. `release-next` remains a separate explicit
-  approval boundary.
+  `b1c69638fa203d7ec1b676718e8c539740e74e6c`. Final Slice G feature/story
+  refs and whole-ecosystem verification are in its paired reports. The
+  authenticated Browser gate passes with isolated local fixtures for
+  tenant-admin multi-store visibility, dual-tenant role/store isolation and
+  persistent switching, single-store vendor scope, and the same-dashboard
+  platform super-admin view. The local-only fixture is excluded from general
+  seeding. Bun-only enforcement is in `CORE/DIRECTIVES.md` and M-27. Backend
+  and vendor `release-next` remain unchanged; story-to-release promotion is a
+  separate explicit approval boundary.
+
+### Final audit closure — queued job tenant context (2026-09-27)
+
+The full-plan audit found that Slice C's explicit queued-job tenant context
+requirement had no implementation or test for the sole current tenant-sensitive
+queued job, `ProcessProductImportJob`. Queue lifecycle hooks reset Spatie to
+platform scope, but the import job did not receive or restore the tenant of its
+persisted target store. This is a late completion of the existing §5/§8 worker
+contract, not a new tenancy design. The targeted backend closure is delivered.
+Feature `codex/multi-tenant-queue-context-closure` is pushed at
+`84133dd76401cb539c4a5b851e175ffa82f30b0e`; its local no-ff merge is pushed to
+backend `multi-tenant/main` at
+`837f5ff4358c5612e6513c9a0aac15a638c585ed`. Local, tracking and live refs
+match, and the feature is an ancestor of the story. Backend `release-next`
+remains `108104180a83595ad1fdc7888717fedf1038b3a0`. Full evidence is in the
+paired queue-context closure reports. The user reaffirmed the Bun-only rule
+during this audit; M-27 and `CORE/DIRECTIVES.md` already state it correctly,
+so no replacement API or rule fork is introduced.
 
 ## 8. Verification matrix and rollback
 Fixtures: platform super-admin/admin; tenant A admin/sales/operator/vendor; tenant B equivalents; one user in both A and B with different roles; two stores under A and one under B; operator assigned to only one of A's stores; buyer; inactive membership; orphan records only if a retained development dataset is converted. Test list and direct-ID reads, write denials, publication, admin-only ticket index/show/comment/review, authorized draft review-state projection, import/download, existing vendor/super-admin order fulfillment, dashboard totals/cache, category assignment, host mismatch and role switching. Assert B UUIDs never appear in A responses, that A staff cannot use B store UUID even if they know it, and that an operator cannot read an unassigned A store. Assert sales-manager/operator have no new order or inventory mutations, tenant staff/vendor cannot read raw tickets, and no refund API/authority is accidentally introduced. Test the shared dashboard under super-admin and platform admin for platform totals, tenant-admin/sales-manager for their tenant only, and operator/vendor for authorized stores only; verify server-authored section order, copy, KPI formats and arithmetic, tenant count/status and TopStores visibility, action destinations, finite renderer rejection of unknown descriptors, and cache isolation on tenant/store switch. Confirm product SKU uniqueness remains global, and store category gates remain per store. Test storeless vendor onboarding against the new tenant creation path and assert the old one-store session projection is absent. Validate request workers/jobs sequentially to catch permission-team leakage.

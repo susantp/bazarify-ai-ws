@@ -1,5 +1,16 @@
 # Memory Change Log
 
+## 2026-09-27 — Close queued product-import tenant context gap
+
+- Final audit of the multi-tenant plan found that the sole tenant-sensitive
+  queued job did not carry tenant context even though queue lifecycle hooks
+  reset workers to platform scope. The import dispatch now records the target
+  store's tenant UUID; the job checks it against the stored import, executes
+  under that Spatie team and resets in `finally`.
+- The active plan and behavior map now point to paired implementation and
+  verification reports. Bun-only guidance remains in `CORE/DIRECTIVES.md` and
+  M-27; a user reaffirmation required no new rule or Node compatibility path.
+
 ## 2026-09-26 — Enforce native Bun test APIs in multi-tenant work
 
 - Corrected M-27 and the active task checkpoint: JavaScript and TypeScript

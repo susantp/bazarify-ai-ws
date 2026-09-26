@@ -85,7 +85,7 @@ Cross-stack: every current and future Bazarify sibling, regardless of language o
 - A selected tenant UUID or `X-Bazarify-Tenant` header is untrusted context selection, never proof of access; the backend validates active membership and requested store ownership/assignment on each tenant request before resource authorization.
 - Tenant hosts map only through an exact active, verified `tenant_domains` record. The vendor forwards the original request host as `X-Bazarify-Tenant-Host`; the backend validates the mapped tenant against the caller's active membership. Reserved platform hosts remain neutral, while unknown, pending, unverified, or mismatched hosts fail closed.
 - Platform requests resolve against the reserved platform permission scope; buyer marketplace requests remain cross-tenant and ignore vendor tenant selection for authority.
-- Permission-team context and loaded role/permission relations are reset at request and queued-job boundaries so persistent workers cannot leak one tenant's authority into another context.
+- A tenant-scoped queued job carries its tenant UUID explicitly, verifies it against the persisted resource, sets that permission-team scope before tenant work, clears cached role relations, and resets to the reserved platform scope in `finally`; queue lifecycle hooks also reset at job boundaries as defense in depth. Tenant-scoped HTTP requests likewise reset permission-team context and loaded role/permission relations so persistent workers cannot leak one tenant's authority into another context.
 - Tenant scope for store-owned resources derives from authorized stores; do not infer tenant from a user's first store or add tenant IDs redundantly to every child record.
 
 ## Drift Guard
