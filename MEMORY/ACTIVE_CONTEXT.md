@@ -31,16 +31,28 @@ commands are acceptable; use Bun scripts and `bun:test` only. The clarification
 is durable in `CORE/DIRECTIVES.md`, `RUNBOOKS/local-sibling-runtime.md`, and
 M-27.
 
-Next: Slice F. Reconcile backend/vendor story refs and the infra feature base
-from their own roots before branching. Add tenant domain/host resolution,
-reserved-host and trusted-forwarding protections, centrally remove the
-hardcoded `{subdomain}.larashops.local` assumption, then update active infra
-proxy/DNS/TLS config on its own feature branch. Infra currently remains on
-`bazzarify-config` at `b1c69638fa203d7ec1b676718e8c539740e74e6c`; local untracked
-`mysql/` and `nginx/sites/main-site.conf` artifacts must remain untouched unless
-proven tracked/owned by this slice. Slice G is whole-ecosystem regression,
-residue audit and final story reconciliation. Do not promote to `release-next`
-without separate approval.
+Slice F is implemented and verified in the active backend/vendor/infra feature
+worktrees. The previous full backend run found 14 route-argument failures
+because `core.api_route_domain` was merged during Core `boot()`, after route
+providers had already registered empty-domain routes. The existing Core
+`register()` now merges the module config first. All 14 route regressions pass;
+the full backend suite passes 344 tests with 3 skips, and the final host-context
+suite asserts the real vendor-user `domains[]` response leaf. The additive
+tenant-domains migration is applied to the confirmed local database (batch 2),
+Octane workers are reloaded, and `/health` is healthy. Vendor Bun tests, types,
+lint/build and Browser login-host smoke pass. Consumer Bun tests/types/lint/build
+and Mobile Bun-invoked Jest/types/lint pass. Both Compose configs validate, and
+the Nginx config had already passed its disposable syntax check. The exact
+results and proof boundaries are in the paired Slice F reports.
+
+Current next action: finish Slice G's residue and ref reconciliation, then
+commit/push each feature branch and locally no-ff merge/push backend and vendor
+to their existing `multi-tenant/main` story branches. Infra remains its own
+feature branch because no infra story branch exists. Preserve untracked local
+infra `mysql/` and `nginx/sites/main-site.conf`; do not stage them. Backend
+`release-next` is `1081041`, vendor `release-next` is `84a2ffc`; do not promote
+without separate approval. JavaScript/TypeScript project tests/tooling remain
+Bun-only; M-27 and `CORE/DIRECTIVES.md` are authoritative.
 
 ## Previous checkpoint — Git branch promotion guidance correction
 

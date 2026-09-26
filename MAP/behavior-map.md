@@ -24,6 +24,7 @@ Behavior to verify:
 - Auth middleware access level.
 - Unauthorized handling and redirect / session clear semantics.
 - Vendor selected workspace is stored server-side and forwarded as `X-Bazarify-Tenant` only for tenant routes; backend membership and store validation remains authoritative. Platform and buyer routes use explicit non-tenant contexts. Slice C proof: `REPORTS/TASK-multi-tenant-slice-c-verification.md`.
+- Tenant-host routing: the vendor resolves the selected workspace from the request host using the backend-provided active domain list and forwards that host as `X-Bazarify-Tenant-Host`; the backend resolves exact active, verified domain records and still requires active membership. The backend API host remains the configured internal/API route host. Slice F proof: `REPORTS/TASK-multi-tenant-slice-f-verification.md`.
 
 ## Consumer Domain API Surface
 

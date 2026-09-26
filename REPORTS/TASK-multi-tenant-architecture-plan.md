@@ -41,7 +41,7 @@ Vendor BFF/UI: extend src/modules/auth/domain/schemas/UserSchema.ts, session sto
 
 Consumer/mobile: preserve existing cross-tenant buyer listing, product search, category tree, cart and order placement. Add tests proving tenant staff data is absent from buyer payloads and that products/orders still resolve by store. Change Consumer or mobile only if backend response contracts change or a separately approved tenant storefront needs routing. Do not route buyer mobile traffic by tenant host now.
 
-Later host rollout: design a tenant_domains registry or canonical tenant slug host mapping with uniqueness, reserved names (admin/vendor/consumer/api), verified status and canonical domain. Extend vendor host parser and trusted proxy forwarding; route tenant hosts through the existing vendor app, not a duplicate app. Add wildcard DNS/TLS and reverse proxy config in infra only for approved domains; verify host spoofing, unknown hosts, conflicts, cookie domain/CSRF, sign-in redirect and tenant-switch session isolation. Existing admin/vendor URLs remain functional until redirects are verified. Domain activation is a separate slice from core data/authorization.
+Slice F host rollout: `tenant_domains` is the exact host registry, with unique canonical host, tenant owner, primary marker, pending/active status, verification timestamp and soft deletion. First-store provisioning creates one active, verified primary host from `TENANT_BASE_DOMAIN`. The vendor resolves a host only from the authenticated user payload's active domain list and forwards the original request host in `X-Bazarify-Tenant-Host`; backend resolution requires an exact active, verified database row and then active membership. Reserved platform hosts remain neutral. Unknown, pending, unverified and host/selected-tenant mismatches fail closed. Centralize the existing backend API host template in Core config, loaded during provider registration before route providers register routes; the internal API hostname remains the configured backend route host while the vendor forwards the customer-facing host. Infra config accepts tenant wildcard hosts through the existing vendor app and forwards `X-Forwarded-Host`; it does not create DNS records. The deployment's `TENANT_BASE_DOMAIN` must match its DNS and certificate coverage (the checked certificate covers `*.bazzarify.com`; the local example uses `bazzarify.local`). No custom-domain claim/verification UI or external DNS automation is part of this slice.
 
 ## 7. Ordered worker slices and gates
 Slice A — reconcile and freeze the execution inventory. From each affected repository root, fetch/reconcile local, tracking and live refs and inspect the worktree. Create story/feature branches from verified bases. Compare the file map in section 11 with current code, record only real drift, identify canonical fixtures to recreate, and confirm development data may be reset. Do not preserve or convert old database rows. Output: a checked file/fixture/branch inventory. Gate: no unmapped ownership path or unexplained repository change. This is a drift check, not a new architecture investigation.
@@ -126,14 +126,23 @@ Slice G — whole-ecosystem closeout and promotion. From infra root use declared
   lint, production build, Prettier and Browser smoke. The Browser persona has
   one store and no tenant-admin role, so positive multi-store/member mutation
   UX remains a documented proof boundary. Paired Slice E reports hold details.
-- Next is Slice F: tenant host/domain resolution and infra proxy/DNS/TLS on a
-  separate infra feature branch. First reconcile refs from backend, vendor and
-  infra roots; preserve the existing infra local `mysql/` and
-  `nginx/sites/main-site.conf` artifacts. Then Slice G performs whole-ecosystem
-  closeout and residue audit. Backend `release-next` remains `1081041`, vendor
-  `release-next` remains `84a2ffc`; neither is promoted without separate
-  approval. Bun-only test/tooling requirements are binding in
-  `CORE/DIRECTIVES.md` and M-27; use `bun:test`, never Node test/assert modules.
+- Slice F is implemented and verified in the active feature worktrees. The
+  backend route host is now centrally configured and loaded before route
+  registration; exact active/verified tenant domains resolve through the
+  forwarded host and membership authority. Vendor session/workspace selection
+  follows a matching tenant host, and infra passes tenant-host environment
+  settings and wildcard proxy routing. The additive local `tenant_domains`
+  migration is applied; FrankenPHP workers are reloaded and healthy. The
+  first full backend suite exposed empty configured route domains because Core
+  config was loaded in `boot()` after route registration; moving that merge
+  into the existing Core `register()` restored the domain parameter. See the
+  paired Slice F reports. Existing infra-local `mysql/` and
+  `nginx/sites/main-site.conf` artifacts remain untouched.
+- Next is Slice G: whole-ecosystem closeout, contract and residue audit, then
+  feature commits/pushes and local no-ff merges/pushes to the existing story
+  branches. Use the existing Bun rule in `CORE/DIRECTIVES.md` and M-27. Backend
+  `release-next` remains `1081041`, vendor `release-next` remains `84a2ffc`;
+  neither is promoted without separate approval.
 
 ## 8. Verification matrix and rollback
 Fixtures: platform super-admin/admin; tenant A admin/sales/operator/vendor; tenant B equivalents; one user in both A and B with different roles; two stores under A and one under B; operator assigned to only one of A's stores; buyer; inactive membership; orphan records only if a retained development dataset is converted. Test list and direct-ID reads, write denials, publication, admin-only ticket index/show/comment/review, authorized draft review-state projection, import/download, existing vendor/super-admin order fulfillment, dashboard totals/cache, category assignment, host mismatch and role switching. Assert B UUIDs never appear in A responses, that A staff cannot use B store UUID even if they know it, and that an operator cannot read an unassigned A store. Assert sales-manager/operator have no new order or inventory mutations, tenant staff/vendor cannot read raw tickets, and no refund API/authority is accidentally introduced. Test the shared dashboard under super-admin and platform admin for platform totals, tenant-admin/sales-manager for their tenant only, and operator/vendor for authorized stores only; verify server-authored section order, copy, KPI formats and arithmetic, tenant count/status and TopStores visibility, action destinations, finite renderer rejection of unknown descriptors, and cache isolation on tenant/store switch. Confirm product SKU uniqueness remains global, and store category gates remain per store. Test storeless vendor onboarding against the new tenant creation path and assert the old one-store session projection is absent. Validate request workers/jobs sequentially to catch permission-team leakage.

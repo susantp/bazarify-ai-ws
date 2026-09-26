@@ -1603,3 +1603,9 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   paired reports. M-27 now explicitly rejects Node-compatible assertion/test
   modules and requires checking `bun:test` before claiming an API is absent.
   Backend/vendor `release-next` remain unchanged; Slice F is next.
+- 2026-09-27: implemented and verified multi-tenant Slice F. Brain now records
+  the host-to-membership invariant, maps the backend/vendor/infra routes to a
+  tenant-host runbook, and pairs implementation/verification evidence. The
+  full backend route regressions traced to Core config being loaded after route
+  registration; early merge fixed the empty route-domain defect. Slice G is
+  active; no `release-next` promotion was performed.

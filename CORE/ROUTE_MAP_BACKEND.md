@@ -14,7 +14,7 @@ Laravel/PHP API work, Modules, DTOs, Octane/FrankenPHP app code, backend tests, 
 - `MAP/behavior-map.md` → Response Envelope And DTO Contract; Vendor/Admin API Surface; Consumer Domain API Surface; Route Namespace Contracts
 - `SKILLS/laravel-simplifier/SKILL.md` (every PHP edit)
 - `SKILLS/api-envelope-contract/SKILL.md` when touching response shape
-- `RUNBOOKS/octane-reload.md`, `RUNBOOKS/backend-tests-runbook.md`, `RUNBOOKS/binary-downloads.md`, `RUNBOOKS/envelope-schema-debugging.md` as relevant
+- `RUNBOOKS/octane-reload.md`, `RUNBOOKS/backend-tests-runbook.md`, `RUNBOOKS/binary-downloads.md`, `RUNBOOKS/envelope-schema-debugging.md`, `RUNBOOKS/tenant-host-resolution.md` as relevant
 - `MEMORY/DO_NOT_REPEAT.md` (backend≠docker, path guessing)
 
 ## Code Anchors

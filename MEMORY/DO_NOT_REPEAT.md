@@ -277,8 +277,9 @@ native test API.
 
 **Rule:** Use Bun's `bun:test` APIs and Bun-declared scripts for JavaScript and
 TypeScript tooling. Node-compatible test APIs are never an acceptable
-substitute, even if Bun can execute them; do not replace a Bun test with
-`node:test`, `node:assert`, or another Node module. Do not invoke Node.js or
+substitute, even if Bun can execute them. Tests must import their test and
+assertion APIs from `bun:test`; do not import `node:test`, `node:assert`,
+`node:assert/strict`, or Node's bare `assert` module. Do not invoke Node.js or
 npm/npx equivalents to inspect, test, lint, build, or format a sibling. Use
 Bun itself or read manifests as text. Check Bun's own `bun:test` API before
 claiming an assertion/test capability is missing; if an exact convenience API

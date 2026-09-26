@@ -13,6 +13,7 @@ Docker Compose service operations, infra configs, nesting layout questions, and 
 - `KNOWLEDGE/INVARIANTS.md` → Persistent-Worker Reload Parity
 - `RUNBOOKS/octane-reload.md`
 - `RUNBOOKS/backend-tests-runbook.md` when tests run in container
+- `RUNBOOKS/tenant-host-resolution.md` when changing frontend host routing
 - `MEMORY/DO_NOT_REPEAT.md` (backend≠docker)
 
 ## Code / Config Anchors
