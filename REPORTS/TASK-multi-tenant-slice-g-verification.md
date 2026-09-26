@@ -14,6 +14,9 @@ The underlying Slice F implementation passed the checks recorded in
 | Vendor typecheck / lint / build / format | Passed; lint exit code 0 |
 | Consumer regression | Bun tests 9 / 16 expectations; typecheck, lint and build passed |
 | Mobile regression | Bun-invoked Jest: 128 suites / 178 tests; typecheck and lint passed |
+| Slice G local fixture | Backend local-only seeder passed twice; PHP syntax and Pint passed |
+| Slice G vendor checks | Bun tests 22 / 69 expectations, TypeScript, lint, production build, touched-file formatting and diff check passed |
+| Slice G authenticated Browser | Tenant admin, dual-member switching, single-store vendor, and platform super-admin all passed |
 | Compose configurations | Production and development configs both validated |
 | Nginx routing config | Disposable syntax check passed; existing issuer-certificate `ssl_stapling` warnings remain |
 | Source residue | No Node test/assert imports, TODO/FIXME, placeholder path or new dead symbol in changed code |
@@ -44,29 +47,50 @@ Backend `release-next` remains
 `108104180a83595ad1fdc7888717fedf1038b3a0`; vendor `release-next` remains
 `84a2ffccd8181cf5155acebcf36f518407f514dd`. Neither was changed.
 
-## Remaining required verification
+## Slice G authenticated Browser verification
 
-Slice G is still open. The Slice E plan gate requires an authenticated Browser
-walkthrough proving: tenant-admin sees two authorized stores in tenant A; a
-dual-member user switches A/B without role or data leakage; a vendor sees only
-its owned store; and platform super-admin sees platform-wide metrics on the
-same dashboard page. The prior `vendor_ready` Browser persona has only one
-store and is not tenant-admin, so its redirect to `/` proves denial but not the
-positive gate. Slice F's Browser check only rendered the unauthenticated login
-page on a tenant-like hostname.
+The isolated local fixtures were created by
+`Modules/Tenancy/database/seeders/TenantWorkspaceBrowserVerificationSeeder.php`.
+The explicit local-only seeder was run twice successfully to verify repeatable
+setup. It is not registered with the general database seeder. The existing
+vendor Browser auth script ran through the repository-declared Bun script at
+`http://localhost:3001`; the already-running local application services were
+reused.
 
-Next action: create isolated local development fixtures for those authorized
-personas, use the existing vendor browser-auth check through Bun and the
-repository-declared script, and verify each workspace/dashboard transition.
-Do not seed or modify production data. Do not invoke Node or substitute its
-assertion/test modules. The current Browser skill's interaction bridge runs
-through a Node runtime; the Bun-only sibling tooling rule takes precedence.
-Use the repository's declared Bun browser-auth script (which uses the existing
-Playwright dependency) for this fixture-backed UI run, and record that surface
-choice as a necessary verification-path deviation from the in-app Browser
-wording in the plan.
+All four required Browser cases passed:
+
+- Tenant admin sees Alpha Store One and Alpha Store Two, with no Beta store.
+- The dual-member user opens Alpha as an operator with only its assigned store,
+  switches to Beta as sales manager, and switches back to Alpha. Each switch
+  updates the dashboard and authorized store list immediately, and the choice
+  persists after a fresh page load. No foreign store appeared in either view.
+- The vendor sees only its owned Alpha store.
+- Platform super-admin sees Platform overview, Tenant status, and Top stores on
+  the same dashboard page.
+
+The dual-member run exposed and verified a real UI defect. The shared sidebar
+used the same-route selection action as the initial workspace chooser; returning
+to `/` could leave the current Router tree on the previous tenant. The selected
+tenant `<select>` also retained its uncontrolled value across a refreshed
+Server Component tree. The sidebar now uses its own server action backed by the
+same validation routine, a small client form calls `router.refresh()` after the
+server action succeeds, and the select is keyed to the selected tenant UUID.
+The browser check waits for the live dashboard/store view to change before
+reloading to prove persisted selection.
+
+The authenticated Browser run used the existing Playwright dependency through
+the declared Bun script to keep JavaScript/TypeScript tooling and APIs on Bun;
+this is the recorded verification-path deviation from the in-app Browser
+interaction path. No Node.js command, Node test/assertion API, npm or npx was
+used for the application checks.
 
 External wildcard DNS and TLS certificate installation are not part of local
 Slice G; deployed `TENANT_BASE_DOMAIN` must match the deployment DNS/cert.
-Story-to-`release-next` promotion remains a separate approval gate and was not
-performed.
+Feature/story delivery is complete: backend feature `798b88f5285526ff72879572f8ace15083d885ec`
+is locally no-ff merged and pushed to backend `multi-tenant/main` at
+`0806e595a1e7474ac75a4400ec387063661151df`; vendor feature
+`d5f60f11df664390893da38568a1fd76595fb959` is locally no-ff merged and pushed
+to vendor `multi-tenant/main` at `88f281007e9a5a0463b3d082a8bb9cc7a52629d5`.
+Feature/story local, tracking, and live refs agree, and both story worktrees
+are clean. Backend and vendor `release-next` are unchanged; story-to-
+`release-next` promotion remains a separate approval gate.

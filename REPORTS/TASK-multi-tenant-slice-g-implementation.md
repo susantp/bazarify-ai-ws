@@ -7,7 +7,7 @@ all relevant refs, deliver verified feature commits, merge backend and vendor
 features locally into their existing story branches, and audit repository
 residue. `release-next` promotion remained outside this authorization.
 
-## Delivered commits
+## Previously delivered Slice F commits
 
 | Repository | Feature commit | Destination commit | Result |
 |---|---|---|---|
@@ -19,13 +19,54 @@ The infra `bazzarify-config` branch remains at
 `b1c69638fa203d7ec1b676718e8c539740e74e6c`. Local `mysql/` and
 `nginx/sites/main-site.conf` artifacts were not staged or changed.
 
+## Slice G feature and story delivery
+
+| Repository | Feature branch / commit | Story branch / merge commit | Result |
+|---|---|---|---|
+| Backend | `codex/multi-tenant-slice-g-browser-fixture-backend` / `798b88f5285526ff72879572f8ace15083d885ec` | `multi-tenant/main` / `0806e595a1e7474ac75a4400ec387063661151df` | Feature pushed; local no-ff merge performed; story pushed |
+| Vendor | `codex/multi-tenant-slice-g-browser-fixture-vendor` / `d5f60f11df664390893da38568a1fd76595fb959` | `multi-tenant/main` / `88f281007e9a5a0463b3d082a8bb9cc7a52629d5` | Feature pushed; local no-ff merge performed; story pushed |
+
+Local, tracking and live feature/story refs match. Both story worktrees are
+clean. Backend `release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`;
+vendor `release-next` remains `84a2ffccd8181cf5155acebcf36f518407f514dd`.
+Neither was changed.
+
 ## Bun-only enforcement
 
-Brain M-27 was clarified to name the bare Node `assert` module in addition to
-`node:assert`, `node:assert/strict`, and `node:test`. The rule requires Bun's
-declared scripts and `bun:test`; Node APIs are not equivalent fallbacks. The
-new Slice F vendor test imports only `bun:test`. No Node test/assert API was
-introduced by this slice.
+Brain M-27 and `CORE/DIRECTIVES.md` require Bun for JavaScript/TypeScript
+commands, scripts, tests and APIs. Node.js, Node modules, Node-compatible
+test/assertion substitutes, npm and npx are not fallbacks. Slice G's browser
+check uses the existing declared Bun script, Bun APIs and the repository's
+Playwright dependency. A typed Bun runtime declaration replaces the former
+Node subprocess APIs in that script.
+
+## Slice G Browser gate and UI correction
+
+Local fixture support was added in backend feature branch
+`codex/multi-tenant-slice-g-browser-fixture-backend` as an explicit,
+local-environment-only tenant workspace seeder. It is not part of the general
+database seed path. The fixture creates two tenants, scoped tenant-admin and
+vendor users, one dual-member with different roles, three stores, one assigned
+operator store, onboarding-ready vendor records, and a platform super-admin.
+
+Vendor feature branch `codex/multi-tenant-slice-g-browser-fixture-vendor` adds
+the four Browser workflows and a small client-side workspace switch form. It
+shares the existing server-side membership validation, refreshes the current
+Router tree after a successful sidebar switch, and keys the selected control to
+the current tenant so UI and session do not diverge. The initial workspace
+chooser retains its redirect to the dashboard.
+
+Residue review found each added component/action/script helper has a consumer,
+the backend fixture is explicitly invokable and local-only, both implementation
+and verification reports exist, and no session-authored TODO/FIXME, alias,
+placeholder, or Node test/assert import remains. The repository-wide strict
+unused-locals pass reports existing diagnostics in untouched editor/core/slider
+files; none are in the Slice G touched files.
+
+The final vendor change was tested on its feature branch, locally merged into
+the existing `multi-tenant/main` story branch, and pushed. Backend fixture and
+vendor Browser code are delivered at the SHAs above. Local `release-next`
+branches remain outside the scope.
 
 ## Scope boundary
 

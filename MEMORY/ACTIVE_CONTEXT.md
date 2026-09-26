@@ -1,17 +1,21 @@
 # Active Context — multi-tenant architecture
 
 Date: 2026-09-27. Current mode: APPLY. The accepted undeployed multi-tenant
-redesign is delivered through Slice F on its feature/story branches, but Slice
-G remains open because its audit found an unverified Slice E browser gate.
-Restructure affected application
-schemas/code without backfilling legacy development rows. The user's standing
+redesign is complete through Slice G on its feature/story branches. The
+authenticated Browser gate passes with isolated local fixtures; feature/story
+commits are pushed and final residue reconciliation is complete. Restructure
+affected application schemas/code without backfilling legacy development rows.
+The user's standing
 authorization covered feature commits/pushes and local no-ff merges/pushes to
 the existing `multi-tenant/main` story branches. `release-next` promotion still
 requires separate explicit approval.
 
 Slices A–E are complete. Slice E backend feature `e860daf366dfb864f182a389e9e31f9f84efc7cc`
 was locally no-ff merged and pushed to backend story `multi-tenant/main` at
-`a473dc427bb97bb3bebd6221b72acbdae2455be5`. Vendor feature
+`a473dc427bb97bb3bebd6221b72acbdae2455be5`. Slice G backend feature
+`798b88f5285526ff72879572f8ace15083d885ec` is locally no-ff merged and pushed
+to backend `multi-tenant/main` at `0806e595a1e7474ac75a4400ec387063661151df`.
+Vendor Slice G feature
 `0b837deb3af41a1566c43329a4457fe3bf607ba2` was locally no-ff merged and pushed
 to vendor story at `8ef1b5eed9622fe5b6ff909232a08bd0eb887859`. Current backend
 and vendor story checkouts are clean on those merge commits and match their
@@ -48,30 +52,34 @@ the Nginx config had already passed its disposable syntax check. The exact
 results and proof boundaries are in the paired Slice F reports.
 
 The Slice F code delivery is complete; its feature/story SHAs below are
-verified. Slice G is not complete yet: the prior vendor Browser persona could
-not prove the Slice E multi-store tenant-admin and dual-tenant switch gate, and
-the Slice F Browser smoke reached only the unauthenticated login page. Backend
-feature `a7e356fd34851eca4ec43e556d19bd48f0e6d951` was locally no-ff merged
-and pushed to `multi-tenant/main` at
-`d734feaaa8c2f03b0e044074e31ae8412019233f`. Vendor feature
-`61aa5a0aa050cea4287c35ab25211d71ab3e7794` was locally no-ff merged and pushed
-to `multi-tenant/main` at `e19d7b0bbbc4e92f7fd3e781b3110c3bff06f887`. Infra
-feature `9a9e8e65cc3061b80da3f83d13872d45d30b8925` is pushed; infra has no
-story branch, and `bazzarify-config` remains `b1c69638fa203d7ec1b676718e8c539740e74e6c`.
-The local, tracking and live feature/story refs were reconciled. Backend and
-vendor `release-next` remain `108104180a83595ad1fdc7888717fedf1038b3a0` and
-`84a2ffccd8181cf5155acebcf36f518407f514dd`; neither was promoted. Local infra
-`mysql/` and `nginx/sites/main-site.conf` remain untracked and untouched.
-Feature and story delivery are recorded in the Slice G implementation report.
-The exact remaining browser gate and next fixture-backed verification action
-are in the Slice G verification report. Do not mark the plan complete until
-that gate is closed or its code-backed reason is resolved. `release-next`
-remains the separate approval boundary.
+verified. Slice G backend feature `798b88f5285526ff72879572f8ace15083d885ec`
+is locally no-ff merged and pushed to `multi-tenant/main` at
+`0806e595a1e7474ac75a4400ec387063661151df`; vendor feature
+`d5f60f11df664390893da38568a1fd76595fb959` is locally no-ff merged and pushed
+to `multi-tenant/main` at `88f281007e9a5a0463b3d082a8bb9cc7a52629d5`.
+Feature, tracking and live refs match; both worktrees are clean. Backend
+`release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`; vendor
+`release-next` remains `84a2ffccd8181cf5155acebcf36f518407f514dd`. Neither
+was changed. Infra feature `9a9e8e65cc3061b80da3f83d13872d45d30b8925` is
+pushed; infra has no story branch, and `bazzarify-config` remains
+`b1c69638fa203d7ec1b676718e8c539740e74e6c`. Local infra `mysql/` and
+`nginx/sites/main-site.conf` remain untracked and untouched. Feature/story
+delivery is recorded in the Slice G implementation report.
+Slice G verification now covers tenant-admin multi-store visibility,
+dual-member role switching and persistence without cross-tenant store leakage,
+single-store vendor scope, and platform super-admin sections on the shared
+dashboard. A real stale in-place workspace switch was corrected in the vendor
+feature; the explicit local-only fixture seeder is idempotent. The exact
+implementation and proof are in the paired Slice G reports. The Bun-only rule
+is binding in `CORE/DIRECTIVES.md` and M-27: no Node.js commands/modules or
+Node-compatible test/assertion substitutes. Multi-tenant Slice G is complete;
+promotion to `release-next` remains a separate approval boundary.
 
 M-27 is the required Bun-only JavaScript/TypeScript rule: use declared Bun
-scripts and `bun:test`; do not use Node test/assert APIs or npm/npx/node
-equivalents. It explicitly names Node's bare `assert` module and is authoritative.
-Slice F's new vendor test imports only `bun:test`.
+scripts, Bun APIs and `bun:test`; do not use Node.js commands/modules, npm/npx,
+or Node-compatible test/assertion substitutes. If a Bun convenience is absent,
+keep code on Bun and record the limitation instead of substituting a
+compatibility API. Slice F's new vendor test imports only `bun:test`.
 
 ## Previous checkpoint — Git branch promotion guidance correction
 

@@ -8,6 +8,17 @@
 - Slice E verification uses Bun-native tests and records the remaining
   multi-store/tenant-admin Browser fixture boundary in its paired report.
 
+## 2026-09-27 — Close the authenticated multi-tenant Browser gate
+
+- Added an explicit local-only tenant workspace fixture and exercised the
+  tenant-admin, dual-member, vendor, and platform super-admin Browser flows.
+- The dual-member flow exposed a stale same-route workspace switch and a
+  stale uncontrolled selector; the vendor feature now refreshes its current
+  Router tree after the server action and keys the selector to selected tenant.
+- Reaffirmed the Bun-only command, API, script, and test rule in the active
+  plan and verification record. Node or compatibility substitutes are not a
+  fallback when a Bun convenience is absent; keep the limitation on Bun.
+
 ## 2026-09-26 — Correct current Compose and backend test guidance
 
 - Reconciled runtime commands with the current infra Compose files: load both

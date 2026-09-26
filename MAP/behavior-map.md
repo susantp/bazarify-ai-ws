@@ -23,7 +23,7 @@ Behavior to verify:
   - Vendor session authority is an encrypted httpOnly `session` cookie containing token + user UUID.
 - Auth middleware access level.
 - Unauthorized handling and redirect / session clear semantics.
-- Vendor selected workspace is stored server-side and forwarded as `X-Bazarify-Tenant` only for tenant routes; backend membership and store validation remains authoritative. Platform and buyer routes use explicit non-tenant contexts. Slice C proof: `REPORTS/TASK-multi-tenant-slice-c-verification.md`.
+- Vendor selected workspace is stored server-side and forwarded as `X-Bazarify-Tenant` only for tenant routes; backend membership and store validation remains authoritative. Sidebar switching immediately refreshes the current server-rendered workspace/dashboard and preserves the choice on a fresh request; the initial workspace chooser redirects into the dashboard. Platform and buyer routes use explicit non-tenant contexts. Slice C proof: `REPORTS/TASK-multi-tenant-slice-c-verification.md`; Slice G Browser proof: `REPORTS/TASK-multi-tenant-slice-g-verification.md`.
 - Tenant-host routing: the vendor resolves the selected workspace from the request host using the backend-provided active domain list and forwards that host as `X-Bazarify-Tenant-Host`; the backend resolves exact active, verified domain records and still requires active membership. The backend API host remains the configured internal/API route host. Slice F proof: `REPORTS/TASK-multi-tenant-slice-f-verification.md`.
 
 ## Consumer Domain API Surface
