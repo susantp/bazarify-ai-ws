@@ -113,11 +113,27 @@ Slice G — whole-ecosystem closeout and promotion. From infra root use declared
   Prettier passed. Earlier Browser smoke exercised platform and ready-vendor
   dashboard scopes. Details are in `TASK-multi-tenant-slice-d2-implementation.md`
   and `TASK-multi-tenant-slice-d2-verification.md`.
-- Next is Slice E: finish vendor workspace UX against the complete C2/D1/D2
-  contracts. After E,
-  implement Slice F tenant host routing/infra, then Slice G
-  whole-ecosystem closeout. Infra remains untouched until F. Do not promote
-  either story to `release-next` without separate approval.
+- Slice E is implemented, verified, committed and pushed. Backend feature
+  `codex/multi-tenant-slice-e-backend` is at
+  `e860daf366dfb864f182a389e9e31f9f84efc7cc`; its local no-ff story merge is
+  `a473dc427bb97bb3bebd6221b72acbdae2455be5`. Vendor feature
+  `codex/multi-tenant-slice-e-vendor` is at
+  `0b837deb3af41a1566c43329a4457fe3bf607ba2`; its local no-ff story merge is
+  `8ef1b5eed9622fe5b6ff909232a08bd0eb887859`. The current backend and vendor
+  story checkouts are clean and match tracking refs. Backend verification:
+  31 focused tests / 148 assertions, PHPStan 20/20, Pint, worker reload and
+  health. Vendor verification: 18 Bun tests / 63 expectations, TypeScript,
+  lint, production build, Prettier and Browser smoke. The Browser persona has
+  one store and no tenant-admin role, so positive multi-store/member mutation
+  UX remains a documented proof boundary. Paired Slice E reports hold details.
+- Next is Slice F: tenant host/domain resolution and infra proxy/DNS/TLS on a
+  separate infra feature branch. First reconcile refs from backend, vendor and
+  infra roots; preserve the existing infra local `mysql/` and
+  `nginx/sites/main-site.conf` artifacts. Then Slice G performs whole-ecosystem
+  closeout and residue audit. Backend `release-next` remains `1081041`, vendor
+  `release-next` remains `84a2ffc`; neither is promoted without separate
+  approval. Bun-only test/tooling requirements are binding in
+  `CORE/DIRECTIVES.md` and M-27; use `bun:test`, never Node test/assert modules.
 
 ## 8. Verification matrix and rollback
 Fixtures: platform super-admin/admin; tenant A admin/sales/operator/vendor; tenant B equivalents; one user in both A and B with different roles; two stores under A and one under B; operator assigned to only one of A's stores; buyer; inactive membership; orphan records only if a retained development dataset is converted. Test list and direct-ID reads, write denials, publication, admin-only ticket index/show/comment/review, authorized draft review-state projection, import/download, existing vendor/super-admin order fulfillment, dashboard totals/cache, category assignment, host mismatch and role switching. Assert B UUIDs never appear in A responses, that A staff cannot use B store UUID even if they know it, and that an operator cannot read an unassigned A store. Assert sales-manager/operator have no new order or inventory mutations, tenant staff/vendor cannot read raw tickets, and no refund API/authority is accidentally introduced. Test the shared dashboard under super-admin and platform admin for platform totals, tenant-admin/sales-manager for their tenant only, and operator/vendor for authorized stores only; verify server-authored section order, copy, KPI formats and arithmetic, tenant count/status and TopStores visibility, action destinations, finite renderer rejection of unknown descriptors, and cache isolation on tenant/store switch. Confirm product SKU uniqueness remains global, and store category gates remain per store. Test storeless vendor onboarding against the new tenant creation path and assert the old one-store session projection is absent. Validate request workers/jobs sequentially to catch permission-team leakage.

@@ -276,9 +276,15 @@ treated Node compatibility as an acceptable substitute for the project's
 native test API.
 
 **Rule:** Use Bun's `bun:test` APIs and Bun-declared scripts for JavaScript and
-TypeScript tooling; do not invoke Node.js or npm/npx equivalents to inspect,
-test, lint, build, or format a sibling. Use Bun itself or read manifests as
-text. During the 2026-09-26 continuation, `node -e` was mistakenly used to
-inspect the vendor scripts; no project files were changed by that command.
-The correction is to use Bun-only commands from the start. See
+TypeScript tooling. Node-compatible test APIs are never an acceptable
+substitute, even if Bun can execute them; do not replace a Bun test with
+`node:test`, `node:assert`, or another Node module. Do not invoke Node.js or
+npm/npx equivalents to inspect, test, lint, build, or format a sibling. Use
+Bun itself or read manifests as text. Check Bun's own `bun:test` API before
+claiming an assertion/test capability is missing; if an exact convenience API
+is absent, keep the test on `bun:test` and report the limitation rather than
+importing a Node compatibility module or inventing a package substitute.
+During the 2026-09-26 continuation, `node -e` was mistakenly used to inspect
+the vendor scripts; no project files were changed by that command. The
+correction is to use Bun-only commands from the start. See
 `CORE/DIRECTIVES.md` and `RUNBOOKS/local-sibling-runtime.md`.

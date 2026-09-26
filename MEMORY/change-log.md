@@ -1,5 +1,13 @@
 # Memory Change Log
 
+## 2026-09-26 — Enforce native Bun test APIs in multi-tenant work
+
+- Corrected M-27 and the active task checkpoint: JavaScript and TypeScript
+  testing uses Bun's `bun:test`; Node-compatible test APIs are not acceptable
+  replacements even when Bun can execute them.
+- Slice E verification uses Bun-native tests and records the remaining
+  multi-store/tenant-admin Browser fixture boundary in its paired report.
+
 ## 2026-09-26 — Correct current Compose and backend test guidance
 
 - Reconciled runtime commands with the current infra Compose files: load both
@@ -1588,3 +1596,10 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   Backend scoped tests, PHPStan and Pint pass; vendor Bun tests, lint, build
   and formatting pass. The remaining sequence is E, F, then G. Recorded an
   accidental `node -e` script inspection in M-27 as a Bun-only process lapse.
+
+- 2026-09-27: corrected the multi-tenant active checkpoint from Slice E to
+  Slice F after reconciling backend/vendor story refs. Slice E feature and
+  story merge SHAs and its Browser proof boundary are now in the plan and
+  paired reports. M-27 now explicitly rejects Node-compatible assertion/test
+  modules and requires checking `bun:test` before claiming an API is absent.
+  Backend/vendor `release-next` remain unchanged; Slice F is next.

@@ -1,31 +1,46 @@
 # Active Context — multi-tenant architecture
 
-Date: 2026-09-26. Current mode: APPLY. Continue the accepted undeployed
-multi-tenant redesign; replace affected schema/code without backfilling legacy
-development rows, and keep infra/host routing deferred to Slice F. Feature
-commits and local no-ff story merges/pushes are authorized by the user;
-`release-next` promotion still requires separate approval.
+Date: 2026-09-27. Current mode: APPLY. Continue the accepted undeployed
+multi-tenant redesign through Slice G. Restructure affected application
+schemas/code without backfilling legacy development rows; infra/host routing
+is Slice F. Feature commits/pushes and local no-ff merges/pushes into the
+existing `multi-tenant/main` story branches are authorized. `release-next`
+promotion still requires separate explicit approval.
 
-Slices A–D1 are complete. D2 implementation and verification are complete on backend
-`codex/multi-tenant-slice-d2-backend` and vendor
-`codex/multi-tenant-slice-d2-vendor`, both checked out from their verified
-story tips: backend `72d35f27eef0bd5e30922b7fc06051a3839d7a85`, vendor
-`01576b78993beea4eee86c35348e5e7a7fa9704e`. D2 changes are uncommitted on
-both feature worktrees. Backend covers scoped order reads and fulfillment
-authorization plus platform/tenant/store dashboard aggregates and its finite
-SDUI producer. Vendor covers the strict dashboard surface schema, renderer,
-and safe route mapping. All vendor tests now use Bun's `bun:test`. Fresh D2
-verification passed: Bun tests 14/14, vendor lint and production build,
-Prettier, backend focused tests 15/15 (113 assertions), PHPStan 20/20 and Pint.
-The earlier Browser walkthrough covered platform and ready-vendor dashboards;
-the mapped order links target the existing `/orders` routes. FrankenPHP workers
-were reloaded and `/health` returned 200. The paired D2 reports record details.
+Slices A–E are complete. Slice E backend feature `e860daf366dfb864f182a389e9e31f9f84efc7cc`
+was locally no-ff merged and pushed to backend story `multi-tenant/main` at
+`a473dc427bb97bb3bebd6221b72acbdae2455be5`. Vendor feature
+`0b837deb3af41a1566c43329a4457fe3bf607ba2` was locally no-ff merged and pushed
+to vendor story at `8ef1b5eed9622fe5b6ff909232a08bd0eb887859`. Current backend
+and vendor story checkouts are clean on those merge commits and match their
+tracking refs. Backend `release-next` remains
+`108104180a83595ad1fdc7888717fedf1038b3a0`; vendor `release-next` remains
+`84a2ffccd8181cf5155acebcf36f518407f514dd`.
 
-The Bun-only policy is recorded in `CORE/DIRECTIVES.md`,
-`RUNBOOKS/local-sibling-runtime.md`, and mistake entry M-27. I also violated
-that rule once in this continuation by using `node -e` to inspect package
-scripts; that did not change project files, and the lapse is recorded in M-27.
-D2 backend feature `ccf4f92affc1e88d4b54c84d468eb5b464d2152c` is merged into backend story `multi-tenant/main` at `ae09345bdfdbcaad41c617a772caa426dac8cf6b`; vendor feature `44f480d6d8ec8f302c65c7c562c20d1d91cbeab3` is merged into vendor story `multi-tenant/main` at `82272f9e770b7e82b0d199685b5cb1b0bbd99358`. Local, tracking and live refs match and both story worktrees are clean. User clarified this task is authorized through feature commits/pushes and story merges; stop only before `release-next` promotion. Next create Slice E from verified vendor story and continue E, F, G. Backend `release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`; vendor `release-next` remains `84a2ffccd8181cf5155acebcf36f518407f514dd`.
+Slice E backend adds authorized store filters to dashboard, orders and
+products. Vendor adds role-derived capability guards, workspace/store
+selection and tenant-member management. Verification is recorded in the
+paired Slice E reports: 31 backend tests / 148 assertions, PHPStan 20/20,
+Pint and worker health; vendor 18 Bun tests / 63 expectations, lint, TypeScript,
+production build, Browser smoke and touched-file formatting passed. The ready
+vendor Browser persona is not a tenant admin and has one store, so successful
+multi-store/member mutation UX was not positively Browser-tested. The existing
+port 3001 server was left alone; the declared Bun start script on port 3002
+verified built routes. No Node test/assert APIs or Node/npm/npx sibling
+commands are acceptable; use Bun scripts and `bun:test` only. The clarification
+is durable in `CORE/DIRECTIVES.md`, `RUNBOOKS/local-sibling-runtime.md`, and
+M-27.
+
+Next: Slice F. Reconcile backend/vendor story refs and the infra feature base
+from their own roots before branching. Add tenant domain/host resolution,
+reserved-host and trusted-forwarding protections, centrally remove the
+hardcoded `{subdomain}.larashops.local` assumption, then update active infra
+proxy/DNS/TLS config on its own feature branch. Infra currently remains on
+`bazzarify-config` at `b1c69638fa203d7ec1b676718e8c539740e74e6c`; local untracked
+`mysql/` and `nginx/sites/main-site.conf` artifacts must remain untouched unless
+proven tracked/owned by this slice. Slice G is whole-ecosystem regression,
+residue audit and final story reconciliation. Do not promote to `release-next`
+without separate approval.
 
 ## Previous checkpoint — Git branch promotion guidance correction
 
