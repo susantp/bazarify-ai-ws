@@ -63,12 +63,18 @@ Slice G — whole-ecosystem closeout and promotion. From infra root use declared
 - Slice A is complete: backend and vendor feature/story branch bases were
   reconciled from their own roots.
 - Slice B implementation and verification are complete in the backend feature
-  worktree. Its feature commit and local story merge are the next actions.
+  worktree and pushed to backend feature `codex/multi-tenant-slice-b-schema`
+  at `cffe44377a687f6188fd4574310db4c8fd453b08`. Its no-ff merge is pushed to
+  backend story `multi-tenant/main` at `b6ff49b64f5a1ebd7163eaec63615b284e9a6223`.
 - Backend PostgreSQL was reset/reseeded from the canonical schema; no legacy
   tenant rows were backfilled. The verified report pair records the exact
   commands, outcomes and remaining boundary.
-- Slice C is next. Infra remains deferred to Slice F, and no story has been
-  promoted to `release-next`.
+- Slice C is next on local feature branches `codex/multi-tenant-slice-c-backend`
+  and `codex/multi-tenant-slice-c-vendor`, based on backend story `b6ff49b` and
+  vendor story `84a2ffc`. The C1/C2 audit is complete; no Slice C source edits
+  have started. Backend context and vendor session/header transport must be
+  verified together before merge. Infra remains deferred to Slice F, and no
+  story has been promoted to `release-next`.
 
 ## 8. Verification matrix and rollback
 Fixtures: platform super-admin/admin; tenant A admin/sales/operator/vendor; tenant B equivalents; one user in both A and B with different roles; two stores under A and one under B; operator assigned to only one of A's stores; buyer; inactive membership; orphan records only if a retained development dataset is converted. Test list and direct-ID reads, write denials, publication, admin-only ticket index/show/comment/review, authorized draft review-state projection, import/download, existing vendor/super-admin order fulfillment, dashboard totals/cache, category assignment, host mismatch and role switching. Assert B UUIDs never appear in A responses, that A staff cannot use B store UUID even if they know it, and that an operator cannot read an unassigned A store. Assert sales-manager/operator have no new order or inventory mutations, tenant staff/vendor cannot read raw tickets, and no refund API/authority is accidentally introduced. Test the shared dashboard under super-admin and platform admin for platform totals, tenant-admin/sales-manager for their tenant only, and operator/vendor for authorized stores only; verify server-authored section order, copy, KPI formats and arithmetic, tenant count/status and TopStores visibility, action destinations, finite renderer rejection of unknown descriptors, and cache isolation on tenant/store switch. Confirm product SKU uniqueness remains global, and store category gates remain per store. Test storeless vendor onboarding against the new tenant creation path and assert the old one-store session projection is absent. Validate request workers/jobs sequentially to catch permission-team leakage.
