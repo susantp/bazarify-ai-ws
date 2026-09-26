@@ -31,6 +31,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-23: Repeating obsolete mobile simulator and Metro recovery steps
 - M-24: Carrying forward superseded mobile lint failures
 - M-25: Pushing a feature ref directly to story and release destinations
+- M-27: Replacing Bun test APIs with Node test/assert modules
 
 ---
 
@@ -267,3 +268,17 @@ and the cited helper does not exist.
 names. Use the commands in `CORE/SOURCE_OF_TRUTH.md`,
 `CORE/ROUTE_MAP_INFRA.md`, and the relevant runbook. Do not assume
 `prepare_context.sh` exists.
+
+## M-27: Replacing Bun test APIs with Node test/assert modules
+
+**Mistake:** Added `node:test` and `node:assert` to tests run by Bun, then
+treated Node compatibility as an acceptable substitute for the project's
+native test API.
+
+**Rule:** Use Bun's `bun:test` APIs and Bun-declared scripts for JavaScript and
+TypeScript tooling; do not invoke Node.js or npm/npx equivalents to inspect,
+test, lint, build, or format a sibling. Use Bun itself or read manifests as
+text. During the 2026-09-26 continuation, `node -e` was mistakenly used to
+inspect the vendor scripts; no project files were changed by that command.
+The correction is to use Bun-only commands from the start. See
+`CORE/DIRECTIVES.md` and `RUNBOOKS/local-sibling-runtime.md`.

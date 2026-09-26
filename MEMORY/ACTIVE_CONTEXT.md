@@ -1,20 +1,31 @@
-# Active Context — multi tenant architecture planning
+# Active Context — multi-tenant architecture
 
-Date: 2026-09-26. Current mode: APPLY. The accepted scope is the undeployed multi-tenant redesign across affected application siblings: rewrite affected schema/code, discard legacy development rows without backfill, remove superseded paths, and defer infra/host routing to Slice F. The user authorized remaining slice feature commits/pushes and local no-ff merges/pushes into `multi-tenant/main`; separate approval is required before any `release-next` promotion.
+Date: 2026-09-26. Current mode: APPLY. Continue the accepted undeployed
+multi-tenant redesign; replace affected schema/code without backfilling legacy
+development rows, and keep infra/host routing deferred to Slice F. Feature
+commits and local no-ff story merges/pushes are authorized by the user;
+`release-next` promotion still requires separate approval.
 
-Fresh origin fetch on 2026-09-26 confirmed backend story/local/tracking at
-`72d35f27eef0bd5e30922b7fc06051a3839d7a85` and `release-next` local/tracking at
-`108104180a83595ad1fdc7888717fedf1038b3a0`; vendor story/local/tracking at
-`01576b78993beea4eee86c35348e5e7a7fa9704e` and `release-next` at
-`84a2ffccd8181cf5155acebcf36f518407f514dd`. Both story checkouts were clean.
-D2 feature branches are now checked out from those verified story tips:
-backend `codex/multi-tenant-slice-d2-backend`, vendor
-`codex/multi-tenant-slice-d2-vendor`. No application edits have started.
-Current Brain Compose/test guidance was reconciled with the active infra files;
-see the current `CORE/ROUTE_MAP_INFRA.md` and runbooks. These Brain edits are
-in progress and not yet committed.
+Slices A–D1 are complete. D2 implementation and verification are complete on backend
+`codex/multi-tenant-slice-d2-backend` and vendor
+`codex/multi-tenant-slice-d2-vendor`, both checked out from their verified
+story tips: backend `72d35f27eef0bd5e30922b7fc06051a3839d7a85`, vendor
+`01576b78993beea4eee86c35348e5e7a7fa9704e`. D2 changes are uncommitted on
+both feature worktrees. Backend covers scoped order reads and fulfillment
+authorization plus platform/tenant/store dashboard aggregates and its finite
+SDUI producer. Vendor covers the strict dashboard surface schema, renderer,
+and safe route mapping. All vendor tests now use Bun's `bun:test`. Fresh D2
+verification passed: Bun tests 14/14, vendor lint and production build,
+Prettier, backend focused tests 15/15 (113 assertions), PHPStan 20/20 and Pint.
+The earlier Browser walkthrough covered platform and ready-vendor dashboards;
+the mapped order links target the existing `/orders` routes. FrankenPHP workers
+were reloaded and `/health` returned 200. The paired D2 reports record details.
 
-Slices A–D1 are complete. Backend story `multi-tenant/main` is `72d35f27eef0bd5e30922b7fc06051a3839d7a85`, matching local, tracking, and live refs. D1 feature `codex/multi-tenant-slice-d1-backend` is `4eb74e95196b5eaac69bed2cb16742f917490888`. Backend Slice C feature is `5efce03278837a7fa78056fd1555b83ebdf7165d`. Vendor story `multi-tenant/main` is `01576b78993beea4eee86c35348e5e7a7fa9704e`, matching local, tracking, and live refs; vendor Slice C feature is `7d3ade4c14667cb3667fad9b1aa52cbeaeeaac30`. Backend and vendor story worktrees are clean. Backend/vendor `release-next` remain unchanged at `108104180a83595ad1fdc7888717fedf1038b3a0` and `84a2ffccd8181cf5155acebcf36f518407f514dd`. Slice D1 scopes product, draft, import, media, category assignment and store selection through selected tenant authority; full backend suite: 335 passed, 3 skipped, 1,774 assertions; PHPStan 20/20; Pint on changed paths passed; Octane workers reloaded. Paired D1 evidence is in `TASK-multi-tenant-slice-d1-implementation.md` and `TASK-multi-tenant-slice-d1-verification.md`. Next: Slice D2 scoped orders, fulfillment, inventory, and the backend-authored dashboard surface, coordinated with its vendor schema/renderer contract slice. Do not promote to `release-next` without explicit approval. Brain is the original report authority; Drive copies are user-managed.
+The Bun-only policy is recorded in `CORE/DIRECTIVES.md`,
+`RUNBOOKS/local-sibling-runtime.md`, and mistake entry M-27. I also violated
+that rule once in this continuation by using `node -e` to inspect package
+scripts; that did not change project files, and the lapse is recorded in M-27.
+D2 backend feature `ccf4f92affc1e88d4b54c84d468eb5b464d2152c` is merged into backend story `multi-tenant/main` at `ae09345bdfdbcaad41c617a772caa426dac8cf6b`; vendor feature `44f480d6d8ec8f302c65c7c562c20d1d91cbeab3` is merged into vendor story `multi-tenant/main` at `82272f9e770b7e82b0d199685b5cb1b0bbd99358`. Local, tracking and live refs match and both story worktrees are clean. User clarified this task is authorized through feature commits/pushes and story merges; stop only before `release-next` promotion. Next create Slice E from verified vendor story and continue E, F, G. Backend `release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`; vendor `release-next` remains `84a2ffccd8181cf5155acebcf36f518407f514dd`.
 
 ## Previous checkpoint — Git branch promotion guidance correction
 

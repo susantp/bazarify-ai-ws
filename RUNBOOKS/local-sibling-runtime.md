@@ -49,6 +49,15 @@ under-construction proxy landing page. Those responses still confirm that the
 correct processes are bound; API and authenticated route checks must target
 their actual paths.
 
+## Bun-only JavaScript and TypeScript tooling
+
+Use each sibling's declared Bun scripts (`bun run <script>`), `bunx` for
+package executables, and Bun's built-in test API from `bun:test`. Do not replace
+these with `node`, `node:test`, `node:assert`, `npm`, or `npx`; Node-compatible
+imports inside the application do not authorize switching the project's
+tooling or test runner. Keep Bun test files outside Next.js production
+typechecking when its compiler cannot resolve Bun's test-only module.
+
 ## Native app endpoint selection
 
 The local-only `/Users/apache/techbizz/bazzarify/src/mobile/.env` is the configuration

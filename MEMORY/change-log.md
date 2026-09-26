@@ -1577,3 +1577,14 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   edit URL after hydration and showed Step 2 current, the saved setup summary,
   `Step 2 of 5 · 1 completed · 4 remaining`, and `Draft resumed`; console
   errors were zero after the check. No standalone state machine was added.
+
+- 2026-09-26: clarified the Bun-only TypeScript tooling rule after D2 tests
+  used Node's test/assert modules. Bun-run tests now use `bun:test`; detailed
+  guidance is in `RUNBOOKS/local-sibling-runtime.md` and the incident entry is
+  M-27 in `MEMORY/DO_NOT_REPEAT.md`.
+- 2026-09-26: verified, committed and pushed multi-tenant Slice D2, then
+  locally no-ff merged/pushed backend story `ae09345` and vendor story
+  `82272f9`; live refs match and both `release-next` refs remain unchanged.
+  Backend scoped tests, PHPStan and Pint pass; vendor Bun tests, lint, build
+  and formatting pass. The remaining sequence is E, F, then G. Recorded an
+  accidental `node -e` script inspection in M-27 as a Bun-only process lapse.

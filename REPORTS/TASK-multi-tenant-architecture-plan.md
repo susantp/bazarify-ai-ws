@@ -96,11 +96,28 @@ Slice G — whole-ecosystem closeout and promotion. From infra root use declared
   tenant authority, and requires an explicit target store for backup restore.
   Evidence: `TASK-multi-tenant-slice-d1-implementation.md` and
   `TASK-multi-tenant-slice-d1-verification.md`.
-- Next: Slice D2, scoped orders, fulfillment, inventory, and the backend-authored
-  dashboard surface. Preserve the boundaries in sections 4–5; deliver the
-  backend dashboard producer with its vendor schema/renderer as one contract
-  sub-slice. Infra remains deferred to Slice F. Do not promote either story to
-  `release-next` without separate approval.
+- Slice D2 implementation and verification are complete on the backend and
+  vendor feature branches. Backend feature commit
+  `ccf4f92affc1e88d4b54c84d468eb5b464d2152c` and vendor feature commit
+  `44f480d6d8ec8f302c65c7c562c20d1d91cbeab3` are pushed and match their live
+  origin refs. Backend feature `ccf4f92` was locally no-ff merged and pushed to
+  backend story `multi-tenant/main` at `ae09345bdfdbcaad41c617a772caa426dac8cf6b`;
+  vendor feature `44f480d` was locally no-ff merged and pushed to vendor story
+  `multi-tenant/main` at `82272f9e770b7e82b0d199685b5cb1b0bbd99358`. Both local,
+  tracking and live refs match. Backend changes scope order
+  reads and fulfillment authority and produce a finite platform/tenant/store
+  dashboard surface. Vendor validates and renders that backend-authored surface
+  and routes its actions to existing order pages. Verification: backend
+  focused tests 15 passed / 113 assertions, PHPStan 20/20, Pint passed; vendor
+  Bun tests 14 passed / 27 expectations, lint and production build passed,
+  Prettier passed. Earlier Browser smoke exercised platform and ready-vendor
+  dashboard scopes. Details are in `TASK-multi-tenant-slice-d2-implementation.md`
+  and `TASK-multi-tenant-slice-d2-verification.md`.
+- Next is Slice E: finish vendor workspace UX against the complete C2/D1/D2
+  contracts. After E,
+  implement Slice F tenant host routing/infra, then Slice G
+  whole-ecosystem closeout. Infra remains untouched until F. Do not promote
+  either story to `release-next` without separate approval.
 
 ## 8. Verification matrix and rollback
 Fixtures: platform super-admin/admin; tenant A admin/sales/operator/vendor; tenant B equivalents; one user in both A and B with different roles; two stores under A and one under B; operator assigned to only one of A's stores; buyer; inactive membership; orphan records only if a retained development dataset is converted. Test list and direct-ID reads, write denials, publication, admin-only ticket index/show/comment/review, authorized draft review-state projection, import/download, existing vendor/super-admin order fulfillment, dashboard totals/cache, category assignment, host mismatch and role switching. Assert B UUIDs never appear in A responses, that A staff cannot use B store UUID even if they know it, and that an operator cannot read an unassigned A store. Assert sales-manager/operator have no new order or inventory mutations, tenant staff/vendor cannot read raw tickets, and no refund API/authority is accidentally introduced. Test the shared dashboard under super-admin and platform admin for platform totals, tenant-admin/sales-manager for their tenant only, and operator/vendor for authorized stores only; verify server-authored section order, copy, KPI formats and arithmetic, tenant count/status and TopStores visibility, action destinations, finite renderer rejection of unknown descriptors, and cache isolation on tenant/store switch. Confirm product SKU uniqueness remains global, and store category gates remain per store. Test storeless vendor onboarding against the new tenant creation path and assert the old one-store session projection is absent. Validate request workers/jobs sequentially to catch permission-team leakage.
@@ -110,7 +127,7 @@ Development rollout: rewrite the canonical migrations, models, factories, seeder
 ## 9. Documentation impact, boundaries, and decisions
 Update Brain KNOWLEDGE/INVARIANTS.md, MAP/behavior-map.md, backend/vendor/consumer route maps as needed, active context, tenant runbook, API contract notes and implementation/verification reports in their authoritative homes after verified code changes. Do not create a duplicate plan authority; this plan is authoritative in Brain REPORTS/. Architecture checklist: preserve backend as authority, vendor as UI/BFF, consumer as buyer BFF, mobile as buyer client; retain global catalog metadata and existing product/checkout contracts; keep infra orchestration distinct; avoid a second tenancy framework.
 
-Implementation decisions are locked in sections 4, 5 and 12 under the user's 2026-09-26 instruction to use code-grounded least privilege: tenant-admin manages membership and named-vendor store onboarding; sales-manager and operator begin with scoped reads only; vendor retains existing owned-store writes; raw tickets remain admin-only; no new refund action exists; and the shared dashboard becomes a finite backend-authored surface. Store-category grants, metadata, publication and ticket review retain their present platform policies. Old development rows may be discarded; do not preserve or convert them. Operators require explicit store assignment. Slice B and Slice C are implemented and merged into their respective story branches; Slice D1 is next. If the user explicitly hands implementation to Luna, follow these defaults and escalate only actual code drift or a failed installed-Spatie-v6 proof, not invent role powers.
+Implementation decisions are locked in sections 4, 5 and 12 under the user's 2026-09-26 instruction to use code-grounded least privilege: tenant-admin manages membership and named-vendor store onboarding; sales-manager and operator begin with scoped reads only; vendor retains existing owned-store writes; raw tickets remain admin-only; no new refund action exists; and the shared dashboard becomes a finite backend-authored surface. Store-category grants, metadata, publication and ticket review retain their present platform policies. Old development rows may be discarded; do not preserve or convert them. Operators require explicit store assignment. Slices B, C, D1 and D2 are implemented, verified and merged into their existing story branches. User clarified that this task is authorized through feature commits/pushes and story merges; stop only before promotion to `release-next`. If the user explicitly hands implementation to Luna, follow these defaults and escalate only actual code drift or a failed installed-Spatie-v6 proof, not invent role powers.
 
 ## 10. Source anchors
 Code roots from Brain CORE/SOURCE_OF_TRUTH.md. Backend anchors: Modules/AuthManagement/{app/Models/User.php,app/Enums/RoleType.php,database/migrations/2024_07_01_033203_create_permission_tables.php}; config/permission.php; Modules/Vendor/{app/Models/Store.php,app/Http/Controllers/Store/StoreController.php}; Modules/ProductManagement/{app/Policies/ProductPolicy.php,app/Policies/ProductDraftPolicy.php,app/Policies/ProductImportPolicy.php,app/Models/ProductDraft.php,app/Services/StoreCategoryAuthorityService.php}; Modules/OrderManagement/app/{Policies/OrderPolicy.php,Http/Controllers/OrderController.php}; Modules/Dashboard/app/Services/{Scope/DashboardScope.php,DashboardAccess.php}; Modules/AdminWorkflow/app/{Models/AdminTicket.php,Policies/AdminTicketPolicy.php}. Vendor anchors: src/proxy.ts, src/modules/core/lib/proxy/notFoundRules.ts, src/modules/auth/domain/schemas/UserSchema.ts, src/modules/vendor/domain/requireVendorStoreGuard.ts, src/app/(auth)/*. Consumer anchors: src/app/api/v1/consumers/* and src/modules/core/utils/axios.util.ts. Mobile anchor: modules/core/configs/app.ts. Infra anchors: docker-compose.yaml and nginx/sites/frontend.conf. Installed Spatie 6.25.0 migration stub and registrar inspected locally; official Teams behavior: https://spatie.be/docs/laravel-permission/v8/basic-usage/teams-permissions (version difference must be reconciled against installed v6 before coding).

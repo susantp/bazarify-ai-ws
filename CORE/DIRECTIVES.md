@@ -26,6 +26,7 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 - Distilled knowledge under `KNOWLEDGE/distilled/` must reference source reports; it is navigation, not evidence replacement.
 - Do not modify application code unless the task explicitly requires sibling code work.
 - Runtime startup must use the target sibling's declared `package.json` scripts; pass port overrides through those scripts and do not invent parallel startup commands. See `RUNBOOKS/local-sibling-runtime.md`.
+- JavaScript/TypeScript sibling tooling and tests use Bun only (`bun run`, `bunx`, `bun:test`); do not substitute Node.js test modules or npm/npx/node command equivalents.
 
 ## Task Lifecycle
 
