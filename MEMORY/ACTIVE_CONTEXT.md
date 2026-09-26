@@ -1,11 +1,12 @@
 # Active Context — multi-tenant architecture
 
-Date: 2026-09-27. Current mode: APPLY. Continue the accepted undeployed
-multi-tenant redesign through Slice G. Restructure affected application
-schemas/code without backfilling legacy development rows; infra/host routing
-is Slice F. Feature commits/pushes and local no-ff merges/pushes into the
-existing `multi-tenant/main` story branches are authorized. `release-next`
-promotion still requires separate explicit approval.
+Date: 2026-09-27. Current mode: APPLY closeout. The accepted undeployed
+multi-tenant redesign through Slice G is implemented, verified, and delivered
+to its existing feature/story branches. Restructure affected application
+schemas/code without backfilling legacy development rows. The user's standing
+authorization covered feature commits/pushes and local no-ff merges/pushes to
+the existing `multi-tenant/main` story branches. `release-next` promotion still
+requires separate explicit approval.
 
 Slices A–E are complete. Slice E backend feature `e860daf366dfb864f182a389e9e31f9f84efc7cc`
 was locally no-ff merged and pushed to backend story `multi-tenant/main` at
@@ -31,8 +32,8 @@ commands are acceptable; use Bun scripts and `bun:test` only. The clarification
 is durable in `CORE/DIRECTIVES.md`, `RUNBOOKS/local-sibling-runtime.md`, and
 M-27.
 
-Slice F is implemented and verified in the active backend/vendor/infra feature
-worktrees. The previous full backend run found 14 route-argument failures
+Slice F implementation and verification are recorded in the paired reports.
+The previous full backend run found 14 route-argument failures
 because `core.api_route_domain` was merged during Core `boot()`, after route
 providers had already registered empty-domain routes. The existing Core
 `register()` now merges the module config first. All 14 route regressions pass;
@@ -45,14 +46,23 @@ and Mobile Bun-invoked Jest/types/lint pass. Both Compose configs validate, and
 the Nginx config had already passed its disposable syntax check. The exact
 results and proof boundaries are in the paired Slice F reports.
 
-Current next action: finish Slice G's residue and ref reconciliation, then
-commit/push each feature branch and locally no-ff merge/push backend and vendor
-to their existing `multi-tenant/main` story branches. Infra remains its own
-feature branch because no infra story branch exists. Preserve untracked local
-infra `mysql/` and `nginx/sites/main-site.conf`; do not stage them. Backend
-`release-next` is `1081041`, vendor `release-next` is `84a2ffc`; do not promote
-without separate approval. JavaScript/TypeScript project tests/tooling remain
-Bun-only; M-27 and `CORE/DIRECTIVES.md` are authoritative.
+Slice G closeout is complete. Backend feature `a7e356fd34851eca4ec43e556d19bd48f0e6d951`
+was locally no-ff merged and pushed to `multi-tenant/main` at
+`d734feaaa8c2f03b0e044074e31ae8412019233f`. Vendor feature
+`61aa5a0aa050cea4287c35ab25211d71ab3e7794` was locally no-ff merged and pushed
+to `multi-tenant/main` at `e19d7b0bbbc4e92f7fd3e781b3110c3bff06f887`. Infra
+feature `9a9e8e65cc3061b80da3f83d13872d45d30b8925` is pushed; infra has no
+story branch, and `bazzarify-config` remains `b1c69638fa203d7ec1b676718e8c539740e74e6c`.
+The local, tracking and live feature/story refs were reconciled. Backend and
+vendor `release-next` remain `108104180a83595ad1fdc7888717fedf1038b3a0` and
+`84a2ffccd8181cf5155acebcf36f518407f514dd`; neither was promoted. Local infra
+`mysql/` and `nginx/sites/main-site.conf` remain untracked and untouched.
+Implementation and verification are in the paired Slice G reports.
+
+M-27 is the required Bun-only JavaScript/TypeScript rule: use declared Bun
+scripts and `bun:test`; do not use Node test/assert APIs or npm/npx/node
+equivalents. It explicitly names Node's bare `assert` module and is authoritative.
+Slice F's new vendor test imports only `bun:test`.
 
 ## Previous checkpoint — Git branch promotion guidance correction
 

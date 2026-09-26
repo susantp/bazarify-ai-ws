@@ -1609,3 +1609,11 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   full backend route regressions traced to Core config being loaded after route
   registration; early merge fixed the empty route-domain defect. Slice G is
   active; no `release-next` promotion was performed.
+- 2026-09-27: completed multi-tenant Slice G closeout. Backend and vendor
+  Slice F features were locally no-ff merged into their existing
+  `multi-tenant/main` branches, pushed, and reconciled against live refs. Infra
+  was pushed on its feature branch; local MySQL/Nginx operator files remained
+  unstaged. No `release-next` branch was promoted. M-27 now explicitly bans
+  Node's bare `assert` module as well as `node:assert`/`node:test`; Slice F's
+  vendor test uses `bun:test`. See paired Slice G implementation/verification
+  reports.
