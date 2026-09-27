@@ -197,6 +197,11 @@ verified in the following section.
 - Both QA sessions were signed out and all temporary fixture data was removed.
   Final local DB counts for their user/store/tenant/membership/domain/
   onboarding/role/permission/category/assignment/token records are zero.
+  During fixture recovery, cleanup had removed the solo QA account's platform
+  VENDOR role, which correctly made bootstrap unavailable and emptied the
+  selector. The role was restored only on the two isolated QA users before the
+  successful Browser runs. A final audit also removed a prior soft-deleted
+  solo attempt and four leftover QA auth tokens; no fixture residue remains.
 - Backend feature commit `82ff9a63ccfe20920ab45ea35979e6a0de3502c3` was
   locally merged with `--no-ff` into story `multi-tenant/main` at
   `716a1adecab22b7c729704352093e8eddbd7726f` and pushed through that local
