@@ -16,17 +16,25 @@ match, and the backend worktree is clean. Focused verification passed 3 tests /
 110 assertions, covering buyer payload omission and raw-ticket denial with no
 mutation. Backend `release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`.
 
-Next: R4 full cross-repository verification, requirement-to-evidence matrix,
-residue audit and infra/Consumer delivery reconciliation. Promotion to any
-`release-next` remains blocked pending that work and separate approval.
+Next: R4 final requirement-to-evidence matrix and residue audit, then
+backend/vendor story-to-`release-next` gates. Consumer image feature
+`4d3eb129055319f5ae234fd9b31dd95b8456df2c` was approved, locally merged with
+`--no-ff`, and pushed to Consumer `release-next` at
+`3b063529efc8b312edab2bdb02f99bae8fc2db8e`; local, tracking, and live refs
+match, the feature is an ancestor, and the worktree is clean. Post-merge Bun
+tests (9 / 16 expectations), typecheck, production build, and ARM image build
+passed; lint had 0 errors and 29 warnings.
 Paired execution evidence is in the remediation implementation and
 verification reports.
 
 Infra host/image support remains on `codex/multi-tenant-slice-f-infra` at
-`ebff74445bfdda4619d41e1fb5bde2117a360d1d`; Consumer image support remains on
-`codex/consumer-image-build-fix` at
-`4d3eb129055319f5ae234fd9b31dd95b8456df2c`. Promotion remains blocked and
-requires separate explicit approval only after remediation verification.
+`ebff74445bfdda4619d41e1fb5bde2117a360d1d`; local `bazzarify-config` and its
+tracking ref are at `b1c69638fa203d7ec1b676718e8c539740e74e6c`. Both Compose
+configurations and the image-helper shell syntax pass. Its worktree still has
+the preserved operator artifacts `mysql/` and `nginx/sites/main-site.conf`;
+they are untracked and untouched. Infra feature-to-`bazzarify-config` merge
+requires separate approval. Backend/vendor `release-next` promotions also
+remain separate approval gates.
 
 ## Previous checkpoint — multi-tenant architecture
 

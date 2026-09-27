@@ -77,6 +77,14 @@ be claimed.
   is clean. R3 changes only tests: public buyer payloads retain their store
   identity while omitting tenant/staff projections, and raw tickets remain
   inaccessible and unmodified by vendor and tenant staff.
-- R4 is next: full cross-repository verification and delivery reconciliation.
-  `release-next` promotion requires separate approval after the complete plan
-  gate.
+- During R4, Consumer image feature `4d3eb129055319f5ae234fd9b31dd95b8456df2c`
+  was approved and locally merged with `--no-ff` into Consumer `release-next`
+  at `3b063529efc8b312edab2bdb02f99bae8fc2db8e`, then pushed. Local,
+  tracking and live refs match, and the source feature is an ancestor. The
+  merged Consumer tests, typecheck, production build and ARM image build
+  passed; lint reported 0 errors and 29 warnings.
+- R4 continues with infra delivery reconciliation and the full
+  requirement-to-evidence/residue gate. Infra feature
+  `codex/multi-tenant-slice-f-infra` remains separate from `bazzarify-config`
+  and needs its own approval before a local destination merge. Backend/vendor
+  story-to-`release-next` promotions remain separate approval gates.

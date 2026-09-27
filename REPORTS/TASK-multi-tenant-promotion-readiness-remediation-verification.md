@@ -2,8 +2,10 @@
 
 ## Problem statement
 
-Verify remediation slices R1–R3 and record their story merges. This report does
-not claim the overall remediation or release promotion is complete.
+Verify remediation slices R1–R3 and record their story merges, then track the
+R4 cross-repository checks and authorized Consumer release promotion. This
+report does not claim the overall remediation or release promotion is
+complete.
 
 ## Confirmed facts
 
@@ -86,7 +88,39 @@ not claim the overall remediation or release promotion is complete.
 
 ## Residual risks and remaining work
 
-- R4 still needs full ecosystem verification, the requirement-to-evidence
-  matrix, and infra/Consumer delivery reconciliation.
-- No `release-next` branch was changed. Release promotion remains outside this
-  report and requires separate explicit approval.
+- R4 still needs the final full ecosystem requirement-to-evidence matrix and
+  residue audit. Infra feature delivery remains unmerged; its local merge into
+  `bazzarify-config` requires separate approval. Backend and vendor
+  `release-next` promotion also remains outside this report and requires
+  separate approval.
+
+### R4 — Consumer image promotion
+
+- Consumer source branch `codex/consumer-image-build-fix` was verified at
+  `4d3eb129055319f5ae234fd9b31dd95b8456df2c`; destination `release-next` was
+  verified at `98af461a8b34901ccf4e4281b33519090da3a8a2` before the approved
+  local `--no-ff` merge.
+- Local merge commit `3b063529efc8b312edab2bdb02f99bae8fc2db8e` was pushed via
+  the local `release-next` branch. After push, local, tracking and live
+  `refs/heads/release-next` all resolved to that SHA; the feature commit is an
+  ancestor and the worktree is clean.
+- Post-merge `bun run test`: 9 tests passed / 16 expectations. `bunx tsc
+  --noEmit` and `bun run build` passed. `bun run lint` exited 0 with 0 errors
+  and 29 warnings in untouched Consumer files/config.
+- `infra/build-image.sh consumer arm` built
+  `techbizz/consumer:latest-arm` successfully from the merged checkout using
+  Bun 1.4.2, frozen lockfile install, Next Webpack production build,
+  TypeScript, static generation and standalone export. No running service was
+  restarted.
+- The first `docker compose ... build consumer` invocation reported
+  `No services to build` because the production Compose service references a
+  prebuilt image and has no `build:` target. The existing infra image helper
+  was then used and completed successfully.
+- Infra promotion preflight: local `bazzarify-config` and its tracking ref are
+  `b1c69638fa203d7ec1b676718e8c539740e74e6c`; feature and tracking refs are
+  `ebff74445bfdda4619d41e1fb5bde2117a360d1d`. Both Compose files validate
+  with the declared env files, `bash -n build-image.sh` and feature diff check
+  pass. The only worktree untracked paths are the pre-existing operator
+  artifacts `mysql/` and `nginx/sites/main-site.conf`; they were not changed,
+  staged or deleted. Infra merge has not been performed and awaits its own
+  approval.

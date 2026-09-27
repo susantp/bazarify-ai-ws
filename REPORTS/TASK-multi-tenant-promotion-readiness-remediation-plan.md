@@ -2,10 +2,12 @@
 
 Status: IN_PROGRESS; subsidiary closure plan for
 `TASK-multi-tenant-architecture-plan.md`. It does not replace or fork the
-accepted architecture. Promotion to any `release-next` branch remains blocked
-until this plan is implemented, verified, merged into the existing
-`multi-tenant/main` story branches through local destination-branch merges, and
-separately approved.
+accepted architecture. Promotion of the backend/vendor tenancy story to
+`release-next` remains blocked until this plan is implemented, verified,
+merged into the existing `multi-tenant/main` story branches through local
+destination-branch merges, and separately approved. The independent Consumer
+image-build support commit has since been approved and promoted to Consumer
+`release-next` as recorded below.
 
 ## Problem statement
 
@@ -14,7 +16,7 @@ but the implementation does not yet satisfy every locked plan condition. One
 backend route confuses the authenticated actor with a route-bound target user,
 several vendor pages still derive UI authority from literal role names, and two
 required negative contract proofs were never added. Infra and Consumer build
-delivery also remain on isolated feature branches.
+delivery were also isolated from their destination branches.
 
 ## Confirmed facts
 
@@ -42,10 +44,9 @@ delivery also remain on isolated feature branches.
   tickets.
 - Infra host changes are pushed on `codex/multi-tenant-slice-f-infra` at
   `ebff74445bfdda4619d41e1fb5bde2117a360d1d` and are not merged into
-  `bazzarify-config`. Consumer image changes are pushed on
-  `codex/consumer-image-build-fix` at
-  `4d3eb129055319f5ae234fd9b31dd95b8456df2c` and are not merged into Consumer
-  `release-next`.
+  `bazzarify-config`. Consumer image commit
+  `4d3eb129055319f5ae234fd9b31dd95b8456df2c` is locally merged and pushed to
+  Consumer `release-next` at `3b063529efc8b312edab2bdb02f99bae8fc2db8e`.
 
 ## Execution checkpoint
 
@@ -69,9 +70,11 @@ delivery also remain on isolated feature branches.
   payload omission and raw-ticket denial/no-mutation proofs pass; focused
   suites total 3 tests / 110 assertions. No public response, schema or
   authorization implementation changed.
-- No `release-next` ref was changed. R4 is next: full cross-repository
-  verification, requirement-to-evidence audit, and infra/Consumer delivery
-  reconciliation.
+- Backend/vendor `release-next` refs were not changed. During R4, the
+  independent Consumer image feature was separately promoted to Consumer
+  `release-next` at `3b063529efc8b312edab2bdb02f99bae8fc2db8e`. R4 continues:
+  full cross-repository verification, requirement-to-evidence audit, and infra
+  feature-to-config delivery reconciliation.
 - Paired execution evidence is in
   `TASK-multi-tenant-promotion-readiness-remediation-implementation.md` and
   `TASK-multi-tenant-promotion-readiness-remediation-verification.md`.
@@ -209,9 +212,9 @@ Owning repositories: backend, vendor, Consumer, infra and Brain.
    - infra feature-to-`bazzarify-config` requires its own approval and local
      destination merge because infra does not use the application
      `release-next` topology;
-   - decide Consumer image-fix delivery from its verified release dependency;
-     if required, merge locally into Consumer `release-next` under a separate
-     approval;
+   - Consumer image-fix delivery was approved, locally merged and pushed to
+     Consumer `release-next`; the destination and source ancestry were
+     reconciled;
    - story-to-backend/vendor `release-next` remains a later, separate explicit
      approval after every local/tracking/live ref and ancestry check passes.
 
