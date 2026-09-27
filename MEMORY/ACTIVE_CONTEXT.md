@@ -1,7 +1,8 @@
 # Active Context — multi-tenant promotion-readiness remediation
 
-Date: 2026-09-27. Current mode: APPLY_IN_PROGRESS. The pre-promotion
-remediation plan is `REPORTS/TASK-multi-tenant-promotion-readiness-remediation-plan.md`,
+Date: 2026-09-27. Current mode: PLAN_ONLY handoff within the active APPLY task.
+The pre-promotion remediation plan is
+`REPORTS/TASK-multi-tenant-promotion-readiness-remediation-plan.md`,
 subsidiary to the accepted architecture plan. R1 store-provisioning authority
 and R2 vendor capability conversion are implemented, verified, locally merged
 into their existing story branches, pushed and ref-reconciled. Backend
@@ -16,12 +17,18 @@ match, and the backend worktree is clean. Focused verification passed 3 tests /
 110 assertions, covering buyer payload omission and raw-ticket denial with no
 mutation. Backend `release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`.
 
-Next: backend then vendor story-to-`release-next` gates, each after its own
-local/tracking/live ref check and separate approval. The R4 requirement-to-
-evidence matrix and residue scan are recorded in the verification report.
+Next: Luna's bounded R4 closure in the existing remediation plan. The
+2026-09-27 re-audit found that backend store setup ignores the resolved tenant
+context and rejects a vendor with two accepted memberships even after one is
+selected. R4 also lacks in-app Browser completion of solo and invited-vendor
+store creation. Correct the service and API tests, complete those Browser
+flows, then update the matrix and present backend/vendor story-to-`release-next`
+gates separately. No application release branch was merged by the re-audit.
+The earlier R4 matrix and residue scan remain recorded, with their readiness
+claim superseded in the verification report.
+
 The Consumer image feature `4d3eb129055319f5ae234fd9b31dd95b8456df2c` was
-approved, locally merged with
-`--no-ff`, and pushed to Consumer `release-next` at
+approved, locally merged with `--no-ff`, and pushed to Consumer `release-next` at
 `3b063529efc8b312edab2bdb02f99bae8fc2db8e`; local, tracking, and live refs
 match, the feature is an ancestor, and the worktree is clean. Post-merge Bun
 tests (9 / 16 expectations), typecheck, production build, and ARM image build

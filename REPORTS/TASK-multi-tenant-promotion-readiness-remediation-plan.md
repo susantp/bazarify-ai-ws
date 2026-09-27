@@ -1,6 +1,6 @@
 # Multi-tenant promotion-readiness remediation plan
 
-Status: IN_PROGRESS; subsidiary closure plan for
+Status: IN_PROGRESS; R4 reopened by the 2026-09-27 promotion re-audit. Subsidiary closure plan for
 `TASK-multi-tenant-architecture-plan.md`. It does not replace or fork the
 accepted architecture. Promotion of the backend/vendor tenancy story to
 `release-next` remains blocked until this plan is implemented, verified,
@@ -48,6 +48,29 @@ delivery were also isolated from their destination branches.
   `4d3eb129055319f5ae234fd9b31dd95b8456df2c` is locally merged and pushed to
   Consumer `release-next` at `3b063529efc8b312edab2bdb02f99bae8fc2db8e`.
 
+## Promotion re-audit facts — 2026-09-27
+
+- Backend `multi-tenant/main` at `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`
+  and vendor `multi-tenant/main` at `bba23242f1807a9c99724758604e7834d136ecbd`
+  still match local, tracking and live refs; their `release-next` refs remain
+  `108104180a83595ad1fdc7888717fedf1038b3a0` and
+  `84a2ffccd8181cf5155acebcf36f518407f514dd` respectively. Treat these as
+  checkpoints to refetch, not fixed implementation bases.
+- `ResolveTenantOrPlatformContext` sets a validated `TenantContext` on selected
+  tenant requests. `StoreController::store()` instead calls
+  `TenantProvisioning::membershipForStoreSetup($lockedUser)` without that
+  context. The service rejects `memberships->count() > 1` even when the request
+  has selected an authorized tenant. `TenantProvisioningTest` expects this
+  rejection; it is contrary to the accepted multi-membership and R1
+  selected-tenant contracts. The failure blocks a vendor with two accepted
+  memberships and no owned store from setting up the one store in the selected
+  tenant. It is a functional denial, not evidence of cross-tenant access.
+- R4 explicitly calls for authenticated in-app Browser completion of solo
+  first-store setup and accepted invited-vendor setup. The recorded Slice G
+  Browser cases cover workspace/dashboard roles, but neither creation path.
+  The earlier R4 matrix's blanket pass and promotion-ready wording are
+  superseded until these two proofs and the backend correction pass.
+
 ## Execution checkpoint
 
 - R1 is implemented on backend. Feature commit
@@ -72,9 +95,10 @@ delivery were also isolated from their destination branches.
   authorization implementation changed.
 - Backend/vendor `release-next` refs were not changed. During R4, the
   independent Consumer image feature was separately promoted to Consumer
-  `release-next` at `3b063529efc8b312edab2bdb02f99bae8fc2db8e`. R4 continues:
-  full cross-repository verification, requirement-to-evidence audit, and infra
-  feature-to-config delivery reconciliation.
+  `release-next` at `3b063529efc8b312edab2bdb02f99bae8fc2db8e`. The infra
+  feature is delivered to `bazzarify-config`. R4 remains open for the
+  selected-tenant store setup correction, named Browser proofs and revised
+  requirement-to-evidence audit below.
 - Paired execution evidence is in
   `TASK-multi-tenant-promotion-readiness-remediation-implementation.md` and
   `TASK-multi-tenant-promotion-readiness-remediation-verification.md`.
@@ -224,7 +248,80 @@ infra operator artifacts; they are not session residue and must not be staged
 or removed. The requirement-to-evidence matrix and residue scan are now
 recorded in the paired verification report. Present separate backend and
 vendor `release-next` promotion gates; do not merge either without its own
-explicit approval.
+explicit approval. The re-audit below reopens this gate; the prior matrix is
+evidence of completed checks, not a current pass for the whole requirement.
+
+### R4 closure — selected-tenant store setup and missing Browser proof
+
+Owning code: backend, with vendor contract/UI verification and Brain evidence.
+Luna can execute this bounded closure from the accepted architecture and this
+existing plan; do not create a second tenancy plan or redesign role powers.
+
+1. From the backend and vendor Git roots, fetch and reconcile the story and
+   `release-next` refs, inspect worktrees and verify the code anchors above.
+   Start a backend feature branch from the verified backend `multi-tenant/main`
+   tip. Keep vendor on its story branch for verification unless an actual
+   transport/UI defect requires a paired vendor feature branch. Neither
+   application `release-next` changes during this closure.
+2. Keep the existing store-create route and authenticated actor/route-target
+   equality. `ResolveTenantOrPlatformContext` already places
+   `TenantContextResolver::REQUEST_ATTRIBUTE` on selected-tenant requests and
+   marks true solo bootstrap with `REQUEST_ATTRIBUTE = first-store-bootstrap`.
+   Have `StoreController::store()` pass the resolved scope/context into
+   `TenantProvisioning::membershipForStoreSetup()`. For a tenant request,
+   require context actor equals the locked owner, re-read the specifically
+   selected membership under the store transaction, and require it and its
+   tenant still active. Never choose the first membership or reject solely
+   because a second membership exists. For solo bootstrap, require the
+   middleware's first-store scope and no existing membership; preserve one
+   atomic private tenant/membership/store/category/onboarding outcome.
+   Continue to deny any attempt to create a second owned store, change an
+   existing store's tenant, or use tenant-admin/consumer impersonation.
+3. Correct the service test that currently treats two memberships as an
+   unconditional denial. Add direct store-create API proof that a vendor with
+   two active memberships and no owned store can choose one tenant and create
+   only there. Prove missing, foreign, inactive and mismatched host/selected
+   contexts fail before mutation; prove existing-store cross-tenant retry,
+   other-user route target, tenant-staff and consumer denials. Preserve
+   invited-vendor acceptance, solo bootstrap, configured category grants,
+   idempotent retry and missing-category transaction rollback tests. Assert
+   tenant, membership, role, store, category and onboarding counts/status on
+   denied paths rather than checking only the HTTP code.
+4. Inspect the existing vendor `actionSetBusinessAndEmail()` and
+   `authAxiosInstance()` transport. It already forwards the selected UUID on
+   neutral hosts and the request host for tenant-host resolution. Change the
+   vendor only if the new direct API and Browser proofs expose a real mismatch;
+   if changed, update its Bun tests and backend/vendor contract together.
+5. Use the in-app Browser with isolated, clearly named local QA users to
+   complete solo first-store setup and accepted invited-vendor setup through
+   the actual UI. Verify selected workspace, created store, onboarding/category
+   state, navigation and console, then confirm resume/reload where relevant.
+   Reuse the declared vendor Bun runtime and existing services. Do not run a
+   seeder that resets another persona's stores without the required approval;
+   keep fixture creation and cleanup explicit in the verification report.
+6. Run focused backend store/tenancy tests, the full backend suite, PHPStan and
+   changed-path Pint through the infra-declared FrankenPHP service. Run vendor
+   Bun tests, typecheck, lint, format and build if its source changes; still
+   perform the named Browser checks if it does not. Reuse the existing
+   Consumer/mobile proof at unchanged refs unless a public buyer contract
+   changes. Recheck diff, dead exports, migration/alias/role-check residue and
+   paired reports from each affected repository root.
+7. Update this plan's execution checkpoint, the paired implementation and
+   verification reports, and `MEMORY/ACTIVE_CONTEXT.md` with actual results.
+   Correct the R4 matrix's store-setup result and readiness verdict. Commit
+   the verified feature and merge it locally into backend `multi-tenant/main`
+   under the standing story authorization and the Brain Verification Gate;
+   push that destination and reconcile local/tracking/live refs. If vendor
+   changes, deliver its feature through its own local story merge and checks.
+   Present separate backend and vendor story-to-`release-next` gates only after
+   both the code path and named Browser paths pass. Each release merge needs
+   its own explicit approval and local destination-branch merge.
+
+Closure gate: a selected active tenant determines a multi-member vendor's one
+store without widening ownership; denied paths leave no tenant/store/category
+or onboarding mutation; both named Browser flows complete; all required
+checks and the corrected requirement matrix pass. Until then, no backend or
+vendor `release-next` promotion.
 
 ## Affected modules and files
 
@@ -271,8 +368,9 @@ explicit approval.
 
 ## Worker handoff
 
-The worker must execute R1 through R4 in order and must not rediscover or
-redesign tenancy. The accepted parent plan and this closure plan are the only
-authorities. Stop only for verified code drift that invalidates an assumption,
-a failed contract requiring a product decision, the Verification Gate before
-each merge, or the final separate `release-next` approval.
+Luna's next work is the R4 closure above. R1–R3 and the completed R4 delivery
+checks are historical verified inputs, not slices to repeat. Use the accepted
+parent plan and this in-place remediation plan as the only plan authorities;
+consult their paired reports for evidence. Stop for verified code drift that
+invalidates an assumption, a failed contract requiring a product decision,
+the Brain Verification Gate, or the final separate `release-next` approvals.

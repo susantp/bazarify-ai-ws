@@ -88,6 +88,12 @@ complete.
 
 ## Residual risks and remaining work
 
+- The 2026-09-27 source re-audit reopened R4: selected-tenant store setup
+  rejects a vendor with more than one membership despite an authorized
+  selected context, and the named solo/invited store-creation Browser cases
+  have no recorded completion. The matrix below records prior checks but is
+  not an overall promotion pass. The exact Luna closure is in the existing
+  remediation plan's `R4 closure` section.
 - Backend and vendor story-to-`release-next` merges remain separate approval
   gates. The verified current story/release SHAs are listed below.
 - Slice F records the deployment boundary: external wildcard DNS and
@@ -104,7 +110,7 @@ complete.
 |---|---|---|
 | Canonical tenant/membership schema, required `stores.tenant_uuid`, UUID Spatie Teams, reserved platform scope, globally unique built-in roles | Fresh SQLite and PostgreSQL migration/seed; `PermissionTeamScopeTest`; `TenantProvisioningTest`; `TASK-multi-tenant-architecture-verification.md` | Pass; no backfill or compatibility schema |
 | Exactly one authorized tenant context; membership and store assignment remain authority | `TenantContextTest`, `TenantMembershipManagementTest`, `TenantProvisioningTest`; `TASK-multi-tenant-slice-c-verification.md` | Pass; missing, inactive, ambiguous, foreign and cross-tenant assignments reject |
-| Storeless vendor bootstrap is atomic/idempotent; invited vendor creates own store; no owner takeover | `StoreCreationTransactionalOnboardingTest`; remediation R1, architecture B and Slice C evidence | Pass; route-bound other-user and tenant-staff self-service attempts are denied without mutation |
+| Storeless vendor bootstrap is atomic/idempotent; invited vendor creates own store; no owner takeover; selected tenant governs multi-member setup | `StoreCreationTransactionalOnboardingTest`, `TenantProvisioningTest`; remediation R1, architecture B and Slice C evidence | Partial: solo and one-membership invited paths pass, but `membershipForStoreSetup()` rejects every user with more than one membership and ignores the already resolved tenant context. The existing test codifies this rejection |
 | Tenant-admin membership/invites and named-vendor onboarding; no platform role assignment or foreign store grant | `TenantMembershipManagementTest`, `StoreCreationTransactionalOnboardingTest` | Pass; invitation acceptance and role/store restrictions are explicit |
 | Vendor, tenant-admin, sales-manager and operator see only authorized stores and retain the locked write boundaries | `ProductStoreOwnershipEnforcementTest`, `OrderStoreAuthorityTest`, `TenantMembershipManagementTest`; D1/D2 and Slice G | Pass; operator assignments and tenant store sets are checked; no tenant-staff product/fulfillment/refund grant |
 | Categories, attributes, specifications and authoring dictionaries remain platform scoped; store category grants keep platform authority | `StoreCategoryAuthorityAlignmentTest`, `AdminStoreOnboardingBulkApplyTest`; architecture plan §12 | Pass; existing platform-curated category path preserved |
@@ -134,12 +140,29 @@ complete.
   `7f7cb8ecfdb2e6508914181f1ec3cb40ec008d96`; both Compose configurations and
   the ARM Nginx build passed. No running service was restarted.
 - Local, tracking and live refs match for the checked story/destination
-  branches. Backend/vendor story commits are ready for their separate
-  local-destination-merge gates; neither application `release-next` has yet
-  received the tenancy story.
+  branches. Backend/vendor story promotion is blocked by the R4 closure above;
+  neither application `release-next` has yet received the tenancy story.
 - Infra's tracked worktree is clean. The only untracked infra files are the
-  preserved operator files listed above. Brain `main` is clean and pushed at
-  `1b1a02d6c9214af848b4262eabc0ca3e793f94fd`.
+  preserved operator files listed above.
+
+### Re-audit proof and handoff boundary — 2026-09-27
+
+- `ResolveTenantOrPlatformContext` stores a validated tenant context for a
+  selected request. `StoreController::store()` calls
+  `TenantProvisioning::membershipForStoreSetup($lockedUser)` without passing
+  it. The service's `memberships->count() > 1` branch throws 422 even for a
+  selected active membership; `TenantProvisioningTest` expects the rejection.
+  This conflicts with architecture §§1/5 and remediation R1 step 3. It denies
+  a legitimate selected store setup; no cross-tenant grant was observed.
+- R4 step 2 requires in-app Browser proof of solo self-service store creation
+  and accepted invited-vendor store creation. Slice G's recorded Browser
+  cases cover tenant-admin, dual-member switching, single-store vendor and
+  platform super-admin dashboards. They do not exercise either new-store
+  completion. Backend API tests are useful but do not replace that UI proof.
+- This is a source-and-report audit at the unchanged backend/vendor story
+  SHAs, not a fresh test run or UI execution. Previously recorded green suite,
+  typecheck, build and runtime outcomes remain historical evidence. Promotion
+  readiness must be reassessed after the R4 closure and named Browser runs.
 
 ### R4 — Consumer image promotion
 
