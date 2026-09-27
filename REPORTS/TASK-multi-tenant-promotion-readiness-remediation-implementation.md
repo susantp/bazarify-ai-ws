@@ -15,7 +15,7 @@ the accepted tenant architecture or promoting application story branches to
   management and platform store-onboarding settings in the existing
   `WorkspaceCapabilities` contract.
 - Backend story `multi-tenant/main` is at merge
-  `820b33e1b2fbcc35b8929c57ada0896392d02b6e`; its R1 feature commit is
+  `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`; its R1 feature commit is
   `3053fd1cf7716936cf229914e70cd37184ba6484`.
 - Vendor story `multi-tenant/main` is at merge
   `bba23242f1807a9c99724758604e7834d136ecbd`; its R2 feature commit is
@@ -70,6 +70,13 @@ be claimed.
 - R2 feature commit `cefcd06` was locally merged with `--no-ff` into vendor
   `multi-tenant/main` at `bba2324` and pushed. Local, tracking and live refs
   match, and the feature commit is an ancestor of the story tip.
-- Next is R3 on the backend story branch, followed by R4's full verification
-  and delivery reconciliation. `release-next` promotion requires separate
-  approval after the complete plan gate.
+- R3 feature commit `37fdf1c64583f7f72764c0b9b5bb11dd1b472512` was locally
+  merged with `--no-ff` into backend `multi-tenant/main` at
+  `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f` and pushed. Local, tracking and
+  live refs match; the feature commit is an ancestor and the backend worktree
+  is clean. R3 changes only tests: public buyer payloads retain their store
+  identity while omitting tenant/staff projections, and raw tickets remain
+  inaccessible and unmodified by vendor and tenant staff.
+- R4 is next: full cross-repository verification and delivery reconciliation.
+  `release-next` promotion requires separate approval after the complete plan
+  gate.

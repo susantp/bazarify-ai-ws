@@ -2,19 +2,21 @@
 
 ## Problem statement
 
-Verify completed remediation slices R1 and R2 before recording their story
-merges. This report does not claim the overall remediation or release promotion
-is complete.
+Verify remediation slices R1–R3 and record their story merges. This report does
+not claim the overall remediation or release promotion is complete.
 
 ## Confirmed facts
 
-- Backend story is `820b33e1b2fbcc35b8929c57ada0896392d02b6e` after R1.
+- Backend story is `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f` after R1 and R3.
 - Vendor story is `bba23242f1807a9c99724758604e7834d136ecbd` after R2.
 - Vendor local, `origin/multi-tenant/main` tracking and live GitHub
   `refs/heads/multi-tenant/main` all resolve to `bba23242f1807a9c99724758604e7834d136ecbd`.
 - Vendor worktree is clean on `multi-tenant/main`; R2 feature commit is an
-  ancestor of the story merge. Backend local and tracking story refs both
-  resolve to `820b33e1b2fbcc35b8929c57ada0896392d02b6e`.
+  ancestor of the story merge. Backend local, tracking and live
+  `multi-tenant/main` refs all resolve to
+  `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`. Feature `37fdf1c` is an
+  ancestor of that merge; the backend worktree is clean. Backend
+  `release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`.
 
 ## Assumptions and root cause analysis
 
@@ -63,10 +65,27 @@ is complete.
   vendor story merge `bba23242f1807a9c99724758604e7834d136ecbd`. Local,
   tracking and live remote story refs match; worktree is clean.
 
+### R3 — backend negative contract proofs
+
+- `BuyerTenantPayloadIsolationTest`: 1 passed / 83 assertions. Product detail,
+  category browse, cart and order responses retain public product/store/order
+  identities while excluding tenant membership, role/permission pivot and
+  authorized-store projections and private fixture UUIDs.
+- `AdminTicketControllerTest`: 2 passed / 27 assertions. Platform admin's
+  existing positive path remains green; vendor, tenant-admin, sales-manager
+  and operator receive 403 for raw-ticket index, show, comment and transition.
+  Ticket status and comment count remain unchanged after the denied attempts.
+- Post-merge combined run: 3 passed / 110 assertions. Containerized Pint
+  `--test`, `git diff --check`, and the touched-path residue scan passed.
+- R3 changed no API producer, schema, policy or runtime behavior, so no
+  Consumer/mobile contract update or app smoke was required for this slice.
+- Feature commit `37fdf1c64583f7f72764c0b9b5bb11dd1b472512` was locally
+  merged with `--no-ff`, pushed via the story destination branch, and verified
+  as an ancestor. Local, tracking and live story refs agree at
+  `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`.
+
 ## Residual risks and remaining work
 
-- R3 still needs explicit buyer-payload omission tests and vendor/tenant-staff
-  denial tests for raw ticket index, show, comment and transition routes.
 - R4 still needs full ecosystem verification, the requirement-to-evidence
   matrix, and infra/Consumer delivery reconciliation.
 - No `release-next` branch was changed. Release promotion remains outside this

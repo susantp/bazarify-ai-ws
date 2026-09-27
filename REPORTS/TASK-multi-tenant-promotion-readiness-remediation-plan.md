@@ -19,7 +19,7 @@ delivery also remain on isolated feature branches.
 ## Confirmed facts
 
 - Backend story `multi-tenant/main` is clean at
-  `820b33e1b2fbcc35b8929c57ada0896392d02b6e`; backend `release-next` remains
+  `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`; backend `release-next` remains
   `108104180a83595ad1fdc7888717fedf1038b3a0`.
 - Vendor story `multi-tenant/main` is clean at
   `bba23242f1807a9c99724758604e7834d136ecbd`; vendor `release-next` remains
@@ -50,18 +50,28 @@ delivery also remain on isolated feature branches.
 ## Execution checkpoint
 
 - R1 is implemented on backend. Feature commit
-  `3053fd1cf7716936cf229914e70cd37184ba6484` is an ancestor of local, tracking
-  and live `multi-tenant/main` merge `820b33e1b2fbcc35b8929c57ada0896392d02b6e`.
-  Caller/target equality is enforced while retaining the existing route shape;
-  focused authorization tests, PHPStan and Pint passed.
+  `3053fd1cf7716936cf229914e70cd37184ba6484` was originally merged at
+  `820b33e1b2fbcc35b8929c57ada0896392d02b6e` and remains an ancestor of the
+  current local, tracking and live story tip
+  `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`. Caller/target equality is
+  enforced while retaining the existing route shape; focused authorization
+  tests, PHPStan and Pint passed.
 - R2 is implemented on vendor. Feature commit
   `cefcd06c404501e0639af946008a5d803f888c74` is an ancestor of local,
   tracking and live `multi-tenant/main` merge
   `bba23242f1807a9c99724758604e7834d136ecbd`. Operational page authority now
   comes from the existing workspace capability domain; focused Bun tests,
   TypeScript, lint, Prettier and production build passed.
-- No `release-next` ref was changed. R3 is next: add buyer-payload omission
-  proofs and raw-ticket denial coverage on the backend story branch.
+- R3 is implemented on backend. Feature commit
+  `37fdf1c64583f7f72764c0b9b5bb11dd1b472512` is an ancestor of the local,
+  tracking and live backend `multi-tenant/main` merge
+  `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`. Buyer product/category/cart/order
+  payload omission and raw-ticket denial/no-mutation proofs pass; focused
+  suites total 3 tests / 110 assertions. No public response, schema or
+  authorization implementation changed.
+- No `release-next` ref was changed. R4 is next: full cross-repository
+  verification, requirement-to-evidence audit, and infra/Consumer delivery
+  reconciliation.
 - Paired execution evidence is in
   `TASK-multi-tenant-promotion-readiness-remediation-implementation.md` and
   `TASK-multi-tenant-promotion-readiness-remediation-verification.md`.

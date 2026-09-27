@@ -5,17 +5,22 @@ remediation plan is `REPORTS/TASK-multi-tenant-promotion-readiness-remediation-p
 subsidiary to the accepted architecture plan. R1 store-provisioning authority
 and R2 vendor capability conversion are implemented, verified, locally merged
 into their existing story branches, pushed and ref-reconciled. Backend
-`multi-tenant/main` is `820b33e1b2fbcc35b8929c57ada0896392d02b6e`; vendor
+`multi-tenant/main` is `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`; vendor
 `multi-tenant/main` is `bba23242f1807a9c99724758604e7834d136ecbd`. Neither
 `release-next` branch changed.
 
-Next: implement R3 on backend `multi-tenant/main`: negative public buyer-payload
-exposure proofs and raw AdminWorkflow ticket denial tests for vendor and tenant
-roles across index/show/comment/transition. R4 remains after R3: full cross-repo
-verification, requirement-to-evidence matrix and infra/Consumer delivery
-reconciliation. Promotion to any `release-next` remains blocked pending that
-work and its separate approval. Paired execution evidence is in the
-remediation implementation and verification reports.
+R3 is complete and pushed to backend `multi-tenant/main`. Feature commit
+`37fdf1c64583f7f72764c0b9b5bb11dd1b472512` is an ancestor of story merge
+`e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`; local, tracking and live refs
+match, and the backend worktree is clean. Focused verification passed 3 tests /
+110 assertions, covering buyer payload omission and raw-ticket denial with no
+mutation. Backend `release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`.
+
+Next: R4 full cross-repository verification, requirement-to-evidence matrix,
+residue audit and infra/Consumer delivery reconciliation. Promotion to any
+`release-next` remains blocked pending that work and separate approval.
+Paired execution evidence is in the remediation implementation and
+verification reports.
 
 Infra host/image support remains on `codex/multi-tenant-slice-f-infra` at
 `ebff74445bfdda4619d41e1fb5bde2117a360d1d`; Consumer image support remains on
