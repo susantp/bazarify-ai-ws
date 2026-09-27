@@ -27,14 +27,15 @@ passed; lint had 0 errors and 29 warnings.
 Paired execution evidence is in the remediation implementation and
 verification reports.
 
-Infra host/image support remains on `codex/multi-tenant-slice-f-infra` at
-`ebff74445bfdda4619d41e1fb5bde2117a360d1d`; local `bazzarify-config` and its
-tracking ref are at `b1c69638fa203d7ec1b676718e8c539740e74e6c`. Both Compose
-configurations and the image-helper shell syntax pass. Its worktree still has
-the preserved operator artifacts `mysql/` and `nginx/sites/main-site.conf`;
-they are untracked and untouched. Infra feature-to-`bazzarify-config` merge
-requires separate approval. Backend/vendor `release-next` promotions also
-remain separate approval gates.
+Infra feature `codex/multi-tenant-slice-f-infra` at
+`ebff74445bfdda4619d41e1fb5bde2117a360d1d` was separately approved, locally
+merged and pushed to `bazzarify-config` at
+`7f7cb8ecfdb2e6508914181f1ec3cb40ec008d96`; local, tracking and live refs
+match. Both Compose configurations, the image-helper shell syntax, and the
+ARM Nginx image build passed; no service was restarted. The infra worktree
+retains the untouched, pre-existing untracked operator artifacts `mysql/` and
+`nginx/sites/main-site.conf`. Backend/vendor `release-next` promotions remain
+separate approval gates.
 
 ## Previous checkpoint — multi-tenant architecture
 

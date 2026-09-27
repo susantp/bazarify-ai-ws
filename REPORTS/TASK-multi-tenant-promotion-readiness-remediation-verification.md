@@ -89,10 +89,8 @@ complete.
 ## Residual risks and remaining work
 
 - R4 still needs the final full ecosystem requirement-to-evidence matrix and
-  residue audit. Infra feature delivery remains unmerged; its local merge into
-  `bazzarify-config` requires separate approval. Backend and vendor
-  `release-next` promotion also remains outside this report and requires
-  separate approval.
+  residue audit. Backend and vendor `release-next` promotion remains outside
+  this report and requires separate approval.
 
 ### R4 — Consumer image promotion
 
@@ -116,11 +114,26 @@ complete.
   `No services to build` because the production Compose service references a
   prebuilt image and has no `build:` target. The existing infra image helper
   was then used and completed successfully.
-- Infra promotion preflight: local `bazzarify-config` and its tracking ref are
+- Before infra merge, local `bazzarify-config` and its tracking ref were
   `b1c69638fa203d7ec1b676718e8c539740e74e6c`; feature and tracking refs are
   `ebff74445bfdda4619d41e1fb5bde2117a360d1d`. Both Compose files validate
   with the declared env files, `bash -n build-image.sh` and feature diff check
   pass. The only worktree untracked paths are the pre-existing operator
   artifacts `mysql/` and `nginx/sites/main-site.conf`; they were not changed,
-  staged or deleted. Infra merge has not been performed and awaits its own
-  approval.
+  staged or deleted.
+
+### R4 — infra tenant-host promotion
+
+- Infra source `codex/multi-tenant-slice-f-infra` was verified at
+  `ebff74445bfdda4619d41e1fb5bde2117a360d1d`; destination
+  `bazzarify-config` was verified at `b1c69638fa203d7ec1b676718e8c539740e74e6c`
+  before the separate user-approved local `--no-ff` merge.
+- Local merge commit `7f7cb8ecfdb2e6508914181f1ec3cb40ec008d96` was pushed via
+  local `bazzarify-config`. After push, local, tracking and live refs all
+  resolve to that SHA; source is an ancestor. The tracked worktree is clean;
+  only the pre-existing untracked operator files `mysql/` and
+  `nginx/sites/main-site.conf` remain, untouched.
+- Both Compose configurations validated with the declared env files;
+  `bash -n build-image.sh` and merge diff check passed. The existing
+  `build-image.sh nginx arm` helper built `techbizz/nginx:latest-arm`
+  successfully. No running service was restarted.

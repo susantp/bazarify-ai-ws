@@ -83,8 +83,12 @@ be claimed.
   tracking and live refs match, and the source feature is an ancestor. The
   merged Consumer tests, typecheck, production build and ARM image build
   passed; lint reported 0 errors and 29 warnings.
-- R4 continues with infra delivery reconciliation and the full
-  requirement-to-evidence/residue gate. Infra feature
-  `codex/multi-tenant-slice-f-infra` remains separate from `bazzarify-config`
-  and needs its own approval before a local destination merge. Backend/vendor
-  story-to-`release-next` promotions remain separate approval gates.
+- During R4, infra feature `ebff74445bfdda4619d41e1fb5bde2117a360d1d` was
+  separately approved, locally merged with `--no-ff` into `bazzarify-config`
+  at `7f7cb8ecfdb2e6508914181f1ec3cb40ec008d96`, and pushed. Local, tracking
+  and live refs match; the feature is an ancestor. Production and development
+  Compose configurations pass, the build helper passes shell syntax, and the
+  merged ARM Nginx image builds successfully. No services were restarted.
+  Existing untracked infra operator files remain untouched.
+- R4 continues with the full requirement-to-evidence/residue gate. Backend and
+  vendor story-to-`release-next` promotions remain separate approval gates.

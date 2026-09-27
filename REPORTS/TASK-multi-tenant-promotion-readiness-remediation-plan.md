@@ -42,9 +42,9 @@ delivery were also isolated from their destination branches.
   controller suite tests only the successful admin path. It does not prove
   tenant staff and vendors cannot index, show, comment on or transition raw
   tickets.
-- Infra host changes are pushed on `codex/multi-tenant-slice-f-infra` at
-  `ebff74445bfdda4619d41e1fb5bde2117a360d1d` and are not merged into
-  `bazzarify-config`. Consumer image commit
+- Infra host feature `ebff74445bfdda4619d41e1fb5bde2117a360d1d` is locally
+  merged and pushed to `bazzarify-config` at
+  `7f7cb8ecfdb2e6508914181f1ec3cb40ec008d96`. Consumer image commit
   `4d3eb129055319f5ae234fd9b31dd95b8456df2c` is locally merged and pushed to
   Consumer `release-next` at `3b063529efc8b312edab2bdb02f99bae8fc2db8e`.
 
@@ -209,9 +209,8 @@ Owning repositories: backend, vendor, Consumer, infra and Brain.
 6. Reconcile delivery branches separately:
    - feature-to-backend/vendor `multi-tenant/main` requires explicit approval,
      local `--no-ff` destination merge, verification and destination push;
-   - infra feature-to-`bazzarify-config` requires its own approval and local
-     destination merge because infra does not use the application
-     `release-next` topology;
+   - infra feature-to-`bazzarify-config` was separately approved, locally
+     merged and pushed; local, tracking and live refs agree;
    - Consumer image-fix delivery was approved, locally merged and pushed to
      Consumer `release-next`; the destination and source ancestry were
      reconciled;
