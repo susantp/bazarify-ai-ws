@@ -1,4 +1,15 @@
-# Active Context — multi-tenant release promotion complete
+# Active Context — tenant store commerce operations planning
+
+Date: 2026-09-27. Current mode: PLAN_ONLY. The promoted multi-tenant story is
+the baseline; a new code-grounded plan is being prepared in
+`REPORTS/TASK-tenant-store-commerce-operations-plan.md` for Luna. Scope: tenant
+owned stores with delegated vendors, per-store payment-profile inheritance or
+approved override, truthful COD collection/refund, and tenant- or vendor-run
+delivery. No application implementation, story branch, commit or release
+promotion has started for this new work. The Brain Verification Gate remains
+pending for the plan.
+
+## Completed prior checkpoint — multi-tenant release promotion
 
 Date: 2026-09-27. Current mode: APPLY_COMPLETE. The multi-tenant backend and
 vendor stories were approved, locally merged with `--no-ff` into their own
