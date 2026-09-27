@@ -1,0 +1,75 @@
+# Multi-tenant promotion-readiness remediation implementation
+
+## Problem statement
+
+Close the pre-promotion gaps recorded in the remediation plan without changing
+the accepted tenant architecture or promoting application story branches to
+`release-next`.
+
+## Confirmed facts
+
+- Backend R1 prevents an authenticated actor from provisioning a different
+  route-bound user's store. The existing route is retained, and equality is
+  enforced before mutation.
+- Vendor R2 centralizes whole-order management, cross-store product import
+  management and platform store-onboarding settings in the existing
+  `WorkspaceCapabilities` contract.
+- Backend story `multi-tenant/main` is at merge
+  `820b33e1b2fbcc35b8929c57ada0896392d02b6e`; its R1 feature commit is
+  `3053fd1cf7716936cf229914e70cd37184ba6484`.
+- Vendor story `multi-tenant/main` is at merge
+  `bba23242f1807a9c99724758604e7834d136ecbd`; its R2 feature commit is
+  `cefcd06c404501e0639af946008a5d803f888c74`.
+
+## Assumptions
+
+- Existing platform/tenant capability rules and backend policies are
+  authoritative. R2 only centralizes the existing presentation decisions.
+- Public buyer payload and raw-ticket permissions remain unchanged; R3 adds
+  explicit proof for those boundaries.
+
+## Root cause analysis
+
+Pre-promotion verification did not map every accepted requirement to the
+responsible code path and an explicit negative assertion. R1 addressed an
+identity mismatch in store creation; R2 completed the role-check conversion in
+vendor operations. R3 and R4 remain necessary before promotion readiness can
+be claimed.
+
+## Affected modules
+
+- Backend Vendor store setup request/controller and transactional onboarding
+  feature tests.
+- Vendor workspace capability domain, order/import/onboarding pages and
+  workspace selection affordances.
+- Brain remediation plan, active context and paired execution reports.
+
+## Solution strategy
+
+- Retain store creation's route contract, but require authenticated actor and
+  bound target to be the same vendor; use that actor consistently in request
+  validation and controller locking.
+- Replace page-level role checks with the existing capability function and
+  reuse the workspace domain's platform administrator predicate.
+- Keep public API authority in backend policies; add boundary proofs in R3.
+
+## Side effects
+
+- No schema, API response, invitation flow or backend authorization policy was
+  changed by R2.
+- No backend or vendor `release-next` ref was changed.
+- R2's stricter unused-locals scan reports existing diagnostics in untouched
+  editor and order-management files; no R2-touched file appeared in those
+  diagnostics.
+
+## Implementation checkpoint
+
+- R1 feature commit `3053fd1` was locally merged with `--no-ff` into backend
+  `multi-tenant/main` at `820b33e` and pushed. The user authorized this merge
+  after its verification gate.
+- R2 feature commit `cefcd06` was locally merged with `--no-ff` into vendor
+  `multi-tenant/main` at `bba2324` and pushed. Local, tracking and live refs
+  match, and the feature commit is an ancestor of the story tip.
+- Next is R3 on the backend story branch, followed by R4's full verification
+  and delivery reconciliation. `release-next` promotion requires separate
+  approval after the complete plan gate.

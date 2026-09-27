@@ -1,6 +1,6 @@
 # Multi-tenant promotion-readiness remediation plan
 
-Status: READY_FOR_IMPLEMENTATION; subsidiary closure plan for
+Status: IN_PROGRESS; subsidiary closure plan for
 `TASK-multi-tenant-architecture-plan.md`. It does not replace or fork the
 accepted architecture. Promotion to any `release-next` branch remains blocked
 until this plan is implemented, verified, merged into the existing
@@ -19,10 +19,10 @@ delivery also remain on isolated feature branches.
 ## Confirmed facts
 
 - Backend story `multi-tenant/main` is clean at
-  `837f5ff4358c5612e6513c9a0aac15a638c585ed`; backend `release-next` remains
+  `820b33e1b2fbcc35b8929c57ada0896392d02b6e`; backend `release-next` remains
   `108104180a83595ad1fdc7888717fedf1038b3a0`.
 - Vendor story `multi-tenant/main` is clean at
-  `4e24c87dd0f44a105fb9f2105f4f0e4117d46f5a`; vendor `release-next` remains
+  `bba23242f1807a9c99724758604e7834d136ecbd`; vendor `release-next` remains
   `84a2ffccd8181cf5155acebcf36f518407f514dd`.
 - The store API is registered under `api/v1/vendor/{user}`. Its tenancy
   middleware validates the authenticated user, but `StoreController::store()`
@@ -46,6 +46,25 @@ delivery also remain on isolated feature branches.
   `codex/consumer-image-build-fix` at
   `4d3eb129055319f5ae234fd9b31dd95b8456df2c` and are not merged into Consumer
   `release-next`.
+
+## Execution checkpoint
+
+- R1 is implemented on backend. Feature commit
+  `3053fd1cf7716936cf229914e70cd37184ba6484` is an ancestor of local, tracking
+  and live `multi-tenant/main` merge `820b33e1b2fbcc35b8929c57ada0896392d02b6e`.
+  Caller/target equality is enforced while retaining the existing route shape;
+  focused authorization tests, PHPStan and Pint passed.
+- R2 is implemented on vendor. Feature commit
+  `cefcd06c404501e0639af946008a5d803f888c74` is an ancestor of local,
+  tracking and live `multi-tenant/main` merge
+  `bba23242f1807a9c99724758604e7834d136ecbd`. Operational page authority now
+  comes from the existing workspace capability domain; focused Bun tests,
+  TypeScript, lint, Prettier and production build passed.
+- No `release-next` ref was changed. R3 is next: add buyer-payload omission
+  proofs and raw-ticket denial coverage on the backend story branch.
+- Paired execution evidence is in
+  `TASK-multi-tenant-promotion-readiness-remediation-implementation.md` and
+  `TASK-multi-tenant-promotion-readiness-remediation-verification.md`.
 
 ## Root cause analysis
 
