@@ -219,7 +219,12 @@ Owning repositories: backend, vendor, Consumer, infra and Brain.
 
 Gate: no open defect or unproved locked requirement; all owning worktrees clean;
 feature commits are ancestors of their locally merged destinations; local,
-tracking and live refs agree. Only then present the release-next promotion gate.
+tracking and live refs agree. Preserve the already documented pre-existing
+infra operator artifacts; they are not session residue and must not be staged
+or removed. The requirement-to-evidence matrix and residue scan are now
+recorded in the paired verification report. Present separate backend and
+vendor `release-next` promotion gates; do not merge either without its own
+explicit approval.
 
 ## Affected modules and files
 

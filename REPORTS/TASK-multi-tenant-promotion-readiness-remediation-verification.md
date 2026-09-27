@@ -88,9 +88,58 @@ complete.
 
 ## Residual risks and remaining work
 
-- R4 still needs the final full ecosystem requirement-to-evidence matrix and
-  residue audit. Backend and vendor `release-next` promotion remains outside
-  this report and requires separate approval.
+- Backend and vendor story-to-`release-next` merges remain separate approval
+  gates. The verified current story/release SHAs are listed below.
+- Slice F records the deployment boundary: external wildcard DNS and
+  production certificate installation are operator deployment work; the
+  application/infra host routing and local cross-tenant behavior are verified.
+- Infra retains pre-existing untracked operator files `mysql/` and
+  `nginx/sites/main-site.conf`. They were explicitly preserved and are not
+  agent-created task residue; all tracked infra changes are committed and
+  pushed.
+
+## R4 requirement-to-evidence matrix and residue audit
+
+| Locked requirement | Code and explicit proof | Result |
+|---|---|---|
+| Canonical tenant/membership schema, required `stores.tenant_uuid`, UUID Spatie Teams, reserved platform scope, globally unique built-in roles | Fresh SQLite and PostgreSQL migration/seed; `PermissionTeamScopeTest`; `TenantProvisioningTest`; `TASK-multi-tenant-architecture-verification.md` | Pass; no backfill or compatibility schema |
+| Exactly one authorized tenant context; membership and store assignment remain authority | `TenantContextTest`, `TenantMembershipManagementTest`, `TenantProvisioningTest`; `TASK-multi-tenant-slice-c-verification.md` | Pass; missing, inactive, ambiguous, foreign and cross-tenant assignments reject |
+| Storeless vendor bootstrap is atomic/idempotent; invited vendor creates own store; no owner takeover | `StoreCreationTransactionalOnboardingTest`; remediation R1, architecture B and Slice C evidence | Pass; route-bound other-user and tenant-staff self-service attempts are denied without mutation |
+| Tenant-admin membership/invites and named-vendor onboarding; no platform role assignment or foreign store grant | `TenantMembershipManagementTest`, `StoreCreationTransactionalOnboardingTest` | Pass; invitation acceptance and role/store restrictions are explicit |
+| Vendor, tenant-admin, sales-manager and operator see only authorized stores and retain the locked write boundaries | `ProductStoreOwnershipEnforcementTest`, `OrderStoreAuthorityTest`, `TenantMembershipManagementTest`; D1/D2 and Slice G | Pass; operator assignments and tenant store sets are checked; no tenant-staff product/fulfillment/refund grant |
+| Categories, attributes, specifications and authoring dictionaries remain platform scoped; store category grants keep platform authority | `StoreCategoryAuthorityAlignmentTest`, `AdminStoreOnboardingBulkApplyTest`; architecture plan §12 | Pass; existing platform-curated category path preserved |
+| One shared dashboard page, with backend-authorized platform/tenant/store surface and no scope leakage | `DashboardControllerTest`, vendor `dashboard-summary-schema.test.ts`, Slice D2 and Slice G Browser evidence | Pass; same page verified for tenant admin, dual-member operator/sales-manager, vendor and platform super-admin |
+| Platform ticket review stays global; raw tickets are unavailable to vendor and tenant staff | `AdminTicketControllerTest`; remediation R3 | Pass; 403 on index/show/comment/transition and no comment/status mutation |
+| Public buyer catalog/cart/order remains cross-tenant without staff/membership projection | `BuyerTenantPayloadIsolationTest`; remediation R3 | Pass; public product/store/order identity retained, private tenant and staff fields omitted |
+| Tenant host and selected-tenant context agree; unknown/pending/forged/mismatched hosts fail closed | `TenantHostContextTest`, vendor `tenant-host.test.ts`, Slice F/G; both Compose configurations and Nginx image | Pass locally; public DNS and production certificate provisioning remain deployment configuration |
+| Async imports restore and clear permission-team scope, including failure and tenant mismatch | `ProcessProductImportJobTest`, `ProductImportControllerTest`; queue-context closure verification | Pass; 3 job tests / 11 assertions and 33 controller tests / 181 assertions |
+| Consumer/mobile remain buyer surfaces without tenant picker or tenant-staff payload leakage | Consumer `BuyerTenantPayloadIsolationTest`; Consumer 9 Bun tests / 16 expectations; mobile 128 suites / 178 tests and native smoke | Pass; no mobile story/release source delta |
+| No new task residue or stale operational authority in full backend/vendor story diffs | Full diff checks from each repo root; no added TODO/FIXME/stub/placeholder markers, no backend legacy actor-scope helper, no direct role check in the R2 operational pages; no obsolete one-store session field in `SessionUserSchema` | Pass; store fields in store-create and admin user-detail schemas are live, separately consumed contracts. Report pairs are present for architecture, slices C–G, queued-context closure and this remediation |
+
+### Full-slice verification and current delivery refs
+
+- Backend full suite: 352 passed, 3 skipped, 1,949 assertions; PHPStan 20/20;
+  changed-path Pint passed. Current story is
+  `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`; `release-next` is
+  `108104180a83595ad1fdc7888717fedf1038b3a0`.
+- Vendor Bun tests: 22 tests / 93 expectations; typecheck, lint, format and
+  production build passed. Authenticated in-app Browser coverage passed for
+  tenant admin, dual-member switching, vendor, and platform super-admin. Story
+  is `bba23242f1807a9c99724758604e7834d136ecbd`; `release-next` is
+  `84a2ffccd8181cf5155acebcf36f518407f514dd`.
+- Consumer image feature is merged and pushed at
+  `3b063529efc8b312edab2bdb02f99bae8fc2db8e`; post-merge tests, typecheck,
+  production build and ARM image build passed. Lint had 0 errors / 29 warnings.
+- Infra feature is merged and pushed to `bazzarify-config` at
+  `7f7cb8ecfdb2e6508914181f1ec3cb40ec008d96`; both Compose configurations and
+  the ARM Nginx build passed. No running service was restarted.
+- Local, tracking and live refs match for the checked story/destination
+  branches. Backend/vendor story commits are ready for their separate
+  local-destination-merge gates; neither application `release-next` has yet
+  received the tenancy story.
+- Infra's tracked worktree is clean. The only untracked infra files are the
+  preserved operator files listed above. Brain `main` is clean and pushed at
+  `1b1a02d6c9214af848b4262eabc0ca3e793f94fd`.
 
 ### R4 — Consumer image promotion
 

@@ -90,5 +90,6 @@ be claimed.
   Compose configurations pass, the build helper passes shell syntax, and the
   merged ARM Nginx image builds successfully. No services were restarted.
   Existing untracked infra operator files remain untouched.
-- R4 continues with the full requirement-to-evidence/residue gate. Backend and
-  vendor story-to-`release-next` promotions remain separate approval gates.
+- R4's requirement-to-evidence matrix and full story-diff residue scan are
+  recorded in the paired verification report. Backend and vendor
+  story-to-`release-next` promotions remain separate approval gates.
