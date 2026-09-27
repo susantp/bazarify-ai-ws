@@ -1,0 +1,242 @@
+# Multi-tenant promotion-readiness remediation plan
+
+Status: READY_FOR_IMPLEMENTATION; subsidiary closure plan for
+`TASK-multi-tenant-architecture-plan.md`. It does not replace or fork the
+accepted architecture. Promotion to any `release-next` branch remains blocked
+until this plan is implemented, verified, merged into the existing
+`multi-tenant/main` story branches through local destination-branch merges, and
+separately approved.
+
+## Problem statement
+
+The pre-promotion audit found that the main tenancy architecture is present,
+but the implementation does not yet satisfy every locked plan condition. One
+backend route confuses the authenticated actor with a route-bound target user,
+several vendor pages still derive UI authority from literal role names, and two
+required negative contract proofs were never added. Infra and Consumer build
+delivery also remain on isolated feature branches.
+
+## Confirmed facts
+
+- Backend story `multi-tenant/main` is clean at
+  `837f5ff4358c5612e6513c9a0aac15a638c585ed`; backend `release-next` remains
+  `108104180a83595ad1fdc7888717fedf1038b3a0`.
+- Vendor story `multi-tenant/main` is clean at
+  `4e24c87dd0f44a105fb9f2105f4f0e4117d46f5a`; vendor `release-next` remains
+  `84a2ffccd8181cf5155acebcf36f518407f514dd`.
+- The store API is registered under `api/v1/vendor/{user}`. Its tenancy
+  middleware validates the authenticated user, but `StoreController::store()`
+  provisions the independently route-bound user. `StoreCreateRequest` always
+  authorizes and computes uniqueness exemptions from the authenticated user.
+  Existing tests pass the same UUID as caller and target and contain no
+  cross-user denial.
+- Vendor `workspace-capabilities.ts` is the intended centralized presentation
+  guard, but orders, product imports and store-onboarding settings retain
+  direct `admin`/`super-admin` checks.
+- Consumer regression tests were updated for required `stores.tenant_uuid`,
+  but none asserts that public buyer payloads omit tenant membership, staff
+  role or authorized-store projections.
+- `AdminTicketPolicy` still permits only platform admin/super-admin, but the
+  controller suite tests only the successful admin path. It does not prove
+  tenant staff and vendors cannot index, show, comment on or transition raw
+  tickets.
+- Infra host changes are pushed on `codex/multi-tenant-slice-f-infra` at
+  `ebff74445bfdda4619d41e1fb5bde2117a360d1d` and are not merged into
+  `bazzarify-config`. Consumer image changes are pushed on
+  `codex/consumer-image-build-fix` at
+  `4d3eb129055319f5ae234fd9b31dd95b8456df2c` and are not merged into Consumer
+  `release-next`.
+
+## Root cause analysis
+
+Slice verification emphasized implemented happy paths, broad full-suite
+regression and runtime behavior. Closeout did not maintain a requirement to
+evidence matrix mapping every locked plan statement to its owning code and at
+least one positive or negative proof. That allowed four gaps:
+
+1. a pre-existing route parameter was treated as an identity rather than an
+   untrusted target;
+2. centralized capabilities were introduced without a final exhaustive scan
+   and conversion of all listed pages;
+3. broad buyer and ticket regressions were counted as substitutes for the
+   explicit negative assertions in the plan;
+4. runtime-success feature commits were recorded without resolving their
+   destination-branch delivery state.
+
+## Assumptions and locked decisions
+
+- Store setup remains self-service for the authenticated vendor. The existing
+  route may retain `{user}` temporarily for URL compatibility inside the story,
+  but the backend must require route user equals authenticated user. Prefer
+  removing the redundant target parameter and updating the sole vendor caller
+  if route inspection proves there are no other consumers. Do not create a
+  general tenant-admin impersonation path.
+- Named-vendor onboarding remains invitation-first. An invited vendor creates
+  its own store in the selected tenant after accepting membership. Tenant-admin
+  does not submit another user's store form through this endpoint.
+- Backend policies remain authority. Vendor capabilities control route and UI
+  affordances and must mirror, not replace, backend authorization.
+- Buyer responses remain cross-tenant marketplace responses and expose store
+  identity needed by products/orders, never tenant staff or membership data.
+- Raw tickets remain platform admin/super-admin only.
+- No compatibility alias, dual route authority or legacy role-check fallback
+  may remain after the affected local callers are converted.
+
+## Ordered implementation slices
+
+### Slice R1 — close store-provisioning authority
+
+Owning repository: backend. Create a new feature branch from the verified
+backend `multi-tenant/main` story tip.
+
+1. Trace every caller of the store-create route and choose one canonical
+   identity contract:
+   - preferred: remove `{user}` from store creation and derive the target from
+     `StoreCreateRequest::user()`; or
+   - if the route parameter must remain within this story, authorize exact
+     caller/target equality before validation or mutation.
+2. Make request uniqueness checks and controller locking use the same canonical
+   authenticated user.
+3. Bind selected-tenant store setup to the resolved request context. A vendor
+   with an accepted membership may create its one owned store only in that
+   selected tenant; first-store bootstrap may create one private tenant only
+   for the authenticated storeless vendor.
+4. Preserve invitation-first named-vendor onboarding, one-store vendor
+   ownership, platform-curated onboarding category defaults and idempotent
+   retries.
+5. Remove the full request-header debug log from store creation so bearer and
+   session headers cannot enter application logs.
+6. Add API tests for self bootstrap, accepted invited-vendor setup, retry,
+   missing category configuration, caller/target mismatch, foreign selected
+   tenant, inactive invitation/membership and an actor attempting to provision
+   a consumer or another vendor.
+
+Gate: every cross-user attempt fails before tenant, membership, role, store,
+category or onboarding mutation; transaction rollback is asserted.
+
+### Slice R2 — finish vendor capability conversion
+
+Owning repository: vendor. Create a new feature branch from the verified
+vendor `multi-tenant/main` story tip after R1's contract is fixed.
+
+1. Extend the existing `WorkspaceCapabilities` contract with precise
+   capabilities for whole-order management, cross-store import management and
+   platform store-onboarding settings.
+2. Convert the remaining literal checks in orders list/detail, product imports
+   list/new, store-onboarding settings and any additional exhaustive scan hit.
+3. Reuse `requireWorkspaceCapability`/`getWorkspaceCapabilities`; do not add a
+   second role helper or page-specific role arrays.
+4. Update the store-create action if R1 removes the redundant route user.
+5. Expand the existing Bun capability tests across platform super-admin,
+   platform admin, vendor, tenant-admin, sales-manager, operator and unselected
+   workspace cases. Add page/action coverage where a capability changes data
+   fetching or mutation affordances.
+
+Gate: outside the centralized capability and workspace-domain definitions,
+the listed operational pages contain no direct role-name authorization logic;
+backend denial remains effective for direct requests.
+
+### Slice R3 — add the missing negative contract proofs
+
+Owning repository: backend, with Consumer/mobile verification only if a public
+response contract changes.
+
+1. Add buyer API tests that seed tenants, memberships and staff roles, then
+   prove public product/category/cart/order responses still resolve products
+   and orders by store while omitting tenant memberships, staff roles,
+   permission pivots and authorized-store projections.
+2. Add raw ticket API denial tests for vendor, tenant-admin, sales-manager and
+   operator across index, show, comment and transition. Assert no comment or
+   status mutation occurs.
+3. Retain positive platform-admin/super-admin ticket tests and vendor draft
+   review-state projection tests.
+4. If tests reveal leakage, correct serialization/query boundaries in the
+   owning backend controller/resource rather than filtering it only in the
+   Consumer or vendor client.
+
+Gate: explicit positive and negative assertions satisfy sections 5, 7 and 8
+of the accepted architecture plan.
+
+### Slice R4 — delivery and final promotion-readiness audit
+
+Owning repositories: backend, vendor, Consumer, infra and Brain.
+
+1. Run the complete backend suite, focused R1/R3 suites, PHPStan and
+   containerized Pint through the infra-declared FrankenPHP service.
+2. Run vendor Bun tests, typecheck, lint, format/diff checks, production build
+   and authenticated in-app Browser checks for self store setup, invited vendor
+   setup, capability navigation, platform dashboard and tenant switching.
+3. Run Consumer declared Bun tests/typecheck/lint/build and mobile declared Bun
+   regression/native smoke because buyer contracts are an explicit gate.
+4. From each repository root, scan the complete story diff for dead exports,
+   stale one-store projections, direct operational role checks, legacy route
+   aliases, TODO/FIXME residue and unpaired reports.
+5. Produce a requirement-to-evidence table covering every locked capability
+   and negative boundary in the parent plan. A green broad suite cannot replace
+   a missing named assertion.
+6. Reconcile delivery branches separately:
+   - feature-to-backend/vendor `multi-tenant/main` requires explicit approval,
+     local `--no-ff` destination merge, verification and destination push;
+   - infra feature-to-`bazzarify-config` requires its own approval and local
+     destination merge because infra does not use the application
+     `release-next` topology;
+   - decide Consumer image-fix delivery from its verified release dependency;
+     if required, merge locally into Consumer `release-next` under a separate
+     approval;
+   - story-to-backend/vendor `release-next` remains a later, separate explicit
+     approval after every local/tracking/live ref and ancestry check passes.
+
+Gate: no open defect or unproved locked requirement; all owning worktrees clean;
+feature commits are ancestors of their locally merged destinations; local,
+tracking and live refs agree. Only then present the release-next promotion gate.
+
+## Affected modules and files
+
+- Backend: `Modules/Vendor/routes/v1/store.php`, Vendor route provider,
+  `StoreController.php`, `StoreCreateRequest.php`, `TenantProvisioning.php`,
+  tenant context accessors and store/onboarding feature tests.
+- Backend contracts: Consumer buyer controllers/resources and tests;
+  AdminWorkflow policy/controller tests and any serializer exposed by a failing
+  leakage assertion.
+- Vendor: `workspace-capabilities.ts`, its Bun tests, orders pages, import
+  pages, store-onboarding settings and `store-actions.ts` if the route changes.
+- Infra/Consumer: existing isolated image/host feature diffs only; do not mix
+  unrelated code into R1–R3.
+- Brain: this plan, paired implementation/verification reports, active context
+  and parent-plan execution checkpoint after verified completion.
+
+## Side effects and safeguards
+
+- Removing `{user}` changes an internal vendor API path. Producer and sole
+  known vendor caller must change atomically; search all sibling consumers
+  before deletion.
+- Existing users with multiple memberships must use the resolved selected
+  tenant; do not fall back to the first membership.
+- Capability refactoring must not grant new backend actions. It only removes
+  presentation-level role duplication.
+- Negative payload tests should assert forbidden field families and public
+  schema, not implementation-specific ordering.
+- Infra local ignored `mysql/` and `nginx/sites/main-site.conf` remain operator
+  artifacts and must not be staged, deleted or used as delivery inputs.
+
+## Verification and documentation impact
+
+- Verification is chunked because R1 is a security boundary, R2 is a vendor
+  contract/UI refactor, R3 is contract proof, and R4 is cross-repository
+  delivery. Each slice follows its own Verification Gate.
+- Update `MAP/behavior-map.md` only if the canonical store-create route changes;
+  the durable invariant remains actor-authorized self provisioning.
+- Update backend/vendor route maps if concrete route/file anchors change.
+- Record the audit miss as a Brain mistake only after implementation confirms
+  the corrective rule: pre-promotion audits require an explicit
+  requirement-to-code-and-negative-proof matrix.
+- Do not mark the parent multi-tenant task promotion-ready until R1–R4 are
+  complete and the final audit finds no open item.
+
+## Worker handoff
+
+The worker must execute R1 through R4 in order and must not rediscover or
+redesign tenancy. The accepted parent plan and this closure plan are the only
+authorities. Stop only for verified code drift that invalidates an assumption,
+a failed contract requiring a product decision, the Verification Gate before
+each merge, or the final separate `release-next` approval.

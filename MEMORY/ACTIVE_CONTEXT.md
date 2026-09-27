@@ -1,4 +1,26 @@
-# Active Context — multi-tenant architecture
+# Active Context — multi-tenant promotion-readiness remediation
+
+Date: 2026-09-27. Current mode: PLAN_COMPLETE. A read-only pre-promotion audit
+found that the multi-tenant story must not be promoted yet. The closure plan is
+`REPORTS/TASK-multi-tenant-promotion-readiness-remediation-plan.md`, subsidiary
+to the accepted architecture plan. Its ordered work is: R1 close the
+cross-user store-provisioning authorization defect; R2 remove remaining vendor
+operational role checks through the existing capability boundary; R3 add the
+missing buyer-payload and raw-ticket denial proofs; R4 rerun full ecosystem
+verification, produce a requirement-to-evidence matrix and reconcile the
+isolated infra/Consumer delivery commits. No application code, feature/story
+branch or `release-next` ref was changed during the audit or planning turn.
+
+Backend remains clean on `multi-tenant/main` at
+`837f5ff4358c5612e6513c9a0aac15a638c585ed`; vendor remains clean on
+`multi-tenant/main` at `4e24c87dd0f44a105fb9f2105f4f0e4117d46f5a`.
+Infra host/image support remains on `codex/multi-tenant-slice-f-infra` at
+`ebff74445bfdda4619d41e1fb5bde2117a360d1d`; Consumer image support remains on
+`codex/consumer-image-build-fix` at
+`4d3eb129055319f5ae234fd9b31dd95b8456df2c`. Promotion remains blocked and
+requires separate explicit approval only after remediation verification.
+
+## Previous checkpoint — multi-tenant architecture
 
 Date: 2026-09-27. Current mode: APPLY_COMPLETE. The multi-tenant architecture
 plan is complete through Slice G plus the final queued-import tenant-context
