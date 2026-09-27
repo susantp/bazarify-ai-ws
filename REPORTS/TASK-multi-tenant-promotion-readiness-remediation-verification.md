@@ -2,25 +2,24 @@
 
 ## Problem statement
 
-Verify remediation slices R1–R4, record their story merges, and retain the
-separate Consumer and infra delivery evidence. The tenancy remediation is
-complete on the backend/vendor story branches; neither story has been promoted
-to `release-next` in this task.
+Verify remediation slices R1–R5, record their story merges, and retain the
+separate Consumer and infra delivery evidence. R5 closes the later
+proof-integrity audit on the backend story; neither story has been promoted to
+`release-next`.
 
 ## Confirmed facts
 
-- Backend story is `716a1adecab22b7c729704352093e8eddbd7726f` after R1, R3 and
-  R4.
+- Backend story is `ec7d2c1b79788c6d48e52cc38db6fa94d6fc8e0e` after R5;
+  R4's historical story tip was `716a1adecab22b7c729704352093e8eddbd7726f`.
 - Vendor story is `bba23242f1807a9c99724758604e7834d136ecbd` after R2.
 - Vendor local, `origin/multi-tenant/main` tracking and live GitHub
   `refs/heads/multi-tenant/main` all resolve to `bba23242f1807a9c99724758604e7834d136ecbd`.
 - Vendor worktree is clean on `multi-tenant/main`; R2 feature commit is an
   ancestor of the story merge. Backend local, tracking and live
   `multi-tenant/main` refs all resolve to
-  `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`. Feature `37fdf1c` is an
-  ancestor of that earlier merge; the backend worktree is clean on the new
-  story tip. R4 feature `82ff9a63ccfe20920ab45ea35979e6a0de3502c3` is an
-  ancestor of `716a1adecab22b7c729704352093e8eddbd7726f`. Backend
+  `ec7d2c1b79788c6d48e52cc38db6fa94d6fc8e0e`. R3, R4 and R5 feature
+  commits are ancestors of this local `--no-ff` story history; the backend
+  worktree is clean. Backend
   `release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`.
 
 ## Assumptions and root cause analysis
@@ -91,12 +90,12 @@ to `release-next` in this task.
 
 ## Residual risks and remaining work
 
-- The 2026-09-27 source re-audit reopened R4: selected-tenant store setup
-  rejects a vendor with more than one membership despite an authorized
-  selected context, and the named solo/invited store-creation Browser cases
-  have no recorded completion. The matrix below records prior checks but is
-  not an overall promotion pass. The exact Luna closure is in the existing
-  remediation plan's `R4 closure` section.
+- The earlier source re-audit reopened R4 for selected-tenant store setup and
+  missing Browser cases; those gaps were closed as recorded below. The later
+  proof-integrity audit found a false-green role-pivot assertion. R5 now
+  closes it with a nonempty pivot baseline and persisted snapshots after every
+  denied request. The matrix below preserves historical R4 evidence; the R5
+  correction and current gate result are recorded in the section that follows.
 - Backend and vendor story-to-`release-next` merges remain separate approval
   gates. The verified current story/release SHAs are listed below.
 - Slice F records the deployment boundary: external wildcard DNS and
@@ -107,13 +106,44 @@ to `release-next` in this task.
   agent-created task residue; all tracked infra changes are committed and
   pushed.
 
+## R5 effective proof and final gate — 2026-09-27
+
+- The denial test reads `permission.column_names.model_morph_key` and the
+  vendor's `getMorphClass()`, snapshots actual `team_uuid`/`role_uuid` pairs
+  in stable order, and first proves two assignments across the expected
+  tenants to the vendor role. It then asserts exact equality of that pivot
+  snapshot and persisted tenant, tenant-domain, membership, store,
+  store-category and onboarding snapshots after **each** missing, foreign,
+  inactive and mismatched-host 403. Pending onboarding is read from storage.
+  This closes the previous zero-to-zero false green; the old R4 assertion is
+  historical evidence only.
+- Focused store/provisioning suites: 13 passed / 73 assertions before and
+  after the local merge. Full backend suite: 356 passed, 3 skipped / 1,979
+  assertions. Configured PHPStan: no errors. Changed-path containerized Pint
+  `--test` and `git diff --check`: pass.
+- R5 changes one backend test file only. The story diff's existing R1–R4
+  requirement matrix remains applicable; the reopened role-pivot row now has
+  effective negative proof. Scoped residue audit found no new export, route,
+  migration, API/UI change, TODO/FIXME, placeholder, obsolete pivot query or
+  unused alias. The paired reports are complete. R4's solo and accepted-invite
+  Browser proof remains applicable at unchanged product and vendor source.
+- Backend feature `0a7fb0ccb2ac54ea164377faff6abfee57f7f5cf` was locally
+  merged with `--no-ff` as story commit
+  `ec7d2c1b79788c6d48e52cc38db6fa94d6fc8e0e`. Post-merge focused tests,
+  ancestry and diff check pass. Local, tracking and live story refs match and
+  the worktree is clean. Vendor story remains
+  `bba23242f1807a9c99724758604e7834d136ecbd` and clean. Backend and vendor
+  `release-next` remain `108104180a83595ad1fdc7888717fedf1038b3a0` and
+  `84a2ffccd8181cf5155acebcf36f518407f514dd` respectively. Neither was
+  promoted; each requires separate approval.
+
 ## R4 requirement-to-evidence matrix and residue audit
 
 | Locked requirement | Code and explicit proof | Result |
 |---|---|---|
 | Canonical tenant/membership schema, required `stores.tenant_uuid`, UUID Spatie Teams, reserved platform scope, globally unique built-in roles | Fresh SQLite and PostgreSQL migration/seed; `PermissionTeamScopeTest`; `TenantProvisioningTest`; `TASK-multi-tenant-architecture-verification.md` | Pass; no backfill or compatibility schema |
 | Exactly one authorized tenant context; membership and store assignment remain authority | `TenantContextTest`, `TenantMembershipManagementTest`, `TenantProvisioningTest`; `TASK-multi-tenant-slice-c-verification.md` | Pass; missing, inactive, ambiguous, foreign and cross-tenant assignments reject |
-| Storeless vendor bootstrap is atomic/idempotent; invited vendor creates own store; no owner takeover; selected tenant governs multi-member setup | `StoreCreationTransactionalOnboardingTest`, `TenantProvisioningTest`; R4 direct API and in-app Browser evidence below | Pass: exact selected active membership/tenant is rechecked under transaction; solo bootstrap remains middleware-gated; denials do not mutate tenant/store/category/onboarding state |
+| Storeless vendor bootstrap is atomic/idempotent; invited vendor creates own store; no owner takeover; selected tenant governs multi-member setup | `StoreCreationTransactionalOnboardingTest`, `TenantProvisioningTest`; R4 direct API and in-app Browser evidence below; R5 proof below | Pass: selected active membership and tenant checked; four denials preserve actual role pivots and persisted domain state |
 | Tenant-admin membership/invites and named-vendor onboarding; no platform role assignment or foreign store grant | `TenantMembershipManagementTest`, `StoreCreationTransactionalOnboardingTest` | Pass; invitation acceptance and role/store restrictions are explicit |
 | Vendor, tenant-admin, sales-manager and operator see only authorized stores and retain the locked write boundaries | `ProductStoreOwnershipEnforcementTest`, `OrderStoreAuthorityTest`, `TenantMembershipManagementTest`; D1/D2 and Slice G | Pass; operator assignments and tenant store sets are checked; no tenant-staff product/fulfillment/refund grant |
 | Categories, attributes, specifications and authoring dictionaries remain platform scoped; store category grants keep platform authority | `StoreCategoryAuthorityAlignmentTest`, `AdminStoreOnboardingBulkApplyTest`; architecture plan §12 | Pass; existing platform-curated category path preserved |
@@ -143,9 +173,9 @@ to `release-next` in this task.
   `7f7cb8ecfdb2e6508914181f1ec3cb40ec008d96`; both Compose configurations and
   the ARM Nginx build passed. No running service was restarted.
 - Local, tracking and live refs match for backend and vendor story/release
-  branches. R4 is closed on the stories; backend/vendor `release-next`
-  promotion remains unapproved and neither release branch received the
-  tenancy story in this task.
+  branches. R5 proof integrity is closed on the backend story;
+  backend/vendor `release-next` promotion remains unapproved and neither
+  release branch received the tenancy story in this task.
 - Infra's tracked worktree is clean. The only untracked infra files are the
   preserved operator files listed above.
 

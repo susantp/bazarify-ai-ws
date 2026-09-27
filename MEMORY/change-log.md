@@ -1,5 +1,14 @@
 # Memory Change Log
 
+## 2026-09-27 — Close multi-tenant R5 proof integrity
+
+- Repaired the store-creation denial test's false-green Spatie pivot query and
+  completed R5 on backend `multi-tenant/main` at
+  `ec7d2c1b79788c6d48e52cc38db6fa94d6fc8e0e`. Brain's existing plan,
+  implementation and verification reports now separate historical R4 proof
+  from the effective R5 assertions. M-28 records the audit mistake. Backend
+  and vendor `release-next` still require separate approvals.
+
 ## 2026-09-27 — Close queued product-import tenant context gap
 
 - Final audit of the multi-tenant plan found that the sole tenant-sensitive

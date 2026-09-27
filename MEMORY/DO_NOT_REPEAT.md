@@ -33,6 +33,7 @@ Mistake ledger for agents. Check route-relevant entries during Intake. Incidents
 - M-25: Pushing a feature ref directly to story and release destinations
 - M-26: Running Compose with an incomplete env file or stale service names
 - M-27: Replacing Bun test APIs with Node test/assert modules
+- M-28: Accepting an empty role-pivot snapshot as no-mutation proof
 
 ---
 
@@ -306,3 +307,20 @@ During the 2026-09-26 continuation, `node -e` was mistakenly used to inspect
 the vendor scripts; no project files were changed by that command. The
 correction is to use Bun-only commands from the start. See
 `CORE/DIRECTIVES.md` and `RUNBOOKS/local-sibling-runtime.md`.
+
+---
+
+## M-28: Accepting an empty role-pivot snapshot as no-mutation proof
+
+**Mistake:** A multi-tenant store-creation denial test queried Spatie's
+polymorphic role pivot with a nonexistent `model_id` column and `User::class`
+instead of the configured morph key and mapped user morph type. SQLite
+returned zero rows before and after the requests, so the assertion passed
+without proving the two existing role assignments were preserved.
+
+**Correction:** In permission-pivot tests, resolve the configured morph key
+and model morph type, assert the expected baseline rows and identities exist,
+then compare exact persisted snapshots after each denied transition. Check
+other affected domain rows rather than relying on counts or stale model
+instances. The R5 proof and outcomes are in the paired multi-tenant
+promotion-readiness remediation reports.

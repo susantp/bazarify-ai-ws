@@ -1,6 +1,6 @@
 # Multi-tenant promotion-readiness remediation plan
 
-Status: R1–R4 remediation verified and delivered to the backend story branch; backend/vendor `release-next` promotion remains unapproved and not performed. Subsidiary closure plan for
+Status: R1–R5 verified and delivered to the story branches. Backend/vendor `release-next` promotion remains unapproved and not performed. Subsidiary closure plan for
 `TASK-multi-tenant-architecture-plan.md`. It does not replace or fork the
 accepted architecture. Promotion of the backend/vendor tenancy story to
 `release-next` remains blocked until this plan is implemented, verified,
@@ -350,6 +350,71 @@ or onboarding mutation; both named Browser flows complete; all required
 checks and the corrected requirement matrix pass. Until then, no backend or
 vendor `release-next` promotion.
 
+### R5 proof-integrity closure — Luna handoff (2026-09-27)
+
+This is a test/evidence correction on top of the completed R4 behavior, not a
+new tenancy design. The pre-promotion Sol audit found that
+`Modules/Vendor/tests/Feature/StoreCreationTransactionalOnboardingTest.php`'s
+missing/foreign/inactive/host-mismatch denial test queries `model_has_roles`
+with `model_id` and `User::class`. The canonical permission migration uses
+`model_uuid` (`config('permission.column_names.model_morph_key')`), and
+`AuthManagementServiceProvider` maps the user morph identity to `users`.
+SQLite treats Laravel's quoted unknown `model_id` as a string, so both pivot
+counts were zero while the test passed. A temporary correction of the column
+plus a nonzero baseline assertion failed at 0 versus 2, exposing the second
+morph-type error. That temporary edit and its empty feature branch were
+removed; the backend story remains clean at `716a1adecab22b7c729704352093e8eddbd7726f`.
+
+Luna's ordered work:
+
+1. Fetch/reconcile backend and vendor story/release refs from their own roots;
+   use the current backend `multi-tenant/main` tip as the base for a new backend
+   feature branch. Keep vendor source unchanged unless a verified defect
+   requires it. Do not touch either `release-next`.
+2. In the named denial test, select the permission morph key from configuration
+   and the user morph type from `$vendor->getMorphClass()`. Snapshot the actual
+   vendor role pivots, including `team_uuid` and `role_uuid`, in stable order;
+   assert the baseline contains the two assigned tenant roles. After **each**
+   missing, foreign, inactive and mismatched-host request, assert the exact
+   pivot snapshot and tenant/membership/store/category/onboarding state remain
+   unchanged. This prevents an empty or zero-to-zero comparison from passing.
+   Avoid a schema-only or hardcoded-type assertion that misses Spatie's
+   polymorphic mapping.
+3. Rerun the focused store/provisioning API suites through the existing infra
+   FrankenPHP service. Run the complete backend suite, configured PHPStan,
+   changed-path Pint, `git diff --check` and a scoped residue audit. No runtime
+   reload or Browser fixture is required for a test-only change; reuse the R4
+   Browser evidence at unchanged product/UI refs. If a stronger assertion
+   reveals actual mutation, fix it on this feature branch and repeat the
+   behavior verification, including Browser if product code changes.
+4. Correct the current-status text in the parent architecture plan, this
+   plan, the existing paired remediation reports and `MEMORY/ACTIVE_CONTEXT.md`.
+   Preserve the earlier R4 verification as historical evidence but do not
+   claim its pivot no-mutation proof was valid. Update the matrix row with the
+   exact repaired assertions and outcomes. Re-audit the complete story diff
+   and verify all locked requirements have named, effective proof before
+   declaring promotion ready.
+5. Present the Brain Verification Gate. After the required sign-off, commit
+   and push the backend feature, merge it **locally** with `--no-ff` into the
+   existing backend `multi-tenant/main`, run post-merge checks, push the story
+   destination, and reconcile local/tracking/live refs and ancestry. Commit
+   and push the corrected Brain evidence under its gate. Stop before backend
+   or vendor `release-next`; each promotion requires separate approval.
+
+R5 gate: the baseline pivot snapshot is nonempty, every denied request leaves
+it unchanged, focused/full checks pass, Brain evidence is internally current,
+both application story worktrees are clean, and live story refs match. The
+vendor story can retain its previous green checks because its source is
+unchanged. A passing suite alone does not close this gate.
+
+R5 closure: backend feature `0a7fb0ccb2ac54ea164377faff6abfee57f7f5cf`
+was locally merged with `--no-ff` and pushed as backend story
+`ec7d2c1b79788c6d48e52cc38db6fa94d6fc8e0e`. The effective pivot and
+persisted-state proof, checks and residue audit are in the paired reports.
+Both application stories are clean; local, tracking and live story refs agree.
+No product code or vendor source changed, so the R4 Browser proof remains
+applicable. Neither `release-next` promotion was performed.
+
 ## Affected modules and files
 
 - Backend: `Modules/Vendor/routes/v1/store.php`, Vendor route provider,
@@ -390,14 +455,11 @@ vendor `release-next` promotion.
 - Record the audit miss as a Brain mistake only after implementation confirms
   the corrective rule: pre-promotion audits require an explicit
   requirement-to-code-and-negative-proof matrix.
-- Do not mark the parent multi-tenant task promotion-ready until R1–R4 are
+- Do not mark the parent multi-tenant task promotion-ready until R1–R5 are
   complete and the final audit finds no open item.
 
 ## Worker handoff
 
-Luna's next work is the R4 closure above. R1–R3 and the completed R4 delivery
-checks are historical verified inputs, not slices to repeat. Use the accepted
-parent plan and this in-place remediation plan as the only plan authorities;
-consult their paired reports for evidence. Stop for verified code drift that
-invalidates an assumption, a failed contract requiring a product decision,
-the Brain Verification Gate, or the final separate `release-next` approvals.
+The R5 worker handoff above is completed. R1–R4 delivery checks remain
+historical inputs; neither backend nor vendor `release-next` promotion is
+authorized by this closure. Each requires its own approval and local merge.

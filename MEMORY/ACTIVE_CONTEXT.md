@@ -1,6 +1,22 @@
-# Active Context — multi-tenant promotion-readiness remediation
+# Active Context — multi-tenant promotion-readiness proof correction
 
-Date: 2026-09-27. Current mode: APPLY_COMPLETE; story delivery verified.
+Date: 2026-09-27. Current mode: APPLY_COMPLETE; R5 proof integrity is verified
+and delivered to the backend story. The denial test uses the configured role
+pivot morph key and mapped user morph type, proves two real tenant role
+assignments, and compares persisted role, tenant, domain, membership, store,
+category and onboarding snapshots after each of four denials. Backend feature
+`0a7fb0ccb2ac54ea164377faff6abfee57f7f5cf` was locally merged with
+`--no-ff` and pushed to backend `multi-tenant/main` at
+`ec7d2c1b79788c6d48e52cc38db6fa94d6fc8e0e`. Local, tracking and live story
+refs agree; the feature is an ancestor and the backend worktree is clean.
+Focused tests pass 13/73, full backend suite 356 passed and 3 skipped/1,979
+assertions, PHPStan and changed-path Pint pass. Vendor source and story remain
+unchanged at `bba23242f1807a9c99724758604e7834d136ecbd`. Backend
+`release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0` and
+vendor `release-next` remains `84a2ffccd8181cf5155acebcf36f518407f514dd`.
+Neither promotion was approved or performed; each needs separate approval.
+
+Previous R4 delivery checkpoint (historical):
 The pre-promotion remediation plan is
 `REPORTS/TASK-multi-tenant-promotion-readiness-remediation-plan.md`,
 subsidiary to the accepted architecture plan. R1 store-provisioning authority

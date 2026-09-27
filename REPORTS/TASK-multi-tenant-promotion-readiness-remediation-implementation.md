@@ -1,5 +1,25 @@
 # Multi-tenant promotion-readiness remediation implementation
 
+## R5 proof-integrity closure (2026-09-27)
+
+Backend feature `0a7fb0ccb2ac54ea164377faff6abfee57f7f5cf` repairs only
+`Modules/Vendor/tests/Feature/StoreCreationTransactionalOnboardingTest.php`.
+The denial test reads Spatie's configured model morph key and the user's
+actual morph type, asserts the two tenant role assignments exist, then
+compares exact persisted role, tenant, domain, membership, store, category and
+onboarding snapshots after each missing, foreign, inactive and host-mismatched
+request. Onboarding's initial pending status is read from storage rather than
+from the original model object. The review also extended Luna's initial
+tenant-ID-only snapshot to tenant and domain rows.
+
+After the approved Verification Gate, the feature was merged **locally** with
+`--no-ff` into backend `multi-tenant/main` at
+`ec7d2c1b79788c6d48e52cc38db6fa94d6fc8e0e`, then the destination branch
+was pushed. Local, tracking and live story refs match; the feature commit is
+an ancestor. Vendor source is unchanged. Neither `release-next` changed.
+
+The sections below preserve the earlier R1–R4 delivery history.
+
 ## Problem statement
 
 Close the pre-promotion gaps recorded in the remediation plan without changing
@@ -33,8 +53,8 @@ the accepted tenant architecture or promoting application story branches to
 Pre-promotion verification did not map every accepted requirement to the
 responsible code path and an explicit negative assertion. R1 addressed an
 identity mismatch in store creation; R2 completed the role-check conversion in
-vendor operations. R3 and R4 remain necessary before promotion readiness can
-be claimed.
+vendor operations. At that checkpoint, R3 and R4 remained necessary before
+promotion readiness could be claimed.
 
 ## Affected modules
 
