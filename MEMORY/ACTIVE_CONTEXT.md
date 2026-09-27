@@ -1,7 +1,19 @@
-# Active Context — multi-tenant promotion-readiness proof correction
+# Active Context — multi-tenant release promotion complete
 
-Date: 2026-09-27. Current mode: APPLY_COMPLETE; R5 proof integrity is verified
-and delivered to the backend story. The denial test uses the configured role
+Date: 2026-09-27. Current mode: APPLY_COMPLETE. The multi-tenant backend and
+vendor stories were approved, locally merged with `--no-ff` into their own
+`release-next` branches, post-merge verified, pushed and ref-reconciled.
+Backend release is `6a1112930005c339f6db21425abab15b2791c7b9`; vendor
+release is `145883157e4de78ae1d55e1e78de64e829df612b`. Local, tracking and
+live refs agree, both story tips are ancestors, and both worktrees are clean.
+Backend post-merge suite: 356 passed, 3 skipped / 1,979 assertions; PHPStan
+passes. Vendor post-merge Bun tests: 22 passed / 93 expectations; production
+build and lint pass. No further tenant-story merge is pending. GitHub's vendor
+push reported dependency alerts on its default branch; those alerts were not
+audited in this promotion.
+
+Previous R5 checkpoint (historical):
+R5 proof integrity was verified and delivered to the backend story. The denial test uses the configured role
 pivot morph key and mapped user morph type, proves two real tenant role
 assignments, and compares persisted role, tenant, domain, membership, store,
 category and onboarding snapshots after each of four denials. Backend feature
@@ -14,7 +26,7 @@ assertions, PHPStan and changed-path Pint pass. Vendor source and story remain
 unchanged at `bba23242f1807a9c99724758604e7834d136ecbd`. Backend
 `release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0` and
 vendor `release-next` remains `84a2ffccd8181cf5155acebcf36f518407f514dd`.
-Neither promotion was approved or performed; each needs separate approval.
+At that checkpoint, neither promotion had yet been approved or performed.
 
 Previous R4 delivery checkpoint (historical):
 The pre-promotion remediation plan is

@@ -1,5 +1,25 @@
 # Multi-tenant promotion-readiness remediation verification
 
+## Approved release promotion verification (2026-09-27)
+
+- Backend `release-next` merge `6a1112930005c339f6db21425abab15b2791c7b9`
+  has parents `108104180a83595ad1fdc7888717fedf1038b3a0` (prior release)
+  and `ec7d2c1b79788c6d48e52cc38db6fa94d6fc8e0e` (story). Post-merge
+  backend suite: 356 passed, 3 skipped / 1,979 assertions; configured PHPStan:
+  no errors; merge diff check: pass.
+- Vendor `release-next` merge `145883157e4de78ae1d55e1e78de64e829df612b`
+  has parents `84a2ffccd8181cf5155acebcf36f518407f514dd` (prior release)
+  and `bba23242f1807a9c99724758604e7834d136ecbd` (story). Post-merge
+  `bun test`: 22 passed / 93 expectations; `bun run build`, `bun run lint`
+  and merge diff check: pass.
+- Both release destinations were pushed from their local branches. Each
+  local, tracking and live remote ref matches its merge commit, each story is
+  an ancestor of its release, and both worktrees are clean. GitHub's vendor
+  push reported 22 dependency alerts on the repository default branch; their
+  relevance to this release was not assessed in this merge verification.
+
+The R1–R5 sections below preserve the pre-promotion checkpoints and proof.
+
 ## Problem statement
 
 Verify remediation slices R1–R5, record their story merges, and retain the

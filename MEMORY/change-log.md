@@ -1,5 +1,15 @@
 # Memory Change Log
 
+## 2026-09-27 — Promote multi-tenant stories to release-next
+
+- The approved backend and vendor story branches were merged locally with
+  `--no-ff` into their respective `release-next` branches, post-merge verified,
+  pushed and reconciled against live remote refs. Backend release is
+  `6a1112930005c339f6db21425abab15b2791c7b9`; vendor release is
+  `145883157e4de78ae1d55e1e78de64e829df612b`. The paired remediation
+  reports record exact parentage, checks and the vendor GitHub dependency-alert
+  notice.
+
 ## 2026-09-27 — Close multi-tenant R5 proof integrity
 
 - Repaired the store-creation denial test's false-green Spatie pivot query and

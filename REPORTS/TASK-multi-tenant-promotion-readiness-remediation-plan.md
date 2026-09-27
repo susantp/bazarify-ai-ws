@@ -1,6 +1,6 @@
 # Multi-tenant promotion-readiness remediation plan
 
-Status: R1–R5 verified and delivered to the story branches. Backend/vendor `release-next` promotion remains unapproved and not performed. Subsidiary closure plan for
+Status: R1–R5 verified on the story branches and promoted to backend/vendor `release-next` through approved local merges. Subsidiary closure plan for
 `TASK-multi-tenant-architecture-plan.md`. It does not replace or fork the
 accepted architecture. Promotion of the backend/vendor tenancy story to
 `release-next` remains blocked until this plan is implemented, verified,

@@ -1,5 +1,20 @@
 # Multi-tenant promotion-readiness remediation implementation
 
+## Approved release promotion (2026-09-27)
+
+After R5 closure, both application story refs were re-fetched and checked
+against their local/tracking/live refs. Backend story
+`ec7d2c1b79788c6d48e52cc38db6fa94d6fc8e0e` was merged **locally** with
+`--no-ff` from backend `release-next` at
+`108104180a83595ad1fdc7888717fedf1038b3a0`, producing release merge
+`6a1112930005c339f6db21425abab15b2791c7b9`. Vendor story
+`bba23242f1807a9c99724758604e7834d136ecbd` was merged **locally** with
+`--no-ff` from vendor `release-next` at
+`84a2ffccd8181cf5155acebcf36f518407f514dd`, producing release merge
+`145883157e4de78ae1d55e1e78de64e829df612b`. Each destination branch was
+tested, pushed from its local checkout and ref-reconciled. No remote refspec
+substitution was used.
+
 ## R5 proof-integrity closure (2026-09-27)
 
 Backend feature `0a7fb0ccb2ac54ea164377faff6abfee57f7f5cf` repairs only
