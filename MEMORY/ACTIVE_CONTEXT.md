@@ -1,12 +1,12 @@
 # Active Context — multi-tenant promotion-readiness remediation
 
-Date: 2026-09-27. Current mode: PLAN_ONLY handoff within the active APPLY task.
+Date: 2026-09-27. Current mode: APPLY_COMPLETE; story delivery verified.
 The pre-promotion remediation plan is
 `REPORTS/TASK-multi-tenant-promotion-readiness-remediation-plan.md`,
 subsidiary to the accepted architecture plan. R1 store-provisioning authority
 and R2 vendor capability conversion are implemented, verified, locally merged
 into their existing story branches, pushed and ref-reconciled. Backend
-`multi-tenant/main` is `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`; vendor
+`multi-tenant/main` is `716a1adecab22b7c729704352093e8eddbd7726f`; vendor
 `multi-tenant/main` is `bba23242f1807a9c99724758604e7834d136ecbd`. Neither
 `release-next` branch changed.
 
@@ -17,15 +17,20 @@ match, and the backend worktree is clean. Focused verification passed 3 tests /
 110 assertions, covering buyer payload omission and raw-ticket denial with no
 mutation. Backend `release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`.
 
-Next: Luna's bounded R4 closure in the existing remediation plan. The
-2026-09-27 re-audit found that backend store setup ignores the resolved tenant
-context and rejects a vendor with two accepted memberships even after one is
-selected. R4 also lacks in-app Browser completion of solo and invited-vendor
-store creation. Correct the service and API tests, complete those Browser
-flows, then update the matrix and present backend/vendor story-to-`release-next`
-gates separately. No application release branch was merged by the re-audit.
-The earlier R4 matrix and residue scan remain recorded, with their readiness
-claim superseded in the verification report.
+R4 is now closed. Backend commit
+`82ff9a63ccfe20920ab45ea35979e6a0de3502c3` honors the selected active tenant
+for store setup with multiple memberships, while preserving solo bootstrap,
+ownership, category grants and denials. It is an ancestor of the local,
+tracking and live backend story merge above; the worktree is clean. Direct API
+coverage passed 13 tests / 72 assertions, the full suite passed 356 tests /
+1,978 assertions (3 skipped), PHPStan, changed-path Pint and Octane reload
+passed. In-app Browser solo and accepted-invite flows each created one store
+with 12 configured categories in the expected tenant, reached `ready`, and
+survived reload. The temporary QA users and all related data/tokens were
+removed and audited to zero. Vendor source was unchanged. Backend
+`release-next` remains `108104180a83595ad1fdc7888717fedf1038b3a0`; vendor
+`release-next` remains `84a2ffccd8181cf5155acebcf36f518407f514dd`. Both
+story-to-release promotions require separate approval and were not performed.
 
 The Consumer image feature `4d3eb129055319f5ae234fd9b31dd95b8456df2c` was
 approved, locally merged with `--no-ff`, and pushed to Consumer `release-next` at

@@ -93,3 +93,24 @@ be claimed.
 - R4's requirement-to-evidence matrix and full story-diff residue scan are
   recorded in the paired verification report. Backend and vendor
   story-to-`release-next` promotions remain separate approval gates.
+
+## R4 closure — selected-tenant store setup
+
+- Backend feature commit `82ff9a63ccfe20920ab45ea35979e6a0de3502c3` changes
+  the existing provisioning boundary to receive the resolved tenant context.
+  Store setup locks and rechecks that exact active membership and tenant; a
+  true first-store flow remains gated by the middleware scope and a locked
+  no-membership check. Store ownership, role, category and denial rules are
+  preserved.
+- `TenantProvisioningTest` and `StoreCreationTransactionalOnboardingTest`
+  cover selected-tenant creation for a vendor with multiple active
+  memberships, missing/foreign/inactive/mismatched context denials without
+  mutation, existing-store cross-tenant retries, solo bootstrap, accepted
+  invite setup, category grants and transaction rollback.
+- The feature was locally merged with `--no-ff` into backend
+  `multi-tenant/main` at `716a1adecab22b7c729704352093e8eddbd7726f` and pushed
+  from that destination branch. Local, tracking and live story refs match;
+  the feature is an ancestor and the worktree is clean. Neither backend nor
+  vendor `release-next` changed.
+- In-app Browser completion, backend test/PHPStan/Pint/Octane results and
+  fixture residue counts are recorded in the paired verification report.

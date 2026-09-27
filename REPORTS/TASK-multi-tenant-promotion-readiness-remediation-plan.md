@@ -1,6 +1,6 @@
 # Multi-tenant promotion-readiness remediation plan
 
-Status: IN_PROGRESS; R4 reopened by the 2026-09-27 promotion re-audit. Subsidiary closure plan for
+Status: R1–R4 remediation verified and delivered to the backend story branch; backend/vendor `release-next` promotion remains unapproved and not performed. Subsidiary closure plan for
 `TASK-multi-tenant-architecture-plan.md`. It does not replace or fork the
 accepted architecture. Promotion of the backend/vendor tenancy story to
 `release-next` remains blocked until this plan is implemented, verified,
@@ -21,7 +21,7 @@ delivery were also isolated from their destination branches.
 ## Confirmed facts
 
 - Backend story `multi-tenant/main` is clean at
-  `e8201db0149fa1149ea5e5c11d7d1fc77c5d3e0f`; backend `release-next` remains
+  `716a1adecab22b7c729704352093e8eddbd7726f`; backend `release-next` remains
   `108104180a83595ad1fdc7888717fedf1038b3a0`.
 - Vendor story `multi-tenant/main` is clean at
   `bba23242f1807a9c99724758604e7834d136ecbd`; vendor `release-next` remains
@@ -96,12 +96,39 @@ delivery were also isolated from their destination branches.
 - Backend/vendor `release-next` refs were not changed. During R4, the
   independent Consumer image feature was separately promoted to Consumer
   `release-next` at `3b063529efc8b312edab2bdb02f99bae8fc2db8e`. The infra
-  feature is delivered to `bazzarify-config`. R4 remains open for the
-  selected-tenant store setup correction, named Browser proofs and revised
-  requirement-to-evidence audit below.
+  feature is delivered to `bazzarify-config`. R4 selected-tenant store setup
+  and Browser evidence are closed by the checkpoint below; neither backend nor
+  vendor `release-next` has received the tenancy story.
 - Paired execution evidence is in
   `TASK-multi-tenant-promotion-readiness-remediation-implementation.md` and
   `TASK-multi-tenant-promotion-readiness-remediation-verification.md`.
+
+### R4 closure checkpoint — 2026-09-27
+
+- Backend feature commit `82ff9a63ccfe20920ab45ea35979e6a0de3502c3` was
+  locally merged with `--no-ff` into backend `multi-tenant/main` at
+  `716a1adecab22b7c729704352093e8eddbd7726f` and pushed from that destination
+  branch. Local, tracking and live refs match; the feature is an ancestor and
+  the backend worktree is clean. Backend `release-next` remains
+  `108104180a83595ad1fdc7888717fedf1038b3a0`.
+- Store setup uses the validated selected `TenantContext`, locks and rechecks
+  that exact active membership and tenant, and still requires first-store
+  middleware scope plus zero memberships for solo bootstrap. Existing owner,
+  category, invitation, one-store, and denial behavior remains covered.
+- Direct tenancy/store API tests pass: 13 tests / 72 assertions. The complete
+  backend suite passes: 356 tests / 1,978 assertions, 3 skipped. PHPStan,
+  changed-path Pint and Octane reload pass.
+- In-app Browser solo and accepted-invite setup each reached Store Created,
+  retained the expected selected workspace on reload, assigned the configured
+  12 categories, and advanced onboarding to `ready`. No new console errors or
+  warnings appeared on the final reloads. The QA fixtures were removed; the
+  residue audit confirmed zero users, stores, tenants, memberships, domains,
+  onboarding rows, permission pivots, category links, assignments, or tokens.
+- Vendor source required no change. Vendor `multi-tenant/main` remains
+  `bba23242f1807a9c99724758604e7834d136ecbd`, and vendor `release-next`
+  remains `84a2ffccd8181cf5155acebcf36f518407f514dd`.
+- Backend/vendor story-to-`release-next` promotion remains a separate user
+  approval gate; this R4 closure made neither promotion.
 
 ## Root cause analysis
 
