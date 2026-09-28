@@ -1,14 +1,20 @@
 # Active Context — tenant store commerce operations
 
-Date: 2026-09-28. Current mode: APPLY_SLICE_B_COMPLETE. Slice B is committed,
-locally merged, pushed, and ref-reconciled in the backend and vendor story
-branches. Backend feature `5909aebe16af8635277975c6d8e454690db5e7b7` merges at
-`063eaf8727652f90cbf98a6484dc57c515e980b7`; vendor feature
-`fd6f6820829d41743d380760a8cc837c20eaccdc` merges at
-`0a0573bca4bb8480f6a9dd17d10fcab80a952555`. In both repos local, tracking and
-live story refs agree; worktrees are clean. Backend `release-next` remains
-`6a1112930005c339f6db21425abab15b2791c7b9`; vendor `release-next` remains
-`145883157e4de78ae1d55e1e78de64e829df612b`. No release promotion is approved.
+Date: 2026-09-28. Current mode: APPLY_SLICE_C_COMPLETE. Slice B and Slice C are
+committed, locally merged, pushed, and ref-reconciled in the existing story
+branches. Slice C feature commits: backend
+`90b9fd68c75bedc0748ca543d4e2ab6ddeab3351`, Consumer
+`f3e1b81a36d555ee586362f904c8c78c73c1fbee`, and mobile
+`286f6e31d58f65006acb7b043bd05496c3c74a74`. Their story merge commits are
+backend `5972f821209332befe409bb39c2a67af0f914f46`, Consumer
+`9f53f4b0e1bacd71fe40dd2c3f8916f5f01b82f8`, and mobile
+`da752a0024ea48f2a1f6495abb43694b7d6b0808`. Local, tracking, and live story
+refs agree; the feature commits are ancestors and all three worktrees are
+clean. Consumer and mobile story refs were created on origin by pushing their
+local no-fast-forward merges. Backend `release-next` remains
+`6a1112930005c339f6db21425abab15b2791c7b9`; Consumer `release-next` remains
+`3b063529efc8b312edab2bdb02f99bae8fc2db8e`; mobile `release-next` remains
+`eebb0a7d0a35d9d03ced1737c57ef7f3b3f22daa`. No release promotion is approved.
 
 The implemented boundary is tenant-owned stores with one current vendor
 assignment authority. Order-item `created_by_user_uuid` remains product-author
@@ -22,13 +28,29 @@ verification run, but this continuation could not rerun them because its
 Docker API socket was absent. Vendor post-merge typecheck, focused Bun test,
 ESLint and Prettier passed.
 
-Next action: prepare Slice C call-graph/schema work from the committed plan,
-after reconciling each affected repository from its own root. Do not promote
-either story branch to `release-next` without separate approval. For this
-undeployed development application, the user explicitly approved canonical
-schema restructuring and reset/reseed without compatibility aliases,
-backfills, or obsolete migration residue; never apply that reset to deployed
-data.
+Slice C contract: COD is the only operational method; card, IME Pay, and
+ConnectIPS are removed from the active buyer selection. Orders start pending,
+and per-store allocations snapshot the effective profile and payee, reconcile
+to the order total in minor units, and become collected only from an
+authorized, idempotent receipt confirmation. Existing fake collection and
+synthetic order seed paths were removed. The explicitly authorized development
+database reset/reseed completed; resulting counts were zero orders, paid
+orders, allocations, and transactions. No deployed data was involved.
+
+Verification after story merge: backend focused Slice C suite 16 passed/92
+assertions; the complete suite had passed 361/3 skipped/2,048 assertions before
+merge. PHPStan 20/20, changed-path Pint, and Octane reload passed. Consumer and
+mobile each passed 3 Bun schema tests and `bunx tsc --noEmit`. Residue audit
+passed; details and limits are in the paired Slice C report sections. No native
+whole-checkout smoke was claimed; that remains Slice F.
+
+Next action: begin Slice D refund authority from the verified backend, vendor,
+Consumer, and mobile story tips recorded in the Slice C report. Reconcile each
+repo from its own root before edits and preserve Slice C's COD-only behavior.
+Do not promote any story branch to `release-next` without separate approval.
+The user explicitly authorized canonical development schema replacement and
+reset/reseed without backfills, compatibility aliases, or obsolete migration
+residue; never apply that reset to deployed data.
 
 ## Completed prior checkpoint — multi-tenant release promotion
 

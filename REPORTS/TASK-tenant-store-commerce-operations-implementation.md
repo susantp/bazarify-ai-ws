@@ -1,4 +1,4 @@
-# Tenant store commerce operations — Slice B implementation
+# Tenant store commerce operations — implementation record
 
 Date: 2026-09-28. Scope: backend and vendor tenant-store provisioning and delegation, plus order-item creator attribution semantics. Delivery is through the existing `tenant-store-commerce-operations/main` story branches. No `release-next` promotion is authorized by this checkpoint.
 
@@ -25,3 +25,20 @@ Vendor changes span `src/modules/auth`, `src/modules/core`, `src/modules/order.m
 ## Known verification boundary
 
 The in-app Browser could not reach the configured vendor hostname from its network context. Loopback loaded the vendor shell but did not render an order item row, so solo/invited store creation and the revised order item display were not visually proven in Browser. No fixtures were created or saved to manufacture a visual result. The same limitation was disclosed at the Verification Gate and the user approved delivery.
+
+## Slice C implementation — COD profile allocation
+
+Slice C adds tenant COD profiles and store policy/override records, a store-order allocation per order/store, and allocation-bound transaction evidence. Checkout resolves each store's effective profile and snapshots payee display/version; the order-level fee is assigned deterministically, and allocation amounts must sum exactly to the authoritative order total. Cash receipt confirmation is actor-authorized and idempotent; the order stays pending until every allocation has a confirmed receipt. Tenant/store profile APIs are tenant-scoped. Buyer response projections expose only the allocation UUID, amount in minor units, method, and status.
+
+Only COD remains selectable. Mobile card and IME Pay placeholders and their tests/actions were removed, and the Consumer/mobile payload schemas now validate COD plus store allocations. The synthetic cash collector and DTOs, obsolete payment transaction migration, fabricated paid-order seeder/factory paths, and old payment coordinator tests were removed. The replacement transaction migration is allocation-aware. Slice D owns refund requests and return confirmation; the current refund coordinator fails closed when there is no real processor or confirmation flow.
+
+The user explicitly authorized canonical schema replacement and reset/reseed for this undeployed development application. The development database was rebuilt and seeded after migration changes. Post-seed and post-suite reads showed `orders=0`, `paid_orders=0`, `allocations=0`, and `transactions=0`; no fabricated paid seed orders remain. This authorization does not apply to deployed data.
+
+### Slice C delivery
+
+- Backend feature `90b9fd68c75bedc0748ca543d4e2ab6ddeab3351` was locally merged with `--no-ff` at story commit `5972f821209332befe409bb39c2a67af0f914f46` on `tenant-store-commerce-operations/main`.
+- Consumer feature `f3e1b81a36d555ee586362f904c8c78c73c1fbee` was locally merged with `--no-ff` at story commit `9f53f4b0e1bacd71fe40dd2c3f8916f5f01b82f8` on `tenant-store-commerce-operations/main`.
+- Mobile feature `286f6e31d58f65006acb7b043bd05496c3c74a74` was locally merged with `--no-ff` at story commit `da752a0024ea48f2a1f6495abb43694b7d6b0808` on `tenant-store-commerce-operations/main`.
+- Each story local ref, tracking ref, and live origin ref agrees. Feature commits are ancestors of the story commits. Worktrees are clean. Consumer and mobile story branches were newly published from local story merges. `release-next` was not changed.
+
+Slice C source paths span backend `Modules/Tenancy`, `Modules/Vendor`, `Modules/OrderManagement`, and `Modules/Consumer`; Consumer `src/modules/order/schemas/responsePayloads`; and mobile `app/(private)/(tabs)/cart`, `components/cart/payment`, `components/common/icons.tsx`, `hooks/usePaymentScreenHook.tsx`, and `modules/order/schemas/responsePayloads`. Full path details are recoverable from each story merge commit.
