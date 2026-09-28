@@ -355,3 +355,11 @@ Scope: backend `Modules/Dashboard`; frontend `bazzarify-vendor/src/modules/dashb
 - Raw `GROUP BY` aggregations over `Product` (or any `DefaultColumn`-scoped model) call `->withoutGlobalScope(DefaultColumn::class)` so Postgres strict mode accepts the query.
 
 Runbook: `RUNBOOKS/dashboard-envelope.md`.
+
+## Store Order Refund Authority (2026-09-28)
+Scope: backend `Modules/OrderManagement`; vendor order detail/actions; Consumer and mobile order-item response schemas.
+
+- A refund request identifies one order item and its store allocation, and is bounded by the item's remaining refundable quantity and original collected amount.
+- Only an authorized tenant administrator or platform super-admin may decide and confirm a return. A vendor may request a refund only for its currently assigned store; operators and foreign-tenant actors cannot decide or confirm one.
+- Request or approval never changes `qty_refunded` or money status. Those projections change only when the actor confirms that cash was returned with required receipt evidence, and the refund transaction remains linked to the original COD collection.
+- Buyer response schemas expose item refund progress only; staff decision and receipt evidence stay private. Do not represent this manual COD flow as provider settlement or electronic refund support.

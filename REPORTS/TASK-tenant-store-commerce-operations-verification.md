@@ -44,3 +44,24 @@ The user approved Slice B closeout after the verification boundary was disclosed
 The user approved the Verification Gate. Backend feature `90b9fd68c75bedc0748ca543d4e2ab6ddeab3351` is locally merged at story `5972f821209332befe409bb39c2a67af0f914f46`; Consumer feature `f3e1b81a36d555ee586362f904c8c78c73c1fbee` is locally merged at story `9f53f4b0e1bacd71fe40dd2c3f8916f5f01b82f8`; mobile feature `286f6e31d58f65006acb7b043bd05496c3c74a74` is locally merged at story `da752a0024ea48f2a1f6495abb43694b7d6b0808`. For all three, local, tracking, and live story refs agree; the feature commit is an ancestor, and the worktree is clean. Backend `release-next` remains `6a1112930005c339f6db21425abab15b2791c7b9`; Consumer `release-next` remains `3b063529efc8b312edab2bdb02f99bae8fc2db8e`; mobile `release-next` remains `eebb0a7d0a35d9d03ced1737c57ef7f3b3f22daa`. No release promotion occurred.
 
 The next planned slice is D, refund authority, starting from these three story refs after fresh per-repository reconciliation. Slice F still owns full-stack/native/browser proof. COD remains the only operational collection method.
+
+## Slice D verification, residue, and delivery
+
+### Post-merge checks
+
+- Backend `StoreOrderRefundTest`: 6 passed / 66 assertions through the configured FrankenPHP service.
+- Vendor refund schema Bun test: 2 passed / 4 expectations; `bunx tsc --noEmit`, touched-path ESLint, and touched-path Prettier passed.
+- Consumer buyer refund schema Bun test: 3 passed / 6 expectations; `bunx tsc --noEmit`, touched-path ESLint, and touched-path Prettier passed.
+- Mobile order-item Jest test: 2 passed; refund schema Bun test: 2 passed / 5 expectations; `bunx tsc --noEmit`, touched-path ESLint, and touched-path Prettier passed.
+- Before feature delivery, backend PHPStan reported 20/20 checks passing, changed-path container Pint passed, and Octane reload succeeded. Those checks were not rerun after merge; the post-merge backend refund feature suite passed against the merged story.
+- `git diff --check` passed before commit in all four repos. The residue scan confirmed new refund controller/request/model/status/projection symbols are wired to routes, coordinator, serializers, or consumers; vendor actions/components and buyer schemas are used; removed synthetic refund processor/DTO symbols have no remaining references. Paired implementation/verification reports exist; no new TODO/FIXME or placeholder was found in touched paths.
+
+### Behavior and limits
+
+- Direct API coverage exercises idempotent request/replay, duplicate active-request denial, original collection linkage, cash-return mutation timing, buyer redaction, mixed-store separation, uncollected/over-quantity/cross-store denial, foreign-tenant and operator denial, decline/re-request, and payment projection.
+- Request and decision retry behavior is covered sequentially. There is no multi-process database race test in this slice. The planned provider-failure case is not applicable because no electronic provider exists in the active COD flow; no provider-settlement/refund behavior is claimed.
+- The in-app Browser did not exercise order-detail refund controls: the local session was expired and no order fixture existed. The authenticated repository Browser helper verified the `/orders` list surface; no product/order was seeded or saved to manufacture detail coverage. This boundary was disclosed at the Verification Gate and the user approved delivery.
+
+### Delivered refs
+
+Backend feature `b0fed034dc3ca8a593c647c745139d924f90a9c5` is merged at story `bcc01ff75b2f951a61122f73908b8f2b6fe17f1f`; vendor feature `34da22230bfcbcd1e9b1399ad30a3e6d99a804f8` is merged at story `62186aabca0eb83ec7f35128356c4cd4e7474573`; Consumer feature `2c6f2882ca137ffa7c0199f861a0c54aebb467d0` is merged at story `fdb0954ed2bfa2c9583c67686472ac8f945a934c`; mobile feature `8921a02ea584276638fce5c12c692a0ba4f16d74` is merged at story `1d9456f28e9b0c820bbbf4e0df3a062bd868ddff`. Each local, tracking, and live story ref matches; feature commits are ancestors and worktrees are clean. All four `release-next` refs match their pre-slice SHAs recorded in the implementation report. No release promotion occurred.

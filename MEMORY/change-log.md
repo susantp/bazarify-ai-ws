@@ -1670,3 +1670,7 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
   infra feature `ebff744` was pushed. The stack and host routes returned 200;
   see `TASK-multi-tenant-slice-g-verification.md`. M-26 records the Compose
   recovery, and M-27 records the Bun-only probe correction.
+
+# 2026-09-28 — Tenant store commerce Slice D
+
+Completed COD refund authority across backend, vendor, Consumer, and mobile. Refund requests are item/allocation-scoped, tenant-authorized, linked to the original collection, and do not alter refunded quantity until return evidence is confirmed. Feature branches were locally merged into and pushed through the existing story branches; `release-next` was unchanged. See the paired tenant store commerce implementation and verification reports.

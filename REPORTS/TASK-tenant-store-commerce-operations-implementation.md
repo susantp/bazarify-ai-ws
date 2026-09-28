@@ -1,6 +1,6 @@
 # Tenant store commerce operations — implementation record
 
-Date: 2026-09-28. Scope: backend and vendor tenant-store provisioning and delegation, plus order-item creator attribution semantics. Delivery is through the existing `tenant-store-commerce-operations/main` story branches. No `release-next` promotion is authorized by this checkpoint.
+Date: 2026-09-28. Scope: tenant-store provisioning and delegation, COD allocations, and Slice D item refund authority across backend, vendor, Consumer, and mobile. Delivery is through the existing `tenant-store-commerce-operations/main` story branches. No `release-next` promotion is authorized by this checkpoint.
 
 ## Contract implemented
 
@@ -42,3 +42,17 @@ The user explicitly authorized canonical schema replacement and reset/reseed for
 - Each story local ref, tracking ref, and live origin ref agrees. Feature commits are ancestors of the story commits. Worktrees are clean. Consumer and mobile story branches were newly published from local story merges. `release-next` was not changed.
 
 Slice C source paths span backend `Modules/Tenancy`, `Modules/Vendor`, `Modules/OrderManagement`, and `Modules/Consumer`; Consumer `src/modules/order/schemas/responsePayloads`; and mobile `app/(private)/(tabs)/cart`, `components/cart/payment`, `components/common/icons.tsx`, `hooks/usePaymentScreenHook.tsx`, and `modules/order/schemas/responsePayloads`. Full path details are recoverable from each story merge commit.
+
+## Slice D implementation — store order refund authority
+
+Backend added `StoreOrderRefund` persistence and lifecycle status, item/allocation-scoped API routes, request validation, and buyer order projections. The existing `ItemRefundCoordinator` now owns the transitions. A request is bounded by the item's refundable quantity and collected allocation; a duplicate request is idempotent and another active request is denied. Vendor requests are restricted to the currently assigned store. Tenant administrators/platform super-admins decide and confirm; operators and foreign-tenant actors are denied. Refunded quantity and payment projection change only after a cash-return confirmation with receipt evidence. The refund transaction links to the original collection. Staff decision/receipt evidence is omitted from buyer responses. The unused synthetic refund processor contract and DTOs, plus their disconnected unit test, were removed after caller scans.
+
+Vendor order detail now validates and renders request/decision/return-confirmation actions according to server-projected capabilities and refund history. Consumer and mobile validate the buyer-safe item refund projection; mobile order items display refund progress. COD remains the only operational collection/refund method; this work does not claim electronic settlement or provider-backed refunds.
+
+### Slice D delivery
+
+- Backend feature `b0fed034dc3ca8a593c647c745139d924f90a9c5` was locally merged with `--no-ff` as `bcc01ff75b2f951a61122f73908b8f2b6fe17f1f` into `tenant-store-commerce-operations/main`.
+- Vendor feature `34da22230bfcbcd1e9b1399ad30a3e6d99a804f8` was locally merged with `--no-ff` as `62186aabca0eb83ec7f35128356c4cd4e7474573` into `tenant-store-commerce-operations/main`.
+- Consumer feature `2c6f2882ca137ffa7c0199f861a0c54aebb467d0` was locally merged with `--no-ff` as `fdb0954ed2bfa2c9583c67686472ac8f945a934c` into `tenant-store-commerce-operations/main`.
+- Mobile feature `8921a02ea584276638fce5c12c692a0ba4f16d74` was locally merged with `--no-ff` as `1d9456f28e9b0c820bbbf4e0df3a062bd868ddff` into `tenant-store-commerce-operations/main`.
+- Feature and destination story branches were pushed. Local, tracking, and live story refs agree; each feature commit is an ancestor; all four worktrees are clean. Backend `release-next` remains `6a1112930005c339f6db21425abab15b2791c7b9`, vendor `145883157e4de78ae1d55e1e78de64e829df612b`, Consumer `3b063529efc8b312edab2bdb02f99bae8fc2db8e`, and mobile `eebb0a7d0a35d9d03ced1737c57ef7f3b3f22daa`. No release promotion occurred.

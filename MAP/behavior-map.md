@@ -52,6 +52,7 @@ Behavior to preserve:
 - Tenant owns stores; `assigned_vendor_user_uuid` is the current vendor assignment authority and assignment events are audit history. Operator assignment remains a separate operator-to-store authority.
 - A vendor's product-author UUID captured on an order item is immutable audit provenance. It does not establish current vendor access or seller authority. `store_uuid` scopes seller and operational actions. Do not project the creator as `vendor`, add an OrderItem `vendor()` relation, or substitute the store's current assignee for historical product authorship.
 - Solo onboarding, tenant membership validation, tenant-created unassigned stores, vendor acceptance/reassignment, store categories and onboarding readiness remain aligned across backend and vendor API/UI.
+- COD refunds are scoped to a specific order item and its store allocation. A vendor may request only for an assigned store; tenant authority decides and confirms returned cash. Refunded quantity and buyer-facing payment state change only after return evidence is confirmed. Buyer projections omit staff decision and receipt evidence; COD is the only operational collection/refund method.
 
 Evidence: `REPORTS/TASK-tenant-store-commerce-operations-implementation.md` and `REPORTS/TASK-tenant-store-commerce-operations-verification.md`.
 

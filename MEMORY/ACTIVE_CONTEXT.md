@@ -1,20 +1,22 @@
 # Active Context — tenant store commerce operations
 
-Date: 2026-09-28. Current mode: APPLY_SLICE_C_COMPLETE. Slice B and Slice C are
-committed, locally merged, pushed, and ref-reconciled in the existing story
-branches. Slice C feature commits: backend
-`90b9fd68c75bedc0748ca543d4e2ab6ddeab3351`, Consumer
-`f3e1b81a36d555ee586362f904c8c78c73c1fbee`, and mobile
-`286f6e31d58f65006acb7b043bd05496c3c74a74`. Their story merge commits are
-backend `5972f821209332befe409bb39c2a67af0f914f46`, Consumer
-`9f53f4b0e1bacd71fe40dd2c3f8916f5f01b82f8`, and mobile
-`da752a0024ea48f2a1f6495abb43694b7d6b0808`. Local, tracking, and live story
-refs agree; the feature commits are ancestors and all three worktrees are
-clean. Consumer and mobile story refs were created on origin by pushing their
-local no-fast-forward merges. Backend `release-next` remains
-`6a1112930005c339f6db21425abab15b2791c7b9`; Consumer `release-next` remains
-`3b063529efc8b312edab2bdb02f99bae8fc2db8e`; mobile `release-next` remains
-`eebb0a7d0a35d9d03ced1737c57ef7f3b3f22daa`. No release promotion is approved.
+Date: 2026-09-28. Current mode: APPLY_SLICE_D_COMPLETE. Slices B, C, and D are
+committed, locally merged, pushed, and ref-reconciled in their existing story
+branches. Slice D feature commits: backend
+`b0fed034dc3ca8a593c647c745139d924f90a9c5`, vendor
+`34da22230bfcbcd1e9b1399ad30a3e6d99a804f8`, Consumer
+`2c6f2882ca137ffa7c0199f861a0c54aebb467d0`, and mobile
+`8921a02ea584276638fce5c12c692a0ba4f16d74`. Story merge commits are backend
+`bcc01ff75b2f951a61122f73908b8f2b6fe17f1f`, vendor
+`62186aabca0eb83ec7f35128356c4cd4e7474573`, Consumer
+`fdb0954ed2bfa2c9583c67686472ac8f945a934c`, and mobile
+`1d9456f28e9b0c820bbbf4e0df3a062bd868ddff`. For all four, local, tracking,
+and live story refs agree; feature commits are ancestors and worktrees are
+clean. Backend `release-next` remains
+`6a1112930005c339f6db21425abab15b2791c7b9`; vendor remains
+`145883157e4de78ae1d55e1e78de64e829df612b`; Consumer remains
+`3b063529efc8b312edab2bdb02f99bae8fc2db8e`; mobile remains
+`eebb0a7d0a35d9d03ced1737c57ef7f3b3f22daa`. No release promotion occurred.
 
 The implemented boundary is tenant-owned stores with one current vendor
 assignment authority. Order-item `created_by_user_uuid` remains product-author
@@ -44,13 +46,22 @@ mobile each passed 3 Bun schema tests and `bunx tsc --noEmit`. Residue audit
 passed; details and limits are in the paired Slice C report sections. No native
 whole-checkout smoke was claimed; that remains Slice F.
 
-Next action: begin Slice D refund authority from the verified backend, vendor,
-Consumer, and mobile story tips recorded in the Slice C report. Reconcile each
-repo from its own root before edits and preserve Slice C's COD-only behavior.
-Do not promote any story branch to `release-next` without separate approval.
-The user explicitly authorized canonical development schema replacement and
-reset/reseed without backfills, compatibility aliases, or obsolete migration
-residue; never apply that reset to deployed data.
+Slice D adds tenant-authorized, item/allocation-scoped COD refund requests,
+decisions, and confirmed cash returns. `qty_refunded` and payment status change
+only after return evidence is confirmed; buyer payloads omit staff evidence.
+Post-merge focused checks passed in all four repositories. Browser order-detail
+actions were not visually exercised because the local session was expired and
+no order fixture existed; the user approved the disclosed boundary. COD
+remains the only operational payment method.
+
+Next action: begin Slice E delivery operations from the verified story refs in
+the paired implementation report. Reconcile each repo from its own root before
+edits. Slice F owns whole-flow/native/browser proof and any separate actual
+online-provider decision. Do not promote any story branch to `release-next`
+without separate approval. The user explicitly authorized canonical
+development schema replacement and reset/reseed without backfills,
+compatibility aliases, or obsolete migration residue; never apply that reset to
+deployed data.
 
 ## Completed prior checkpoint — multi-tenant release promotion
 
