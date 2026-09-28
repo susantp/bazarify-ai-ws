@@ -1,13 +1,34 @@
-# Active Context — tenant store commerce operations planning
+# Active Context — tenant store commerce operations
 
-Date: 2026-09-27. Current mode: PLAN_ONLY. The promoted multi-tenant story is
-the baseline; a new code-grounded plan is being prepared in
-`REPORTS/TASK-tenant-store-commerce-operations-plan.md` for Luna. Scope: tenant
-owned stores with delegated vendors, per-store payment-profile inheritance or
-approved override, truthful COD collection/refund, and tenant- or vendor-run
-delivery. No application implementation, story branch, commit or release
-promotion has started for this new work. The Brain Verification Gate remains
-pending for the plan.
+Date: 2026-09-28. Current mode: APPLY_SLICE_B_COMPLETE. Slice B is committed,
+locally merged, pushed, and ref-reconciled in the backend and vendor story
+branches. Backend feature `5909aebe16af8635277975c6d8e454690db5e7b7` merges at
+`063eaf8727652f90cbf98a6484dc57c515e980b7`; vendor feature
+`fd6f6820829d41743d380760a8cc837c20eaccdc` merges at
+`0a0573bca4bb8480f6a9dd17d10fcab80a952555`. In both repos local, tracking and
+live story refs agree; worktrees are clean. Backend `release-next` remains
+`6a1112930005c339f6db21425abab15b2791c7b9`; vendor `release-next` remains
+`145883157e4de78ae1d55e1e78de64e829df612b`. No release promotion is approved.
+
+The implemented boundary is tenant-owned stores with one current vendor
+assignment authority. Order-item `created_by_user_uuid` remains product-author
+audit provenance; `store_uuid` is seller/operational scope. Store assignment,
+membership, onboarding/category setup, and vendor UI are implemented. Brain
+plan, behavior map, and paired reports are updated. User approved the
+Verification Gate and feature-to-story delivery. The in-app Browser could not
+visually prove the revised order-item UI; details are in the Slice B reports.
+Backend focused tests, PHPStan, Pint and Octane reload passed in the previous
+verification run, but this continuation could not rerun them because its
+Docker API socket was absent. Vendor post-merge typecheck, focused Bun test,
+ESLint and Prettier passed.
+
+Next action: prepare Slice C call-graph/schema work from the committed plan,
+after reconciling each affected repository from its own root. Do not promote
+either story branch to `release-next` without separate approval. For this
+undeployed development application, the user explicitly approved canonical
+schema restructuring and reset/reseed without compatibility aliases,
+backfills, or obsolete migration residue; never apply that reset to deployed
+data.
 
 ## Completed prior checkpoint — multi-tenant release promotion
 

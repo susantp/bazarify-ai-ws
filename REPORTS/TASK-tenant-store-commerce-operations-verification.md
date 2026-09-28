@@ -1,15 +1,22 @@
-# Tenant-owned store commerce operations — plan verification
+# Tenant store commerce operations — Slice B verification
 
-Date: 2026-09-27. Mode: PLAN_ONLY. No application code or database state changed.
+Date: 2026-09-28. Evidence for `TASK-tenant-store-commerce-operations-implementation.md`.
 
-## Verified evidence
+## Passing checks
 
-- Read the Brain kernel, PLAN_ONLY template, architecture checklist, Source of Truth, active context, relevant invariants, behavior map, and prior tenant/order plans.
-- Read current backend Store, OrderAccess, payment/refund coordinator, cash adapter, order routes and buyer tracking code; read vendor workspace capabilities and order module paths, Consumer order paths and mobile payment/tracking paths. Referenced concrete files in the plan were checked to exist.
-- The plan explicitly distinguishes tenant ownership from vendor assignment, one buyer order from store allocations, platform payment-method configuration from merchant receiving profiles, and item shipment counts from delivery events.
-- Architecture checklist: backend remains the authority for store access, prices, payments, refunds and delivery; vendor/Consumer/mobile only transport and render authorized projections. No duplicate tenant scope or parallel ticket/state-machine framework is proposed. The plan preserves store-derived tenant scope and identifies affected cross-repository contracts and required runbook/documentation updates.
-- Plan sections cover problem, confirmed facts, assumptions, root cause, affected modules, solution, side effects, chunked verification and branch delivery. No trailing whitespace was found in the touched Brain files. Brain status contains only this plan, its active-context pointer and this verification report.
+- Backend focused suite previously passed: 25 tests, 156 assertions across store/order authority, fulfillment, reservation reconciliation, order creation, dashboard, and commerce contract coverage.
+- Backend PHPStan reported 20/20 checks passing; container Pint passed for all changed PHP files; `git diff --check` passed. Octane reload succeeded in the prior run.
+- Vendor TypeScript `bunx tsc --noEmit`, changed-path ESLint and Prettier checks passed in the prior run. On this continuation, the focused Bun test `tests/auth/tenant-authorized-store-schema.test.ts` passed (1 test, 1 expectation), and `bunx tsc --noEmit` passed.
+- After the local story merge, vendor TypeScript, focused Bun test, changed-path ESLint and Prettier all passed again.
+- Residue scan found no scoped `COL_VENDOR_UUID`, `RELATION_VENDOR`, `vendor_uuid`, `seller_uuid`, `item.vendor`, or `vendor: UserSchema` production references. The only surfaced TODO in backend touched paths is the existing payment-method integration TODO in `Creator.php`, outside Slice B and without a new placeholder added here.
+- Before delivery, local backend story `tenant-store-commerce-operations/main` was based at `6a1112930005c339f6db21425abab15b2791c7b9`; vendor story was based at `145883157e4de78ae1d55e1e78de64e829df612b`. The feature branches were based on these story tips. Delivery and final ref equality are recorded below.
 
-## Limits and gate
+## Current-continuation limits
 
-Application tests were not run because this is planning, not implementation. Live payment-provider capability is absent from the checked-in COD-only path; the plan keeps online settlement behind a distinct integration gate. Slice A requires a fresh source/ref and full call-graph reconciliation before Luna edits, so recorded SHAs are not assumed current. The Brain Verification Gate is reached: no cleanup, commit, push, application change or Luna implementation begins until explicit same-session sign-off.
+- An attempted backend rerun failed before tests started because this execution environment has no Docker API socket at `/Users/apache/.docker/run/docker.sock`. The prior successful results above are preserved as prior-run evidence; this turn does not claim a fresh container test/PHPStan/Pint run.
+- Browser visual proof remains incomplete as described in the implementation report. The user's approval followed disclosure of this limitation.
+- The story-to-`release-next` promotion remains explicitly out of scope and requires separate approval.
+
+## Gate and delivery status
+
+The user approved Slice B closeout after the verification boundary was disclosed. Backend feature `5909aebe16af8635277975c6d8e454690db5e7b7` is merged at story `063eaf8727652f90cbf98a6484dc57c515e980b7`; vendor feature `fd6f6820829d41743d380760a8cc837c20eaccdc` is merged at story `0a0573bca4bb8480f6a9dd17d10fcab80a952555`. Both local, tracking, and live story refs agree and both worktrees are clean. Backend `release-next` remains `6a1112930005c339f6db21425abab15b2791c7b9`; vendor `release-next` remains `145883157e4de78ae1d55e1e78de64e829df612b`. No release branch was changed.

@@ -39,6 +39,22 @@ Behavior to verify:
 - Cart / order side effects and status ordering.
 - Protected route token requirements.
 
+## Tenant Store Commerce — Store Assignment and Order Attribution (2026-09-28)
+
+Mapped files / patterns:
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/**`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Tenancy/**`
+- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/**`
+- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/auth/**`
+- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/order.management/**`
+
+Behavior to preserve:
+- Tenant owns stores; `assigned_vendor_user_uuid` is the current vendor assignment authority and assignment events are audit history. Operator assignment remains a separate operator-to-store authority.
+- A vendor's product-author UUID captured on an order item is immutable audit provenance. It does not establish current vendor access or seller authority. `store_uuid` scopes seller and operational actions. Do not project the creator as `vendor`, add an OrderItem `vendor()` relation, or substitute the store's current assignee for historical product authorship.
+- Solo onboarding, tenant membership validation, tenant-created unassigned stores, vendor acceptance/reassignment, store categories and onboarding readiness remain aligned across backend and vendor API/UI.
+
+Evidence: `REPORTS/TASK-tenant-store-commerce-operations-implementation.md` and `REPORTS/TASK-tenant-store-commerce-operations-verification.md`.
+
 ## Vendor / Admin API Surface
 
 Mapped files / patterns:
