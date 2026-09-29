@@ -56,14 +56,16 @@ and the fixture plus related records were audited away. This exposed and fixed
 Vendor's rejection of backend ISO timestamps carrying `+00:00`. The Vendor
 fix is committed and pushed as `c1711ad29b493280b1332c31b1cb157474297216`
 on `codex/tenant-store-slice-d-refund-datetime`; code checks pass and the
-feature refs agree. The user approved the commit, evidence update, and feature
-push. The feature-to-story merge remains pending separate approval. The
-Browser proof used `localhost:3001`; the configured vendor hostname did not
-expose the local order in that session. COD remains the only operational
-payment method; no return confirmation or settlement was performed.
+feature refs agree. After separate approval, it was locally merged with
+`--no-ff` into Vendor story `tenant-store-commerce-operations/main` at
+`39155e2383b2a6768869c15d861804b7c4640a7b`, then the story destination was
+pushed and local/tracking/live refs reconciled. The Vendor worktree is clean;
+`release-next` remains `145883157e4de78ae1d55e1e78de64e829df612b`. The Browser
+proof used `localhost:3001`; the configured vendor hostname did not expose the
+local order in that session. COD remains the only operational payment method;
+no return confirmation or settlement was performed.
 
-Next action: obtain separate approval for the local Vendor feature-to-story
-merge, then begin Slice E delivery operations from the verified story refs in
+Next action: begin Slice E delivery operations from the verified story refs in
 the paired implementation report. Reconcile each repo from its own root before
 edits. Slice F owns whole-flow/native/browser proof and any separate actual
 online-provider decision. Do not promote any story branch to `release-next`
