@@ -76,4 +76,28 @@ Vendor fix: `src/modules/order.management/schemas/orderSchema.ts` now accepts of
 
 Residue audit: `StoreOrderRefundSchema` still has its production action consumer; the change adds no exported symbols or aliases, and the touched files contain no TODO/FIXME or placeholder. The required no-unused TypeScript scan reported diagnostics only in untouched editor, marketing, and order-hook files; neither touched path was reported. Implementation and verification reports remain paired.
 
-Next action: continue Slice E from reconciled story refs. Do not promote any story branch to `release-next` without separate approval.
+Next action: Slice E is complete and delivered. Continue with Slice F from reconciled story refs. Do not promote any story branch to `release-next` without separate approval.
+
+## Slice E verification, residue, and delivery (2026-09-29)
+
+### Verification
+
+- Backend post-merge delivery and host-context suites passed: 10 tests / 67 assertions. PHPStan passed 20/20 with no errors. Containerized Pint passed for added/modified PHP paths. Octane workers were reloaded through the configured FrankenPHP service.
+- Vendor post-merge Bun suite passed: 31 tests / 105 expectations. `bunx tsc --noEmit`, touched-path ESLint, Prettier, and diff check passed. The app-role resolver regression test gives a tenant synthetic session domains for both app hosts and confirms neither resolves a tenant.
+- Consumer post-merge Bun suite passed: 18 tests / 28 expectations; `bunx tsc --noEmit` passed.
+- Mobile `bunx tsc --noEmit`, touched-path Prettier, and changed-path no-unused audit passed. The declared mobile test script invokes Jest; this verification did not switch to a Node/Jest runner. Tracking UI checks were run in the earlier Slice E verification pass.
+- Browser on the Vendor app completed the authorized fixture's preparation, hand-off, and delivery actions without new console errors. Persisted-state audit confirmed ordered delivery events and quantity/stock effects. The fixture was intentionally retained by user authorization. This proves Vendor-managed delivery; no distinct Admin-host Browser journey was performed.
+- Backend host-context coverage includes a tenant-domain record conflicting with `admin.larashops.local` and confirms the app host remains neutral to host-based tenant lookup. Explicit tenant selection remains membership-authorized. COD remains the only operational payment method.
+
+### Residue audit
+
+- New delivery exports are consumed by their routes, coordinators, UI, or response schemas; removed item-fulfillment classes/actions have no active references. No new TODO/FIXME, placeholder route, stub, or unpaired report was found.
+- The scoped no-unused audit initially found one unused `React` import in the touched mobile tracking screen; it was removed, and the changed-path audit then passed. Remaining diagnostics are in untouched files.
+- The `admin.*` role host is present in backend neutral-host config, Vendor's shared host map, and Compose defaults. Neither role host becomes tenant context through a conflicting tenant-domain entry.
+- Infra's Compose host allowlist commit `2eefb57653825556eb8f7bf5ed8ecb6e9f391eec` is pushed on `bazzarify-config`; no release branch was changed. The existing untracked `mysql/` and `nginx/sites/main-site.conf` artifacts were left untouched.
+
+### Delivered refs and boundary
+
+- Feature commits: backend `dd564956b62f9fe17120de715a6785f703ccd926`, Vendor `de7ef4b1682e0007dafe23cf6afdcd804d3d3244`, Consumer `d783080b0c239b22404105acd9eb8f349d430d80`, and mobile `4d9fd3d45d45427d422faac14f71acdee8950860`.
+- Story merge commits: backend `12a9cc005f090803f18493c08babe3f19d8ec426`, Vendor `28e143d943c635520908422bd8e251ad4061e5e5`, Consumer `23b1048e22ecb817210219b905364b0be7f14401`, and mobile `fa9e550ab0cd103785287a5ba79bcacb6736544b`. Local, tracking, and live story refs agree; each feature is an ancestor, and all four worktrees are clean.
+- No `release-next` branch moved. Slice F remains responsible for whole-flow/native coverage and the separate decision about an actual electronic payment provider. This slice claims no electronic collection or settlement.

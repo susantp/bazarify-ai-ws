@@ -1674,3 +1674,7 @@ Older entries (2026 pre-April, February-March) archived verbatim in `MEMORY/chan
 # 2026-09-28 — Tenant store commerce Slice D
 
 Completed COD refund authority across backend, vendor, Consumer, and mobile. Refund requests are item/allocation-scoped, tenant-authorized, linked to the original collection, and do not alter refunded quantity until return evidence is confirmed. Feature branches were locally merged into and pushed through the existing story branches; `release-next` was unchanged. See the paired tenant store commerce implementation and verification reports.
+
+# 2026-09-29 — Tenant store commerce Slice E
+
+Completed delivery-unit operations and per-store buyer tracking across backend, Vendor, Consumer, and mobile. Clarified and enforced that `vendor.*` and `admin.*` identify application roles, not tenants; both are tenant-context-neutral. Updated host-resolution guidance and behavior map. Story branches were pushed and reconciled; only the required Infra Compose host allowlist was pushed on `bazzarify-config`. Existing local Infra operator artifacts remain untouched; no `release-next` promotion occurred. See the paired tenant store commerce implementation and verification reports.

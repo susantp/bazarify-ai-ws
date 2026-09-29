@@ -1,8 +1,27 @@
 # Active Context — tenant store commerce operations
 
-Date: 2026-09-28. Current mode: APPLY_SLICE_D_COMPLETE. Slices B, C, and D are
+Date: 2026-09-29. Current mode: APPLY_SLICE_E_COMPLETE. Slices B, C, D, and E are
 committed, locally merged, pushed, and ref-reconciled in their existing story
-branches. Slice D feature commits: backend
+branches. Slice E feature commits: backend
+`dd564956b62f9fe17120de715a6785f703ccd926`, Vendor
+`de7ef4b1682e0007dafe23cf6afdcd804d3d3244`, Consumer
+`d783080b0c239b22404105acd9eb8f349d430d80`, and mobile
+`4d9fd3d45d45427d422faac14f71acdee8950860`. Story merge commits are backend
+`12a9cc005f090803f18493c08babe3f19d8ec426`, Vendor
+`28e143d943c635520908422bd8e251ad4061e5e5`, Consumer
+`23b1048e22ecb817210219b905364b0be7f14401`, and mobile
+`fa9e550ab0cd103785287a5ba79bcacb6736544b`. Local, tracking, and live story
+refs agree; feature commits are ancestors, and worktrees are clean. `release-next`
+refs remain unchanged. Next action: Slice F whole-flow/native coverage and the
+online-provider decision from these verified story refs; do not promote to
+`release-next` without separate approval.
+
+Infra's concrete runtime host allowlist change is commit
+`2eefb57653825556eb8f7bf5ed8ecb6e9f391eec`, pushed to the existing
+`bazzarify-config` branch. The pre-existing local untracked
+`mysql/` and `nginx/sites/main-site.conf` artifacts remain untouched.
+
+Slice D feature commits: backend
 `b0fed034dc3ca8a593c647c745139d924f90a9c5`, vendor
 `34da22230bfcbcd1e9b1399ad30a3e6d99a804f8`, Consumer
 `2c6f2882ca137ffa7c0199f861a0c54aebb467d0`, and mobile
@@ -65,11 +84,10 @@ proof used `localhost:3001`; the configured vendor hostname did not expose the
 local order in that session. COD remains the only operational payment method;
 no return confirmation or settlement was performed.
 
-Next action: begin Slice E delivery operations from the verified story refs in
-the paired implementation report. Reconcile each repo from its own root before
-edits. Slice F owns whole-flow/native/browser proof and any separate actual
-online-provider decision. Do not promote any story branch to `release-next`
-without separate approval. The user explicitly authorized canonical
+Slice E delivery operations is now complete and ref-reconciled. Slice F owns
+whole-flow/native/browser proof and any separate actual online-provider
+decision. Do not promote any story branch to `release-next` without separate
+approval. The user explicitly authorized canonical
 development schema replacement and reset/reseed without backfills,
 compatibility aliases, or obsolete migration residue; never apply that reset to
 deployed data.

@@ -6,14 +6,15 @@ vendor portal selects presentation context and infra routes requests.
 ## Request flow
 
 1. Tenant provisioning creates a primary host as `{tenant-slug}.{TENANT_BASE_DOMAIN}` and records it in `tenant_domains` as active and verified.
-2. The vendor reads the authenticated user's active tenant domains. On a matching request host it selects that tenant for presentation and locks workspace switching to the host tenant.
-3. Vendor API requests carry the original customer-facing host in `X-Bazarify-Tenant-Host`. `X-Bazarify-Tenant` is sent only from configured neutral platform hosts when a user explicitly selected a workspace.
+2. `vendor.*` and `admin.*` are application-role hosts: the former serves the Vendor app and the latter serves the Admin app. Neither identifies a tenant. Both are configured neutral hosts, so they allow an explicitly selected, membership-authorized tenant context. A registered tenant host selects its exact tenant for presentation and locks workspace switching to that tenant.
+3. Vendor API requests carry the original customer-facing host in `X-Bazarify-Tenant-Host`. `X-Bazarify-Tenant` is sent only from configured neutral app/platform hosts when a user explicitly selected a workspace.
 4. Backend `TenantHostResolver` normalizes the forwarded host, treats configured neutral/reserved hosts as platform context, and otherwise requires an exact active, verified `tenant_domains.host` match. `TenantContextResolver` still requires active membership and rejects a conflicting selected tenant.
 5. The backend API continues to receive requests at its configured API route domain; the forwarded tenant host is context data, not a route host or permission grant.
 
 ## Host configuration
 
 - Local default: `TENANT_BASE_DOMAIN=bazzarify.local`.
+- Role-specific application hosts such as `vendor.larashops.local` and `admin.larashops.local` must remain in neutral-host configuration. Do not register them as tenant domains or infer tenant identity from their subdomain label.
 - Production `TENANT_BASE_DOMAIN` must match the DNS wildcard and certificate used by the environment. The certificate inspected during Slice F covers `*.bazzarify.com` and `bazzarify.com`.
 - Infra's existing Nginx frontend wildcard sends requests to the existing vendor app and forwards `X-Forwarded-Host`. Do not create a second vendor app or infer tenant context from an untrusted `X-Forwarded-Host` directly in backend business logic.
 - Existing API route groups use `core.api_route_domain`. Core merges its config during provider registration, before route providers resolve the domain template. When changing this, verify `php artisan route:list --json` still shows `{subdomain}.larashops.local` (or the configured template), not an empty domain.
