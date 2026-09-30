@@ -133,6 +133,76 @@ same device and Metro process. Do not repeat bridge/simulator discovery loops
 while the host remains locked, and do not mark the obscured screen visually
 verified.
 
+Device Hub accessibility enumeration can fail even while the Mac is unlocked
+and the simulator works. If Computer Use returns `-10005 timeoutReached` for
+Device Hub, check one ordinary Mac app to distinguish a Device Hub-specific
+failure, then stop retrying that accessibility call. From the host, use
+`xcrun simctl list devices booted` to identify the existing device and
+`xcrun simctl io <UDID> screenshot <temporary-path>` to inspect its actual
+screen. The repository's `bun run start` followed by `i` still opens the iOS
+client; the accessibility failure is not evidence that Expo launch failed.
+Use `simctl` for its supported app lifecycle, URL, and privacy operations.
+`simctl io` has no tap command. The user authorized host interaction as the
+fallback for this Device Hub failure. The tested host path below supports
+actual input even when Device Hub's Computer Use enumeration fails. Follow
+the active tool policy when selecting a host fallback; authorization does not
+remove confirmation requirements for sensitive UI actions.
+
+1. From the host, inspect the current Device Hub window with
+   `CGWindowListCopyWindowInfo([.optionOnScreenOnly,.excludeDesktopElements],
+   kCGNullWindowID)` and select its owner `Device Hub`. Capture that window with
+   `screencapture -x -o -l <window-number> <temporary-path>`; `-o` excludes shadow.
+2. Read the image's original dimensions with `sips -g pixelWidth -g pixelHeight`.
+   Convert an observed image target into desktop points using the current
+   window bounds: `screenX = bounds.X + imageX * bounds.Width / imageWidth`,
+   and the equivalent Y formula. Use original image pixels, not a resized chat
+   preview. Do not reuse the example coordinates below after window movement.
+3. Check host input permission, activate Device Hub, verify foreground focus,
+   and deliver the event **in the same host process**. A separate activation
+   command can lose focus before the click; a click may then hit Codex instead.
+   This guarded command was tested for Home → Cart and Cart → Home:
+
+```sh
+# Replace 884 331 with coordinates from the current window capture.
+swift - 884 331 <<'SWIFT'
+import AppKit
+import CoreGraphics
+let args = Array(CommandLine.arguments.suffix(2))
+guard args.count == 2, let x = Double(args[0]), let y = Double(args[1]) else {
+    fatalError("Supply observed screen x y")
+}
+guard CGPreflightPostEventAccess() else { fatalError("Host input permission missing") }
+guard let app = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.dt.Devices").first else {
+    fatalError("Device Hub not running")
+}
+guard app.activate(options: [.activateAllWindows]) else { fatalError("Activation failed") }
+Thread.sleep(forTimeInterval: 1)
+guard NSWorkspace.shared.frontmostApplication?.bundleIdentifier == app.bundleIdentifier else {
+    fatalError("Device Hub did not take focus")
+}
+let point = CGPoint(x: x, y: y)
+let source = CGEventSource(stateID: .hidSystemState)
+for kind in [CGEventType.mouseMoved, .leftMouseDown, .leftMouseUp] {
+    CGEvent(mouseEventSource: source, mouseType: kind, mouseCursorPosition: point, mouseButton: .left)?.post(tap: .cghidEventTap)
+    Thread.sleep(forTimeInterval: 0.1)
+}
+Thread.sleep(forTimeInterval: 1)
+print("Delivered input at", point)
+SWIFT
+```
+
+4. Capture a fresh native `simctl` screenshot and inspect the resulting screen.
+   Event delivery or a passing permission probe alone is not proof of a tap.
+   If input permission is false, request the specific macOS Accessibility grant
+   once; do not bypass macOS consent. On 2026-09-30 the host permission was true
+   and actual forward/back navigation passed despite continuing AX timeouts.
+
+Do not restart Metro or rebuild the app to repair Device Hub accessibility.
+The working fallback solves the verification interaction blocker; it does not
+claim that Device Hub's AX enumeration bug is repaired. Evidence:
+`REPORTS/TASK-tenant-store-commerce-operations-verification.md` → Slice F iOS
+host access and Device Hub recovery.
+
 ## Native rebuild boundary
 
 - JavaScript, style, and design-system component edits use the installed

@@ -223,13 +223,20 @@ backend Git operations in the separate backend root.
 
 **Mistake:** After the host moved to macOS 27 Device Hub, searched for the old
 standalone Simulator app, started duplicate Metro processes, or kept retrying
-UI automation after the host reported locked.
+UI automation after the host reported locked. Later, treated a Device Hub
+accessibility timeout as if the Mac or iOS simulator could not be inspected.
 
 **Rule:** Follow `RUNBOOKS/local-sibling-runtime.md` → Reuse the running native
 runtime. Reuse Metro and press `r` for JavaScript changes; use Device Hub for
 the existing iOS device. If an OS prompt or locked host blocks inspection,
 request the specific user action once and resume. Keep a visual check
-unverified until the changed screen is actually visible.
+unverified until the changed screen is actually visible. If Device Hub alone
+times out, use the host `simctl` screenshot path in the runbook and keep the
+accessibility issue separate from Expo launch and simulator health.
+For required taps, follow the tested host input procedure in that same runbook:
+capture current window bounds, verify permission and foreground focus, activate
+and click in one process, then inspect a native screenshot. A command returning
+success alone does not prove that the intended device received the input.
 
 ## M-24: Carrying forward superseded mobile lint failures
 

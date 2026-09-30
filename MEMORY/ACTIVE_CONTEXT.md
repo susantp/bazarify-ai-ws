@@ -1,6 +1,6 @@
 # Active Context — tenant store commerce operations
 
-Date: 2026-09-29. Current mode: APPLY_SLICE_E_COMPLETE. Slices B, C, D, and E are
+Date: 2026-09-29. Current mode: APPLY_SLICE_F_LOCATION_DETOUR. Slices B, C, D, and E are
 committed, locally merged, pushed, and ref-reconciled in their existing story
 branches. Slice E feature commits: backend
 `dd564956b62f9fe17120de715a6785f703ccd926`, Vendor
@@ -15,6 +15,41 @@ refs agree; feature commits are ancestors, and worktrees are clean. `release-nex
 refs remain unchanged. Next action: Slice F whole-flow/native coverage and the
 online-provider decision from these verified story refs; do not promote to
 `release-next` without separate approval.
+
+Slice F has started on the existing feature branches. Before the native iOS
+smoke, the app displayed a blocking location alert over Home. `TabLayout` and
+`HomeScreen` both call `useLocation`; the hook requests foreground permission
+on mount and raises `Alert.alert` after denial. The user directed this location
+permission UX to be the immediate simulator-unblocking detour, then resume the
+original commerce verification. Implement an inline, theme-owned explanation
+with “Not now” and an explicit location CTA; request OS permission only after
+the CTA, preserve coordinate refresh for previously granted users, and keep
+browsing functional when access is declined. For denied access, offer the
+settings path without a blocking modal. The OS consent sheet itself remains
+native and only follows the explicit CTA.
+
+Mobile checkout feature branch `codex/tenant-store-slice-f-mobile-residue` has
+uncommitted Slice F changes. Backend and Consumer Slice F work is also
+uncommitted on `codex/tenant-store-slice-f-storefront`; Vendor remains clean on
+its story branch. Android detail verification and the Slice F tests are
+recorded in the current session summary; iOS Home was rendered on the existing
+Bazarify iPhone 17 Pro iOS 26.5 simulator via the documented `simctl`
+screenshot fallback after Device Hub accessibility timed out. Metro on 8082
+was already running and must be reused. No code cleanup, delivery, or
+`release-next` promotion has occurred. The location detour must be verified
+first; then return to Slice F and present its Verification Gate before any
+cleanup, reports beyond the approved plan/checkpoint, commit, push, or story
+merge.
+
+Native verification input recovery (2026-09-30): Device Hub AX enumeration
+still times out, but host screenshots and actual taps now work. The tested
+same-process activation/focus/input procedure in
+`RUNBOOKS/local-sibling-runtime.md` verified Home → Cart → Home on the existing
+iOS device. Use that procedure with freshly observed window coordinates;
+do not repeat AX, Metro, or simulator discovery loops. The Cart/Home frames
+showed an AntDesign font-loading warning, which remains a separate Slice F
+runtime finding. No order was submitted by the recovery check. Recovery
+guidance is recorded in Brain; commit and push this documentation checkpoint.
 
 Infra's concrete runtime host allowlist change is commit
 `2eefb57653825556eb8f7bf5ed8ecb6e9f391eec`, pushed to the existing

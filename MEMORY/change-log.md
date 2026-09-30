@@ -1678,3 +1678,9 @@ Completed COD refund authority across backend, vendor, Consumer, and mobile. Ref
 # 2026-09-29 — Tenant store commerce Slice E
 
 Completed delivery-unit operations and per-store buyer tracking across backend, Vendor, Consumer, and mobile. Clarified and enforced that `vendor.*` and `admin.*` identify application roles, not tenants; both are tenant-context-neutral. Updated host-resolution guidance and behavior map. Story branches were pushed and reconciled; only the required Infra Compose host allowlist was pushed on `bazzarify-config`. Existing local Infra operator artifacts remain untouched; no `release-next` promotion occurred. See the paired tenant store commerce implementation and verification reports.
+
+# 2026-09-30 — iOS simulator host recovery
+
+Corrected the mobile runtime guidance after Device Hub accessibility enumeration timed out while the simulator itself remained usable. The runbook now directs agents to verify the booted device and inspect its screen with host `simctl`, keeping Expo launch, device health, and macOS automation permission separate. The Slice F verification report records the native Home screenshot and the exact input-permission limit.
+
+Completed the interaction fallback with verified native Home → Cart → Home navigation. The host's input permission was available; the remaining failure was foreground focus between activation and input. The runbook now contains the tested same-process activation/input command, current-window coordinate conversion, and mandatory visual result check. Device Hub AX enumeration still fails, but no longer blocks native screen inspection or tested taps. The observed AntDesign font warning remains a separate Slice F runtime finding.
