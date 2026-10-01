@@ -1,6 +1,6 @@
 # Tenant-owned store commerce operations — implementation handoff
 
-Status: Slices B–F are delivered to their existing `tenant-store-commerce-operations/main` story branches across backend, vendor, Consumer, and mobile. Slice F is committed, locally merged, pushed, and ref-reconciled on backend, Consumer, and mobile; Vendor had no Slice F changes. COD remains the only operational payment method. No `release-next` promotion is approved. This is a new story after the completed multi-tenant architecture story; it does not reopen its R1–R5 remediation. Date: 2026-10-01.
+Status: Slices B–F are delivered to their existing `tenant-store-commerce-operations/main` story branches across backend, vendor, Consumer, and mobile. Slice F is committed, locally merged, pushed, and ref-reconciled on backend, Consumer, and mobile; Vendor had no Slice F changes. Story-to-`release-next` promotion was approved and completed for backend, Consumer, and mobile on 2026-10-01; exact refs are recorded under “Story-to-release promotion.” COD remains the only operational payment method. This is a new story after the completed multi-tenant architecture story; it does not reopen its R1–R5 remediation. Date: 2026-10-01.
 
 ## Problem statement and product contract
 
@@ -110,7 +110,13 @@ Continue tenant store commerce operations from Brain Active Context and **Slice 
 
 ### Slice F closeout outcome
 
-Slice F and the four audited closures are complete. Backend, Consumer, and mobile changes were committed on the existing feature branches, pushed, locally merged with `--no-ff` into their existing story branches, post-merge verified, pushed, and ref-reconciled. Vendor remained clean and unchanged. Full evidence and exact commits are in the paired implementation and verification reports. The earlier Luna worker prompt above is retained as the handoff record; it is no longer an outstanding request. No further implementation slice remains in this plan. COD remains the only operational collection method; any real provider integration is separate future scope. All four `release-next` refs remain unchanged and promotion still requires separate approval.
+Slice F and the four audited closures are complete. Backend, Consumer, and mobile changes were committed on the existing feature branches, pushed, locally merged with `--no-ff` into their existing story branches, post-merge verified, pushed, and ref-reconciled. Vendor remained clean and unchanged. Full evidence and exact commits are in the paired implementation and verification reports. The earlier Luna worker prompt above is retained as the handoff record; it is no longer an outstanding request. No further implementation slice remains in this plan. COD remains the only operational collection method; any real provider integration is separate future scope. At this Slice F closeout checkpoint, the `release-next` refs were unchanged; the later approved promotion is recorded below.
+
+## Story-to-release promotion (2026-10-01)
+
+The user approved promoting the three story branches. Each promotion used a local `git switch release-next` followed by `git merge --no-ff tenant-store-commerce-operations/main`, then pushed from the local destination branch. Backend local merge commit `63932f6a6fb42a91a3114e030a921b2a87b36aa1` is the live `release-next` tip; Consumer local merge commit `06d058b3ecdc9b23a59bd2dec2b971437d465088` is the live tip; Mobile local merge commit `38d6e68c9bb255aa84342d178543f34e38a6a8a7` is the live tip. Each story tip is an ancestor of its release tip, local/tracking/live refs agree, and each worktree is clean.
+
+Post-merge verification passed: backend targeted API suite 10 tests / 66 assertions; Consumer `bun run test` 37 tests / 69 expectations and `bunx tsc --noEmit`; Mobile `bun run test:bun` 11 tests / 22 expectations and `bunx tsc --noEmit`; `git diff --check` passed for all three repositories. Earlier Slice F full-suite, build, lint, native, Browser, and API evidence remains in the paired implementation and verification reports. No Vendor or infra branch was promoted or changed.
 
 ## Side effects, assumptions, and risks
 

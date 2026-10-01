@@ -1,6 +1,6 @@
 # Active Context — tenant store commerce operations
 
-## Current checkpoint — Slice F complete (2026-10-01)
+## Current checkpoint — Slice F complete and release promotion delivered (2026-10-01)
 
 Mode: CLOSE_TASK complete. Luna's implementation handoff was reviewed and its approved Slice F work is delivered; no implementation slice or new worker prompt remains.
 
@@ -16,7 +16,9 @@ Post-merge checks: Backend focused suite 10 passed / 66 assertions; the full sui
 
 Latest `bunx expo-doctor@latest --verbose` resolves v1.20.4 and reports 18/21 because its dependency-tree checks internally invoke `npm explain` for `@unimodules/react-native-adapter`, `@expo/vector-icons`, and `expo-cli`. Bun's own `bun pm why` confirms these and the other queried legacy/icon packages are absent from the lockfile; `bunx expo install --check` passes. The latest Doctor release has the same result. Its lookup failure is recorded explicitly, not reported as green, and no obsolete dependency was added.
 
-Backend `release-next` remains `6a1112930005c339f6db21425abab15b2791c7b9`; Consumer remains `3b063529efc8b312edab2bdb02f99bae8fc2db8e`; mobile remains `eebb0a7d0a35d9d03ced1737c57ef7f3b3f22daa`. No release promotion was authorized or performed. COD is the only operational method; a real payment provider is separate future scope. No required Slice F work remains.
+Story-to-`release-next` promotion was approved and completed for backend, Consumer, and mobile. The local merge commits are backend `63932f6a6fb42a91a3114e030a921b2a87b36aa1`, Consumer `06d058b3ecdc9b23a59bd2dec2b971437d465088`, and mobile `38d6e68c9bb255aa84342d178543f34e38a6a8a7`. Each story tip is an ancestor of its release branch; local, `origin` tracking, and live GitHub refs match, and all three worktrees are clean. Post-merge checks passed: backend targeted API suite 10/66, Consumer Bun tests 37/69 and TypeScript, mobile Bun tests 11/22 and TypeScript, plus `git diff --check` in each repository. Full SHAs and evidence are in the promotion section of the plan and verification report.
+
+COD is the only operational method; a real payment provider is separate future scope. No required Slice F work remains.
 
 ## Completed prior checkpoint — multi-tenant release promotion
 
