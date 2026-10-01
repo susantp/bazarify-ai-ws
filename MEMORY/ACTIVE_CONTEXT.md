@@ -1,131 +1,22 @@
 # Active Context — tenant store commerce operations
 
-Date: 2026-09-29. Current mode: APPLY_SLICE_F_LOCATION_DETOUR. Slices B, C, D, and E are
-committed, locally merged, pushed, and ref-reconciled in their existing story
-branches. Slice E feature commits: backend
-`dd564956b62f9fe17120de715a6785f703ccd926`, Vendor
-`de7ef4b1682e0007dafe23cf6afdcd804d3d3244`, Consumer
-`d783080b0c239b22404105acd9eb8f349d430d80`, and mobile
-`4d9fd3d45d45427d422faac14f71acdee8950860`. Story merge commits are backend
-`12a9cc005f090803f18493c08babe3f19d8ec426`, Vendor
-`28e143d943c635520908422bd8e251ad4061e5e5`, Consumer
-`23b1048e22ecb817210219b905364b0be7f14401`, and mobile
-`fa9e550ab0cd103785287a5ba79bcacb6736544b`. Local, tracking, and live story
-refs agree; feature commits are ancestors, and worktrees are clean. `release-next`
-refs remain unchanged. Next action: Slice F whole-flow/native coverage and the
-online-provider decision from these verified story refs; do not promote to
-`release-next` without separate approval.
+## Current checkpoint — Slice F complete (2026-10-01)
 
-Slice F has started on the existing feature branches. Before the native iOS
-smoke, the app displayed a blocking location alert over Home. `TabLayout` and
-`HomeScreen` both call `useLocation`; the hook requests foreground permission
-on mount and raises `Alert.alert` after denial. The user directed this location
-permission UX to be the immediate simulator-unblocking detour, then resume the
-original commerce verification. Implement an inline, theme-owned explanation
-with “Not now” and an explicit location CTA; request OS permission only after
-the CTA, preserve coordinate refresh for previously granted users, and keep
-browsing functional when access is declined. For denied access, offer the
-settings path without a blocking modal. The OS consent sheet itself remains
-native and only follows the explicit CTA.
+Mode: CLOSE_TASK complete. Luna's implementation handoff was reviewed and its approved Slice F work is delivered; no implementation slice or new worker prompt remains.
 
-Mobile checkout feature branch `codex/tenant-store-slice-f-mobile-residue` has
-uncommitted Slice F changes. Backend and Consumer Slice F work is also
-uncommitted on `codex/tenant-store-slice-f-storefront`; Vendor remains clean on
-its story branch. Android detail verification and the Slice F tests are
-recorded in the current session summary; iOS Home was rendered on the existing
-Bazarify iPhone 17 Pro iOS 26.5 simulator via the documented `simctl`
-screenshot fallback after Device Hub accessibility timed out. Metro on 8082
-was already running and must be reused. No code cleanup, delivery, or
-`release-next` promotion has occurred. The location detour must be verified
-first; then return to Slice F and present its Verification Gate before any
-cleanup, reports beyond the approved plan/checkpoint, commit, push, or story
-merge.
+Slice F completed the public storefront publication filter, UUID/order-number tracking dispatch with PostgreSQL API proof, system-theme store tabs, inline location permission onboarding, buyer storefront BFF/mobile contracts, and touched-path residue cleanup. Slices A–E and the accepted Android COD checkout/UUID tracking proof remain preserved. No duplicate QA order was submitted, and no COD receipt was marked collected.
 
-Native verification input recovery (2026-09-30): Device Hub AX enumeration
-still times out, but host screenshots and actual taps now work. The tested
-same-process activation/focus/input procedure in
-`RUNBOOKS/local-sibling-runtime.md` verified Home → Cart → Home on the existing
-iOS device. Use that procedure with freshly observed window coordinates;
-do not repeat AX, Metro, or simulator discovery loops. The Cart/Home frames
-showed an AntDesign font-loading warning, which remains a separate Slice F
-runtime finding. No order was submitted by the recovery check. Recovery
-guidance is recorded in Brain; commit and push this documentation checkpoint.
+Feature and story commits:
+- Backend feature `66279daa49e8d0b7bd30bd1839eed4ca3ef268c3`; story `tenant-store-commerce-operations/main` at `d943f42f74423cd4642da26a22dab43e197ce230`.
+- Consumer feature `cee1caaa535d695f016511da1734e0295def6798`; story `tenant-store-commerce-operations/main` at `6fa75b69126e36b236af56849e2ff1f08b9911ad`.
+- Mobile feature `4038047672c6342c6db4179e8310fde1c62054c0`; story `tenant-store-commerce-operations/main` at `f20d6fd6a9114fb343df109cbff156414ba192f4`.
+- Each feature was pushed before its local `--no-ff` story merge; the merged destination was pushed afterward. Local, tracking, and live story refs agree, each feature is an ancestor, and all three worktrees are clean. Vendor remained clean and unchanged at `28e143d943c635520908422bd8e251ad4061e5e5`.
 
-Infra's concrete runtime host allowlist change is commit
-`2eefb57653825556eb8f7bf5ed8ecb6e9f391eec`, pushed to the existing
-`bazzarify-config` branch. The pre-existing local untracked
-`mysql/` and `nginx/sites/main-site.conf` artifacts remain untouched.
+Post-merge checks: Backend focused suite 10 passed / 66 assertions; the full suite earlier in Slice F passed 369 / 3 skipped / 2,184 assertions; PHPStan, changed-path Pint, and Octane reload passed. PostgreSQL tracking API returned own UUID/order number 200, foreign UUID 403, and foreign/malformed order number 404. Consumer Bun tests 37 / 69 and TypeScript passed. Mobile Bun tests 11 / 22 and TypeScript passed. Browser rendered Admin and Vendor surfaces; native store tabs were checked on the existing iOS runtime in light/dark and Android in dark. The accepted Android COD proof was reused without order mutation. Paired reports: `REPORTS/TASK-tenant-store-commerce-operations-implementation.md` and `REPORTS/TASK-tenant-store-commerce-operations-verification.md`.
 
-Slice D feature commits: backend
-`b0fed034dc3ca8a593c647c745139d924f90a9c5`, vendor
-`34da22230bfcbcd1e9b1399ad30a3e6d99a804f8`, Consumer
-`2c6f2882ca137ffa7c0199f861a0c54aebb467d0`, and mobile
-`8921a02ea584276638fce5c12c692a0ba4f16d74`. Story merge commits are backend
-`bcc01ff75b2f951a61122f73908b8f2b6fe17f1f`, vendor
-`62186aabca0eb83ec7f35128356c4cd4e7474573`, Consumer
-`fdb0954ed2bfa2c9583c67686472ac8f945a934c`, and mobile
-`1d9456f28e9b0c820bbbf4e0df3a062bd868ddff`. For all four, local, tracking,
-and live story refs agree; feature commits are ancestors and worktrees are
-clean. Backend `release-next` remains
-`6a1112930005c339f6db21425abab15b2791c7b9`; vendor remains
-`145883157e4de78ae1d55e1e78de64e829df612b`; Consumer remains
-`3b063529efc8b312edab2bdb02f99bae8fc2db8e`; mobile remains
-`eebb0a7d0a35d9d03ced1737c57ef7f3b3f22daa`. No release promotion occurred.
+Expo Doctor reports 18/21: three dependency-tree checks internally invoke `npm explain` for `expo-cli`, `react-native-vector-icons`, and `react-native-unimodules`, which Bun confirms are absent from the lockfile. `bunx expo install --check` passes; no obsolete dependency was added. The Doctor diagnostic is recorded, not reported as green.
 
-The implemented boundary is tenant-owned stores with one current vendor
-assignment authority. Order-item `created_by_user_uuid` remains product-author
-audit provenance; `store_uuid` is seller/operational scope. Store assignment,
-membership, onboarding/category setup, and vendor UI are implemented. Brain
-plan, behavior map, and paired reports are updated. User approved the
-Verification Gate and feature-to-story delivery. The in-app Browser could not
-visually prove the revised order-item UI; details are in the Slice B reports.
-Backend focused tests, PHPStan, Pint and Octane reload passed in the previous
-verification run, but this continuation could not rerun them because its
-Docker API socket was absent. Vendor post-merge typecheck, focused Bun test,
-ESLint and Prettier passed.
-
-Slice C contract: COD is the only operational method; card, IME Pay, and
-ConnectIPS are removed from the active buyer selection. Orders start pending,
-and per-store allocations snapshot the effective profile and payee, reconcile
-to the order total in minor units, and become collected only from an
-authorized, idempotent receipt confirmation. Existing fake collection and
-synthetic order seed paths were removed. The explicitly authorized development
-database reset/reseed completed; resulting counts were zero orders, paid
-orders, allocations, and transactions. No deployed data was involved.
-
-Verification after story merge: backend focused Slice C suite 16 passed/92
-assertions; the complete suite had passed 361/3 skipped/2,048 assertions before
-merge. PHPStan 20/20, changed-path Pint, and Octane reload passed. Consumer and
-mobile each passed 3 Bun schema tests and `bunx tsc --noEmit`. Residue audit
-passed; details and limits are in the paired Slice C report sections. No native
-whole-checkout smoke was claimed; that remains Slice F.
-
-Slice D adds tenant-authorized, item/allocation-scoped COD refund requests,
-decisions, and confirmed cash returns. `qty_refunded` and payment status change
-only after return evidence is confirmed; buyer payloads omit staff evidence.
-Post-merge focused checks passed in all four repositories. The Browser proof
-gap was later closed: a disposable order was created through the authenticated
-local Vendor app, a refund request was submitted and rendered successfully,
-and the fixture plus related records were audited away. This exposed and fixed
-Vendor's rejection of backend ISO timestamps carrying `+00:00`. The Vendor
-fix is committed and pushed as `c1711ad29b493280b1332c31b1cb157474297216`
-on `codex/tenant-store-slice-d-refund-datetime`; code checks pass and the
-feature refs agree. After separate approval, it was locally merged with
-`--no-ff` into Vendor story `tenant-store-commerce-operations/main` at
-`39155e2383b2a6768869c15d861804b7c4640a7b`, then the story destination was
-pushed and local/tracking/live refs reconciled. The Vendor worktree is clean;
-`release-next` remains `145883157e4de78ae1d55e1e78de64e829df612b`. The Browser
-proof used `localhost:3001`; the configured vendor hostname did not expose the
-local order in that session. COD remains the only operational payment method;
-no return confirmation or settlement was performed.
-
-Slice E delivery operations is now complete and ref-reconciled. Slice F owns
-whole-flow/native/browser proof and any separate actual online-provider
-decision. Do not promote any story branch to `release-next` without separate
-approval. The user explicitly authorized canonical
-development schema replacement and reset/reseed without backfills,
-compatibility aliases, or obsolete migration residue; never apply that reset to
-deployed data.
+Backend `release-next` remains `6a1112930005c339f6db21425abab15b2791c7b9`; Consumer remains `3b063529efc8b312edab2bdb02f99bae8fc2db8e`; mobile remains `eebb0a7d0a35d9d03ced1737c57ef7f3b3f22daa`. No release promotion was authorized or performed. COD is the only operational method; a real payment provider is separate future scope. No required Slice F work remains.
 
 ## Completed prior checkpoint — multi-tenant release promotion
 

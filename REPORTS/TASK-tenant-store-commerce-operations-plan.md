@@ -1,6 +1,6 @@
 # Tenant-owned store commerce operations — implementation handoff
 
-Status: Slices B–E are delivered to their existing `tenant-store-commerce-operations/main` story branches across backend, vendor, Consumer, and mobile. Slice E is committed, locally merged, pushed, and ref-reconciled. Slice F whole-flow/native/browser proof and the separate online-provider decision remain. No `release-next` promotion is approved. This is a new story after the completed multi-tenant architecture story; it does not reopen its R1–R5 remediation. Date: 2026-09-29.
+Status: Slices B–F are delivered to their existing `tenant-store-commerce-operations/main` story branches across backend, vendor, Consumer, and mobile. Slice F is committed, locally merged, pushed, and ref-reconciled on backend, Consumer, and mobile; Vendor had no Slice F changes. COD remains the only operational payment method. No `release-next` promotion is approved. This is a new story after the completed multi-tenant architecture story; it does not reopen its R1–R5 remediation. Date: 2026-10-01.
 
 ## Problem statement and product contract
 
@@ -78,9 +78,9 @@ Before each schema change, inspect the checked-in schema and declared local runt
 
 For each slice: implement on feature branch; verify before cleanup; present the Brain Verification Gate; after explicit approval, clean residue, commit/push feature, locally merge with `--no-ff` into the checked-out story branch, run post-merge checks, push that destination and reconcile local/tracking/live refs. Never push a source ref directly to a story or release ref. Slice B approval covers feature-to-story delivery only. Separate explicit approval is required for each eventual story-to-`release-next` promotion.
 
-## Slice F audit closure — Luna handoff (2026-10-01)
+## Slice F audit closure — Luna handoff and delivery (2026-10-01)
 
-**One implementation slice remains: F.** These corrections extend F's existing whole-flow proof and residue work; they are not a new story or Slice G. Slices A–E must not be repeated. No electronic provider has been selected: close this story with COD only, and treat any future real provider integration as separately scoped work.
+**At handoff, Slice F was the only remaining implementation slice.** These corrections extended F's existing whole-flow proof and residue work; they were not a new story or Slice G. Slices A–E were not to be repeated. No electronic provider has been selected: close this story with COD only, and treat any future real provider integration as separately scoped work.
 
 ### Confirmed audit findings and limits
 
@@ -104,9 +104,13 @@ For each slice: implement on feature branch; verify before cleanup; present the 
 
 Update the existing implementation/verification reports with exact commands, database engine, assertions, native frames, and findings closed versus still open; do not convert SQLite or static inspection into live proof. Reconcile the old pause checkpoint in Active Context after the relevant gate so it no longer directs an already completed login/submission. No separate plan or competing architecture is needed. Present F's Verification Gate before cleanup/documentation closeout/commit, then deliver only after explicit approval through each local feature-to-story merge and destination push/ref reconciliation. Each eventual `release-next` promotion still needs separate approval.
 
-### Worker prompt
+### Original worker prompt (handoff record; completed)
 
 Continue tenant store commerce operations from Brain Active Context and **Slice F audit closure — Luna handoff (2026-10-01)** in this plan. Reconcile the existing backend/Consumer/mobile feature worktrees first and preserve their uncommitted F changes. Implement the four bounded closures in order: storefront publication filtering with direct API tests; UUID/order-number dispatch with PostgreSQL API proof; store-tab system-theme parity using the existing design system; touched-path residue cleanup. Preserve A–E, accepted Android COD/UUID tracking proof, location onboarding and backend money/authorization authority. Finish F's original checks and evidence, then present the Verification Gate. Do not redesign tenancy, create another story, duplicate the QA order, enable unsupported payments, or promote any `release-next` branch.
+
+### Slice F closeout outcome
+
+Slice F and the four audited closures are complete. Backend, Consumer, and mobile changes were committed on the existing feature branches, pushed, locally merged with `--no-ff` into their existing story branches, post-merge verified, pushed, and ref-reconciled. Vendor remained clean and unchanged. Full evidence and exact commits are in the paired implementation and verification reports. The earlier Luna worker prompt above is retained as the handoff record; it is no longer an outstanding request. No further implementation slice remains in this plan. COD remains the only operational collection method; any real provider integration is separate future scope. All four `release-next` refs remain unchanged and promotion still requires separate approval.
 
 ## Side effects, assumptions, and risks
 
