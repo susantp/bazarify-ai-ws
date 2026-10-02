@@ -1,6 +1,28 @@
-# Active Context — tenant store commerce operations
+# Active Context — mobile development endpoint resolution
 
-## Current checkpoint — Slice F complete and release promotion delivered (2026-10-01)
+## Current checkpoint — Luna implementation plan prepared (2026-10-02)
+
+Mode: PLAN_ONLY. The user assigned Sol to design only and Luna to implement.
+Plan: `REPORTS/TASK-mobile-dev-endpoint-resolution-plan.md`.
+No application code, ignored environment file, package script, service or
+mobile branch was changed during planning.
+
+The plan reuses Expo's advertised LAN host from `Constants.expoConfig.hostUri`
+and `Platform.OS`, with Android nip.io and iOS raw-IP Consumer origins on3000.
+It fixes explicit override, unsupported-host diagnostics, production gating,
+cohesive configuration/test placement, both native read smokes and local
+story delivery. It does not introduce a startup IP detector. Network changes
+require a Metro restart/app reload; tunnel/localhost inputs cannot imply an
+API host. Existing manual endpoint instructions remain current until the
+implementation passes verification and approved documentation replacement.
+
+Fetched checkpoints: Brain main/origin main `69bca1b3aeb61460b4a0e7932beec539976e1ac9`;
+mobile HEAD/local/fetched release-next `38d6e68c9bb255aa84342d178543f34e38a6a8a7`,
+clean. Worker must verify again before edits. Next: planning Verification Gate
+and Brain commit/push approval, then Luna executes the plan. No release
+promotion is authorized for this new task.
+
+## Completed checkpoint — Slice F complete and release promotion delivered (2026-10-01)
 
 Mode: CLOSE_TASK complete. Luna's implementation handoff was reviewed and its approved Slice F work is delivered; no implementation slice or new worker prompt remains.
 
