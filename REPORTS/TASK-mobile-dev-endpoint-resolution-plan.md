@@ -1,6 +1,6 @@
 # Mobile development endpoint resolution — Luna handoff
 
-Date: 2026-10-02. Mode: PLAN_ONLY. Status: ready for implementation; application code is unchanged. This is a new development-runtime task, not another commerce slice.
+Plan authored 2026-10-02. Mode: PLAN_ONLY. Status: implemented, verified, locally merged to the story and release branches, and pushed on 2026-10-05. This was a new development-runtime task, not another commerce slice.
 
 ## Problem and accepted intent
 
@@ -20,7 +20,7 @@ Repository identities are governed by `CORE/SOURCE_OF_TRUTH.md`; paths below cit
 - Expo SDK 57 and `expo-constants` ~57.0.20 are already installed. No new dependency is necessary.
 - Installed CLI `node_modules/@expo/cli/build/src/start/server/middleware/ManifestMiddleware.js` constructs `hostUri`; `.../UrlCreator.js` chooses the LAN gateway address unless localhost, tunnel, proxy, or an explicit packager hostname applies. Installed Constants types expose optional `expoConfig.hostUri`.
 - Existing `scripts/start.sh` is not wired to package scripts; it checks localhost:3000 before invoking Bun. Do not wire it in or add a second startup/IP-discovery system for this task.
-- `RUNBOOKS/local-sibling-runtime.md` currently prescribes manual platform blocks and IP comparison. That guidance must be replaced after successful implementation, not documented as already superseded now.
+- At plan authoring, `RUNBOOKS/local-sibling-runtime.md` prescribed manual platform blocks and IP comparison. That guidance was replaced during approved closeout after successful implementation.
 - The old memory baseline predates current release refs. Current fetched repository refs supersede it for this task.
 
 Authoritative framework references: [Expo Constants](https://docs.expo.dev/versions/latest/sdk/constants/), [Expo CLI LAN/localhost/tunnel modes](https://docs.expo.dev/more/expo-cli/), [React Native Platform.OS](https://reactnative.dev/docs/platform-specific-code), and [Expo environment-variable inlining](https://docs.expo.dev/guides/environment-variables/). Installed source above grounds the version actually in this workspace.
@@ -63,7 +63,7 @@ Read and verify the Axios and OAuth consumers before editing; they should requir
 
 ### A. Reconcile and confirm runtime input
 
-From each repository's own root, fetch with the documented elevated network access and inspect status, worktrees, current refs and ancestry. Do not overwrite unrelated edits. Create dedicated mobile story `mobile-dev-endpoints/main` from the verified current `release-next` and feature `codex/mobile-dev-endpoint-resolution` from that story in the existing checkout. If either exists, inspect its refs before reuse; never force-move it. No release promotion is authorized.
+From each repository's own root, fetch with the documented elevated network access and inspect status, worktrees, current refs and ancestry. Do not overwrite unrelated edits. Create dedicated mobile story `mobile-dev-endpoints/main` from the verified current `release-next` and feature `codex/mobile-dev-endpoint-resolution` from that story in the existing checkout. If either exists, inspect its refs before reuse; never force-move it. The plan did not itself authorize release promotion; separate approval was required and received from the user on 2026-10-05.
 
 Before implementation, confirm the existing Metro status on 8082 and inspect only sanitized hostUri from its Android/iOS manifest through the LAN address (a localhost request can advertise localhost). Compare to the current active laptop LAN address. Read installed Constants manifest-to-expoConfig mapping if needed. Report actual inputs and whether Consumer is listening on3000. Use existing runtime guidance and declared Bun scripts; no duplicate Metro/Consumer processes.
 
@@ -105,7 +105,7 @@ Commit/push only after authorization. Feature-to-story delivery requires an appr
 
 Native local development will prefer detected LAN endpoints even if the existing three deployment URL variables contain old local values. Deliberate remote development therefore uses the explicit origin override. nip.io adds external DNS dependence; successful Metro connectivity does not prove API connectivity. Consumer must be bound to a device-reachable interface and network isolation/firewall must permit3000. VPNs may make Expo choose an unsuitable interface: inspect its advertised host and use an explicit reachable origin rather than modifying Expo internals. Automatic IPv6/tunnel inference is deliberately unsupported; override is the supported path.
 
-No implementation or runtime result is claimed by this plan. Remaining action is Luna implementation after handoff; Sol's planning gate covers document consistency and untouched application state only.
+The implementation, verification and delivery completed after this plan was approved. Final state is recorded in `REPORTS/TASK-mobile-dev-endpoint-resolution-implementation.md` and `REPORTS/TASK-mobile-dev-endpoint-resolution-verification.md`. User approval for the story and `release-next` merges was given on 2026-10-05. The release promotion is complete; no further implementation slice remains.
 
 ## Luna prompt
 

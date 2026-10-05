@@ -1,26 +1,37 @@
 # Active Context — mobile development endpoint resolution
 
-## Current checkpoint — Luna implementation plan prepared (2026-10-02)
+## Current checkpoint — mobile development endpoint resolution promoted (2026-10-05)
 
-Mode: PLAN_ONLY. The user assigned Sol to design only and Luna to implement.
-Plan: `REPORTS/TASK-mobile-dev-endpoint-resolution-plan.md`.
-No application code, ignored environment file, package script, service or
-mobile branch was changed during planning.
+Mode: CLOSE_TASK. The user approved implementation delivery and promotion to
+mobile `release-next`. The full execution plan is
+`REPORTS/TASK-mobile-dev-endpoint-resolution-plan.md`; implementation and
+verification evidence are in the paired reports with the same task stem.
 
-The plan reuses Expo's advertised LAN host from `Constants.expoConfig.hostUri`
-and `Platform.OS`, with Android nip.io and iOS raw-IP Consumer origins on3000.
-It fixes explicit override, unsupported-host diagnostics, production gating,
-cohesive configuration/test placement, both native read smokes and local
-story delivery. It does not introduce a startup IP detector. Network changes
-require a Metro restart/app reload; tunnel/localhost inputs cannot imply an
-API host. Existing manual endpoint instructions remain current until the
-implementation passes verification and approved documentation replacement.
+Mobile endpoint resolution now reuses Expo's current LAN `hostUri`: Android
+uses `<IPv4>.nip.io:3000`, iOS uses `<IPv4>:3000`, and production/web retain
+configured URLs. `EXPO_PUBLIC_DEV_API_ORIGIN` handles remote/tunnel/VPN/IPv6
+cases. Switching networks requires restarting Metro and reloading the app.
+The obsolete manual `.env` platform-switch guidance was replaced in
+`RUNBOOKS/local-sibling-runtime.md`.
 
-Fetched checkpoints: Brain main/origin main `69bca1b3aeb61460b4a0e7932beec539976e1ac9`;
-mobile HEAD/local/fetched release-next `38d6e68c9bb255aa84342d178543f34e38a6a8a7`,
-clean. Worker must verify again before edits. Next: planning Verification Gate
-and Brain commit/push approval, then Luna executes the plan. No release
-promotion is authorized for this new task.
+Native proof: existing iOS and Android apps both rendered Home categories from
+the local Consumer. Android used the nip.io host; iOS used raw LAN IPv4. Bun
+focused tests, declared Bun suite, TypeScript, touched-file ESLint/Prettier and
+diff checks passed. See verification report for exact results and the earlier
+project-wide noUnused baseline boundary.
+
+Delivery: Brain plan was pushed at `d5fe29fb08c23cf9cd127c227a263d869c57854a`.
+Mobile implementation was committed on `codex/mobile-dev-endpoint-resolution`,
+locally merged into `mobile-dev-endpoints/main`, then locally merged into
+`release-next` and pushed after post-merge verification. Current resulting
+feature commit is `06f7bfbcce51bcccd42f84ed5e5a72efa896f989`, story merge is
+`2733aad4e82e98d69c48f816445f332ecb9fc6f7`, and release merge is
+`af7a97215777711080ff85a7485a61fffdeaabc6`. Local, tracking and live refs
+agree; both story and feature commits are ancestors of release-next, and the
+mobile worktree is clean. No Consumer/backend/vendor/infra code changed. No
+remaining implementation, verification, or promotion work is pending.
+
+## Completed checkpoint — Slice F complete and release promotion delivered (2026-10-01)
 
 ## Completed checkpoint — Slice F complete and release promotion delivered (2026-10-01)
 

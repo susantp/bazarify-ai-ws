@@ -60,36 +60,18 @@ typechecking when its compiler cannot resolve Bun's test-only module.
 
 ## Native app endpoint selection
 
-The local-only `/Users/apache/techbizz/bazzarify/src/mobile/.env` is the configuration
-authority for the native app's API endpoints. It is ignored and may contain
-secrets; never commit it or copy secret values into Brain documentation.
-
-The file intentionally keeps one platform block active at a time, with the
-same three variable names for each target:
-
-```text
-ANDROID (currently active for the local device/emulator)
-EXPO_PUBLIC_ROOT_URL=http://<CURRENT_HOST_LAN_IP>.nip.io:3000/api/v1
-EXPO_PUBLIC_CONSUMER_URL=http://<CURRENT_HOST_LAN_IP>.nip.io:3000/api/v1/consumers
-EXPO_PUBLIC_AUTH_URL=http://<CURRENT_HOST_LAN_IP>.nip.io:3000/api/v1/auth
-
-IOS (currently commented; use the host-LAN address for the simulator/device)
-#EXPO_PUBLIC_ROOT_URL=http://<CURRENT_HOST_LAN_IP>:3000/api/v1
-#EXPO_PUBLIC_CONSUMER_URL=http://<CURRENT_HOST_LAN_IP>:3000/api/v1/consumers
-#EXPO_PUBLIC_AUTH_URL=http://<CURRENT_HOST_LAN_IP>:3000/api/v1/auth
-
-LIVE (currently commented; remote consumer proxy)
-#EXPO_PUBLIC_ROOT_URL=https://consumer.bazarify.com.np/api/v1
-#EXPO_PUBLIC_CONSUMER_URL=https://consumer.bazarify.com.np/api/v1/consumers
-#EXPO_PUBLIC_AUTH_URL=https://consumer.bazarify.com.np/api/v1/auth
-```
+The ignored local `.env` may contain secrets; never commit it or copy secret
+values into Brain documentation. Native development resolves the Consumer
+origin from the LAN host Expo advertises in `Constants.expoConfig.hostUri`. It
+uses the plain IPv4 host on iOS and `<IPv4>.nip.io` on Android, both on Consumer
+port `3000`. Metro remains on port `8082`; its port is not reused for API
+requests. `Platform.OS` selects the host format, so do not edit `.env` when
+switching between Android and iOS.
 
 For local native checks:
 
 1. Start the consumer BFF on `3000` before launching the app.
-2. Activate only the endpoint block matching the target platform; preserve the
-   other blocks as comments.
-3. Use the declared mobile scripts from
+2. Use the declared mobile scripts from
    `/Users/apache/techbizz/bazzarify/src/mobile/package.json`:
 
    ```bash
@@ -98,16 +80,27 @@ For local native checks:
    bun run ios
    ```
 
-4. Verify buyer behavior in an Android or iOS native runtime. Do not use the
+3. Verify buyer behavior in an Android or iOS native runtime. Do not use the
    consumer web root or Expo web as a substitute for buyer verification.
 
-The Android `nip.io` hostname resolves the development machine address for the
-device/emulator. The iOS block uses the plain LAN address because the target
-simulator/device may not resolve the Android-oriented hostname consistently.
-The live block must remain commented during local development. The address in
-`.env` is local configuration: compare it with the current host LAN address
-before native verification; never treat the example above as the current
-address or copy it into a local `.env`.
+`EXPO_PUBLIC_DEV_API_ORIGIN` may override automatic discovery for remote BFFs,
+VPN-specific routing, tunnel/localhost Metro sessions, or IPv6 API hosts. Set
+it to the reachable Consumer origin only; do not include credentials, an API
+path, query, or fragment. The override is used as-is on both platforms and
+does not receive a `.nip.io` suffix. Native development fails with
+`DEV_API_ENDPOINT_UNRESOLVED` when Expo advertises no supported private IPv4
+LAN host and no override is set, or `DEV_API_ENDPOINT_INVALID` when the
+override is malformed. It does not fall back to stale per-platform `.env`
+URLs. Non-development builds and web continue to use the configured
+`EXPO_PUBLIC_ROOT_URL`, `EXPO_PUBLIC_AUTH_URL`, and `EXPO_PUBLIC_CONSUMER_URL`
+values and their existing app defaults.
+
+After the laptop joins a different network, restart Metro with `bun run start`
+so Expo advertises the new LAN host, then reload the installed app. Existing
+module-level API clients use the resolved origin at app startup; live network
+roaming is not detected until restart/reload. Check the single sanitized
+`DEV_API_ENDPOINT_RESOLVED` log for platform, source and origin when confirming
+which development endpoint was selected.
 
 ## Reuse the running native runtime
 
@@ -241,9 +234,11 @@ diagnose that installed toolchain before carrying forward a baseline waiver.
   before stopping it. Do not silently move the service to another port.
 - If native screens show a proxy 404 or the wrong HTML app, first verify that
   port `3000` is the consumer BFF rather than the vendor server.
-- If native API calls fail, check the active `.env` platform block, the host
-  address reachable from the device/simulator, and the consumer BFF before
-  changing application code.
+- If native API calls fail, inspect `hostUri` and
+  `DEV_API_ENDPOINT_RESOLVED`, check the resolved raw-IP/`.nip.io` address from
+  the device, and confirm Consumer is reachable on `3000`. For tunnel,
+  localhost, VPN-specific, or IPv6 routing, set
+  `EXPO_PUBLIC_DEV_API_ORIGIN`; do not restore manual platform URL blocks.
 - For the macOS 27 native visual flow, follow “Reuse the running native
   runtime” above before starting or rebuilding anything.
 - If the package script itself changed, treat the current `package.json` as the

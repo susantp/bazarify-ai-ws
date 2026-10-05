@@ -1,5 +1,18 @@
 # Memory Change Log
 
+## 2026-10-05 — Promote mobile development endpoint resolution
+
+- The approved endpoint resolver was verified on Android and iOS, committed on
+  `codex/mobile-dev-endpoint-resolution`, merged locally to
+  `mobile-dev-endpoints/main` at `2733aad4e82e98d69c48f816445f332ecb9fc6f7`,
+  then approved and merged locally to mobile `release-next` at
+  `af7a97215777711080ff85a7485a61fffdeaabc6`. Both destination branches were
+  pushed and their local, tracking, and live refs reconciled. The paired task
+  reports hold the code and runtime evidence.
+- `RUNBOOKS/local-sibling-runtime.md` now describes Expo LAN-host discovery,
+  Android nip.io/iOS raw-IP selection, the explicit development-origin
+  override, and restart/reload behavior instead of manual `.env` switching.
+
 ## 2026-09-27 — Promote multi-tenant stories to release-next
 
 - The approved backend and vendor story branches were merged locally with
