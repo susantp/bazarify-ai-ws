@@ -2,7 +2,7 @@
 
 ## Current checkpoint — original-plan audit accepted; Verification Gate approved (2026-10-06)
 
-Mode: APPLY after approved Verification Gate. Original sections 4–8 and the bounded C1–C4/D1–D3 closures in section 11 of `REPORTS/TASK-order-response-isolation-plan.md` are independently accepted. The user approved wording corrections and the Verification Gate; recorded isolated QA order/PAT cleanup is complete. Current acceptance mapping and cleanup evidence are in the paired reports. Do not restart completed work, redesign tenancy/accounting, or recreate the QA order. Preserve existing dirty backend/vendor feature work.
+Mode: CLOSE_TASK delivered. Original sections 4–8 and C1–C4/D1–D3 are accepted, approved, committed, locally story-merged, and promoted to backend and Vendor `release-next`. The recorded isolated QA order/PAT cleanup is complete. Current acceptance, cleanup, and delivery evidence is in the paired reports. No implementation work remains in this story.
 
 Backend feature `codex/order-response-isolation-backend` remains based on `tenant-store-commerce-operations/main` at `d943f42f74423cd4642da26a22dab43e197ce230`; Vendor feature `codex/order-response-isolation-vendor` remains based on its story at `28e143d943c635520908422bd8e251ad4061e5e5`. Live remote refs were checked 2026-10-06 and match. Backend/vendor `release-next` remain respectively `63932f6a6fb42a91a3114e030a921b2a87b36aa1` and `145883157e4de78ae1d55e1e78de64e829df612b`. No `order-response-isolation/main` exists in either repository. Existing vendor commerce prerequisites stay on its parent story and must be disclosed for any later release request. Consumer/mobile are unchanged; infra untouched.
 
@@ -12,7 +12,12 @@ Fresh closure checks: backend relevant suite **37 passed / 635 assertions**, foc
 
 Actual authenticated HTTP and Browser outputs are documented in the paired reports. Historical tenant-admin A+A2 list/detail/filter and multi-actor HTTP proof is retained; platform Browser proof was independently replayed. Consumer/mobile callers are unchanged; shared OrderManagement buyer list ownership was corrected using its existing type/UUID fields. Local synthetic QA order `01a10d3b-b1cf-72e6-b574-3484c326ed2d` and exact temporary buyer PAT `01a10d3e-6f57-739c-b235-d0c69051766e` were physically removed after approval, including only the recorded order's dependent records. No credential value is stored in Brain.
 
-No app commits, pushes, feature-to-story merges or release promotions were made. Preserve dirty task work. The Verification Gate and wording corrections are approved; bounded QA cleanup is complete. Next action is the separately approved feature commit/push, followed by separate approval for each real local no-ff feature-to-`order-response-isolation/main` merge and each later `release-next` promotion. Do not treat Gate approval as delivery approval. Brain evidence edits remain uncommitted.
+Delivery (all explicitly approved by the user on 2026-10-06):
+- Backend feature `fd16f6317eb5647856b94fb80cc59e8e8db7fec9`; local no-ff story merge `b8134c63df7b11e7da5990aa19a87db2a8e3de1c`; local no-ff `release-next` merge `44530875f6664ece6a4cea3c119f7734a630c098`.
+- Vendor feature `eb09c108a200a58ee172d305ec55bbedfa9b8318`; local no-ff story merge `c38b34ffe202951b4623ff5a6fa457fbb2a762a5`; local no-ff `release-next` merge `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`.
+- Both repositories' local, tracking and live GitHub feature/story/release refs agree; story and feature tips are ancestors of release-next; both worktrees are clean on `release-next`. Backend post-release regression passed 37/635; Vendor post-release Bun suite 43/161 and TypeScript passed. Vendor promotion includes its eight previously disclosed commerce prerequisite commits. No Consumer, mobile, or infra refs changed.
+
+Brain audit, implementation and verification evidence is committed and pushed on `main`; the first evidence commit is `540b106`. This delivery closeout update is being committed separately. No release work remains.
 
 ## Completed checkpoint — mobile development endpoint resolution promoted (2026-10-05)
 

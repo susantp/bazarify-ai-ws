@@ -174,4 +174,21 @@ The user approved the Verification Gate and report wording corrections. Cleanup 
 
 Raw-table checks include soft-deleted rows. Before/after hashes and counts of all other rows across fifteen audited tables (order/dependent tables, tokens, users, stores and tenants) matched. The initial preflight encountered the address model's `id` primary key before any deletion; the transaction rolled back, and the completed teardown used each model's declared primary key. No credential values were output or persisted.
 
-Verification is accepted and cleanup is complete. Feature delivery and each local story merge still require their recorded separate approvals. Backend/vendor release refs are unchanged; Vendor's eight commerce prerequisites remain a later promotion disclosure.
+Verification is accepted and cleanup is complete.
+
+## Approved delivery and release promotion — 2026-10-06
+
+The user approved feature commit/push, each local feature-to-story merge, and promotion of both stories to `release-next`.
+
+| Repository | Feature commit | Local story merge (`order-response-isolation/main`) | Local release merge (`release-next`) |
+| --- | --- | --- | --- |
+| Backend | `fd16f6317eb5647856b94fb80cc59e8e8db7fec9` | `b8134c63df7b11e7da5990aa19a87db2a8e3de1c` | `44530875f6664ece6a4cea3c119f7734a630c098` |
+| Vendor | `eb09c108a200a58ee172d305ec55bbedfa9b8318` | `c38b34ffe202951b4623ff5a6fa457fbb2a762a5` | `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca` |
+
+Each feature was committed on its existing branch and pushed. Each story branch was created from the verified tenant commerce parent, then locally merged with `--no-ff`; the Vendor story retains its eight commerce prerequisites. Each release branch was switched to locally, confirmed current with origin, then locally merged with `--no-ff` and pushed from that destination branch.
+
+Post-story and post-release checks: backend order/refund/delivery/receipt plus Consumer order suites passed **37 / 635** on each resulting tree. Vendor Bun suite passed **43 / 161** on story and release; `bunx tsc --noEmit --incremental false` passed on both. Earlier PHPStan, Pint, lint, format and Browser checks remain recorded above.
+
+Final reconciliation confirmed for both repositories: local feature, story and release SHA equals the tracking ref and live `git ls-remote` SHA; feature and story are ancestors of release; both worktrees are clean on `release-next`. Backend release is `44530875f6664ece6a4cea3c119f7734a630c098`; Vendor release is `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`. Consumer, mobile and infra were not changed.
+
+No remaining implementation, cleanup, commit, push, merge or promotion step is open for this task.

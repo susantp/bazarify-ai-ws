@@ -264,7 +264,7 @@ Post-Gate only: after explicit sign-off, remove the isolated synthetic local ord
 
 ### Post-handoff audit closure — Luna (2026-10-06)
 
-Status: D1–D3 implemented, verified and independently accepted against the original plan on 2026-10-06; see the final acceptance matrix in `TASK-order-response-isolation-verification.md`. The user approved the Verification Gate and wording corrections; bounded existing QA order/PAT cleanup completed with zero residue and other audited records unchanged. Application changes remain uncommitted/unpushed and unmerged, pending their separate delivery approvals.
+Status: D1–D3 implemented, verified and independently accepted against the original plan on 2026-10-06; see the final acceptance matrix in `TASK-order-response-isolation-verification.md`. The user approved the Verification Gate, wording corrections, feature delivery, story merges and release promotions. Bounded QA order/PAT cleanup completed with zero residue and other audited records unchanged. Backend and Vendor features are committed/pushed, each locally merged into its new story branch, and each story locally merged/promoted into `release-next`; refs are reconciled. See the paired verification report for full SHAs and checks.
 
 This is a bounded completion of C1/C2/C4 inside this task, not a new story or architecture. Keep existing dirty feature branches and their verified commerce bases. Preserve the implemented scope, accounting, mutation, buyer, UI and vendor prerequisite boundaries. The auditor changed Brain only; independent findings/probes are in the analysis report's 2026-10-06 addendum.
 
