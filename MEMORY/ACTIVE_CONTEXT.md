@@ -1,6 +1,16 @@
-# Active Context — order response isolation
+# Active Context — configurable delivery planning
 
-## Current checkpoint — original-plan audit accepted; Verification Gate approved (2026-10-06)
+## Current checkpoint — delivery audit and Luna plan persisted (2026-10-06)
+
+Mode: PLAN_ONLY at planning Verification Gate. The user authorized a code-grounded audit and persisted Luna handoff covering inherited delivery defaults, product authoring, estimates and permission-guarded fees. Canonical plan: `REPORTS/TASK-configurable-delivery-plan.md`; confirmed evidence: `REPORTS/TASK-configurable-delivery-analysis.md`. No application code, migrations, seeders or application tests were run. Brain planning documents are not committed/pushed yet; plan approval and implementation handoff remain pending.
+
+Fresh application refs were fetched and all four worktrees are clean on release-next: backend `44530875f6664ece6a4cea3c119f7734a630c098`, Vendor `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`, Consumer `06d058b3ecdc9b23a59bd2dec2b971437d465088`, mobile `af7a97215777711080ff85a7485a61fffdeaabc6`. Reconcile again before implementation. Infra source is outside scope.
+
+Plan fixes six slices A–F: configuration/permission foundation; resumable product delivery step; quote engine and product display; checkout fees/order snapshots; tracking/operational promises; integrated proof/delivery. Fee semantics: flat base once per store plus bounded per-unit product surcharge, free threshold waives base only, exact minor-unit line distribution, separate existing COD fee. Draft/publication, tenant/team/assignment guards, checkout re-resolution, reviewed snapshots, and order-response isolation must be preserved. No provider integration, multi-destination shipment redesign or shared database reset is authorized.
+
+Next: approve planning Gate/commit and push Brain, then hand off the prompt in plan section 9. Luna must begin A with the remaining full caller graph and exact routes/registration/migration/workflow branches before editing; the analysis explicitly does not claim those unexecuted paths are verified. Feature commit/push, each local story merge, and final coordinated release promotions keep their recorded approvals. Do not restart prior completed order-isolation work.
+
+## Completed checkpoint — order response isolation delivered (2026-10-06)
 
 Mode: CLOSE_TASK delivered. Original sections 4–8 and C1–C4/D1–D3 are accepted, approved, committed, locally story-merged, and promoted to backend and Vendor `release-next`. The recorded isolated QA order/PAT cleanup is complete. Current acceptance, cleanup, and delivery evidence is in the paired reports. No implementation work remains in this story.
 
