@@ -1,6 +1,20 @@
-# Active Context — mobile development endpoint resolution
+# Active Context — order response isolation
 
-## Current checkpoint — mobile development endpoint resolution promoted (2026-10-05)
+## Current checkpoint — original-plan audit accepted; Verification Gate approved (2026-10-06)
+
+Mode: APPLY after approved Verification Gate. Original sections 4–8 and the bounded C1–C4/D1–D3 closures in section 11 of `REPORTS/TASK-order-response-isolation-plan.md` are independently accepted. The user approved wording corrections and the Verification Gate; recorded isolated QA order/PAT cleanup is complete. Current acceptance mapping and cleanup evidence are in the paired reports. Do not restart completed work, redesign tenancy/accounting, or recreate the QA order. Preserve existing dirty backend/vendor feature work.
+
+Backend feature `codex/order-response-isolation-backend` remains based on `tenant-store-commerce-operations/main` at `d943f42f74423cd4642da26a22dab43e197ce230`; Vendor feature `codex/order-response-isolation-vendor` remains based on its story at `28e143d943c635520908422bd8e251ad4061e5e5`. Live remote refs were checked 2026-10-06 and match. Backend/vendor `release-next` remain respectively `63932f6a6fb42a91a3114e030a921b2a87b36aa1` and `145883157e4de78ae1d55e1e78de64e829df612b`. No `order-response-isolation/main` exists in either repository. Existing vendor commerce prerequisites stay on its parent story and must be disclosed for any later release request. Consumer/mobile are unchanged; infra untouched.
+
+Preserve the accepted scoped queries/projector allowlists, minor-unit totals, receipt/delivery boundaries, action fallbacks, multi-store UI and C1–C4 results. D1 now normalizes malformed/non-finite coordinates and invalid variant leaves; D2 has the coherent three-store refund lifecycle, buyer/platform list assertions, delivery-item noninterference and independent negative/action proofs; D3 has fresh authenticated mixed-store Browser leaf/detail proof and corrected paired evidence. Fresh tenant actor matrix evidence remains historical accepted proof, not freshly replayed in D3.
+
+Fresh closure checks: backend relevant suite **37 passed / 635 assertions**, focused mixed-order API test **1 passed / 166 assertions**; Vendor complete Bun suite **43 passed / 161 expectations**, focused **12/56**, TypeScript passes; explicit six-path PHPStan, changed-path Pint, touched lint/format, both diff checks and touched residue audit pass. Default PHPStan paths cover only `config`/`database`; Modules were explicitly listed. Independent replay verified the same platform mixed-order Browser list/detail and empty warning/error logs; earlier tenant actor proof remains historical. Exact ten-path containerized Pint `--test` passed in the final audit. Strict whole-project unused checks remain baseline-failing outside touched paths. Approved fixture/PAT cleanup audited zero residue and unchanged other rows across fifteen tables.
+
+Actual authenticated HTTP and Browser outputs are documented in the paired reports. Historical tenant-admin A+A2 list/detail/filter and multi-actor HTTP proof is retained; platform Browser proof was independently replayed. Consumer/mobile callers are unchanged; shared OrderManagement buyer list ownership was corrected using its existing type/UUID fields. Local synthetic QA order `01a10d3b-b1cf-72e6-b574-3484c326ed2d` and exact temporary buyer PAT `01a10d3e-6f57-739c-b235-d0c69051766e` were physically removed after approval, including only the recorded order's dependent records. No credential value is stored in Brain.
+
+No app commits, pushes, feature-to-story merges or release promotions were made. Preserve dirty task work. The Verification Gate and wording corrections are approved; bounded QA cleanup is complete. Next action is the separately approved feature commit/push, followed by separate approval for each real local no-ff feature-to-`order-response-isolation/main` merge and each later `release-next` promotion. Do not treat Gate approval as delivery approval. Brain evidence edits remain uncommitted.
+
+## Completed checkpoint — mobile development endpoint resolution promoted (2026-10-05)
 
 Mode: CLOSE_TASK. The user approved implementation delivery and promotion to
 mobile `release-next`. The full execution plan is

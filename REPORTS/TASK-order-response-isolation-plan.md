@@ -1,7 +1,7 @@
 # Tenant/vendor order response isolation — Luna implementation handoff
 
-Date: 2026-10-05. Mode: PLAN_ONLY. Status: ready for Luna; no application implementation or runtime verification performed by the planning worker.
-Canonical Brain plan: REPORTS/TASK-order-response-isolation-plan.md. The user explicitly authorized a direct GitHub documentation commit because the local machine is unavailable. This approval does not authorize application implementation by the planning worker or release promotion.
+Original plan date: 2026-10-05. Current checkpoint: 2026-10-06, APPLY at approved Verification Gate. Original sections 4–8 and C1–C4/D1–D3 are independently accepted; bounded QA order/PAT cleanup is complete. The auditor changed Brain wording and approved QA data only, not application code. Section 2 retains historical planning evidence; current refs and acceptance evidence are in the paired analysis/implementation/verification reports.
+Canonical Brain plan: REPORTS/TASK-order-response-isolation-plan.md. The earlier direct GitHub documentation approval was for the historical planning checkpoint. Current feature commit/push, each local feature-to-story merge and each release promotion retain their separate approvals; Gate approval does not authorize them.
 Task stem for implementation and verification reports: order-response-isolation.
 
 ## 1. Problem and authorized outcome
@@ -49,7 +49,7 @@ Before editing:
 1. Read Brain AGENTS.md, CORE/DIRECTIVES.md, CORE/TASK_LIFECYCLE.md, CORE/CONTEXT_ROUTER.md, SOURCE_OF_TRUTH.md, architecture checklist, and backend/vendor route maps. Read relevant invariants and the existing Tenant Store Commerce behavior-map entry.
 2. Follow the contract skill, Laravel/Next.js skills, runtime/test/reload runbooks, and route-relevant DO_NOT_REPEAT entries. Canonical roots/remotes are in SOURCE_OF_TRUTH.md; do not invent or relocate roots.
 3. Fetch each relevant local repository; inspect branch, status, worktrees, ahead/behind and ancestry. Compare to the above evidence. Local unpushed changes are possible. Preserve unrelated work and document any baseline difference before adapting the plan.
-4. Read this committed plan from the Brain REPORTS path and track the implementation task in ACTIVE_CONTEXT under the existing lifecycle. Use dedicated backend/vendor feature branches rooted in verified appropriate story/release refs; inspect before reusing branches. Suggested story stem: order-response-isolation/main. Do not force-move existing refs.
+4. Read the existing plan and its C1–C4 closure, then preserve the dirty backend/vendor feature work. Section 11 defines the exact feature branches, bases, dedicated order-response-isolation/main story destination and approvals. Do not restart implementation, switch away from dirty work or force-move refs.
 5. Inventory actual caller paths with rg: OrderController routes, visible_*, store_scoped_totals, OrderShowPayloadSchema, OrderListPayloadSchema, cash receipt, delivery mutation responses, and whole-order model serialization. Sample the current authenticated JSON using test fixtures, without printing tokens.
 6. Audit Consumer/mobile callers too. They are expected to use their separate Consumer projections; record exact callsites before declaring no changes needed.
 
@@ -191,6 +191,108 @@ D. Run focused regression, contract, runtime and browser verification; report ex
 
 Produce paired Brain implementation/verification reports with files, branch/SHAs, per-field contract samples, tests, browser proof, scope/caller inventory and residual risk. At the Verification Gate, stop for user sign-off before commit/push, story merge, release promotion or final Brain reconciliation/cleanup under CORE/TASK_LIFECYCLE.md. Do not claim tests were run in this planning session.
 
-### Copy/paste prompt for GPT Luna
+## 11. Implementation audit closure — Luna handoff (2026-10-05)
 
-Implement the attached PLAN_ONLY handoff "Tenant/vendor order response isolation" using the Bazarify Brain lifecycle. Read REPORTS/TASK-order-response-isolation-plan.md first, then reconcile local/upstream sibling refs and unrelated work before application edits. Fix the API response boundary in backend and its vendor contracts/UI: tenant actors receive only authorized-store summaries, items, allocation amounts and delivery details. Use backend-resolved scope, explicit allowlists, strict scope-discriminated schemas and mixed-order noninterference tests. Preserve buyer/platform full-order authority and existing accounting/mutation rules. Audit and remove aggregate payment-status leakage from scoped cash-receipt replies. Follow the exact acceptance matrix, container/runtime and browser checks in the plan. Report implementation and verification, then stop at the Verification Gate; do not commit, push, merge or promote release-next without the required explicit sign-off. Do not spawn additional workers.
+This completes the existing response-isolation task. Sol owns the audit/plan; Luna implements the corrections. Preserve implemented scope queries, batched sums, explicit response discrimination, receipt isolation, delivery-link filtering and existing buyer/cart behavior. Do not redesign tenancy, accounting or authorization. The independently verified findings are in REPORTS/TASK-order-response-isolation-analysis.md.
+
+### Reconcile and preserve current work
+
+| Repository | Existing feature / HEAD | Verified parent story | Local and tracking release-next |
+| --- | --- | --- | --- |
+| Backend | codex/order-response-isolation-backend / d943f42f74423cd4642da26a22dab43e197ce230 | tenant-store-commerce-operations/main at the same SHA | 63932f6a6fb42a91a3114e030a921b2a87b36aa1 |
+| Vendor | codex/order-response-isolation-vendor / 28e143d943c635520908422bd8e251ad4061e5e5 | tenant-store-commerce-operations/main at the same SHA | 145883157e4de78ae1d55e1e78de64e829df612b |
+
+Both feature worktrees have task-owned tracked edits and one untracked projector/test artifact. No feature commit or delivery exists. Preserve them. Re-fetch/reconcile before working; these are checkpoints, not authority to overwrite newer state.
+
+A dedicated order-response-isolation/main story does not exist yet. Its base is the corresponding verified parent-story SHA above. Backend parent story is already an ancestor of release and has the same tree. Vendor parent story is eight commits ahead of release and changes 34 files, including store assignment, refund and delivery prerequisites (fd6f682, 34da222, c1711ad, de7ef4b and their merges). Do not base vendor correction on its older release or discard those prerequisites. A later vendor release request must disclose them.
+
+Consumer at 06d058b3ecdc9b23a59bd2dec2b971437d465088 and mobile at af7a97215777711080ff85a7485a61fffdeaabc6 were clean and unchanged. Their separate Consumer order callers were audited. Infra source is outside this correction.
+
+### C1 — close the reproduced output and action gaps
+
+Affected paths:
+- Backend Modules/OrderManagement/app/Services/Order/OrderResponseProjector.php.
+- Vendor src/modules/order.management/schemas/orderSchema.ts and actions/actionGetOrder.ts / actionGetOrders.ts.
+- Existing module-owned PHP tests and tests/order-management Bun tests; ItemCell.tsx only for the explicit display shape.
+
+1. Replace variantAttributes() scalar-key passthrough with a finite named allowlist. Trace current producers: Data/Order/Item/ItemsSnapshotData.php emits uuid/name/sku; database/factories/OrderItemFactory.php emits uuid/color/size or an empty snapshot. Preserve these supported values through explicitly typed named fields, with documented null/empty handling. Decode the supported stored JSON representation once. Do not accept an open record, arbitrary scalar list or compatibility catch-all; do not change persisted provenance. Backend omits unknown scalar/nested keys; the strict client schema rejects them. Use real variant UUIDs in fixtures. Render meaningful variant/name/SKU/color/size labels instead of enumerating raw identifiers as options.
+2. Handle latitude/longitude normalization before the general string-field branch. Numeric strings become finite numbers; null/absent/malformed coordinates follow one documented nullable/omitted shape accepted by the strict schema. Preserve other destination fields and business rules; add no new geographic policy. Test both full/scoped output.
+3. For actionGetOrder null payload/null order and analogous list fallback, empty/whitespace metadata errors must produce nonempty user feedback. Preserve real error information. Add Bun action-level tests for full/scoped success, null payload/order, backend error branches and malformed success; assert stable diagnostics and absence of private payload logging. Schema-only fixtures do not test the actions.
+
+Acceptance: an unknown scalar AUDIT_PRIVATE_SCALAR is omitted by the producer and rejected by the consumer, numeric-string coordinate output parses, and null order responses return usable errors. Reproduce the current failures in focused tests before fixing them.
+
+### C2 — complete the original acceptance matrix
+
+Extend existing tests/helpers, keeping their current scope, denial, idempotency and mutation coverage. No parallel authorization/test framework.
+
+1. Exercise one coherent A/A2/B mixed order: A+A2 belong to tenant A, B belongs to tenant B. Verify vendor A/B, tenant admin/sales manager, assigned operator, buyer and platform list/detail views. Tenant A detail must contain A+A2 and exclude B; operator must exclude A2/B. Keep foreign-buyer and missing-store/context denials.
+2. Use multi-quantity lines and decimal amounts with consistent discounts/tax/shipping, parent totals and allocations. Include a real COD fee exactly once on the store chosen by existing UUID-sorted allocation behavior. Prove visible totals exclude the fee, the fee-bearing allocation includes it, other store fees/states are absent, and unfiltered list/detail summaries agree at wire precision. Reuse Creator/coordinator behavior or its exact fixture arithmetic; do not change accounting. Current zero parent fee and inconsistent parent/line/allocation values are not this proof.
+3. Complete noninterference for hidden B and, separately, A2 hidden from an operator. Change hidden prices/quantities, allocation state, delivery items/events and refund data while shared order identity/status stay fixed. Compare both list/detail business payloads before/after. Current hidden tracking-only and operator item-only checks are partial.
+4. Assert nested key allowlists and recursively exclude foreign UUIDs/private markers through buyer/destination/store/variant/allocation/delivery item/event/refund leaves. Add explicit missing-historical-allocation null/empty assertions. Verify nonempty refund decision/return evidence is visible to authorized tenant admin and hidden from vendor/operator; retain existing refund regressions.
+5. Cover the full-authority receipt response discriminator and retained aggregate payment status alongside existing scoped omission. Preserve idempotent ledger/inventory effects and mutation authority.
+6. Expand Bun negative fixtures so each forbidden root/nested field fails independently. A payload containing both a forbidden root total and a forbidden nested field proves neither branch independently. Retain cart contract checks.
+
+Acceptance: every section 8 requirement has a named test/assertion or explicit runtime proof reference. Assertion totals alone do not close the matrix.
+
+### C3 — multi-store presentation and touched-path residue
+
+1. Replace single-store scoped descriptions in Show.tsx and OrdersServerTable.tsx with visible/authorized-store language suitable for tenant staff. Retain distinct count/quantity labels and platform-managed status.
+2. Associate each allocated collection amount with its visible store identity using the authorized item/store summaries already present. Do not introduce profile/staff fields or foreign-store queries.
+3. Review React boundaries and identities; retain UUID keys and unique structural table-column keys.
+4. Apply SKILLS/residue-cleanup/SKILL.md on touched paths. Newly exported OrderBuyerSummarySchema / StoreOrderAllocationSchema have only same-file consumers: make them local unless a real external caller needs them. TOrderShowPayloadSchema lost its actual import and remains only in declarations/comments; remove the orphan export and stale cast comment on the affected order path. Audit unconsumed TOrderListPayloadSchema in its touched wrapper and other touched exports. Do not invent consumers. Preserve consumed cart/totals contracts; avoid unrelated editor/marketing cleanup.
+5. Run normal TypeScript and the touched-path unused scan. The audit found existing whole-project unused diagnostics only on untouched editor/core/marketing/order-hook paths; disclose that boundary rather than reporting the stricter project-wide scan green.
+
+Acceptance: multi-store amounts are attributable, active external exports have consumers, and touched-path TODO/stub/alias residue is closed.
+
+### C4 — runtime proof, evidence and correct delivery
+
+1. Use current runtime/auth runbooks, declared Bun scripts and the in-app Browser. Reuse running services and reload Octane after PHP edits. Run section 8 checks, including Consumer order/history/isolation suites and exact changed-path containerized Pint.
+2. Sample actual authenticated HTTP output for vendor A/B, tenant admin/operator, buyer and platform. Record sanitized synthetic scope/field evidence without credentials. Identify controller/in-process tests separately from live persistent-worker HTTP proof.
+3. Use the same mixed-store fixture in Browser list/detail. Inspect HTTP/serialized client props plus rendered totals, store filters, allocation labels, schema/console errors and platform-versus-tenant status actions. The reported single-store QA order does not satisfy this requirement.
+4. Reuse a supported fixture if it satisfies the matrix. If not, create a dedicated disposable local-development QA fixture using existing module factories/coordinators and synthetic accounts as necessary verification. Do not reset/reseed the database, run destructive global/persona seeders, change the accepted prior single-store commerce QA order, use live customer/payment data or add verification-only app routes. Record fixture IDs and bounded teardown. Keep the isolated fixture until gate approval; remove only its records during approved cleanup.
+5. Persist paired TASK-order-response-isolation-implementation.md and TASK-order-response-isolation-verification.md as Phase 5 evidence, then present the Verification Gate. Required evidence persistence is part of verification; the gate is not a reason to omit it. Include exact changed files/refs, field contract, actor/test matrix, live/Browser proof, caller isolation, residue result and remaining limitations. Keep earlier worker-reported checks separate from freshly executed checks.
+6. Stop at the gate. This audit request approves no app commit/push/merge. After explicit feature commit/push approval, commit task files from each repository root and push that feature. After separate approval for each feature merge, create/use its dedicated local order-response-isolation/main from the corresponding verified base above, switch to it and run the real local git merge --no-ff of the feature. Verify/push that local destination and compare local/tracking/live SHA plus source ancestry. Do not merge into the completed parent commerce story or push a source refspec directly to a destination.
+7. Backend and vendor story-to-release-next promotions each require later separate approval, coordinated contract deployment and vendor prerequisite disclosure. Follow RUNBOOKS/git-branch-promotion.md. No release promotion is part of this closure.
+
+Acceptance: original proof complete, paired evidence present, honest gate delivered; any subsequently approved feature/story delivery is locally merged and reconciled. Consumer/mobile remain unchanged unless a real shared caller dependency appears; no native proof is claimed for unchanged buyer code.
+
+### Execution status — worker Gate superseded by independent audit (2026-10-06)
+
+Luna completed the main C1–C4 implementation and reported its Gate in the paired implementation/verification reports. The independent audit below supersedes the blanket acceptance claim while retaining its passing tests and prior mixed-store HTTP/Browser evidence. Backend and Vendor feature edits remain uncommitted on their existing branches. No app commit, push, story merge, or release promotion was performed.
+
+Post-Gate only: after explicit sign-off, remove the isolated synthetic local order and temporary buyer PAT recorded in the implementation report; then request/observe separate approval for each feature commit/push, each local feature-to-`order-response-isolation/main` no-ff merge, and each eventual `release-next` promotion. Do not promote Vendor without the commerce prerequisite disclosure recorded in the implementation/verification reports.
+
+### Post-handoff audit closure — Luna (2026-10-06)
+
+Status: D1–D3 implemented, verified and independently accepted against the original plan on 2026-10-06; see the final acceptance matrix in `TASK-order-response-isolation-verification.md`. The user approved the Verification Gate and wording corrections; bounded existing QA order/PAT cleanup completed with zero residue and other audited records unchanged. Application changes remain uncommitted/unpushed and unmerged, pending their separate delivery approvals.
+
+This is a bounded completion of C1/C2/C4 inside this task, not a new story or architecture. Keep existing dirty feature branches and their verified commerce bases. Preserve the implemented scope, accounting, mutation, buyer, UI and vendor prerequisite boundaries. The auditor changed Brain only; independent findings/probes are in the analysis report's 2026-10-06 addendum.
+
+#### D1 — finish explicit leaf normalization (C1)
+
+Paths: backend `Modules/OrderManagement/app/Services/Order/OrderResponseProjector.php`; existing OrderStoreAuthority/OrderResponseIsolation tests; existing Vendor order action/contract tests. Do not weaken the client schema or alter persisted snapshots.
+
+1. Reproduce before fixing: `shippingInformation(['latitude' => 'north', 'longitude' => 'east'])` emits strings and `['latitude' => '1e999']` emits `INF`. Both conflict with the client's finite number/null/optional shape; non-finite values can also fail JSON encoding.
+2. Handle latitude/longitude as their own complete branch. For a present coordinate, numeric input converting to a finite float is emitted as a number; null or malformed/non-finite input is emitted as null. Absent coordinates remain omitted. Other allowlisted destination fields stay unchanged; add no geographic range policy.
+3. `variantAttributes()` currently uses `is_scalar()` for all named fields. It can emit `{uuid:'invalid-uuid', name:false, sku:123, size:42}`, which the strict consumer rejects. Keep the finite five-field allowlist. Emit name/sku/color/size only as string or null; emit uuid only as a valid UUID string or null. Omit invalid typed values rather than stringifying arbitrary data; retain null for an empty projected snapshot. Decode supported stored JSON once, preserving supported producer/factory values. Document the method's finite array-or-null return shape without a generic normalization framework.
+4. Test valid numbers/numeric strings, null/absent/empty/malformed/overflow coordinates and valid/null/malformed variant leaves. Exercise full/scoped detail serialization and prove its JSON is encodable and parses with the actual strict client schema. Preserve supported uuid/name/sku and uuid/color/size producer shapes, empty snapshots and unknown-field omission/rejection.
+
+#### D2 — finish named proof without changing commerce logic (C2)
+
+Paths: existing `OrderResponseIsolationTest.php`, `OrderStoreAuthorityTest.php` as needed, `tests/order-management/orderResponseActions.test.ts` and `orderResponseContract.test.ts`. Extend current helpers/tests; no parallel fixture/test framework.
+
+1. The current three-store fixture attaches refund B to collection A, creates returned refunds against pending allocations, omits the returned quantities/refund transaction effects, and lacks item-level refund policy snapshots. Repair the test-only fixture using existing coordinators/helpers where practical, or explicit state assembly that matches `OrderPaymentCoordinator`/`ItemRefundCoordinator` invariants. Each refund's collection/order/allocation/store must agree; returned quantities, status and ledger rows must match its lifecycle. Assert these fixture preconditions. Preserve original item totals/allocation amount arithmetic and one COD fee; refunds remain separate from original-sale totals. Do not redesign accounting, touch accepted prior commerce orders or generate additional runtime QA orders.
+2. Extend the same three-store actor matrix with buyer and platform list assertions; current test has their detail branches only. Retain foreign-buyer/context/store denials already proved by existing tests.
+3. Mutate hidden A2 and B delivery-item quantities/progress as well as their events/refunds/allocation/item values. Compare vendor A and operator list/detail business payloads before/after. Prefer separately named mutation stages so a hidden B case and an A2-hidden-from-operator case can be mapped to assertions; shared order identity/status remain fixed.
+4. Complete exact key/negative fixtures at the named buyer, destination, store, variant, allocation, delivery-item/event and refund leaves. Independently inject forbidden root totals/counts/payment state and nested private fields into otherwise-valid detail/list fixtures. Cover full/scoped list action success, backend errors, malformed success, null payload/orders and stable diagnostic/no-private-value logging, alongside existing detail action tests. Retain cart checks and tests using Bun only. If any permitted empty list branch needs action handling, return its explicit fallback; never loosen strict isolation contracts.
+
+#### D3 — evidence and original delivery gates (C4)
+
+1. Run the existing relevant backend suite, complete Vendor `bun test`, normal TypeScript and touched lint/format/diff/unused audits after changes; apply changed-path containerized Pint. PHPStan's default `phpstan.neon.dist` paths are only `config` and `database`: also pass the five changed application paths explicitly to `vendor/bin/phpstan analyse --memory-limit=512M --no-progress`. The independent audit's explicit five-file run passes already; keep that coverage in subsequent verification.
+2. Reload Octane after D1 changes and inspect real authenticated output for the affected leaf on the existing synthetic fixture. Use only that isolated fixture for any necessary reversible sample variations, restore its accepted values, and preserve its order UUID. Accepted earlier mixed-store Browser/actor proof is retained; repeat only the affected detail contract/rendering and status/scope boundaries needed after the fix. Never substitute a single-store screen. No native rerun is required for unchanged Consumer/mobile callers.
+3. **Completed 2026-10-06:** paired reports separate earlier worker evidence from fresh checks, state PHPStan's configured-path limitation, correct the Browser list to one mixed-order row with two visible lines (42.35) and one visible line after store filtering (24.95), and include exact commands, refs, leaf/null rules and acceptance mapping.
+4. **Completed through the Verification Gate:** present outcomes before cleanup/app commits. After explicit approval, follow the separately approved feature commit/push, each actual local no-ff feature-to-`order-response-isolation/main` merge, and each later coordinated `release-next` promotion. No new approval is implied by this audit; preserve vendor prerequisite disclosure and bounded fixture/PAT cleanup.
+
+### Copy/paste continuation prompt for GPT Luna
+
+Continue order-response isolation from Brain Active Context and section 11's **Post-handoff audit closure — Luna (2026-10-06)** in `REPORTS/TASK-order-response-isolation-plan.md`. Reconcile refs and preserve existing dirty backend/vendor feature work and accepted C1–C4 results. Implement only D1–D3 in order: finite/typed coordinate and variant output with strict producer/client proof; coherent three-store refund fixture plus missing list/delivery-item/negative/action assertions; then targeted actual HTTP/Browser revalidation and corrected paired evidence. Reuse existing helpers, scripts and the recorded synthetic order; do not restart tenancy, rewrite accounting, repeat completed slices or create another QA order. Include explicit PHPStan paths because its default config excludes Modules. Present the Verification Gate before fixture cleanup or app commits. Feature commit/push, each actual local feature-to-`order-response-isolation/main` merge and each later `release-next` promotion keep their separate approvals.
