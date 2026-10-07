@@ -1,6 +1,18 @@
 # Active Context — configurable delivery planning
 
-## Current checkpoint — Slice A verified and committed locally (2026-10-06)
+## Current checkpoint — Slice B verified and committed locally (2026-10-07)
+
+Mode: APPLY. Slice B of `REPORTS/TASK-configurable-delivery-plan.md` is verified and user-approved at the Verification Gate. Paired evidence is appended to `REPORTS/TASK-configurable-delivery-implementation.md` and `REPORTS/TASK-configurable-delivery-verification.md`.
+
+Slice B adds the versioned product delivery authoring contract and step between options and media, guarded inherited/default projections, product-specific overrides, resumable create/edit state, review/approval persistence, and the editable-v1 draft migration. Direct API, real import, and backup restore paths without overrides inherit policy (no product settings row). Vendor renders backend-described fields and readable progress/navigation labels. B1–B6 have focused test evidence; no quote, checkout fee, delivery promise, or electronic payment behavior was added.
+
+Backend branch `codex/configurable-delivery-slice-a-backend` is committed locally at `f0efafdf31ad01e8174fd50aa4f21c3da58523a3`, based on `configurable-delivery/main` at `44530875f6664ece6a4cea3c119f7734a630c098`. Vendor branch `codex/configurable-delivery-slice-a-vendor` is committed locally at `70887158219f5a66770e3b5aa285b96437a5e1c0`, based on its story at `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`. GitHub rejected both feature pushes with remote `Internal Server Error`, including one retry each. Local commits are retained; remote delivery remains pending. The Brain Slice B evidence commit is also local because two Brain push attempts returned GitHub remote `Internal Server Error`. Live `ls-remote` confirms neither application feature branch exists on its remote; Brain `origin/main` is still `ddf8220e8ff189f55933b5c8275b36c46def7f12`, while local Brain main is two commits ahead. No story merge or `release-next` promotion occurred.
+
+Browser proof is limited to the in-app Platform Administrator session rendering the six-step create shell, readable labels, and progress. It did not create a product or prove an authenticated vendor save/resume journey. A configured tenant delivery policy is required to continue the delivery step; the tenant settings UI remains planned in Slice C. The backend validation guard is preserved.
+
+Next implementation slice: C — tenant/store delivery settings UI, quote engine and public product experience, following the plan's sequence and separate Verification Gate.
+
+## Previous checkpoint — Slice A verified and committed locally (2026-10-06)
 
 Mode: APPLY, Slice A of the approved configurable-delivery plan. The earlier plan-only checkpoint below was stale after the user approved implementation. Canonical design remains `REPORTS/TASK-configurable-delivery-plan.md`; caller-graph evidence remains `REPORTS/TASK-configurable-delivery-analysis.md`. Slice A implementation and verification are recorded in `REPORTS/TASK-configurable-delivery-implementation.md` and `REPORTS/TASK-configurable-delivery-verification.md`.
 
@@ -10,7 +22,7 @@ Backend feature `codex/configurable-delivery-slice-a-backend` is committed local
 
 Final checks: backend focused/regression suite 19 passed / 165 assertions, explicit PHPStan over every touched production Module path, changed-path Pint, and diff checks passed. Vendor focused Bun tests 2 passed / 5 expectations, `bunx tsc --noEmit`, touched ESLint, Prettier and diff checks passed. The session residue scan found no unpaired symbols, TODO/FIXME, placeholder routes, or unused new actions. Slice A is ready for local story delivery after its separate merge approval.
 
-Next implementation slice: B — add the delivery authoring step to the existing resumable product draft workflow, including save/resume, inherited read-only values, permission-bounded vendor overrides, and review/commit validation. Preserve order-response isolation and COD-only behavior; do not implement quotes or checkout fees early.
+Slice B is complete; see the current checkpoint above.
 
 ## Completed checkpoint — order response isolation delivered (2026-10-06)
 

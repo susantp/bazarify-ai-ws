@@ -63,3 +63,38 @@ Before this slice, the current delivery API stored only the store execution mode
 - Backend feature commit: `15d5e95268ad4218d12745dce8f1fb34a8368307` on `codex/configurable-delivery-slice-a-backend`; base story/release tip: `44530875f6664ece6a4cea3c119f7734a630c098`.
 - Vendor feature commit: `571a50c76f75a488da95b3c01035dfec273304f9` on `codex/configurable-delivery-slice-a-vendor`; base story/release tip: `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`.
 - Both feature commits are local and unpushed. Story merges and subsequent destination pushes remain behind their separate approval gates. No `release-next` ref changed.
+
+
+## Slice B — product delivery authoring (2026-10-07)
+
+### Problem statement
+
+Add product preparation, delivery eligibility and per-unit surcharge authoring to the existing resumable product draft flow, preserving tenant configuration authority, permissions and product publication review.
+
+### Confirmed implementation
+
+- Backend ProductManagement owns `ProductDeliverySettings` as a nullable per-product override. Missing settings inherit effective tenant/store policy; direct product API creation, import processing and backup restore do not invent product overrides.
+- Workflow v2 adds `delivery` between `options` and `media`. Editable v1 drafts are upgraded idempotently, media payloads are retained, review completion is invalidated, and submitted snapshots are not rewritten.
+- Backend resolves finite labels/renderers/bounds and inherited source, validates active assigned vendor and named product/fee grants, validates on delivery save/continue and again on review/approval, and persists only at the existing admin-approved publication boundary.
+- Vendor consumes the descriptor through a focused delivery step, preserves null to clear an override, hydrates edit values, shows review data and submits the existing review ticket. The initial fallback now presents human-readable labels.
+
+### Affected modules
+
+- Backend ProductManagement: Product delivery settings model/migration, draft workflow migration, policy projection/validation/persistence, draft API serialization, and workflow tests.
+- Vendor product management: finite draft schema, delivery/review step components, existing draft controller/forms/navigation/footer integration, and Bun schema tests.
+
+### Side effects and scope
+
+- Adds two ProductManagement migrations: a product settings table and a versioned upgrade of editable draft rows.
+- No quote calculation, public product projection, checkout shipping fee, delivery promise snapshot, payment-provider integration, or release promotion is included.
+- Continuing past the delivery step requires an active tenant delivery policy. The tenant settings UI is Slice C. The backend guard was preserved.
+
+### Verification
+
+See the paired verification report's Slice B section. B1–B6 are covered by the named tests and API regressions there.
+
+### Delivery checkpoint
+
+- Backend commit `f0efafdf31ad01e8174fd50aa4f21c3da58523a3` on `codex/configurable-delivery-slice-a-backend`; based on story `44530875f6664ece6a4cea3c119f7734a630c098`.
+- Vendor commit `70887158219f5a66770e3b5aa285b96437a5e1c0` on `codex/configurable-delivery-slice-a-vendor`; based on story `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`.
+- Push attempts for each feature branch, including one retry, were rejected by GitHub with remote `Internal Server Error`. Local commits remain intact and the worktrees are clean. Story merges and `release-next` promotions were not performed.

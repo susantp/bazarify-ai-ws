@@ -52,3 +52,35 @@ The pre-slice application had no tenant/store policy records or product/fee gran
 ## Verification Gate record
 
 The user approved the verified Slice A outcome in-session. Cleanup, evidence updates, and local backend/Vendor feature commits are complete. The approval does not authorize the separate story merges or a release promotion.
+
+
+## Slice B — product delivery authoring verification (2026-10-07)
+
+### Problem statement and acceptance
+
+Verify B1–B6 for the resumable delivery authoring step, policy-bounded overrides, versioned workflow migration, and preservation of direct/import/restore inheritance.
+
+### Verification outcomes
+
+- Backend focused suites, run through FrankenPHP from infra with `.env` and `env/.infra/.env`: **52 passed / 351 assertions** across `ProductDraftWorkflowTest`, `ProductDraftControllerTest`, `ProductManagementTest`, and `ProductImportControllerTest`.
+- Explicit PHPStan analysis on all nine changed production Module paths: **no errors**. Module paths were passed explicitly because the default config excludes them.
+- Changed-path Pint check across all touched PHP source, migration and test files: **passed**.
+- Vendor `bun test tests/unit/ProductDraftSchema.bun.test.ts`: **2 passed / 3 expectations**.
+- Vendor `bunx tsc --noEmit --incremental false`: **passed**.
+- Touched-file ESLint and Prettier: **passed**.
+- Backend and Vendor `git diff --check`: **passed**.
+- In-app Browser reload of `/products/create`: six-step shell rendered human labels (`Category details`, `Options and inventory`, `Delivery settings`, `Images and media`, `Review`) and `Step 1 of 6 · 0 completed · 6 remaining`. Session actor was Platform Administrator; no product/draft mutation was performed, so this is shell evidence only, not vendor-authenticated save/resume proof.
+
+### Residue review
+
+New backend model/service/migrations are referenced by Product, draft workflow, controller and tests; Vendor step/review components are imported by the existing draft form, and the schema is consumed by actions/hooks. No new TODO/FIXME or placeholder stub was found on touched paths. No temporary fixture was created. Implementation and verification evidence remain paired in the existing task reports.
+
+### Residual risk and scope boundary
+
+- Delivery progression intentionally requires an active tenant delivery policy. No Vendor tenant settings UI exists until Slice C; no policy-guard bypass was introduced.
+- Browser did not exercise an authorized Vendor save/resume session.
+- Quotes, public product delivery claims, checkout fees, snapshots, tracking estimates and non-COD collection remain later slices.
+
+### Verification Gate and delivery
+
+The user approved this Slice B Verification Gate in-session. Backend commit `f0efafdf31ad01e8174fd50aa4f21c3da58523a3` and Vendor commit `70887158219f5a66770e3b5aa285b96437a5e1c0` were created locally. Each feature push failed twice with GitHub remote `Internal Server Error`; local commits and worktrees remain intact. This approval did not include either local feature-to-story merge or any `release-next` promotion.
