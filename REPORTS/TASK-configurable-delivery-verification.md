@@ -70,6 +70,7 @@ Verify B1–B6 for the resumable delivery authoring step, policy-bounded overrid
 - Touched-file ESLint and Prettier: **passed**.
 - Backend and Vendor `git diff --check`: **passed**.
 - In-app Browser reload of `/products/create`: six-step shell rendered human labels (`Category details`, `Options and inventory`, `Delivery settings`, `Images and media`, `Review`) and `Step 1 of 6 · 0 completed · 6 remaining`. Session actor was Platform Administrator; no product/draft mutation was performed, so this is shell evidence only, not vendor-authenticated save/resume proof.
+- After the GitHub import-alias cleanup and final Backend story merge, the six focused backend files passed again: **55 passed / 401 assertions**. Explicit PHPStan on the changed controller path reported no errors, and changed-path Pint passed.
 
 ### Residue review
 
@@ -83,4 +84,4 @@ New backend model/service/migrations are referenced by Product, draft workflow, 
 
 ### Verification Gate and delivery
 
-The user approved this Slice B Verification Gate in-session. Backend commit `f0efafdf31ad01e8174fd50aa4f21c3da58523a3` and Vendor commit `70887158219f5a66770e3b5aa285b96437a5e1c0` were created locally. Each feature push failed twice with GitHub remote `Internal Server Error`; local commits and worktrees remain intact. This approval did not include either local feature-to-story merge or any `release-next` promotion.
+The user approved the Slice B Verification Gate, feature pushes and local feature-to-story merges. Initial feature push attempts returned GitHub `Internal Server Error`, but subsequent approved retries succeeded. Backend feature `61829f476184b0fe2532e41b1b1179e3e88803de` and Vendor feature `70887158219f5a66770e3b5aa285b96437a5e1c0` are pushed. Backend story `configurable-delivery/main` is `4ed272b8e2e6f0f6a637a78f07d74cf240914195`; Vendor story is `d411799c7821c945a19907c9094a94001151afc6`. Both story merges were performed locally with `--no-ff`, pushed from their destination branches, and reconciled: local, tracking and live feature/story SHAs match, the current feature tips are story ancestors, and worktrees are clean. Backend received an identical one-line import-alias cleanup on the feature and story via GitHub after initial push; the exact current feature tip was merged into story to preserve ancestry. After that edit, six focused Backend test files passed (55/401), explicit PHPStan on the changed controller path reported no errors, and changed-path Pint passed. Backend `release-next` remains `44530875f6664ece6a4cea3c119f7734a630c098`; Vendor `release-next` remains `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`. No release promotion was performed.
