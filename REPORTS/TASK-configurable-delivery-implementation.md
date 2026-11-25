@@ -99,3 +99,37 @@ See the paired verification report's Slice B section. B1–B6 are covered by the
 - Vendor commit `70887158219f5a66770e3b5aa285b96437a5e1c0` on `codex/configurable-delivery-slice-a-vendor`; based on story `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`.
 - Following the user's approval, Backend feature and Vendor feature were pushed. The Backend remote feature received a one-line `StoreDeliveryPolicy` import-alias cleanup (`61829f476184b0fe2532e41b1b1179e3e88803de`) after the initial push. GitHub also applied the same source edit to its story branch. The local feature was fast-forwarded and merged into the local story so the current feature tip is an ancestor of the final story.
 - Final delivery refs: Backend feature `61829f476184b0fe2532e41b1b1179e3e88803de`, story merge `4ed272b8e2e6f0f6a637a78f07d74cf240914195`; Vendor feature `70887158219f5a66770e3b5aa285b96437a5e1c0`, story merge `d411799c7821c945a19907c9094a94001151afc6`. Local, tracking and live feature/story refs match; each feature tip is an ancestor of its story and both worktrees are clean. `release-next` remains unchanged in both repos (Backend `44530875f6664ece6a4cea3c119f7734a630c098`; Vendor `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`).
+
+## Slice C — tenant/store configuration and public product estimate (2026-11-25)
+
+### Problem statement
+
+Add tenant/store delivery configuration, server-authoritative destination estimates, a Consumer BFF contract, and native product delivery feedback while preserving tenant policy authority and keeping checkout/accounting unchanged.
+
+### Confirmed implementation
+
+- Backend adds a focused coverage matcher and safe integer quote calculator, resolves inherited effective policy, validates active published products and available variants, and emits only the finite public estimate/status payload. Coverage precedence is postal, city, region, country; missing selectors and inactive/unconfigured policy produce explicit states. Duplicate equally-specific policy rules are rejected.
+- Vendor adds tenant defaults and per-store override forms to Workspace Stores, uses versioned backend reads/writes, supports inheritance and field-keyed validation/conflict feedback, and keeps the existing tenant capability boundary.
+- Consumer adds a UUID-guarded delivery-quote BFF route and strict discriminated payload schema. It suppresses the shared default authorization header on this public request, validates upstream success/error envelopes, and returns enveloped failures.
+- Mobile replaces fabricated date/fee copy and the unconsumed fixed free-delivery badge with an owned design-system delivery estimate. It requests a preview for the selected available variant, quantity, and destination and renders available, unavailable, or not-yet-configured states.
+
+### Affected modules
+
+- Backend Consumer route/controller and ProductDeliveryQuote API test; OrderManagement coverage, arithmetic and quote services; Tenancy policy normalization/validation and policy feature test.
+- Vendor workspace stores page, manager, delivery configuration form/action, and strict policy schema.
+- Consumer quote route and strict quote schema.
+- Mobile product detail, owned delivery detail/estimate, quote service/schema, product-card dead badge removal and obsolete badge test removal.
+
+### Side effects and scope
+
+- Adds no tables or migrations, does not change product/order accounting, does not create an order, and does not enable payment collection. Product estimates remain previews; authoritative cart/checkout fee capture and order snapshots belong to Slice D.
+- The existing `slice-c-delivery-qa` fixture was retained through the Browser, HTTP, and Android verification evidence capture. Its tenant policy was inactive at version 2 for the accepted Android unknown-state case; the fixture was removed after the approved Verification Gate.
+
+### Delivery checkpoint — Verification Gate approved
+
+- The user approved the Verification Gate with “verified” on 2026-11-25. The isolated `slice-c-delivery-qa` tenant fixture was removed transactionally after checking references. Tenant, membership, store, product, variant, actor, exact tenant-role pivot, and personal token now have zero rows; shared role count remained 7. Pre-cleanup checks found no order, delivery unit/run, allocation, refund, import, ticket, or other fixture-linked UUID rows.
+- Backend feature `codex/configurable-delivery-slice-c-backend` is committed/pushed at `d8edb6bfba9f00bc1d9f53ca7af8d5918b03cdbb`; local/tracking/live story remains `4ed272b8e2e6f0f6a637a78f07d74cf240914195`; release remains `44530875f6664ece6a4cea3c119f7734a630c098`.
+- Vendor feature `codex/configurable-delivery-slice-c-vendor` is committed/pushed at `ee945f32db4c58631a074b1cabc0b5df974f54f2`; local/tracking/live story remains `d411799c7821c945a19907c9094a94001151afc6`; release remains `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`.
+- Consumer feature `codex/configurable-delivery-slice-c-consumer` is committed/pushed at `8b3c40ac107b5fe35f2c11cebf656a39a4700a29`; local story remains `86f26ebf5db488018bba64e6bdcb178da108308c` and no remote `configurable-delivery/main` exists. Live `origin/release-next` is `86f26ebf5db488018bba64e6bdcb178da108308c`, while local Consumer `release-next` is `06d058b3ecdc9b23a59bd2dec2b971437d465088`; this local/live divergence was not changed.
+- Mobile feature `codex/configurable-delivery-slice-c-mobile` is committed/pushed at `ad3eef89e9ce3f709bde0febe31d0e9d002a4336`; local story and live `release-next` remain `af7a97215777711080ff85a7485a61fffdeaabc6`, and no remote `configurable-delivery/main` exists.
+- All four feature worktrees are clean; feature local/tracking/live refs match. No story merge or release promotion occurred. Each feature-to-story local merge and destination push remains separately gated. No Slice D work is included.

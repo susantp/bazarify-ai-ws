@@ -85,3 +85,40 @@ New backend model/service/migrations are referenced by Product, draft workflow, 
 ### Verification Gate and delivery
 
 The user approved the Slice B Verification Gate, feature pushes and local feature-to-story merges. Initial feature push attempts returned GitHub `Internal Server Error`, but subsequent approved retries succeeded. Backend feature `61829f476184b0fe2532e41b1b1179e3e88803de` and Vendor feature `70887158219f5a66770e3b5aa285b96437a5e1c0` are pushed. Backend story `configurable-delivery/main` is `4ed272b8e2e6f0f6a637a78f07d74cf240914195`; Vendor story is `d411799c7821c945a19907c9094a94001151afc6`. Both story merges were performed locally with `--no-ff`, pushed from their destination branches, and reconciled: local, tracking and live feature/story SHAs match, the current feature tips are story ancestors, and worktrees are clean. Backend received an identical one-line import-alias cleanup on the feature and story via GitHub after initial push; the exact current feature tip was merged into story to preserve ancestry. After that edit, six focused Backend test files passed (55/401), explicit PHPStan on the changed controller path reported no errors, and changed-path Pint passed. Backend `release-next` remains `44530875f6664ece6a4cea3c119f7734a630c098`; Vendor `release-next` remains `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`. No release promotion was performed.
+
+## Slice C — quote engine and native product estimate verification (2026-11-25)
+
+### Acceptance results
+
+- **C1 — coverage:** backend quote feature tests prove postal > city > region > country resolution, case/whitespace normalization, explicit missing-destination and out-of-coverage statuses, and no guessing. Policy validation checks equally-specific selectors; an added tenant-policy API regression submits a duplicate rule, receives **422**, and confirms no tenant policy row was persisted.
+- **C2 — estimate windows:** deterministic clock tests prove local-time cutoff at Kathmandu 17:00, seconds-bearing database cutoff handling, next-working-day processing, weekend skip, and zero-preparation window behavior.
+- **C3 — fee arithmetic:** feature tests prove the service resolves one base fee, waives the base at the configured merchandise threshold, applies the per-unit product surcharge, ignores a forged client amount, and returns explicit unavailable status at stock/quantity boundaries. Calculator tests cover multiplication and addition overflow before unsafe output.
+- **C4 — public projection and product families:** one feature dataset for each supported product family (retail and wholesale) exercises the strict finite payload; an exact key assertion excludes private policy fields. A single auto-resolved/default variant supports optionless preview; selected variants and unavailable options are separately exercised. Consumer and Mobile use strict discriminated Zod quote payloads.
+- **C5 — user flow:** prior in-app Browser evidence shows the signed-in tenant admin saved tenant policy and a store override (`Delivery settings saved`; persisted store policy version 1 and max preparation 1). Prior Android evidence shows NP quote dates **2026-11-26–2026-11-27**, fee **NPR 2.50**, US destination unavailable, and after tenant policy deactivation the estimate becomes unknown with stale fee/date removed. The quote control uses the owned mobile design-system components and resets its estimate when product, variant, or destination changes.
+
+### Verification outcomes
+
+- Existing FrankenPHP/PostgreSQL/PgBouncer/Redis Compose services were reused and healthy; no stack recreation. Host probes after requesting elevated host access returned backend **200**, Consumer **200**, Vendor sign-in redirect **307**, and Metro status **200**. The initial ordinary-shell localhost probe was sandbox-blocked; the elevated host probe confirmed the live services.
+- Backend focused suite, including quote, policy, and product availability tests: **9 passed / 110 assertions**. Explicit PHPStan passed on all six changed production Module paths (Modules are excluded from default config). Containerized Pint passed on all **8** changed backend PHP files. Backend tracked and new-file whitespace checks passed.
+- Vendor `bun test`: **47 passed / 169 expectations**; `bunx tsc --noEmit --incremental false`, touched-path ESLint, corrected touched-path Prettier check, and diff checks passed.
+- Consumer declared `bun run test`: **37 passed / 69 expectations**; `bunx tsc --noEmit --incremental false`, touched-path ESLint, Prettier and diff checks passed.
+- Mobile declared `bun run test:bun`: **39 passed / 82 expectations**; `bunx tsc --noEmit --incremental false`, touched-path ESLint, Prettier and diff checks passed.
+- Current live Consumer BFF POST for the existing QA product/variant/destination returned a valid enveloped `requires_configuration` status with `amount_minor`, estimate dates and timezone all null, matching the intentionally inactive tenant policy. A live `quantity: 0` request returned HTTP/envelope error code **422**, `payload: null`, and the field-keyed quantity validation message. Earlier paired live HTTP evidence also records the configured NPR 250-minor quote and unavailable US response.
+
+### Residue and fixture state
+
+- The residue audit passed: every new backend service/controller/schema/action/UI component has an external consumer or route registration. The old `PolygonFreeDelivery` component and its test were removed after caller tracing; `FREE_DELIVERY` remains only as the separate search filter enum. No touched-path TODO/FIXME or placeholder was found.
+- The existing `slice-c-delivery-qa` fixture was retained through Browser, HTTP, and Android evidence capture with its policy inactive at version 2; it was removed only after the approved Verification Gate. No extra QA order was created.
+
+### Verification Gate — approved; feature delivery complete
+
+The user approved the verified result on 2026-11-25. After approval, cleanup and feature commits/pushes completed:
+
+- Backend feature `codex/configurable-delivery-slice-c-backend`: `d8edb6bfba9f00bc1d9f53ca7af8d5918b03cdbb`; local/tracking/live feature refs match.
+- Vendor feature `codex/configurable-delivery-slice-c-vendor`: `ee945f32db4c58631a074b1cabc0b5df974f54f2`; local/tracking/live feature refs match.
+- Consumer feature `codex/configurable-delivery-slice-c-consumer`: `8b3c40ac107b5fe35f2c11cebf656a39a4700a29`; local/tracking/live feature refs match.
+- Mobile feature `codex/configurable-delivery-slice-c-mobile`: `ad3eef89e9ce3f709bde0febe31d0e9d002a4336`; local/tracking/live feature refs match.
+
+Each feature worktree is clean. Story merge approvals are separate and have not been given: Backend story stays `4ed272b8e2e6f0f6a637a78f07d74cf240914195`, Vendor `d411799c7821c945a19907c9094a94001151afc6`; Consumer local story stays `86f26ebf5db488018bba64e6bdcb178da108308c` and Mobile local story `af7a97215777711080ff85a7485a61fffdeaabc6`, with no remote story branch for either. No story merge occurred.
+
+No `release-next` promotion occurred. Backend live/local release remains `44530875f6664ece6a4cea3c119f7734a630c098`; Vendor remains `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`; Mobile remains `af7a97215777711080ff85a7485a61fffdeaabc6`. Consumer live `origin/release-next` remains `86f26ebf5db488018bba64e6bdcb178da108308c`, while its local `release-next` is `06d058b3ecdc9b23a59bd2dec2b971437d465088`; that pre-existing discrepancy was preserved without mutation. Stop before Slice D and release promotion.
