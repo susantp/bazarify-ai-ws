@@ -1,18 +1,18 @@
 # Active Context — configurable delivery planning
 
-## Current checkpoint — Slice C verified, feature branches pushed (2026-11-25)
+## Current checkpoint — Slice C delivered to story branches (2026-11-26)
 
-Mode: APPLY. The user approved Slice C's Verification Gate (“verified”). C1–C5 implementation and checks are complete; the existing `slice-c-delivery-qa` fixture was removed in one bounded transaction. Exact tenant, membership, store, product, variant, actor, tenant-role pivot and personal token counts now verify zero; the shared roles table stayed at 7. Pre-cleanup checks found no order, delivery unit/run, allocation, refund, import, ticket, or other fixture-linked UUID records.
+Mode: APPLY. The user approved Slice C's Verification Gate (“verified”) and all four feature-to-story merges (“the approved”). C1–C5 implementation and checks are complete. The existing `slice-c-delivery-qa` fixture was removed in one bounded transaction. Exact tenant, membership, store, product, variant, actor, tenant-role pivot and personal-token counts now verify zero; the shared roles table stayed at 7. Pre-cleanup checks found no order, delivery unit/run, allocation, refund, import, ticket, or other fixture-linked UUID records.
 
-The latest plan remains `REPORTS/TASK-configurable-delivery-plan.md` → Slice C. Paired implementation and verification evidence are in `REPORTS/TASK-configurable-delivery-implementation.md` and `REPORTS/TASK-configurable-delivery-verification.md`. Existing checks remain as recorded there: Backend 9 tests / 110 assertions, explicit PHPStan and 8-file Pint; Vendor Bun 47 / 169; Consumer Bun 37 / 69; Mobile Bun 39 / 82; each TypeScript and touched lint/format checks passed. Existing Browser, live HTTP and Android evidence is preserved; the QA fixture was not used to create an order.
+Paired evidence is in `REPORTS/TASK-configurable-delivery-implementation.md` and `REPORTS/TASK-configurable-delivery-verification.md`. Post-merge verification: Backend 9 tests / 110 assertions, explicit PHPStan and 8-file Pint; Vendor Bun 47 / 169 and TypeScript; Consumer Bun 37 / 69 and TypeScript; Mobile Bun 39 / 82 and TypeScript. Touched-file lint/format checks and diff checks had passed before merge; merged trees had no conflicts. Existing Browser, live HTTP and Android evidence is preserved; no order was created.
 
-Four exact feature commits are pushed and reconciled local/tracking/live:
-- Backend `codex/configurable-delivery-slice-c-backend` — `d8edb6bfba9f00bc1d9f53ca7af8d5918b03cdbb`; story `configurable-delivery/main` remains `4ed272b8e2e6f0f6a637a78f07d74cf240914195`; release remains `44530875f6664ece6a4cea3c119f7734a630c098`.
-- Vendor `codex/configurable-delivery-slice-c-vendor` — `ee945f32db4c58631a074b1cabc0b5df974f54f2`; story remains `d411799c7821c945a19907c9094a94001151afc6`; release remains `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`.
-- Consumer `codex/configurable-delivery-slice-c-consumer` — `8b3c40ac107b5fe35f2c11cebf656a39a4700a29`; local story remains `86f26ebf5db488018bba64e6bdcb178da108308c` and no remote story ref exists. Live `origin/release-next` remains `86f26ebf5db488018bba64e6bdcb178da108308c`, but local Consumer `release-next` is `06d058b3ecdc9b23a59bd2dec2b971437d465088`; this pre-existing local/live divergence was left untouched.
-- Mobile `codex/configurable-delivery-slice-c-mobile` — `ad3eef89e9ce3f709bde0febe31d0e9d002a4336`; local story and live `release-next` remain `af7a97215777711080ff85a7485a61fffdeaabc6`; no remote story ref exists.
+All four features were merged locally with `--no-ff`, pushed from their own `configurable-delivery/main` branches, and reconciled with live refs. Each feature is an ancestor and each worktree is clean:
+- Backend feature `d8edb6bfba9f00bc1d9f53ca7af8d5918b03cdbb`; story `2d5bdab08fc9e0e2fd93f1e54c7f12f0a161b7f4`.
+- Vendor feature `ee945f32db4c58631a074b1cabc0b5df974f54f2`; story `e5b99571fd890811dd2ce1384ae4d9f914a2f4e5`.
+- Consumer feature `8b3c40ac107b5fe35f2c11cebf656a39a4700a29`; story `16be00075070706c649b92767a7f44ea6aea2bcc`.
+- Mobile feature `ad3eef89e9ce3f709bde0febe31d0e9d002a4336`; story `8845280c026474eeea29822f89e276af731726db`.
 
-All four feature worktrees are clean and each feature local/tracking/live ref matches. No story merge or release promotion occurred. Each feature-to-story local merge and destination push requires its own explicit approval. Stop here; do not begin Slice D or change any `release-next` ref until the relevant user request/approval.
+No `release-next` promotion occurred. Backend release remains `44530875f6664ece6a4cea3c119f7734a630c098`; Vendor `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`; Mobile `af7a97215777711080ff85a7485a61fffdeaabc6`. Consumer live `origin/release-next` remains `86f26ebf5db488018bba64e6bdcb178da108308c`, while its local `release-next` is `06d058b3ecdc9b23a59bd2dec2b971437d465088`; this discrepancy was left untouched. Stop before Slice D or any release promotion.
 
 ## Previous checkpoint — Slice B verified, pushed and story-merged (2026-10-07)
 

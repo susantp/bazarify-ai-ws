@@ -110,15 +110,15 @@ The user approved the Slice B Verification Gate, feature pushes and local featur
 - The residue audit passed: every new backend service/controller/schema/action/UI component has an external consumer or route registration. The old `PolygonFreeDelivery` component and its test were removed after caller tracing; `FREE_DELIVERY` remains only as the separate search filter enum. No touched-path TODO/FIXME or placeholder was found.
 - The existing `slice-c-delivery-qa` fixture was retained through Browser, HTTP, and Android evidence capture with its policy inactive at version 2; it was removed only after the approved Verification Gate. No extra QA order was created.
 
-### Verification Gate — approved; feature delivery complete
+### Verification Gate and story delivery — complete
 
-The user approved the verified result on 2026-11-25. After approval, cleanup and feature commits/pushes completed:
+The user approved the verified result on 2026-11-25 and then approved all four feature-to-story merges on 2026-11-26. Each merge was performed locally with `--no-ff`, verified, then pushed from its destination branch. Local, tracking, and live story refs match; each feature is an ancestor and all worktrees are clean.
 
-- Backend feature `codex/configurable-delivery-slice-c-backend`: `d8edb6bfba9f00bc1d9f53ca7af8d5918b03cdbb`; local/tracking/live feature refs match.
-- Vendor feature `codex/configurable-delivery-slice-c-vendor`: `ee945f32db4c58631a074b1cabc0b5df974f54f2`; local/tracking/live feature refs match.
-- Consumer feature `codex/configurable-delivery-slice-c-consumer`: `8b3c40ac107b5fe35f2c11cebf656a39a4700a29`; local/tracking/live feature refs match.
-- Mobile feature `codex/configurable-delivery-slice-c-mobile`: `ad3eef89e9ce3f709bde0febe31d0e9d002a4336`; local/tracking/live feature refs match.
+- Backend feature `d8edb6bfba9f00bc1d9f53ca7af8d5918b03cdbb`; story merge `2d5bdab08fc9e0e2fd93f1e54c7f12f0a161b7f4`.
+- Vendor feature `ee945f32db4c58631a074b1cabc0b5df974f54f2`; story merge `e5b99571fd890811dd2ce1384ae4d9f914a2f4e5`.
+- Consumer feature `8b3c40ac107b5fe35f2c11cebf656a39a4700a29`; story merge `16be00075070706c649b92767a7f44ea6aea2bcc`.
+- Mobile feature `ad3eef89e9ce3f709bde0febe31d0e9d002a4336`; story merge `8845280c026474eeea29822f89e276af731726db`.
 
-Each feature worktree is clean. Story merge approvals are separate and have not been given: Backend story stays `4ed272b8e2e6f0f6a637a78f07d74cf240914195`, Vendor `d411799c7821c945a19907c9094a94001151afc6`; Consumer local story stays `86f26ebf5db488018bba64e6bdcb178da108308c` and Mobile local story `af7a97215777711080ff85a7485a61fffdeaabc6`, with no remote story branch for either. No story merge occurred.
+Post-merge checks passed: Backend 9 tests / 110 assertions and 8-file Pint; Vendor 47 Bun tests / 169 expectations and TypeScript; Consumer 37 Bun tests / 69 expectations and TypeScript; Mobile 39 Bun tests / 82 expectations and TypeScript. Feature lint/format checks and merge diff checks passed. The first backend post-merge test invocation used an incorrect ProductManagement path and ran no tests; the exact Consumer module test path was located and the full intended 9-test suite then passed.
 
-No `release-next` promotion occurred. Backend live/local release remains `44530875f6664ece6a4cea3c119f7734a630c098`; Vendor remains `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`; Mobile remains `af7a97215777711080ff85a7485a61fffdeaabc6`. Consumer live `origin/release-next` remains `86f26ebf5db488018bba64e6bdcb178da108308c`, while its local `release-next` is `06d058b3ecdc9b23a59bd2dec2b971437d465088`; that pre-existing discrepancy was preserved without mutation. Stop before Slice D and release promotion.
+No `release-next` promotion occurred. Backend live/local release remains `44530875f6664ece6a4cea3c119f7734a630c098`; Vendor `1a76b85c95239a96c3bea0ccd85ae9877c8d8bca`; Mobile `af7a97215777711080ff85a7485a61fffdeaabc6`. Consumer live `origin/release-next` remains `86f26ebf5db488018bba64e6bdcb178da108308c`, while its local `release-next` remains `06d058b3ecdc9b23a59bd2dec2b971437d465088`; the local/live discrepancy was left unchanged. Stop before Slice D and any release promotion.
