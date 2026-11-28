@@ -136,3 +136,10 @@ No `release-next` promotion occurred. Backend live/local release remains `445308
 - Mobile expiry and 409 recovery passed 6 focused Bun-wrapped Jest tests, TypeScript, formatting and lint. Lint reported 14 warnings in untouched files. Consumer's existing placement proxy preserves 409.
 - Sol reloaded the Android app against the final backend and observed the saved Nepal address, confirmed NPR 2.50 delivery, and NPR 9.29 checkout total before COD. Earlier payment preview showed NPR 19.29 with COD. No second live order was submitted. Native expiry and conflict behavior use the focused automated proof.
 - The user approved local commits, followed by feature pushes and story merges. Backend feature `125000a` merged into `4f1f37b`, Consumer `8789fb6` into `3de310b`, and Mobile `09ae62d` into `d8d665c`. Each story was merged locally with `--no-ff`, checked against its verified feature tree and pushed from the story. Local/tracking/live refs matched. No release branch was promoted.
+
+## Slice E — saved delivery promises
+
+- E1–E4: Backend Pest 39 tests / 483 assertions covered promise preservation after isolated product settings edits, buyer ownership, scoped order detail, legacy and malformed snapshots, and delivery, inventory, cancellation, refund and receipt regressions. PHPStan on four production paths and touched Pint passed. Octane was reloaded.
+- Consumer Bun 43/82, Mobile declared Bun 39/82 plus tracking/date 7/9, Vendor Bun 49/173. Client typechecks and touched lint/format passed. Whole-project unused diagnostics remain outside touched paths.
+- The Vendor in-app Browser displayed the original order's persisted Nov 30–Dec 2 estimate in Asia/Kathmandu and NPR 19.29 pending COD allocation. The tenant run UI excluded the vendor-managed preparing unit. Carry live authenticated buyer tracking into F. No QA order was added or changed.
+- Pushed after local no-ff merges and matching tree checks: Backend `14655b0` → `cfb3ba7`, Consumer `04af52a` → `4ddad14`, Mobile `19708ed` → `182a1a5`, Vendor `cb138fc` → `98f5a9a`. Local, tracking and live story refs match.

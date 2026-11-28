@@ -2,6 +2,8 @@
 
 ## E and F continuation instruction (2026-11-28)
 
+Slice E is delivered to all four stories. Current F bases: Backend `cfb3ba7`, Consumer `4ddad14`, Mobile `182a1a5`, Vendor `98f5a9a`. The Vendor Browser showed the original order's immutable estimate and checkout amounts. Carry authenticated buyer tracking into F using the original order. See the E section in the verification report.
+
 The user approved feature pushes, local story merges and verification gates through F and requested the optional GPT-6.2 Sol Medium review at final closeout only. The existing plan contains grounded E and F handoffs. Slice D features were pushed and locally merged with `--no-ff`. Each merged tree matches its verified feature tree, and its story push was reconciled locally and remotely. Current `configurable-delivery/main` bases for E: Backend `4f1f37b`, Consumer `3de310b`, Mobile `d8d665c`, Vendor `e5b9957`. Preserve the original QA order and fixtures for E/F. Release promotion remains a separate operation.
 
 ## Current checkpoint — Slice D review corrections (2026-11-28)
