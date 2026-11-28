@@ -136,3 +136,11 @@ The Gate was approved on 2026-11-25. The fixture cleanup and feature commits/pus
 ### Slice C story delivery (2026-11-26)
 
 All four approved feature branches were locally merged with `--no-ff`, post-merge verified, and pushed from their own story branches. Local, tracking, and live destination refs match; all worktrees are clean and each feature is an ancestor. Backend feature/story: `d8edb6bfba9f00bc1d9f53ca7af8d5918b03cdbb` → `2d5bdab08fc9e0e2fd93f1e54c7f12f0a161b7f4`; Vendor: `ee945f32db4c58631a074b1cabc0b5df974f54f2` → `e5b99571fd890811dd2ce1384ae4d9f914a2f4e5`; Consumer: `8b3c40ac107b5fe35f2c11cebf656a39a4700a29` → `16be00075070706c649b92767a7f44ea6aea2bcc`; Mobile: `ad3eef89e9ce3f709bde0febe31d0e9d002a4336` → `8845280c026474eeea29822f89e276af731726db`. No `release-next` branch changed. Consumer's local `release-next` (`06d058b`) remains different from live (`86f26eb`); it was left untouched.
+
+## Slice E — authorized saved promises (2026-11-28)
+
+One Backend allowlisted projection emits the persisted unit estimate window and timezone, or null for an absent or unusable snapshot. Buyer tracking, scoped/full order detail, delivery queue and existing mutations share this projection under their current authorization. Consumer and Mobile mirror the schema and Mobile renders it on the existing tracking card. Vendor renders the same bounded value on order detail and queue. See the paired verification report for exact test results and the four delivered story tips.
+
+## Slice F — integrated verification and repair (2026-11-28)
+
+The live Vendor draft list exposed an empty PHP array in a step field whose JSON contract is a nullable object. Backend projects every non-null step payload and validation map as an object through the shared draft workflow serializer. Vendor keeps its strict parser and makes a failed resume visible, with retry and without enabling a new draft while resume remains unresolved. No persisted draft payload rewrite is needed. Browser replay reused the existing create draft. The edit hydration path now accepts persisted plain text, editor HTML and Lexical JSON. Vendor holds a newly created draft through failed continuation and keeps retryable resume lookup errors separate from save feedback. Delivery business rules, order snapshots and customer payment behavior remain under their current authorities.

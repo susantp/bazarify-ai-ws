@@ -143,3 +143,60 @@ No `release-next` promotion occurred. Backend live/local release remains `445308
 - Consumer Bun 43/82, Mobile declared Bun 39/82 plus tracking/date 7/9, Vendor Bun 49/173. Client typechecks and touched lint/format passed. Whole-project unused diagnostics remain outside touched paths.
 - The Vendor in-app Browser displayed the original order's persisted Nov 30–Dec 2 estimate in Asia/Kathmandu and NPR 19.29 pending COD allocation. The tenant run UI excluded the vendor-managed preparing unit. Carry live authenticated buyer tracking into F. No QA order was added or changed.
 - Pushed after local no-ff merges and matching tree checks: Backend `14655b0` → `cfb3ba7`, Consumer `04af52a` → `4ddad14`, Mobile `19708ed` → `182a1a5`, Vendor `cb138fc` → `98f5a9a`. Local, tracking and live story refs match.
+
+## Slice F — integrated verification (2026-11-28)
+
+- F1 fresh Browser: Vendor authorized workspace `Verification Store With Categories` showed active defaults, Kathmandu time zone, `NP`/Kathmandu rule and 250-minor fee. Changing the synthetic tenant cutoff from 17:00 to 17:01 saved and the original 17:00 was restored. Both delivery permission definitions were missing in the existing DB. The standard additive PermissionSeeder restored both `sanctum` definitions. After Octane reload and green service health, the fixture's preparation grant changed Disabled → Enabled → Disabled through the Members UI; fee grant stayed Disabled. The synthetic `SLICE-F-QA-DRAFT` create flow advanced through setup, category, options and step 4 delivery save. Reopening Create initially showed blank setup. With the resume guard surfacing the failure, Vendor reported an invalid array at `drafts[0].workflow.steps[3].payload`, where the contract expects a record.
+- F2 fresh Android via existing ADB/Metro: Kathmandu product preview returned NPR 2.50 with Dec 1–3. Changing the unsaved preview city to Pokhara returned unavailable. Existing preview cart's expired quote refreshed to NPR 6.79 merchandise, NPR 2.50 shipping, and NPR 9.29 pre-COD. Opening the original order's tracking route with the preview buyer rendered Forbidden without showing order details. The accepted earlier D placement and COD fee preview are historical proof on the original fixture. Auto-review rejected tapping the visible Place Order control again because it could create a second durable order. No new order was submitted.
+- F3 fresh Vendor SSR and DB comparison: authorized `vendor_ready` detail returned HTTP 200 and rendered the original order number, promise date and NPR 19.29. The same route under the foreign `tenant_admin_multi_store` and `tenant_vendor_single_store` personas rendered the scoped error without order number, promise or total. These are SSR responses, and foreign SSR transport was also HTTP 200. The persisted original order still has one preparing delivery unit with Nov 30–Dec 2, Asia/Kathmandu, NPR 250 minor, and rule `slice-d-nepal`. Its subtotal/shipping/COD/total are 679/250/1000/1929, with a single pending 1929 allocation. Successful native tracking and live buyer BFF JSON for this original order require the rightful QA buyer's normal authenticated session. The old session expired, and the signed Vendor session is not the buyer API credential.
+
+- F1 repair replay: after Octane reload, the same create draft resumed at Step 4 with the original name/category, three completed steps, inherited read-only values and the Draft resumed label. Saving advanced to Images and media, then Review with five complete and a Submit for review action. The draft was not submitted or published. The existing synthetic product edit route exposed a second issue before draft initialization: `hydrateEditProduct` tried to parse plain-text description as Lexical JSON. Keep the published product untouched while repairing edit hydration.
+- F4 baseline residue scan: against the pre-story bases, Backend 12/12, Consumer 4/4, Mobile 14/14 and Vendor 17/17 added named declarations have external callers. No new TODO/FIXME, suppression, placeholder or class alias found. The removed Mobile `PolygonFreeDelivery` and its tests have no remaining references. Additional F1 repair changes require a final touched-path audit.
+
+### F5 acceptance evidence index
+
+The A–E rows below index accepted historical evidence at the reconciled E story tips: Backend `cfb3ba7`, Vendor `98f5a9a`, Consumer `4ddad14`, Mobile `182a1a5`. Fresh Slice F proof is recorded above.
+
+| IDs | Exact evidence |
+| --- | --- |
+| A1, A2, A3 | `DeliveryPolicyManagementTest.php` tests forbidden foreign and forged-scope access, versioned inheritance and validation, grant/revoke and team switching. See Slice A 19/165. |
+| A4 | `AuthorizationServicePermissionDiscoveryTest.php` and fresh policy migrations plus `TenantDeliveryPolicySchema.bun.test.ts`. Slice F confirmed actual local registry entries with the additive seeder. |
+| B1, B2, B3, B4 | `ProductDraftWorkflowTest.php`, `ProductDraftControllerTest.php`, and Vendor `ProductDraftSchema.bun.test.ts` cover step order, permissions, persisted progress and validation. The Slice B post-merge Backend run was 55/401. Fresh Browser create proof is under F1. |
+| B5, B6 | Slice B `ProductManagementTest.php`, `ProductImportControllerTest.php` and workflow reconciliation tests cover approved persistence, pending edit isolation, existing drafts and default inheritance. |
+| C1, C2, C3 | Slice C focused policy and `ProductDeliveryQuoteTest.php` run 9/110 includes specificity, deterministic calendar and fee arithmetic. |
+| C4, C5 | Slice C live Consumer quote and validation envelopes and Android configured/unavailable/unknown proof; fresh F2 product quote and changed destination above. |
+| D1, D2, D3 | `CartDeliveryQuoteCheckoutTest.php` 9/82 covers fee allocation, tampering, stale input, re-resolution, and deterministic SQL-order assertions. These SQLite tests do not simulate PostgreSQL deadlocks. |
+| D4, D5 | Slice D delivery/inventory/refund/receipt 26/242 and existing single-order Android placement plus exact DB reconciliation. |
+| E1, E2, E3, E4 | `TrackControllerTest.php`, `OrderResponseIsolationTest.php`, `DeliveryOperationsTest.php` and related regressions 39/483; strict Consumer/Mobile/Vendor parser and renderer checks in Slice E. Fresh F3 Vendor SSR/scope and DB comparison above. |
+
+### Fresh integrated regression reruns
+
+- Backend: `TrackControllerTest.php`, `OrderResponseIsolationTest.php` and `DeliveryOperationsTest.php` passed 14/270 using the declared isolated test database. The tests cover rightful and foreign buyer tracking, finite promises and tenant/store isolation.
+- Consumer targeted Bun tracking schema and cart BFF route passed 7/14. Mobile declared Bun passed 39/82, and focused tracking schema/date checks passed 7/9. Consumer and Mobile TypeScript passed on their clean story tips.
+- Fresh public Consumer BFF request with the Android Kathmandu destination returned `available`, NPR 250 minor, Dec 1–3, Asia/Kathmandu. Android showed an estimate refresh after preview cart quantity rose from one to two. Subtotal changed from 6.79 to 13.58, one 2.50 store fee produced 16.08 before COD, then quantity was restored to one with subtotal 6.79. No second order was created.
+- `bunx expo-doctor` returned 17/21. Three built-in dependency checks could not run their internal `npm explain` calls. Bun verifies that `react-native-unimodules` and `expo-cli` are absent, and `@react-native-vector-icons/common@13.0.3` is present transitively through current icon packages. Doctor also reported 15 Expo SDK 57 patch mismatches. The Mobile story has identical `package.json` and `bun.lock` to the reconciled `origin/release-next` baseline. Doctor is a recorded baseline failure; no dependency upgrade enters the delivery story.
+
+- Final F1 Browser replay: the existing synthetic product edit route hydrated its plain-text description. Saving setup created an edit draft, and reload resumed at Step 2. After progressing to Delivery, Save draft and reload resumed at Step 4 with all inherited fields read-only. Continue reached Step 6 Review and showed the original product title, Delivery settings, and Submit for review. The existing create and edit drafts remain private and unsubmitted.
+
+### Independent coding-standards review
+
+The requested GPT-6.2 Sol Medium review inspected the Backend and Vendor F1 patch and the four integrated stories. It flagged three concrete cases for correction: object-shaped step maps even for stored nonempty lists, transport rejection and partial-start recovery during resume, and preservation of rich-text HTML authoring attributes without changing the display sanitizer. The A–E spot check revealed no additional blocker. Luna High owns the targeted corrections and verification.
+
+### Final corrections and Luna code review
+
+- Backend preserves null and projects every non-null step payload and validation map as a JSON object. The controller regression checks empty, named-key and numeric-key payloads on save, show and list. Focused workflow/controller checks passed 17 tests and 238 assertions. Touched Pint and explicit workflow-builder PHPStan passed. Octane reloaded and the backend responded HTTP 200.
+- Vendor separates transport failures during draft lookup from save feedback and retains the created draft through a failed continuation. Edit hydration safely handles plain text, preserves existing editor HTML including image dimensions, and still accepts Lexical JSON. The shared display sanitizer keeps its existing behavior.
+- The scoped independent Luna review found no code blocker in the three corrections. Rejected resume requests and failed continuation after a successful start lack separate automated Vendor tests. The review traced both transitions in the current hook and form.
+- Consumer full Bun passed 43/82. Mobile lint passed with 14 warnings, and its full formatter reported 21 files. Those files are outside the delivery story diff. See above for the separate Expo Doctor result.
+
+- Vendor final focused Bun passed 6 tests and 9 expectations. TypeScript, touched ESLint and touched Prettier passed. Final in-app Browser replay opened the same create and edit drafts at Step 6 with five steps complete, the correct product name, Draft resumed, and Submit for review available. Both remained private and unsubmitted.
+- F1 code and Browser verification passed. Current synthetic QA order is preserved. Rightful-buyer native tracking and live BFF JSON remain the F2/F3 proof boundary.
+
+### Approved F1 delivery
+
+| Repo | Pushed feature | Pushed local `configurable-delivery/main` merge |
+| --- | --- | --- |
+| Backend | `55d6663af2e053782f57179aaf954ec1f466d088` | `051318e86000dd6d11147ce357c764ceba2c186a` |
+| Vendor | `676ef271811371fe3fa6f79f9da1dfe72e07f88f` | `fb58bb0f4b9459dbf5cae7bb73fc0470ac635d5e` |
+
+Each local no-ff merge has its verified E story base as first parent and its feature as second parent. The feature and merge trees match. Backend post-merge checks passed 17/238. Vendor Bun passed 6/9 and TypeScript passed. Local, tracking and live feature and story refs agree, and both worktrees are clean. Consumer remains at `4ddad14` and Mobile at `182a1a5`. No release promotion or fixture cleanup occurred.

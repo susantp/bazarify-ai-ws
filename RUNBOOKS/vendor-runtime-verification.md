@@ -63,6 +63,23 @@ enabled or copied into a production environment.
    running it against a shared local database, even when the command is being
    used only for verification.
 
+   For configurable-delivery grant checks on an existing local database,
+   confirm that the `sanctum` permission registry has
+   `delivery.product.configure` and `delivery.fee.configure` before trying
+   the Browser control. A save that returns to Disabled can mean the registry
+   definitions are missing even though migrations and the persona are current.
+   Refresh the definitions with the additive permission seeder, then reload
+   Octane and confirm FrankenPHP is healthy before retrying.
+
+   ```bash
+   docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec -T frankenphp php artisan db:seed --class='Modules\AuthManagement\Database\Seeders\PermissionSeeder'
+   docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec -T frankenphp php artisan octane:reload
+   docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml ps frankenphp
+   ```
+
+   The permission seeder adds definitions. Existing grants, personas, and
+   orders do not need to be reset for this recovery.
+
 4. Start the vendor portal from its source-of-truth repository:
 
    ```bash

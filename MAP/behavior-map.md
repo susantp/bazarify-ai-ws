@@ -337,6 +337,13 @@ Anchor files:
 - `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/tests/Unit/Services/DeliveryDestinationNormalizerTest.php`
 - `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/tests/Unit/Services/CreatorDeliveryDestinationPersistenceTest.php`
 
+## Configurable Delivery, Checkout Fees and Saved Promises (2026-11-28)
+
+- **Intent.** Tenant admins configure delivery defaults and store overrides. An assigned vendor can override product preparation, eligibility or per-item surcharge only with the relevant active tenant grant.
+- **Must preserve.** Product delivery settings inherit missing values, stay private in drafts, and affect published products only through the existing approval boundary. Product estimates depend on the chosen destination. Checkout requires a current server-confirmed quote for the actual buyer, cart, and address. Apply the base fee once per store, retain a single order-wide COD fee, and preserve order, line and allocation reconciliation. Later settings changes leave each delivery unit's saved promise intact. Authorized views expose only the public estimate window and timezone, or null when no valid snapshot exists.
+- **Implementation.** Tenant policy and grant controllers own configuration. Product draft workflow and authoring services own the delivery step. Backend product and cart quote services and the order creator own pricing and snapshot persistence. The order projector and tracking and delivery endpoints expose the authorized promise. Consumer forwards the contract and Mobile and Vendor render the allowed fields.
+- **Proof.** See the [configurable-delivery verification report](../REPORTS/TASK-configurable-delivery-verification.md) for tenant and storefront scope, browser draft replay, native quote and checkout, and persisted totals.
+
 ## Vendor Store Ownership And Product Scope (2026-02-22)
 
 Mapped files / patterns:

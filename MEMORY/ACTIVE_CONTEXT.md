@@ -1,16 +1,24 @@
 # Active Context — configurable delivery planning
 
+## Active checkpoint — Slice F draft fixes verified (2026-11-28)
+
+Sol writes the code-grounded plan and audits evidence. Luna High owns implementation and validation, and a separate Luna owns the requested scoped review. See `CORE/DIRECTIVES.md` for the standing workflow.
+
+Luna verified the Backend draft workflow and controller (17 tests, 238 assertions), touched Pint, explicit PHPStan and Octane reload. Vendor focused Bun (6 tests, 9 expectations), TypeScript, ESLint and Prettier passed. The separate Luna review found no code blocker. The final in-app Browser replay reopened the original private create and edit drafts at Review. The Backend and Vendor local story merges are pushed at `051318e` and `fb58bb0`, respectively. Consumer and Mobile remain at `4ddad14` and `182a1a5`. See the paired configurable delivery reports for exact evidence and refs.
+
+The remaining F2/F3 proof is native tracking and live BFF JSON under the existing order's rightful QA buyer session. The previous session expired. Keep the original QA order and fixtures for that check. Release promotion remains separately gated.
+
 ## E and F continuation instruction (2026-11-28)
 
 Slice E is delivered to all four stories. Current F bases: Backend `cfb3ba7`, Consumer `4ddad14`, Mobile `182a1a5`, Vendor `98f5a9a`. The Vendor Browser showed the original order's immutable estimate and checkout amounts. Carry authenticated buyer tracking into F using the original order. See the E section in the verification report.
 
-The user approved feature pushes, local story merges and verification gates through F and requested the optional GPT-6.2 Sol Medium review at final closeout only. The existing plan contains grounded E and F handoffs. Slice D features were pushed and locally merged with `--no-ff`. Each merged tree matches its verified feature tree, and its story push was reconciled locally and remotely. Current `configurable-delivery/main` bases for E: Backend `4f1f37b`, Consumer `3de310b`, Mobile `d8d665c`, Vendor `e5b9957`. Preserve the original QA order and fixtures for E/F. Release promotion remains a separate operation.
+The user approved feature pushes, local story merges and verification gates through F and requested a scoped review at final closeout. The existing plan contains grounded E and F handoffs. Slice D features were pushed and locally merged with `--no-ff`. Each merged tree matches its verified feature tree, and its story push was reconciled locally and remotely. Current `configurable-delivery/main` bases for E: Backend `4f1f37b`, Consumer `3de310b`, Mobile `d8d665c`, Vendor `e5b9957`. Preserve the original QA order and fixtures for E/F. Release promotion remains a separate operation.
 
 ## Current checkpoint — Slice D review corrections (2026-11-28)
 
 Backend repair `125000a`, Consumer `8789fb6`, and Mobile repair `09ae62d` are pushed and included in their Slice D story merges above. Backend allocates delivery proportionally using net merchandise, uses one authoritative product/variant read and locks it before shared rows, and preserves keyed 422 responses for bad cart lines. Mobile recovers expired and rejected quotes. Read the final Slice D entry in `REPORTS/TASK-configurable-delivery-verification.md` for checks and the SQLite lock-test boundary. Keep the named-address proof and single live QA order.
 
-The single Android order below remains the placement proof. Its address used `NP`. The named-address closure passes the focused backend suite and Sol's Android replay after the final Octane reload. See the paired reports for evidence and the preview buyer UUID. GPT-6.2 Sol owns planning and verification, and GPT-6 Luna High owns implementation per `CORE/DIRECTIVES.md`.
+The single Android order below remains the placement proof. Its address used `NP`. The named-address closure passes the focused backend suite and Sol's Android replay after the final Octane reload. See the paired reports for evidence and the preview buyer UUID. See `CORE/DIRECTIVES.md` for the current Luna implementation and validation handoff.
 
 Mode: APPLY. Preserve the QA buyers, addresses, order and active tenant delivery policy for integrated proof. Feature delivery and each story merge still follow their approvals.
 

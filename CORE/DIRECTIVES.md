@@ -48,8 +48,8 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 
 ## Engineering Quality
 
-- For Bazarify implementation handoffs, GPT-6.2 Sol investigates, writes the grounded plan, guides delivery, delegates implementation and its checks to a GPT-6 Luna subagent at high reasoning effort, and independently verifies the result.
-- Only when the user explicitly requests a coding standards review subagent, GPT-6.2 Sol delegates a read-only review to a GPT-6.2 Sol subagent at medium reasoning effort. The reviewer reports concrete SOLID, KISS, DRY, and unnecessary complexity findings with file references and the smallest practical simplification. The reviewer reports to the parent and does not edit or deliver changes.
+- For Bazarify implementation handoffs, GPT-6.2 Sol inspects the code and writes the grounded plan with exact paths, checks, acceptance criteria and delivery gates. GPT-6 Luna High implements, validates and records the evidence. Sol checks the evidence against the plan and reruns only a check needed to resolve a concrete uncertainty.
+- Only when the user requests a coding standards review subagent, delegate it to a separate read-only GPT-6 Luna reviewer using the grounded plan, exact diff scope and acceptance criteria. The reviewer reports concrete correctness, SOLID, KISS, DRY and complexity findings with file references and the smallest practical correction.
 
 - Prefer battle-tested, industry-standard approaches that fit constraints.
 - Smallest effective durable change; avoid over-engineering and premature abstraction.
