@@ -141,6 +141,16 @@ Per-store historical snapshot drives promise display; later policy edits cannot 
 
 Acceptance E1: product-policy edit leaves existing promise unchanged; E2: buyer sees own units/windows only, tenant/vendor/operator scopes hold; E3: legacy null projection, strict full/scoped contracts and destination finite-leaf parity; E4: existing run, cancellation, refund, inventory and denial/idempotency tests still pass.
 
+#### E implementation handoff — existing tracking and operations paths
+
+Base each feature on its verified local story after Slice D delivery. Vendor has no D feature, so use its current verified story tip. The existing order fixture is `01a218f5-7f86-7367-b958-64b1a8c8abf6`. Preserve it for F.
+
+- Backend: `TrackController` checks buyer UUID/type before eager loading delivery units. `OrderResponseProjector::detail()` filters store UUIDs before calling `deliveryUnit()`. `DeliveryUnitController` owns operational responses. Locate queue and mutation producers before editing and add one focused allowlisted projection for the persisted `DeliveryUnit::COL_DELIVERY_PROMISE` only on authorized units. Wire buyer unit tracking, scoped/full order detail, and the delivery queue. Audit every caller of the same strict unit schemas, including mutation responses. Keep existing scope queries, filtering, queue scheduling and event logic.
+- Contract: add unit `delivery_promise: { estimate_from: YYYY-MM-DD, estimate_to: YYYY-MM-DD, timezone: string } | null`. Missing historical, incomplete, malformed or reversed windows yield null; do not emit any of the private stored snapshot, policy inputs, fee or revision identifiers through this field. Preserve existing order-wide estimate semantics and all other response fields. Test exact serialized keys, finite date validation and per-unit null.
+- Consumer: update `GetOrderTrackingResponsePayload.ts` and verify the existing `orders/[order]/tracking/route.ts` passes through the promise. Mobile: mirror it in `TrackingSchema.ts` and render on the existing `DeliveryUnitCard` used by `account/order/[id]/tracking.tsx`. Reuse the current order date presentation where it preserves date-only values across device time zones. Render no estimate for null.
+- Vendor: cover `OrderDeliveryUnitSchema` in `orderSchema.ts` and `DeliveryUnitSummarySchema` in `deliverySchema.ts`. Render the promise in `DeliveryUnitsPanel` and `DeliveryQueueManager` at the existing unit row/card. Preserve component cohesion and all current actions; do not add a separate workflow.
+- Proof: extend `TrackControllerTest.php`, `OrderResponseIsolationTest.php`, and `DeliveryOperationsTest.php` for authorized full/scoped projections, wrong buyer and cross-store denials, legacy null and unchanged stored promise after changing policy. Use isolated test fixtures for policy mutations. Add strict parser and display checks in all three clients. Exercise refund, cancellation, inventory and idempotency regressions without mutating the original QA order. Reload Octane, check actual authenticated JSON through the existing BFF, and replay Android tracking on the same order.
+
 ### F — final integrated proof and delivery
 
 Acceptance F1: Browser tenant admin configure/grant/revoke and vendor create/edit/save/resume/review; F2: native product estimate, destination/cart change, fee refresh, confirmed COD checkout and tracking on the SAME QA order; F3: authenticated HTTP matches DB snapshots/totals and cross-tenant denials; F4: touched export/alias/mock/TODO/obsolete badge and permission residue closed across four repos; F5: every A–E acceptance ID has exact named evidence, failures repaired in place.
@@ -148,6 +158,12 @@ Acceptance F1: Browser tenant admin configure/grant/revoke and vendor create/edi
 Use declared Bun scripts and existing native automation guidance; Android ADB is the documented fallback, not endless Device Hub retries. Reuse running host runtimes, `.env`/LAN resolution and recorded native workflow. Backend checks run from infra with both env files, explicit Modules PHPStan paths, changed-path containerized Pint and Octane reload. No infra edit is needed. Full test/lint/type/format/Doctor outcomes must distinguish current failures from accepted baseline and fix touched/new failures. Do not claim proxy/web proves native buyer checkout.
 
 Persist paired implementation/verification reports and exact refs/commands/acceptance matrix. Hold isolated fixture/PAT until Gate approval, then bounded teardown with no unrelated records touched. Feature commits and local story merges follow per-slice approvals; final coordinated promotion of backend/Vendor/Consumer/mobile remains separately approved. No feature-only direct remote ref promotion.
+
+#### F closeout handoff and final review
+
+Use the E story refs as the integrated base. Build one acceptance matrix keyed A1–E4 with exact report/test/HTTP/native/Browser evidence and current SHA. Mark historical accepted evidence as such. For F1 reuse the tenant/Vendor personas and existing configuration and resumable authoring routes. For F2 reuse the existing native COD order for tracking and use a preview only for destination and fee refresh. For F3 compare actual authenticated responses with persisted records, including a denied cross-scope actor. Audit F4 against the touched files in all four repos. Only repair reproducible gaps against the approved behaviors.
+
+After Luna High completes F and Sol independently verifies the matrix, run the user-requested read-only GPT-6.2 Sol Medium coding standards review once at final closeout. Report concrete scope/contract or unnecessary complexity findings to Sol. Preserve the fixture through evidence capture and final review. Keep story merge and release approvals distinct from verification approvals.
 
 ## 8. Documentation and open-decision discipline
 
