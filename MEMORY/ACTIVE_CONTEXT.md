@@ -1,6 +1,20 @@
 # Active Context — configurable delivery planning
 
-## Current checkpoint — Slice C delivered to story branches (2026-11-26)
+## Current checkpoint — Slice D saved-address closure verified (2026-11-28)
+
+The single Android order below remains the placement proof. Its address used `NP`. The named-address closure passes the focused backend suite and Sol's Android replay after the final Octane reload. See the paired configurable-delivery reports for evidence and the preview buyer UUID. The user approved local commits. Backend `9db9874`, Consumer `8789fb6`, and Mobile `8fd4c4e` are committed on their respective Slice D feature branches. Feature pushes and local story merges remain pending. GPT-6.2 Sol owns planning and verification, and GPT-6 Luna High owns implementation per `CORE/DIRECTIVES.md`.
+
+Mode: APPLY. Preserve the QA buyers, addresses, order and active tenant delivery policy for integrated proof. Feature delivery and each story merge still follow their approvals.
+
+Backend and Consumer/Mobile implementation checks are green: Backend delivery/checkout regression suite 33 tests / 293 assertions, explicit PHPStan on 12 changed production/migration paths with 512 MB, and 12-path Pint. Consumer Bun suite 42 / 80, TypeScript, touched ESLint and Prettier. Mobile Bun suite 39 / 82 plus 2 quote-schema tests, TypeScript, touched ESLint and Prettier. Live product delivery quote returned HTTP 200 with the configured NPR 250 minor fee and Kathmandu estimate window.
+
+**D5 verified on Android while macOS was locked.** Device Hub still could not take desktop focus with `loginwindow` frontmost and host event permission enabled. The existing AVD booted without a desktop window, and host ADB drove Bazarify through the existing LAN Metro session. The working procedure, including SDK discovery and the Metro loopback pitfall, is in `RUNBOOKS/local-sibling-runtime.md` under “Android native verification while macOS is locked.”
+
+Native checkout exposed a 401 because the Mobile cart quote used the guest client. The feature work now uses the existing authenticated Consumer client. The Kathmandu fixture uses the configured country code `NP`; entering the name `Nepal` returned unavailable. Checkout showed NPR 6.79 merchandise, NPR 2.50 delivery and NPR 10.00 COD fee for a total of NPR 19.29. The app showed “Your order is processing” after one confirmation.
+
+The database returned exactly one order for QA buyer UUID `01a218f1-898e-72bd-ac3d-2e25f5a77996`. Reuse order `01a218f5-7f86-7367-b958-64b1a8c8abf6` (`ORD-20261126-232931-357e8560`) for later proof. Order subtotal/shipping/COD/total in minor units are 679/250/1000/1929 with COD payment pending. Its single line has shipping 250 and total 929. Its single pending store allocation is 1929. The delivery unit snapshot has NPR 250 minor, estimate 2026-11-30 through 2026-12-02, Asia/Kathmandu, and policy rule `slice-d-nepal`.
+
+## Previous checkpoint — Slice C delivered to story branches (2026-11-26)
 
 Mode: APPLY. The user approved Slice C's Verification Gate (“verified”) and all four feature-to-story merges (“the approved”). C1–C5 implementation and checks are complete. The existing `slice-c-delivery-qa` fixture was removed in one bounded transaction. Exact tenant, membership, store, product, variant, actor, tenant-role pivot and personal-token counts now verify zero; the shared roles table stayed at 7. Pre-cleanup checks found no order, delivery unit/run, allocation, refund, import, ticket, or other fixture-linked UUID records.
 

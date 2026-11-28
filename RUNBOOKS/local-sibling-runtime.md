@@ -120,11 +120,52 @@ already shows the device. The current iOS build helper still prints that old
 fallback when it finds no booted device; open/select the device in Device Hub
 first, then use the repository helper.
 
-If the host reports locked or an OS permission/open prompt blocks inspection,
-ask the user for the specific unlock/tap action once, then continue with the
-same device and Metro process. Do not repeat bridge/simulator discovery loops
-while the host remains locked, and do not mark the obscured screen visually
-verified.
+When macOS reports `loginwindow` as frontmost, Device Hub desktop input
+cannot take focus even if the host event permission check passes. Stop
+retrying desktop activation. Use `simctl` for iOS inspection and the Android
+procedure below for interactive native proof when either platform satisfies
+the acceptance criteria. For an iOS-specific interaction or an OS prompt
+that requires the user, request the specific action once.
+
+### Android native verification while macOS is locked
+
+Use host access in the managed shell. Resolve the SDK before assuming a tool
+is missing from PATH. The current host uses `$HOME/Library/Android/sdk`.
+
+```sh
+android_sdk="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
+"$android_sdk/emulator/emulator" -list-avds
+"$android_sdk/platform-tools/adb" devices -l
+```
+
+Reuse the listed QA device if it is online. If none is running, start the
+existing QA AVD with no desktop window and keep that process running.
+The current host verified this with
+`Pixel_3a_API_34_extension_level_7_arm64-v8a`.
+
+```sh
+"$android_sdk/emulator/emulator" -avd <listed-qa-avd> -no-window -no-audio -no-snapshot-save
+```
+
+Select its serial from `adb devices -l` and wait until
+`adb -s <serial> shell getprop sys.boot_completed` returns `1`. Attach the
+installed Bazarify development client to the running Metro on port 8082
+with its current LAN address. For this project, supplying a loopback URL
+through `adb reverse` can make automatic API resolution fail with
+`DEV_API_ENDPOINT_UNRESOLVED`. Verify the sanitized
+`DEV_API_ENDPOINT_RESOLVED` log and that the local Consumer endpoint
+answers before running checkout.
+
+```sh
+"$android_sdk/platform-tools/adb" -s <serial> shell am start -a android.intent.action.VIEW \
+  -d 'bazzarify://expo-development-client/?url=http%3A%2F%2F<host-LAN-IP>%3A8082' \
+  -p com.techbizz.bazzarify
+```
+
+Use `adb shell uiautomator dump` or `adb exec-out screencap -p` to inspect
+the app and `adb shell input` for interaction. Confirm the resulting app
+state after actions. On 2026-11-26 this procedure completed native COD
+checkout and database reconciliation while macOS remained locked.
 
 Device Hub accessibility enumeration can fail even while the Mac is unlocked
 and the simulator works. If Computer Use returns `-10005 timeoutReached` for

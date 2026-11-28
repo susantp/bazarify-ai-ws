@@ -5,6 +5,10 @@ Mode: APPLY
 Plan: `REPORTS/TASK-configurable-delivery-plan.md`  
 Analysis: `REPORTS/TASK-configurable-delivery-analysis.md`
 
+## Slice D saved-address closure index
+
+The 2026-11-28 closure implements the “D5 closure — saved address country names” section of the existing plan. Backend `DeliveryCoverageMatcher` resolves exact English ICU country names only on the destination side. Saved address fields, policy selectors, quote-token binding and order snapshots retain their original contracts. `ProductDeliveryQuoteTest.php` and `CartDeliveryQuoteCheckoutTest.php` cover exact matching, negative destinations and saved/typed quote parity through isolated order placement. See the paired verification report for Android and database evidence. Approved Slice D local feature commits are Backend `9db9874`, Consumer `8789fb6`, and Mobile `8fd4c4e`. Pushes and story merges are pending.
+
 ## Problem statement
 
 Establish the tenant/store policy and delegated-permission foundation needed for vendor-authored delivery settings, without implementing product delivery authoring, quotes, checkout fees, or tracking promises ahead of their planned slices.
