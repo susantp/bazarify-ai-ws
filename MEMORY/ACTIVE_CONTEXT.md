@@ -1,6 +1,8 @@
 # Active Context — configurable delivery planning
 
-## Current checkpoint — Slice D saved-address closure verified (2026-11-28)
+## Current checkpoint — Slice D review corrections (2026-11-28)
+
+The user approved local commits after verification. Backend repair `125000a` and Mobile repair `09ae62d` are on their respective Slice D feature branches. Consumer remains at `8789fb6`. Backend now allocates delivery proportionally using net merchandise, uses one authoritative product/variant read and locks it before shared rows, and preserves keyed 422 responses for bad cart lines. Mobile recovers expired and rejected quotes. Read the final Slice D entry in `REPORTS/TASK-configurable-delivery-verification.md` for checks and the SQLite lock-test boundary. Feature pushes and local story merges are pending. Keep the named-address proof and single live QA order.
 
 The single Android order below remains the placement proof. Its address used `NP`. The named-address closure passes the focused backend suite and Sol's Android replay after the final Octane reload. See the paired configurable-delivery reports for evidence and the preview buyer UUID. The user approved local commits. Backend `9db9874`, Consumer `8789fb6`, and Mobile `8fd4c4e` are committed on their respective Slice D feature branches. Feature pushes and local story merges remain pending. GPT-6.2 Sol owns planning and verification, and GPT-6 Luna High owns implementation per `CORE/DIRECTIVES.md`.
 
