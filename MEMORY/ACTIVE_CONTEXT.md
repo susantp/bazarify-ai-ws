@@ -1,12 +1,14 @@
 # Active Context — configurable delivery planning
 
-## Active checkpoint — Slice F draft fixes verified (2026-11-28)
+## Active checkpoint — Slice F native owner tracking verified (2026-12-01)
 
-Sol writes the code-grounded plan and audits evidence. Luna High owns implementation and validation, and a separate Luna owns the requested scoped review. See `CORE/DIRECTIVES.md` for the standing workflow.
+F1 draft fixes remain delivered and merged to the Backend and Vendor `configurable-delivery/main` stories at `051318e` and `fb58bb0`; Consumer and Mobile story tips remain `4ddad14` and `182a1a5`. See the paired configurable-delivery reports for historical implementation and Browser evidence.
 
-Luna verified the Backend draft workflow and controller (17 tests, 238 assertions), touched Pint, explicit PHPStan and Octane reload. Vendor focused Bun (6 tests, 9 expectations), TypeScript, ESLint and Prettier passed. The separate Luna review found no code blocker. The final in-app Browser replay reopened the original private create and edit drafts at Review. The Backend and Vendor local story merges are pushed at `051318e` and `fb58bb0`, respectively. Consumer and Mobile remain at `4ddad14` and `182a1a5`. See the paired configurable delivery reports for exact evidence and refs.
+F2/F3 positive owner tracking is now verified for existing synthetic buyer `01a22c1e-47a7-7169-81a1-1628e313a1ad` (`slice-f-qa-20261130@iana.org`) and existing order `01a22c39-63e8-726b-bbe7-4e60916d2461` (`ORD-20261130-171628-7115a85a`). Android Account confirmed the buyer and listed the order. The native tracking route showed the preparing unit and Dec 2–4, 2026 Asia/Kathmandu estimate; authenticated Consumer BFF tracking for the same owner/order returned HTTP 200. Persisted order totals are 679/250/1000/1929 minor units (subtotal/shipping/COD/total), and the saved delivery snapshot agrees. Preserve the original QA order and this proof order separately.
 
-The remaining F2/F3 proof is native tracking and live BFF JSON under the existing order's rightful QA buyer session. The previous session expired. Keep the original QA order and fixtures for that check. Release promotion remains separately gated.
+The earlier generic Account 401 did not recur after restoring Android-to-Consumer connectivity; its route and responding hop remain undetermined, so no auth fix is claimed. The Recent Orders row opens a local “Order not found” page: the read-only route code resolves only from the hydrated orders payload and performs no detail fetch. The exact list-to-detail mismatch is not yet isolated. The original checkout confirmation is a separate open proof item: the existing order remains `draft`, so do not treat the earlier “Your order is processing” screen as confirmed checkout. The next step is read-only trace of that existing placement response and focused diagnosis of the list/detail route mismatch; do not resubmit checkout or mutate either order.
+
+Android recovery and the tested ADB reverse fallback are documented in the [Android runtime procedure](../RUNBOOKS/local-sibling-runtime.md#android-native-verification-while-macos-is-locked). The Verification Gate was approved for evidence update. QA records and running setup are preserved. No source change, cleanup, commit, merge, or release promotion was made; promotion remains separately gated.
 
 ## E and F continuation instruction (2026-11-28)
 

@@ -129,8 +129,10 @@ that requires the user, request the specific action once.
 
 ### Android native verification while macOS is locked
 
-Use host access in the managed shell. Resolve the SDK before assuming a tool
-is missing from PATH. The current host uses `$HOME/Library/Android/sdk`.
+Use the existing Android QA emulator and Metro even when macOS is locked.
+Run ADB from the host using its absolute SDK path. Request host escalation if
+the managed shell cannot reach the ADB server. The current SDK is at
+`/Users/apache/Library/Android/sdk`.
 
 ```sh
 android_sdk="${ANDROID_HOME:-$HOME/Library/Android/sdk}"
@@ -163,9 +165,75 @@ answers before running checkout.
 ```
 
 Use `adb shell uiautomator dump` or `adb exec-out screencap -p` to inspect
-the app and `adb shell input` for interaction. Confirm the resulting app
-state after actions. On 2026-11-26 this procedure completed native COD
-checkout and database reconciliation while macOS remained locked.
+the app and `adb shell input` for interaction. Confirm the screen after each
+action. This path completed native COD checkout and database reconciliation
+while macOS was locked on 2026-11-26. On 2026-11-30 host ADB also captured the
+Android screen and opened Account. The app's logged Consumer origin matched
+the host LAN address and the Consumer service answered HTTP 200.
+
+#### ADB reverse fallback for Android Consumer traffic
+
+When the AVD cannot reach the current host LAN/nip.io Consumer origin but host
+ADB can reach the running services, keep Metro's development-client connection
+on the host LAN URL and forward only the Consumer port through ADB. Start the
+declared Mobile script with the local Consumer origin override; the override's
+loopback URL reaches the host only because of the matching ADB reverse rule.
+Do not assume `127.0.0.1` reaches the host without that rule. This fallback
+was verified on 2026-12-01 with the existing AVD, Metro on 8082 and Consumer on
+3000 while the Mac desktop was unavailable.
+
+```sh
+"$android_sdk/platform-tools/adb" -s "$android_serial" reverse tcp:3000 tcp:3000
+EXPO_PUBLIC_DEV_API_ORIGIN=http://127.0.0.1:3000 bun run start
+```
+
+Attach the existing development client to Metro using the current host LAN
+address on port 8082. Confirm Metro logs
+`DEV_API_ENDPOINT_RESOLVED` with `platform=android`,
+`source=explicit-override` and the intended Consumer origin. Then verify an
+app-owned screen fetch and the host Consumer response. `adb reverse --list`
+confirms the emulator mapping. Prefer the ordinary automatic LAN discovery
+when it works; remove the reverse rule after the verification session when it
+is no longer needed.
+
+A working ADB capture and input path establishes host access. A logged-out
+screen, HTTP rejection, or failed user lookup belongs to app/API triage.
+Request a Mac unlock only for a specific desktop action that failed and has
+no approved fallback. Report the operation and observed failure.
+
+#### Local synthetic buyer session
+
+For Slice F's existing proof order, the reusable seeded QA buyer is
+`slice-f-qa-20261130@iana.org`, UUID
+`01a22c1e-47a7-7169-81a1-1628e313a1ad`. On 2026-12-01 its normal Android
+login and authenticated Account lookup succeeded, and its order list included
+`ORD-20261130-171628-7115a85a`. Reuse this owner/order for that proof rather
+than enrolling another buyer. Do not place another order.
+
+1. Open **Account** in the Android app. Reuse a signed-in local synthetic
+   buyer if available. Otherwise use **Account → Login** with an existing
+   usable QA buyer. Check the recorded fixture and existing orders before
+   enrolling another buyer or starting checkout.
+2. If the task authorizes a fresh buyer and no usable buyer exists, use
+   **Account → Register** with a synthetic name, an email accepted by the
+   local backend, a password and confirmation. Use the supported credential
+   entry flow. Keep passwords, tokens and app keys out of command arguments,
+   environment variables, logs, screenshots and Brain. If a credential step
+   requires user input, request that specific step.
+3. Confirm Account displays the intended signed-in buyer after the app's
+   authenticated user lookup. A registration response or database buyer row
+   alone is insufficient. Slice F confirmed the native form and request path
+   in code. Successful native enrollment remains unverified at that checkpoint.
+4. For an auth failure, capture the sanitized route, HTTP status and error
+   classification. Trace the app request through Consumer's
+   `/api/v1/consumers/auth/login/credentials` or
+   `/api/v1/consumers/auth/register/credentials` to the matching backend route.
+   After credential success, check Consumer's `/api/v1/auth/user` lookup.
+   Identify the failing operation before retrying or requesting user action.
+   For order proof, reuse the authorized fixture, check for a prior submission
+   and preserve the original QA order.
+
+#### iOS Device Hub fallback
 
 Device Hub accessibility enumeration can fail even while the Mac is unlocked
 and the simulator works. If Computer Use returns `-10005 timeoutReached` for
