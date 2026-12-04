@@ -1,5 +1,15 @@
 # Active Context — configurable delivery planning
 
+## Superseding checkpoint — Slice F code delivered; checkout proof open (2026-12-04)
+
+The approved Slice F Android order-detail and COD pending-feedback changes are delivered to the Mobile and Consumer `configurable-delivery/main` story branches. Mobile story `09d555804ea8d6f5e220b42a6f2a0a18c29e3616` contains feature `cee7234e7be8e2997a21aec5297e0169c9c21009`; Consumer story `70082eb425d8ae6db7ec688ebbb46167ff0cee60` contains feature `8fbd67e1d2b7e115e3772ec53758d1d89c913fa6`. Both merges were local `--no-ff`, clean, and tree-identical to their verified feature tips; live story refs match. Post-merge Mobile `bun run test:bun` passed 39 tests / 82 expectations and `bunx tsc --noEmit` passed. Consumer `bun run test` passed 46 / 89 and `bunx tsc --noEmit` passed. No `release-next` promotion occurred: Mobile remains `af7a97215777711080ff85a7485a61fffdeaabc6`; Consumer remains `86f26ebf5db488018bba64e6bdcb178da108308c`.
+
+The existing synthetic buyer `01a22c1e-47a7-7169-81a1-1628e313a1ad` and order `01a22c39-63e8-726b-bbe7-4e60916d2461` remain preserved. Android now verifies Account → Recent Orders → Order Details → Track Order for that owner/order, showing the preparing unit and Dec 2–4, 2026 Asia/Kathmandu promise. The authenticated Consumer BFF tracking response was HTTP 200; persisted totals and snapshot agree at 679/250/1000/1929 minor units. The order remains `draft`; native checkout confirmation is still unverified.
+
+Historical placement diagnostics: retained Backend/Octane logs show `POST orders/place` returned HTTP 200 at `2026-11-30T11:31:28.465597631Z`. Android logcat retained zero checkout markers for that event; the current Consumer process began on Dec 3, after the request, and its old stdout is not retained. The backend response therefore does not establish that Consumer delivered the response to Android or that the app processed/navigated.
+
+**Next action:** keep the existing buyer, product/address/policy fixture and both orders. Before a new checkout, read-only confirm the buyer/cart/address/product/policy state. If the original placement response cannot be recovered, request explicit approval for exactly one additional durable local synthetic COD order using the existing buyer and fixture. Submit once through the normal Android → Consumer BFF → Backend flow, capture the response and native confirmation/navigation, and verify exactly one matching persisted order. No retries, forced status changes, cleanup, or `release-next` promotion. The prior 2026-12-01 checkpoint below is historical and is superseded by this entry.
+
 ## Active checkpoint — Slice F native owner tracking verified (2026-12-01)
 
 F1 draft fixes remain delivered and merged to the Backend and Vendor `configurable-delivery/main` stories at `051318e` and `fb58bb0`; Consumer and Mobile story tips remain `4ddad14` and `182a1a5`. See the paired configurable-delivery reports for historical implementation and Browser evidence.
@@ -20,7 +30,7 @@ The user approved feature pushes, local story merges and verification gates thro
 
 Backend repair `125000a`, Consumer `8789fb6`, and Mobile repair `09ae62d` are pushed and included in their Slice D story merges above. Backend allocates delivery proportionally using net merchandise, uses one authoritative product/variant read and locks it before shared rows, and preserves keyed 422 responses for bad cart lines. Mobile recovers expired and rejected quotes. Read the final Slice D entry in `REPORTS/TASK-configurable-delivery-verification.md` for checks and the SQLite lock-test boundary. Keep the named-address proof and single live QA order.
 
-The single Android order below remains the placement proof. Its address used `NP`. The named-address closure passes the focused backend suite and Sol's Android replay after the final Octane reload. See the paired reports for evidence and the preview buyer UUID. See `CORE/DIRECTIVES.md` for the current Luna implementation and validation handoff.
+The single Android order below remains the placement proof. Its address used `NP`. The named-address closure passes the focused backend suite and Sol's Android replay after the final Octane reload. See the paired reports for evidence and the preview buyer UUID.
 
 Mode: APPLY. Preserve the QA buyers, addresses, order and active tenant delivery policy for integrated proof. Feature delivery and each story merge still follow their approvals.
 
