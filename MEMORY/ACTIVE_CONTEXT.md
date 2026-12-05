@@ -1,6 +1,6 @@
 # Active Context — configurable delivery planning
 
-## Superseding checkpoint — Slice F fresh checkout verified (2026-12-05)
+## Superseding checkpoint — Slice F checkout and F4 residue closed (2026-12-06)
 
 The approved Android checkout proof is complete for the existing synthetic buyer `01a22c1e-47a7-7169-81a1-1628e313a1ad` using the existing QA product and saved Kathmandu address. The app resolved Consumer at `http://192.168.11.65.nip.io:3000`; Home API requests returned HTTP 200. The LAN address was resolved dynamically by the Android development endpoint path; the stale `.env` IP was not used.
 
@@ -8,7 +8,22 @@ Before submit, the buyer had one existing proof order and an empty cart. Checkou
 
 The new order is `01a24764-6ee4-72da-affe-41e97114f8d6` (`ORD-20261205-235314-f0e86bc9`). Persisted records reconcile to subtotal/shipping/COD/total **679/250/1000/1929 minor units**; one line, one store allocation and one preparing delivery unit; and the saved Dec 8–10, 2026 Asia/Kathmandu promise. Android Account showed the QA buyer; native Orders → Details → Track Order opened this same order and displayed its preparing unit and promise. Authenticated Consumer tracking returned HTTP 200 for the same buyer/order. The buyer now has exactly two orders: the prior proof order and this one new order. Both earlier QA orders remain preserved.
 
-This fresh end-to-end run closes the current checkout confirmation proof. The historical Nov 30 Android response remains unverified because its client-side logs were not retained; the fresh run is separate evidence and does not retroactively prove that historical response. No cleanup, app edit, commit, push, merge, or `release-next` promotion has occurred. The approved Brain closeout updates this checkpoint, the verification report, the existing plan and the runtime runbook; `CORE/DIRECTIVES.md` remains an unrelated pre-existing edit and is untouched.
+This fresh end-to-end run closes the current checkout confirmation proof. The historical Nov 30 Android response remains unverified because its client-side logs were not retained; the fresh run is separate evidence and does not retroactively prove that historical response. At that checkout verification gate, no cleanup or Git delivery had occurred. The later approved F4 correction and delivery are recorded below; `CORE/DIRECTIVES.md` remains an unrelated pre-existing edit and is untouched.
+
+**F4 final residue audit and Mobile story delivery (2026-12-06).** The final touched-path audit found one unused default React import in `modules/auth/hooks/__tests__/useAuthSessionEffects.test.tsx`; it was removed on feature branch `codex/configurable-delivery-slice-f4-mobile-unused-import`. Feature commit `4be8eca0615a74889627144e87a361c3b9393176` was pushed. Its local no-ff merge into Mobile `configurable-delivery/main` is `4577e01fe7a676ac70d095b0a483d7c502352d94`, with parents story base `09d555804ea8d6f5e220b42a6f2a0a18c29e3616` and feature tip `4be8eca0615a74889627144e87a361c3b9393176`. Feature and story refs match their live origin refs; the Mobile story worktree is clean. Post-merge focused Jest passed (1 suite / 1 test), `bunx tsc --noEmit`, touched-file Prettier and merge diff check passed. At this checkpoint Mobile `release-next` was still `af7a97215777711080ff85a7485a61fffdeaabc6`; the coordinated promotion is recorded below. No fixture cleanup occurred.
+
+**Coordinated release promotion (2026-12-06).** Following the separately approved order Backend → Vendor → Consumer → Mobile, each verified story was merged locally into its actual `release-next` with `--no-ff`, checked, pushed from that local release branch, and reconciled. The Consumer local `release-next` was first advanced from `06d058b3ecdc9b23a59bd2dec2b971437d465088` to its live base `86f26ebf5db488018bba64e6bdcb178da108308c` using `--ff-only`.
+
+| Repository | Story tip | Promoted local/live `release-next` |
+| --- | --- | --- |
+| Backend | `051318e86000dd6d11147ce357c764ceba2c186a` | `4b05c223dcd00cfb649550d2c22dd0f74bacf36b` |
+| Vendor | `fb58bb0f4b9459dbf5cae7bb73fc0470ac635d5e` | `8b1a1c2afd297b68b27951af5c46c41b61f5d3eb` |
+| Consumer | `70082eb425d8ae6db7ec688ebbb46167ff0cee60` | `a89c79dd1138d6353a82efaaa1672c4de32f73c6` |
+| Mobile | `4b92ce6ecdbb35ef6c3f9b532bb29dc6ad324041` | `1abd4d51fdf94255d12ee3f493c40076dd19d2ba` |
+
+Post-merge checks: Backend configurable-delivery regression set passed 84 tests / 891 assertions in FrankenPHP. Vendor `bun test` passed 53 / 179, `bunx tsc --noEmit` and `bun run lint` passed (0 errors, 29 warnings). Vendor `bun run format:check` reports three files (`src/modules/product.management/actions/category.ts`, `src/modules/product.management/components/client/category/AuthoringActivationCard.tsx`, and `src/modules/product.management/components/client/category/View.tsx`); all three are unchanged from the pre-promotion release baseline and outside the story diff. Consumer `bun run test` passed 46 / 89, TypeScript and lint passed (0 errors, 29 warnings), and Prettier passed all nine story-changed files. Mobile declared `bun run test:bun` passed 39 / 82; focused order-detail/auth-session/COD Jest passed 12 tests / 3 suites; TypeScript, targeted ESLint and Prettier passed. The required order-detail route now has zero strict-unused diagnostics. An ad hoc whole-project `--noUnusedLocals --noUnusedParameters` run still reports 152 existing diagnostics on other paths; the normal Mobile typecheck passes.
+
+Final local, tracking and live story/release refs match for all four repositories; each story is an ancestor of its promoted release and every app worktree is clean. No force push, fixture cleanup or order mutation occurred. GitHub's Vendor and Consumer push notices reported default-branch vulnerability counts (29 and 42 respectively); this delivery changed no dependency manifests, and those default-branch advisories were not assessed as part of this promotion.
 
 ## Previous checkpoint — Slice F code delivered; checkout proof open (2026-12-04)
 
