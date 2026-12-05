@@ -1,6 +1,16 @@
 # Active Context — configurable delivery planning
 
-## Superseding checkpoint — Slice F code delivered; checkout proof open (2026-12-04)
+## Superseding checkpoint — Slice F fresh checkout verified (2026-12-05)
+
+The approved Android checkout proof is complete for the existing synthetic buyer `01a22c1e-47a7-7169-81a1-1628e313a1ad` using the existing QA product and saved Kathmandu address. The app resolved Consumer at `http://192.168.11.65.nip.io:3000`; Home API requests returned HTTP 200. The LAN address was resolved dynamically by the Android development endpoint path; the stale `.env` IP was not used.
+
+Before submit, the buyer had one existing proof order and an empty cart. Checkout showed NPR 6.79 merchandise, NPR 2.50 delivery, a Dec 8–10, 2026 Asia/Kathmandu promise, and NPR 19.29 total including the NPR 10 COD fee. Exactly one normal Android COD submission was made. Consumer returned HTTP 200 with “Order placed.” and the app returned Home. Sanitized Android logs recorded the checkout request start and completion; no retry was made.
+
+The new order is `01a24764-6ee4-72da-affe-41e97114f8d6` (`ORD-20261205-235314-f0e86bc9`). Persisted records reconcile to subtotal/shipping/COD/total **679/250/1000/1929 minor units**; one line, one store allocation and one preparing delivery unit; and the saved Dec 8–10, 2026 Asia/Kathmandu promise. Android Account showed the QA buyer; native Orders → Details → Track Order opened this same order and displayed its preparing unit and promise. Authenticated Consumer tracking returned HTTP 200 for the same buyer/order. The buyer now has exactly two orders: the prior proof order and this one new order. Both earlier QA orders remain preserved.
+
+This fresh end-to-end run closes the current checkout confirmation proof. The historical Nov 30 Android response remains unverified because its client-side logs were not retained; the fresh run is separate evidence and does not retroactively prove that historical response. No cleanup, app edit, commit, push, merge, or `release-next` promotion has occurred. The approved Brain closeout updates this checkpoint, the verification report, the existing plan and the runtime runbook; `CORE/DIRECTIVES.md` remains an unrelated pre-existing edit and is untouched.
+
+## Previous checkpoint — Slice F code delivered; checkout proof open (2026-12-04)
 
 The approved Slice F Android order-detail and COD pending-feedback changes are delivered to the Mobile and Consumer `configurable-delivery/main` story branches. Mobile story `09d555804ea8d6f5e220b42a6f2a0a18c29e3616` contains feature `cee7234e7be8e2997a21aec5297e0169c9c21009`; Consumer story `70082eb425d8ae6db7ec688ebbb46167ff0cee60` contains feature `8fbd67e1d2b7e115e3772ec53758d1d89c913fa6`. Both merges were local `--no-ff`, clean, and tree-identical to their verified feature tips; live story refs match. Post-merge Mobile `bun run test:bun` passed 39 tests / 82 expectations and `bunx tsc --noEmit` passed. Consumer `bun run test` passed 46 / 89 and `bunx tsc --noEmit` passed. No `release-next` promotion occurred: Mobile remains `af7a97215777711080ff85a7485a61fffdeaabc6`; Consumer remains `86f26ebf5db488018bba64e6bdcb178da108308c`.
 

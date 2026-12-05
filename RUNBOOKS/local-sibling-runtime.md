@@ -203,35 +203,43 @@ no approved fallback. Report the operation and observed failure.
 
 #### Local synthetic buyer session
 
-For Slice F's existing proof order, the reusable seeded QA buyer is
+For Slice F, the reusable seeded QA buyer is
 `slice-f-qa-20261130@iana.org`, UUID
 `01a22c1e-47a7-7169-81a1-1628e313a1ad`. On 2026-12-01 its normal Android
 login and authenticated Account lookup succeeded, and its order list included
-`ORD-20261130-171628-7115a85a`. Reuse this owner/order for that proof rather
-than enrolling another buyer. Do not place another order.
+`ORD-20261130-171628-7115a85a`. On 2026-12-05 the same owner completed one
+fresh native COD checkout, producing `ORD-20261205-235314-f0e86bc9`; Android
+Details/Tracking and authenticated Consumer tracking matched its persisted
+promise and totals. These orders are proof fixtures; do not submit checkout
+again to reproduce accepted evidence.
 
 1. Open **Account** in the Android app. Reuse a signed-in local synthetic
-   buyer if available. Otherwise use **Account → Login** with an existing
-   usable QA buyer. Check the recorded fixture and existing orders before
-   enrolling another buyer or starting checkout.
-2. If the task authorizes a fresh buyer and no usable buyer exists, use
-   **Account → Register** with a synthetic name, an email accepted by the
-   local backend, a password and confirmation. Use the supported credential
-   entry flow. Keep passwords, tokens and app keys out of command arguments,
-   environment variables, logs, screenshots and Brain. If a credential step
-   requires user input, request that specific step.
-3. Confirm Account displays the intended signed-in buyer after the app's
-   authenticated user lookup. A registration response or database buyer row
-   alone is insufficient. Slice F confirmed the native form and request path
-   in code. Successful native enrollment remains unverified at that checkpoint.
-4. For an auth failure, capture the sanitized route, HTTP status and error
+   buyer if available. Otherwise use **Account → Login** with the recorded
+   seeded QA buyer. Confirm the local backend/database target and exact buyer
+   UUID before any fixture or credential operation.
+2. If the existing seeded account's password is unusable, reset only that
+   synthetic buyer in the local development database using Laravel Tinker.
+   Generate a fresh disposable password at runtime and pass it to the Tinker
+   process over stdin; do not put it in command arguments or environment
+   variables, echo it, or retain it in files, shell history, logs, screenshots
+   or Brain. Do not run this against a shared or non-local environment. Preserve
+   the buyer UUID, address and orders. Then sign in through the normal Android
+   **Account → Login** screen; do not bypass authentication or treat a database
+   row/token creation alone as native sign-in proof.
+3. Confirm Account shows the intended buyer and the authenticated
+   `/api/v1/auth/user` lookup resolves to that same buyer. Keep credentials and
+   tokens out of diagnostics. Do not enroll another buyer just because a
+   password needs a local reset.
+4. Before any separately authorized checkout, inspect the buyer's order list
+   and persisted orders for an existing proof result. Reuse an accepted proof;
+   submit only when the current task explicitly authorizes a new durable order,
+   and never retry an ambiguous submission.
+5. For an auth failure, capture the sanitized route, HTTP status and error
    classification. Trace the app request through Consumer's
    `/api/v1/consumers/auth/login/credentials` or
    `/api/v1/consumers/auth/register/credentials` to the matching backend route.
    After credential success, check Consumer's `/api/v1/auth/user` lookup.
    Identify the failing operation before retrying or requesting user action.
-   For order proof, reuse the authorized fixture, check for a prior submission
-   and preserve the original QA order.
 
 #### iOS Device Hub fallback
 
