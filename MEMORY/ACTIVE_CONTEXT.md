@@ -1,10 +1,16 @@
-# Active Context — configurable branding planning
+# Active Context — configurable branding
 
-## Configurable branding checkpoint — 2026-12-09
+## Current checkpoint — Backend Slice A delivered (2026-12-09)
 
-The code-grounded PLAN_ONLY audit and implementation handoff are in [TASK-configurable-branding-plan.md](../REPORTS/TASK-configurable-branding-plan.md). Platform defaults own shared marketplace and Platform workspace chrome. Authorized tenant workspace overrides and public store marks have separate owners. Native build/distribution settings remain release-owned.
+The code-grounded plan is [TASK-configurable-branding-plan.md](../REPORTS/TASK-configurable-branding-plan.md). Backend Slice A is implemented and verified; paired records are [implementation](../REPORTS/TASK-configurable-branding-implementation.md) and [verification](../REPORTS/TASK-configurable-branding-verification.md).
 
-Next action after the user hands off implementation: reconcile Backend release-next and start Slice A from its verified tip. Vendor and Mobile baseline cleanup feature work remains at its own Verification Gate. Brain had an existing separate CORE/DIRECTIVES.md edit at planning intake. See the plan for the verified audit refs, target paths and gates.
+- Feature `codex/configurable-branding-slice-a-backend` is pushed at `f9f6c9c943034ea955207b6f6a04b01b352f779e`.
+- Local `branding/main` contains the actual no-fast-forward merge `160fd11b0d795cc499b5695d2c08167184f25789`, with parents release base `4b05c223dcd00cfb649550d2c22dd0f74bacf36b` and feature `f9f6c9c943034ea955207b6f6a04b01b352f779e`. Feature and story local, tracking, and live origin refs match; the story worktree is clean.
+- Backend `release-next` remains unchanged at `4b05c223dcd00cfb649550d2c22dd0f74bacf36b`. No release promotion or Slice B work occurred.
+- The additive migration was applied to the local PostgreSQL development database and verified. Runtime route/payload, authorization tests, PHPStan, Pint, and regression results are in the verification report.
+- Slice A covers platform defaults/projection and tenant text/light-dark accent overrides. Tenant/store asset upload and all client adoption remain later slices. No existing Vendor, Consumer, or Mobile branding consumer required an API schema change in A.
+
+The next planned implementation is Slice B — Vendor workspace settings, assets, and portal chrome — only after a new implementation handoff. Brain’s previously existing `CORE/DIRECTIVES.md` edit remains separate and was not included in the branding documentation commit.
 
 
 ## Superseding checkpoint — Slice F checkout and F4 residue closed (2026-12-06)
