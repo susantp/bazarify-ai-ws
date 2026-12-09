@@ -1,4 +1,11 @@
-# Active Context — configurable delivery planning
+# Active Context — configurable branding planning
+
+## Configurable branding checkpoint — 2026-12-09
+
+The code-grounded PLAN_ONLY audit and implementation handoff are in [TASK-configurable-branding-plan.md](../REPORTS/TASK-configurable-branding-plan.md). Platform defaults own shared marketplace and Platform workspace chrome. Authorized tenant workspace overrides and public store marks have separate owners. Native build/distribution settings remain release-owned.
+
+Next action after the user hands off implementation: reconcile Backend release-next and start Slice A from its verified tip. Vendor and Mobile baseline cleanup feature work remains at its own Verification Gate. Brain had an existing separate CORE/DIRECTIVES.md edit at planning intake. See the plan for the verified audit refs, target paths and gates.
+
 
 ## Superseding checkpoint — Slice F checkout and F4 residue closed (2026-12-06)
 
