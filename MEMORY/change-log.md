@@ -1697,3 +1697,7 @@ Completed delivery-unit operations and per-store buyer tracking across backend, 
 Corrected the mobile runtime guidance after Device Hub accessibility enumeration timed out while the simulator itself remained usable. The runbook now directs agents to verify the booted device and inspect its screen with host `simctl`, keeping Expo launch, device health, and macOS automation permission separate. The Slice F verification report records the native Home screenshot and the exact input-permission limit.
 
 Completed the interaction fallback with verified native Home → Cart → Home navigation. The host's input permission was available; the remaining failure was foreground focus between activation and input. The runbook now contains the tested same-process activation/input command, current-window coordinate conversion, and mandatory visual result check. Device Hub AX enumeration still fails, but no longer blocks native screen inspection or tested taps. The observed AntDesign font warning remains a separate Slice F runtime finding.
+
+# 2026-12-09 — Configurable branding Slice B
+
+Delivered tenant workspace branding and portal identity to Backend and Vendor `branding/main`; no `release-next` promotion occurred. Slice B verification and exact refs are in the paired branding reports. Infra routing guidance now distinguishes production `docker-compose.yaml` from local backend development using `docker-compose-dev.yaml` with the source checkout mounted at `/app`.

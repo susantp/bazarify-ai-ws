@@ -22,20 +22,28 @@ Docker Compose service operations, infra configs, nesting layout questions, and 
 - Compose interpolation files: `/Users/apache/techbizz/bazzarify/infra/.env` and `/Users/apache/techbizz/bazzarify/infra/env/.infra/.env`
 - Backend working tree (separate Git root): `/Users/apache/techbizz/bazzarify/src/backend`
 
-## Canonical Runtime Pattern
+## Production / full-stack runtime pattern
 
 ```bash
 cd /Users/apache/techbizz/bazzarify/infra
 docker compose --env-file .env --env-file env/.infra/.env -f docker-compose.yaml <command> [service...]
 ```
 
-The current canonical Compose services are `postgres`, `pgbouncer`, `redis`,
+The production/full-stack Compose services are `postgres`, `pgbouncer`, `redis`,
 `queue-worker`, `frankenphp`, `vendor`, `consumer`, and `nginx`. The development
 Compose file additionally declares `storage-link` and `static-runner` and
 omits the application frontends. The infra env file is not sufficient alone;
 load both files in the order shown. Name only the services needed for the task;
 omitting the service list preserves full-stack Compose behavior. Compose starts
 declared dependencies unless `--no-deps` is passed.
+
+Use `docker-compose-dev.yaml` for local backend development and tests when the
+Backend source checkout must be mounted at `/app`. This is a separate runtime
+definition with different service details; inspect its declared services and
+mounts before selecting it. In particular, do not replace a healthy development
+FrankenPHP container with the production image when a local source mount is
+required. See `RUNBOOKS/backend-tests-runbook.md` and `MEMORY/DO_NOT_REPEAT.md`
+M-26.
 
 Examples:
 

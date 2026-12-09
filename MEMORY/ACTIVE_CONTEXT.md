@@ -1,16 +1,16 @@
 # Active Context — configurable branding
 
-## Current checkpoint — Backend Slice A delivered (2026-12-09)
+## Current checkpoint — Slice B delivered to story branches (2026-12-09)
 
-The code-grounded plan is [TASK-configurable-branding-plan.md](../REPORTS/TASK-configurable-branding-plan.md). Backend Slice A is implemented and verified; paired records are [implementation](../REPORTS/TASK-configurable-branding-implementation.md) and [verification](../REPORTS/TASK-configurable-branding-verification.md).
+The canonical plan is [TASK-configurable-branding-plan.md](../REPORTS/TASK-configurable-branding-plan.md); paired implementation and verification evidence is in [implementation](../REPORTS/TASK-configurable-branding-implementation.md) and [verification](../REPORTS/TASK-configurable-branding-verification.md). Slice A and Slice B are delivered on their story branches. Slice B verification and post-merge checks passed. No release-next promotion occurred.
 
-- Feature `codex/configurable-branding-slice-a-backend` is pushed at `f9f6c9c943034ea955207b6f6a04b01b352f779e`.
-- Local `branding/main` contains the actual no-fast-forward merge `160fd11b0d795cc499b5695d2c08167184f25789`, with parents release base `4b05c223dcd00cfb649550d2c22dd0f74bacf36b` and feature `f9f6c9c943034ea955207b6f6a04b01b352f779e`. Feature and story local, tracking, and live origin refs match; the story worktree is clean.
-- Backend `release-next` remains unchanged at `4b05c223dcd00cfb649550d2c22dd0f74bacf36b`. No release promotion or Slice B work occurred.
-- The additive migration was applied to the local PostgreSQL development database and verified. Runtime route/payload, authorization tests, PHPStan, Pint, and regression results are in the verification report.
-- Slice A covers platform defaults/projection and tenant text/light-dark accent overrides. Tenant/store asset upload and all client adoption remain later slices. No existing Vendor, Consumer, or Mobile branding consumer required an API schema change in A.
+- Backend feature `codex/configurable-branding-slice-b-backend` `159d7b24fc47dbe8120ebe7e09617c5ca8f882d5` is pushed and locally merged into `branding/main` at `8fec356b251e58b97d18849227091cd8a1f3fcc1` (parents `160fd11b0d795cc499b5695d2c08167184f25789` and `159d7b24fc47dbe8120ebe7e09617c5ca8f882d5`). Vendor feature `codex/configurable-branding-slice-b-vendor` `6376aac38e1d80d8063d3f0e98edf712090e6f76` is pushed and locally merged into `branding/main` at `f095d874066f2bcb77b0bb72e926966a758df110` (parents `8b1a1c2afd297b68b27951af5c46c41b61f5d3eb` and `6376aac38e1d80d8063d3f0e98edf712090e6f76`). Local, tracking and live feature/story refs match in both repos. Backend `release-next` remains `4b05c223dcd00cfb649550d2c22dd0f74bacf36b`; Vendor `release-next` remains `8b1a1c2afd297b68b27951af5c46c41b61f5d3eb`. Neither was changed.
+- Browser verified tenant-admin upload/read/clear, rejection of an invalid replacement while preserving the prior asset, tenant/member and platform roles, same-session tenant switching, verified-host conflict denial, system light/dark logo and accent parity, and restored inheritance after cleanup. Exact outcomes are in the paired verification report.
+- Backend tests, explicit PHPStan, Pint, configuration cases, and the hosted asset request passed. Vendor TypeScript, lint, touched-file Prettier, and declared dual-member Browser workflow passed. Full Vendor `format:check` still reports three unrelated pre-existing product-category files; they were not modified.
+- Slice B’s temporary tenant logo/color overrides and asset were cleared. Only the four stopped Slice B FrankenPHP sidecars were removed. The canonical development FrankenPHP was restored from Infra’s `docker-compose-dev.yaml`; it is healthy on 8081 with the normal Backend checkout mounted at `/app`, and `/up` returns 200. Shared PostgreSQL, PgBouncer, and Redis remain healthy. The unrelated Infra `mysql/` and `nginx/sites/main-site.conf` paths remain untouched.
+- Both Backend feature and story worktrees are clean. Vendor `branding/main` is clean; the separate `codex/vendor-format-baseline` worktree still contains only its three category formatter paths and was preserved. Brain’s pre-existing `CORE/DIRECTIVES.md` edit remains separate from the approved Slice B documentation delivery.
 
-The next planned implementation is Slice B — Vendor workspace settings, assets, and portal chrome — only after a new implementation handoff. Brain’s previously existing `CORE/DIRECTIVES.md` edit remains separate and was not included in the branding documentation commit.
+Next planned implementation: Slice C — store identity and marketplace transport. Reconcile each repository from its own root and branch dedicated features from the verified story tips. No `release-next` promotion is in scope.
 
 
 ## Superseding checkpoint — Slice F checkout and F4 residue closed (2026-12-06)

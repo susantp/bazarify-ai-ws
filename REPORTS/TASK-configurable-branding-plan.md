@@ -1,6 +1,6 @@
 # Configurable Bazarify branding — audit and implementation plan
 
-Status: PLAN_ONLY, 2026-12-09. Application implementation starts with Slice A after the user hands this plan to the worker.
+Status: Slice A delivered; Slice B implemented, verified, committed, pushed, and merged into Backend and Vendor `branding/main` (2026-12-09). No release-next promotion occurred.
 
 ## Problem statement
 
@@ -90,4 +90,4 @@ Backend is the write/resolve authority, clients consume typed presentation data,
 
 ## Copy-ready Luna handoff
 
-> Continue Bazarify configurable branding from Brain Active Context and REPORTS/TASK-configurable-branding-plan.md. Begin with Slice A only. Reconcile live/local/tracking Backend release-next, protect existing Vendor and Mobile cleanup branches and follow Brain branch topology. Implement the additive typed platform projection and authenticated tenant name/accent settings with the exact effective/raw contracts, existing TenantAccess and tenant-admin authority. Keep logo writes out of A. Preserve shared buyer scope, authentication, existing settings and commerce. Run the Slice A authorization, migration, default/fallback and live HTTP checks using the existing stack, plus explicit PHPStan and Pint. Present the Verification Gate with actual payload and denial evidence. Stop before delivery or Slice B until the applicable approvals. No release-next promotion.
+> Continue Bazarify configurable branding from Brain Active Context and REPORTS/TASK-configurable-branding-plan.md. Slices A and B are delivered to their story branches. Reconcile current refs/worktrees from each repository root. Start Slice C only: tenant-admin store logo replace/clear, public storefront `logo_url`, Consumer proxy/schema, and platform identity on the existing Consumer home. Follow section C exactly, including Backend/Vendor/Consumer/Mobile producer/client contract parity, store ownership/access tests, unchanged visibility rules, and two-store/foreign/invisible/null/old-payload HTTP proof. Use existing fixtures and scripts. Present Brain’s Verification Gate before cleanup or documentation updates. Keep each feature commit/push and local story merge separately gated. Stop before any release-next promotion.
