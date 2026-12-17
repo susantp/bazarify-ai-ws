@@ -1,6 +1,12 @@
 # Active Context — configurable branding
 
-## Current checkpoint — Slice B delivered to story branches (2026-12-09)
+## Current checkpoint — Slice B delivered; Slice C handoff sent (updated 2026-12-17)
+
+Slice C is planned in place in the [canonical branding plan](../REPORTS/TASK-configurable-branding-plan.md#c--store-marks-and-marketplace-branding-transport). Its copy-ready Luna prompt was sent to the main chat on 2026-12-12. This checkpoint contains no later Slice C implementation evidence; verify the application refs and worktrees before starting. Consumer and Mobile needed clean `branding/main` story bases at the planning snapshot; Mobile's `codex/mobile-strict-unused` worktree had 148 dirty paths and was to remain untouched. No `release-next` promotion is in scope.
+
+Current C planning refs: Backend `branding/main` `8fec356b251e58b97d18849227091cd8a1f3fcc1`, Vendor `branding/main` `f095d874066f2bcb77b0bb72e926966a758df110`, Consumer `release-next` `a89c79dd1138d6353a82efaaa1672c4de32f73c6`, Mobile `release-next` `1abd4d51fdf94255d12ee3f493c40076dd19d2ba`. These are checkpoints to verify again before implementation.
+
+## Previous checkpoint — Slice B delivered to story branches (2026-12-09)
 
 The canonical plan is [TASK-configurable-branding-plan.md](../REPORTS/TASK-configurable-branding-plan.md); paired implementation and verification evidence is in [implementation](../REPORTS/TASK-configurable-branding-implementation.md) and [verification](../REPORTS/TASK-configurable-branding-verification.md). Slice A and Slice B are delivered on their story branches. Slice B verification and post-merge checks passed. No release-next promotion occurred.
 
