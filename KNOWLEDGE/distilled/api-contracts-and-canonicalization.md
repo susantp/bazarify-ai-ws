@@ -18,7 +18,7 @@ Backend contracts are authoritative. Frontends and BFF layers must mirror backen
 - Treating canonical envelope presence as failure presence when `metaData` exists on both happy and sad paths.
 
 ## Affected Repositories Or Modules
-- `backend` sibling (`/Users/apache/techbizz/bazzarify/src/backend`)
+- `backend` sibling (`$BACKEND`)
   - `Modules/Consumer/**`
   - `Modules/OrderManagement/**`
   - `app/DTOs/**`
@@ -30,16 +30,16 @@ Backend contracts are authoritative. Frontends and BFF layers must mirror backen
 
 ## Implementation Anchors
 - Response envelope:
-  - `/Users/apache/techbizz/bazzarify/src/backend/app/DTOs/ResponseDTO.php`
-  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Core/app/Traits/JsonResponseHandler.php`
-  - `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/schemas/ApiResponseSchema.ts`
+  - `$BACKEND/app/DTOs/ResponseDTO.php`
+  - `$BACKEND/Modules/Core/app/Traits/JsonResponseHandler.php`
+  - `$CONSUMER/src/modules/core/schemas/ApiResponseSchema.ts`
 - Cart identity:
-  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Services/Cart.php`
-  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Consumer/app/Http/Requests/Cart/StoreCartItemRequest.php`
+  - `$BACKEND/Modules/OrderManagement/app/Services/Cart.php`
+  - `$BACKEND/Modules/Consumer/app/Http/Requests/Cart/StoreCartItemRequest.php`
 - Delivery destination normalization:
-  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Services/Order/DeliveryDestinationNormalizer.php`
-  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Services/Order/Creator.php`
-  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Consumer/app/Http/Requests/Order/PlaceOrderRequest.php`
+  - `$BACKEND/Modules/OrderManagement/app/Services/Order/DeliveryDestinationNormalizer.php`
+  - `$BACKEND/Modules/OrderManagement/app/Services/Order/Creator.php`
+  - `$BACKEND/Modules/Consumer/app/Http/Requests/Order/PlaceOrderRequest.php`
 
 ## Source References
 - `MEMORY/behavioral-inconsistencies/cart-line-identity-variant-duplication.md`

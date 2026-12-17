@@ -1,6 +1,6 @@
 # Route Map — Vendor
 
-Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify/src/vendor`  )
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (resolved root: `$VENDOR`  )
 See `CORE/SOURCE_OF_TRUTH.md`.
 
 ## Load When
@@ -19,10 +19,10 @@ Next.js vendor portal UI, server actions, routes, dashboard, product/store autho
 
 ## Code Anchors
 
-- Modules: `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/**`
-- Session utils: `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/core/lib/utils.session.ts`
-- Axios utils: `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/core/lib/utils.axios.ts`
-- Routes/actions patterns: `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/**/routes/**`, `**/actions/**`
+- Modules: `$VENDOR/src/modules/**`
+- Session utils: `$VENDOR/src/modules/core/lib/utils.session.ts`
+- Axios utils: `$VENDOR/src/modules/core/lib/utils.axios.ts`
+- Routes/actions patterns: `$VENDOR/src/modules/**/routes/**`, `**/actions/**`
 
 ## Distilled
 

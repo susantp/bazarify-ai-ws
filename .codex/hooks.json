@@ -9,7 +9,7 @@
             "type": "command",
             "command": "python3 \"$(git rev-parse --show-toplevel)/scripts/bazarify_context_hook.py\" --host codex --brain-root \"$(git rev-parse --show-toplevel)\"",
             "timeout": 3,
-            "additionalContextLimit": 700
+            "additionalContextLimit": 4096
           }
         ]
       }
@@ -21,7 +21,7 @@
             "type": "command",
             "command": "python3 \"$(git rev-parse --show-toplevel)/scripts/bazarify_context_hook.py\" --host codex --brain-root \"$(git rev-parse --show-toplevel)\"",
             "timeout": 3,
-            "additionalContextLimit": 700
+            "additionalContextLimit": 4096
           }
         ]
       }

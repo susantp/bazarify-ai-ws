@@ -33,21 +33,21 @@ Operational stability depends on environment-correct verification. Backend behav
   `RUNBOOKS/local-sibling-runtime.md` → Native rebuild boundary.
 
 ## Affected Repositories Or Modules
-- `backend` sibling (`/Users/apache/techbizz/bazzarify/src/backend`)
+- `backend` sibling (`$BACKEND`)
 - `bazzarify-vendor`
 - `bazzarify-consumer`
 - `bazzarify-app`
 
 ## Implementation Anchors
 - Backend test runtime:
-  - `/Users/apache/techbizz/bazzarify/src/backend/phpunit.xml`
-  - `/Users/apache/techbizz/bazzarify/brain/RUNBOOKS/backend-tests-runbook.md`
+  - `$BACKEND/phpunit.xml`
+  - `$BRAIN/RUNBOOKS/backend-tests-runbook.md`
 - Backend style/static analysis:
-  - `/Users/apache/techbizz/bazzarify/src/backend/composer.json`
+  - `$BACKEND/composer.json`
 - Frontend toolchains:
-  - `/Users/apache/techbizz/bazzarify/src/vendor/package.json`
-  - `/Users/apache/techbizz/bazzarify/src/consumer/package.json`
-  - `/Users/apache/techbizz/bazzarify/src/mobile/package.json`
+  - `$VENDOR/package.json`
+  - `$CONSUMER/package.json`
+  - `$MOBILE/package.json`
 
 ## Source References
 - `MEMORY/behavioral-inconsistencies/phpunit-memory-exhaustion-tests-2026-02-23.md`

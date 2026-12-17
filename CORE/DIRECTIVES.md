@@ -2,7 +2,7 @@
 
 Binding rules for all agents. Single source of truth for obligations. When in doubt, this file wins.
 
-For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SOURCE_OF_TRUTH.md` only.
+For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling identity: `CORE/SOURCE_OF_TRUTH.md`. Resolve paths with `python3 scripts/workspace.py <key>` from the AI checkout.
 
 ## Structural Invariants (Meta-Rules)
 
@@ -15,8 +15,10 @@ For explanations and history: `REFERENCE/GOVERNANCE.md`. Sibling paths: `CORE/SO
 
 ## Workspace & Brain
 
+- Start all Bazarify AI work in the `bazarify-ai-ws` checkout (also called `brain`). Open this checkout as the AI project. If the session started in the parent directory or a sibling, stop and reopen the AI checkout before proceeding. Run scoped commands, tests and Git operations in verified siblings as needed. Keep bootstrap registrations inside the AI checkout.
+
 - This repository is the governance and memory workspace for the Bazarify ecosystem; siblings hold application code.
-- Never invent sibling paths — consult `CORE/SOURCE_OF_TRUTH.md` → Sibling Repository Layout.
+- Never invent sibling paths — consult `CORE/SOURCE_OF_TRUTH.md` → Local checkout paths. Before searching or editing a sibling, recheck its key with the resolver. If verification fails, stop work on that sibling and report the key, configured path and failure. Never scan for alternatives or use another checkout based on its name or origin.
 - "Backend" always means the Laravel `backend` sibling, never `bazzarify-docker`, never `bazzarify-consumer`, never Spring Boot `bazarify-backend`.
 - Do not create tool-specific planning directories or shadow systems (`.cursor/`, `.cursor/plans/`, `.ai/`, `.tmp/`).
 - Brain is the original source of truth for engineering design, investigation, triage, plan, and verification artifacts; persist them in `REPORTS/` under the task lifecycle. Do not export or mirror these artifacts to Google Drive as part of agent work; the user handles any Drive copy manually.

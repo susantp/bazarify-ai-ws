@@ -18,8 +18,8 @@ Governs deployment of brain-owned reusable skills into tool-local skill folders.
 
 Every registered skill mirrors to both Cursor and Codex at a matching path. The deployment shape is uniform per tool:
 
-- Cursor: `/Users/apache/.cursor/skills/<skill-id>/SKILL.md`
-- Codex:  `/Users/apache/.codex/skills/<skill-id>/SKILL.md`
+- Cursor: `~/.cursor/skills/<skill-id>/SKILL.md`
+- Codex:  `~/.codex/skills/<skill-id>/SKILL.md`
 
 Skill ids currently deployed (registry is the source of truth; add to both this list and the registry together):
 

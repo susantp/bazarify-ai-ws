@@ -129,10 +129,10 @@
   - `php artisan test Modules/ProductManagement/tests/Feature/Http/Controllers/ProductImport/ProductImportControllerTest.php`
   - Result: template, catalog, optionless import, multi-SKU import, and specification guidance coverage passing in the follow-up slice
 - Vendor:
-  - `bun /Users/apache/techbizz/bazzarify-vendor/tests/productOptionlessSku.test.ts`
+  - `bun $VENDOR/tests/productOptionlessSku.test.ts`
   - Result: assertions passed
 - Mobile:
-  - `bun /Users/apache/techbizz/bazzarify-app/modules/product/__tests__/selection.test.ts`
+  - `bun $MOBILE/modules/product/__tests__/selection.test.ts`
   - Result: assertions passed
 - Consumer/proxy:
   - local eslint on `src/modules/product/schemas/ProductSchema.ts`

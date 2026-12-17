@@ -78,7 +78,7 @@ Implementation status:
 At the time of this reconciliation, the vendor onboarding source branch was
 preserved and synchronized while P5 continued independently:
 
-- Source: `/Users/apache/techbizz/bazzarify/src/vendor`,
+- Source: `$VENDOR`,
   `codex/vendor-onboarding-state-machine`, HEAD `e9dc9e5`.
 - Remote: `origin/codex/vendor-onboarding-state-machine`, HEAD `e9dc9e5`;
   source branch is `0/0` ahead/behind and has no unpushed commits.
@@ -270,7 +270,7 @@ Implementation and verification evidence:
 
 ## Workspace layout checkpoint (2026-09-14)
 
-The local Bazarify repositories now live under /Users/apache/techbizz/bazzarify/{brain,infra,src/*}. This is a filesystem organization change only; Git history, branches, remotes, application behavior, and product-authoring phase topology are unchanged. Use CORE/SOURCE_OF_TRUTH.md for current roots and REPORTS/TASK-workspace-layout-migration-implementation.md for the verification and rollback record.
+The default layout is defined in workspace.json. This is a filesystem organization change only; Git history, branches, remotes, application behavior, and product-authoring phase topology are unchanged. Use CORE/SOURCE_OF_TRUTH.md for current roots and REPORTS/TASK-workspace-layout-migration-implementation.md for the verification and rollback record.
 
 ## P8.1 activation-readiness checkpoint (2026-09-16)
 

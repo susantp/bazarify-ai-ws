@@ -1,5 +1,7 @@
 # Octane / FrankenPHP Worker Reload
 
+Set the shell variables used below from the AI checkout as described in [Local checkout paths](../CORE/SOURCE_OF_TRUTH.md#local-checkout-paths). Stop if a lookup fails.
+
 Triage for post-edit runtime parity in persistent-worker PHP runtimes.
 
 Related invariant: `KNOWLEDGE/INVARIANTS.md` -> `Persistent-Worker Reload Parity`.
@@ -16,7 +18,7 @@ Run from the infra repository root. Load both Compose interpolation files; the
 infra-specific file alone is incomplete:
 
 ```
-cd /Users/apache/techbizz/bazzarify/infra
+cd "$INFRA"
 docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec frankenphp php artisan octane:reload
 ```
 

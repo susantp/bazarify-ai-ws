@@ -17,7 +17,7 @@ Duplicated rule paragraphs drift. Each rule class has one home (directives one-l
 
 ## Why Sibling Paths Are Frozen Here Once
 
-Agents repeatedly guessed `bazzarify-docker` as “the backend” or omitted `backend` from sibling enumerations. The absolute path table in `CORE/SOURCE_OF_TRUTH.md` is the only authored identity. Do not relocate those strings unless the organization actually moves repositories.
+Agents repeatedly guessed `bazzarify-docker` as “the backend” or omitted `backend` from sibling enumerations. The table in `CORE/SOURCE_OF_TRUTH.md` owns identity. The workspace resolver maps each key to a local checkout.
 
 ## Why Verification Gate Exists
 

@@ -4,45 +4,19 @@
 from __future__ import annotations
 
 import argparse
-import configparser
+import subprocess
 import json
 import os
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
+
+import workspace
 
 
 SESSION_SOURCES = {
     "codex": {"startup", "resume", "clear", "compact"},
     "claude": {"startup", "resume", "clear", "compact", "fork"},
 }
-
-
-def _normalize_remote(value: str) -> str:
-    value = value.strip()
-    if value.startswith("git@") and ":" in value:
-        host_path = value.split("@", 1)[1].replace(":", "/", 1)
-    else:
-        parsed = urlsplit(value)
-        host_path = (parsed.netloc + parsed.path) if parsed.scheme else value
-    return host_path.strip("/").removesuffix(".git").lower()
-
-
-def _source_of_truth_rows(brain_root: Path) -> list[tuple[str, Path, str]]:
-    source = brain_root / "CORE" / "SOURCE_OF_TRUTH.md"
-    if not source.is_file():
-        return []
-    rows: list[tuple[str, Path, str]] = []
-    for line in source.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [cell.strip().strip("`") for cell in line.strip().strip("|").split("|")]
-        if len(cells) < 3 or not cells[1].startswith("/"):
-            continue
-        role, path, remote = cells[0], Path(cells[1]), cells[2]
-        if role and remote and not set(role) <= {"-", " "}:
-            rows.append((role, path, remote))
-    return rows
 
 
 def _git_root(path: Path) -> Path | None:
@@ -53,39 +27,6 @@ def _git_root(path: Path) -> Path | None:
         if (candidate / ".git").exists():
             return candidate
     return None
-
-
-def _origin_remote(repo_root: Path) -> str:
-    dot_git = repo_root / ".git"
-    if dot_git.is_dir():
-        git_dir = dot_git
-    elif dot_git.is_file():
-        first = dot_git.read_text(encoding="utf-8").strip()
-        if not first.lower().startswith("gitdir:"):
-            return ""
-        git_dir = Path(first.split(":", 1)[1].strip())
-        if not git_dir.is_absolute():
-            git_dir = (repo_root / git_dir).resolve()
-        common_file = git_dir / "commondir"
-        if common_file.is_file():
-            common = Path(common_file.read_text(encoding="utf-8").strip())
-            if not common.is_absolute():
-                common = (git_dir / common).resolve()
-            git_dir = common
-    else:
-        return ""
-    config_path = git_dir / "config"
-    if not config_path.is_file():
-        return ""
-    config = configparser.ConfigParser(interpolation=None)
-    try:
-        config.read(config_path, encoding="utf-8")
-        for section in config.sections():
-            if section.lower() == 'remote "origin"':
-                return config.get(section, "url", fallback="")
-    except (OSError, configparser.Error):
-        return ""
-    return ""
 
 
 def _candidate_paths(event: dict) -> list[Path]:
@@ -115,75 +56,61 @@ def _candidate_paths(event: dict) -> list[Path]:
 
 
 def _find_brain_root(paths: list[Path], configured: str | None) -> Path | None:
-    for path in paths:
-        for candidate in (path, *path.parents):
-            if (candidate / "AGENTS.md").is_file() and (
-                candidate / "CORE" / "SOURCE_OF_TRUTH.md"
-            ).is_file():
-                return candidate
-            nested = candidate / "brain"
-            if (nested / "AGENTS.md").is_file() and (
-                nested / "CORE" / "SOURCE_OF_TRUTH.md"
-            ).is_file():
-                return nested
+    def valid(candidate):
+        return all((candidate / file).is_file() for file in (
+            "AGENTS.md", "CORE/SOURCE_OF_TRUTH.md", "workspace.json"
+        ))
+
     if configured:
         candidate = Path(configured).expanduser().resolve()
-        if (candidate / "AGENTS.md").is_file() and (
-            candidate / "CORE" / "SOURCE_OF_TRUTH.md"
-        ).is_file():
-            return candidate
-    return None
-
-
-def _path_role(path: Path, rows: list[tuple[str, Path, str]]) -> str | None:
-    for role, known_path, _ in rows:
-        try:
-            path.relative_to(known_path)
-            return role
-        except ValueError:
-            continue
-    return None
-
-
-def _identify_bazarify(
-    event: dict, brain_root: Path | None, paths: list[Path]
-) -> str | None:
-    if brain_root is None:
-        return None
-    rows = _source_of_truth_rows(brain_root)
-    if not rows:
-        return None
-    normalized_remotes = {
-        _normalize_remote(remote): role for role, _, remote in rows
-    }
-
+        return candidate if valid(candidate) else None
     for path in paths:
-        for candidate in (path, *path.parents):
-            if candidate == brain_root:
-                return "brain"
-            role = _path_role(candidate, rows)
-            if role:
-                return role
-        root = _git_root(path)
-        if root:
-            if root == brain_root:
-                return "brain"
-            role = _path_role(root, rows)
-            if role:
-                return role
-            remote = _normalize_remote(_origin_remote(root))
-            if remote and remote in normalized_remotes:
-                return normalized_remotes[remote]
+        for parent in (path, *path.parents):
+            for candidate in (parent, parent / "brain", parent / "bazarify-ai-ws"):
+                if valid(candidate):
+                    return candidate.resolve()
+    installed = Path(__file__).resolve().parents[1]
+    return installed if valid(installed) else None
 
-        for candidate in (path, *path.parents):
-            nested_brain = candidate / "brain"
-            if (
-                nested_brain == brain_root
-                and (nested_brain / "CORE" / "SOURCE_OF_TRUTH.md").is_file()
-            ):
-                return "workspace"
 
-    return None
+def _bootstrap(brain_root, paths):
+    """Bind the active checkout and inventory to the same verification results."""
+    root, repos = workspace.load(brain_root)
+    statuses = {key: repo.status() for key, repo in repos.items()}
+    if statuses["brain"] != "ok":
+        return None, ""
+
+    role = None
+    for path in paths:
+        checkout = _git_root(path)
+        if path == root and checkout is None:
+            role = "workspace"
+            break
+        for key, repo in repos.items():
+            if path.is_relative_to(repo.path):
+                if statuses[key] != "ok":
+                    role = f"BLOCKED ({key})"
+                elif checkout == repo.path:
+                    role = repo.role
+                break
+        if role or checkout:
+            break
+    if not role:
+        return None, ""
+
+    lines = [
+        "All Bazarify AI sessions must start in bazarify-ai-ws (brain). "
+        "If opened elsewhere, stop and reopen the brain project. "
+        "Use only configured repositories marked ok. Before searching or editing, "
+        "recheck the target from the brain with python3 scripts/workspace.py <key>. "
+        "If unavailable or mismatched, stop that part of the task and report the "
+        "key, configured path and status. Never search for or substitute another checkout.",
+        f"Workspace root: {root}",
+    ]
+    for key, repo in repos.items():
+        path = repo.path.relative_to(root) if repo.path.is_relative_to(root) else repo.path
+        lines.append(f"{key} [{statuses[key]}] {path}")
+    return role, "\n".join(lines)
 
 
 def _context_text(host: str, event: dict, brain_root: Path, repo_role: str) -> str | None:
@@ -294,10 +221,13 @@ def build_hook_output(
     event: dict,
     brain_root: str,
     repo_role: str | None,
+    inventory: str = "",
 ) -> str | None:
     if not repo_role:
         return None
     context = _context_text(host, event, Path(brain_root), repo_role)
+    if context and inventory and event.get("hook_event_name") != "preCompact":
+        context = inventory + "\n" + context
     return _format_output(host, event, context)
 
 
@@ -314,10 +244,15 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(event, dict):
         return 0
 
-    paths = _candidate_paths(event)
-    brain_root = _find_brain_root(paths, args.brain_root)
-    repo_role = _identify_bazarify(event, brain_root, paths)
-    output = build_hook_output(args.host, event, str(brain_root or ""), repo_role)
+    try:
+        paths = _candidate_paths(event)
+        brain_root = _find_brain_root(paths, args.brain_root)
+        if brain_root is None:
+            return 0
+        repo_role, inventory = _bootstrap(brain_root, paths)
+    except (ValueError, OSError, RuntimeError, subprocess.SubprocessError):
+        return 0
+    output = build_hook_output(args.host, event, str(brain_root), repo_role, inventory)
     if output:
         sys.stdout.write(output)
         sys.stdout.write("\n")

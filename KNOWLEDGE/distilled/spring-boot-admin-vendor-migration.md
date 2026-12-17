@@ -89,21 +89,21 @@ Bazarify can migrate to Spring Boot incrementally, but the safe transition shape
 
 ## Current Bazarify Anchors
 - Laravel auth/runtime authority:
-  - `/Users/apache/techbizz/bazzarify/src/backend/composer.json`
-  - `/Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml`
-  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/AuthManagement/**`
+  - `$BACKEND/composer.json`
+  - `$INFRA/docker-compose-dev.yaml`
+  - `$BACKEND/Modules/AuthManagement/**`
 - Vendor/admin route surfaces:
-  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/routes/v1/api.php`
-  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/routes/api.php`
+  - `$BACKEND/Modules/Vendor/routes/v1/api.php`
+  - `$BACKEND/Modules/ProductManagement/routes/api.php`
 - Canonical contract envelope:
-  - `/Users/apache/techbizz/bazzarify/src/backend/app/DTOs/ResponseDTO.php`
-  - `/Users/apache/techbizz/bazzarify/src/backend/Modules/Core/app/Traits/JsonResponseHandler.php`
+  - `$BACKEND/app/DTOs/ResponseDTO.php`
+  - `$BACKEND/Modules/Core/app/Traits/JsonResponseHandler.php`
 - Vendor frontend auth boundary:
-  - `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/core/lib/utils.axios.ts`
+  - `$VENDOR/src/modules/core/lib/utils.axios.ts`
 - Ownership invariants:
-  - `/Users/apache/techbizz/bazzarify/brain/KNOWLEDGE/distilled/vendor-store-and-product-ownership.md`
-  - `/Users/apache/techbizz/bazzarify/brain/KNOWLEDGE/distilled/api-contracts-and-canonicalization.md`
-  - `/Users/apache/techbizz/bazzarify/brain/KNOWLEDGE/distilled/auth-and-session-lifecycle.md`
+  - `$BRAIN/KNOWLEDGE/distilled/vendor-store-and-product-ownership.md`
+  - `$BRAIN/KNOWLEDGE/distilled/api-contracts-and-canonicalization.md`
+  - `$BRAIN/KNOWLEDGE/distilled/auth-and-session-lifecycle.md`
 
 ## Source References
 - `REPORTS/TASK-spring-boot-admin-vendor-migration-baseline-analysis.md`

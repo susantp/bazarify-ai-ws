@@ -1,0 +1,11 @@
+{
+  "workspaceRoot": "..",
+  "repositories": {
+    "brain": ".",
+    "infra": "infra",
+    "backend": "src/backend",
+    "vendor": "src/vendor",
+    "consumer": "src/consumer",
+    "mobile": "src/mobile"
+  }
+}

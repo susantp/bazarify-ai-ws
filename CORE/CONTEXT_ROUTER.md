@@ -8,7 +8,7 @@ Agents must not blindly read the whole brain. After loading the mandatory kernel
 2. Load only the matching route-map file (and named expansions).
 3. Expand only when evidence requires it. Record expansions in the task report.
 
-Sibling absolute paths are frozen in `CORE/SOURCE_OF_TRUTH.md`. Never invent alternatives.
+Read `CORE/SOURCE_OF_TRUTH.md` for roles and origins. Resolve local roots with `python3 scripts/workspace.py <key>` from the AI checkout. Never guess paths.
 
 ---
 

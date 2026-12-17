@@ -4,11 +4,15 @@ This repository is the operational brain for the Bazarify ecosystem. Extend it i
 
 ---
 
+## Mandatory AI entry point
+
+Start all Bazarify AI work in the `bazarify-ai-ws` checkout (also called `brain`). Open this checkout as the AI project. If the session started in the parent directory or a sibling, stop and reopen the AI checkout before proceeding. Run scoped commands, tests and Git operations in verified siblings as needed.
+
 ## Repository Layout
 
 ```text
-bazzarify/               ← single local project root
-├── brain/                ← AI bootstrap, governance, memory (THIS REPO)
+<workspace>/             ← default parent, any name
+├── bazarify-ai-ws/       ← AI bootstrap (also brain/), governance, memory (THIS REPO)
 ├── infra/                ← Compose/infra repository
 └── src/
     ├── backend/          ← Laravel API repository
@@ -17,7 +21,7 @@ bazzarify/               ← single local project root
     └── mobile/            ← Expo mobile repository
 ```
 
-Exact absolute paths and remotes: `CORE/SOURCE_OF_TRUTH.md` only. Never invent paths.
+Read `CORE/SOURCE_OF_TRUTH.md` for roles and origins. Resolve local roots with `python3 scripts/workspace.py <key>` from the AI checkout. Never guess paths. Before searching or editing a sibling, recheck its key with the resolver. If verification fails, stop work on that sibling and report the key, configured path and failure. Never scan for alternatives or use another checkout based on its name or origin.
 
 Do not add durable planning artifacts or tool-shadow dirs (`.cursor/`, `.ai/`, `.tmp/`) here.
 

@@ -2,33 +2,43 @@
 
 Canonical authorities for sibling identity and conflict resolution.
 
-**Authorship of sibling roots:** the table below is the only place that *authors* sibling absolute paths, remotes, and roles. Other files must not invent alternate roots or duplicate this full table.
+## Local checkout paths
 
-**Citation:** route maps, `MAP/behavior-map.md`, and runbooks may *cite* the exact absolute strings from this table for code anchors and commands. Prefer naming the sibling key (`backend`, `bazzarify-vendor`, …) plus a pointer here when a narrative reference is enough.
+The sibling table below owns repository roles and Git origins. Its second column maps each role to a key in `workspace.json`. Run `python3 scripts/workspace.py` from the AI checkout to list resolved paths and status. Pass a key such as `backend` to print only a verified Git root. Missing checkouts and mismatched origins fail individual lookups. Never substitute a guessed directory.
 
-**Portability:** these absolute paths are operator-machine identity for the Bazarify workspace. They are intentionally not relative. A checkout on another machine may not contain those paths; do not “fix” them to the local clone path unless the organization relocates the sibling table.
+The checkout containing the resolver is always `brain`, regardless of its folder name. `workspaceRoot` is relative to that checkout and defaults to its parent. All other repository paths are relative to the workspace root. Absolute paths and `~` are supported. An optional ignored `workspace.local.json` beside the defaults overrides only supplied keys, for example:
+
+```json
+{"repositories": {"backend": "../../other-projects/ecommerce"}}
+```
+
+Use Python 3.9+ and Git. In documentation, `$BACKEND`, `$INFRA`, `$BRAIN`, `$MOBILE`, `$VENDOR` and `$CONSUMER` mean verified roots. Before running shell examples, set only the needed variables from the AI checkout. Stop on any failed lookup.
+
+```sh
+INFRA="$(python3 scripts/workspace.py infra)" && cd "$INFRA"
+```
 
 ## Sibling Repository Layout
 
 Canonical authority for sibling git repositories. Agents must NOT infer sibling locations from repo-name guessing.
 
-The backend is its own Git repository under the workspace `src/` tree; it is not part of the infra repository. Infra and backend remain independent Git roots with independent remotes, branches, and histories. When the term `backend` is used anywhere, it refers to the `backend` sibling below, not to `bazzarify-docker`. Any enumeration of all siblings MUST include the backend as a peer with the others.
+The backend is its own Git repository at the `backend` key; it is not part of the infra repository. Infra and backend remain independent Git roots with independent remotes, branches, and histories. When the term `backend` is used anywhere, it refers to the `backend` sibling below, not to `bazzarify-docker`. Any enumeration of all siblings MUST include the backend as a peer with the others.
 
-| Sibling (git root) | Absolute path | Remote | Role |
+| Sibling (git root) | Workspace key | Remote | Role |
 | --- | --- | --- | --- |
-| `brain` | `/Users/apache/techbizz/bazzarify/brain` | `git@github.com:susantp/bazarify-ai-ws.git` | Operational Brain: governance, durable architecture knowledge, active context, runbooks, and reports for the Bazarify workspace. |
-| `backend` | `/Users/apache/techbizz/bazzarify/src/backend` | `git@github.com:susantp/ecommerce.git` | Laravel/PHP backend serving both vendor and admin API surfaces. Stack: PHP 8.5+, Laravel 13.x, Laravel Octane 2.x on FrankenPHP. Modules under `Modules/*`, DTOs under `app/DTOs/*`, bootstrap at `bootstrap/app.php`. This is THE backend repo; no other sibling is the backend. |
-| `bazzarify-docker` | `/Users/apache/techbizz/bazzarify/infra` | `git@github.com:techbizz-nepal/deployment.git` | Docker orchestration / compose repo. Owns the active Compose file and infra configs. Touching `bazzarify-docker` is infra work, never backend application work. |
-| `bazzarify-vendor` | `/Users/apache/techbizz/bazzarify/src/vendor` | `git@github.com:susantp/bazzarify-vendor.git` | Vendor portal. Stack: Next.js 16.x (App Router) / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x. |
-| `bazzarify-consumer` | `/Users/apache/techbizz/bazzarify/src/consumer` | `git@github.com:susantp/bazzarify-consumer.git` | Consumer proxy/BFF and response-schema boundary for the native buyer app. Stack: Next.js 16.3.1 / React 19.2.8 / TypeScript 7.0.2 / Zod 4.4.3 / Tailwind 4.3.3. Proxies to `backend`; it is NOT the backend or the primary buyer UI. |
-| `bazzarify-app` | `/Users/apache/techbizz/bazzarify/src/mobile` | `git@github.com:susantp/bazzarify-app.git` | Consumer mobile app. Stack: Expo SDK 57.x / React Native 0.86.x / React 19.2.x / TypeScript 6.x / Zod 4.x + native Kotlin/Swift modules. |
+| `brain` | `brain` | `git@github.com:susantp/bazarify-ai-ws.git` | Operational Brain: governance, durable architecture knowledge, active context, runbooks, and reports for the Bazarify workspace. |
+| `backend` | `backend` | `git@github.com:susantp/ecommerce.git` | Laravel/PHP backend serving both vendor and admin API surfaces. Stack: PHP 8.5+, Laravel 13.x, Laravel Octane 2.x on FrankenPHP. Modules under `Modules/*`, DTOs under `app/DTOs/*`, bootstrap at `bootstrap/app.php`. This is THE backend repo; no other sibling is the backend. |
+| `bazzarify-docker` | `infra` | `git@github.com:techbizz-nepal/deployment.git` | Docker orchestration / compose repo. Owns the active Compose file and infra configs. Touching `bazzarify-docker` is infra work, never backend application work. |
+| `bazzarify-vendor` | `vendor` | `git@github.com:susantp/bazzarify-vendor.git` | Vendor portal. Stack: Next.js 16.x (App Router) / React 19.x / TypeScript 6.x / Zod 4.x / Tailwind 4.x. |
+| `bazzarify-consumer` | `consumer` | `git@github.com:susantp/bazzarify-consumer.git` | Consumer proxy/BFF and response-schema boundary for the native buyer app. Stack: Next.js 16.3.1 / React 19.2.8 / TypeScript 7.0.2 / Zod 4.4.3 / Tailwind 4.3.3. Proxies to `backend`; it is NOT the backend or the primary buyer UI. |
+| `bazzarify-app` | `mobile` | `git@github.com:susantp/bazzarify-app.git` | Consumer mobile app. Stack: Expo SDK 57.x / React Native 0.86.x / React 19.2.x / TypeScript 6.x / Zod 4.x + native Kotlin/Swift modules. |
 
 Rules for use:
-- "Backend" always means the `backend` sibling above (`/Users/apache/techbizz/bazzarify/src/backend`, remote `susantp/ecommerce.git`), never `bazzarify-docker`.
+- "Backend" always means the `backend` sibling above (`$BACKEND`, remote `susantp/ecommerce.git`), never `bazzarify-docker`.
 - Any list of siblings (enumerations in invariants, skills, runbooks, change-log entries) MUST include `backend` alongside `bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, and `bazzarify-docker`. Omitting `backend` from such a list is a brain defect.
-- Git operations (`git status`, `git log`, commits, hooks, `core.hooksPath`) for backend work target the `backend` repo at `/Users/apache/techbizz/bazzarify/src/backend`, not `bazzarify-docker`. The two repos have independent branches and remotes.
-- Runtime command execution starts from the infra sibling root and loads both Compose interpolation files in order: `cd /Users/apache/techbizz/bazzarify/infra && docker compose --env-file .env --env-file env/.infra/.env -f <compose-file> <command> [service...]`. The root `.env` supplies the stack configuration; `env/.infra/.env` supplies infra overrides. The latter is incomplete by itself. Inspect the active Compose file for branch-specific service names before execution.
-- Adding a new sibling requires updating this table in the same change that introduces the reference.
+- Git operations (`git status`, `git log`, commits, hooks, `core.hooksPath`) for backend work target the `backend` repo at `$BACKEND`, not `bazzarify-docker`. The two repos have independent branches and remotes.
+- Runtime command execution starts from the infra sibling root and loads both Compose interpolation files in order: `cd "$INFRA" && docker compose --env-file .env --env-file env/.infra/.env -f <compose-file> <command> [service...]`. The root `.env` supplies the stack configuration; `env/.infra/.env` supplies infra overrides. The latter is incomplete by itself. Inspect the active Compose file for branch-specific service names before execution.
+- Adding a new sibling requires updating this table and workspace.json in the same change that introduces the reference.
 
 ## Workspace layout migration
 

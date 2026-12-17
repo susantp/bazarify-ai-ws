@@ -1,6 +1,6 @@
 # Route Map — Mobile
 
-Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify/src/mobile`  )
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (resolved root: `$MOBILE`  )
 See `CORE/SOURCE_OF_TRUTH.md`.
 
 ## Load When
@@ -19,7 +19,7 @@ Expo / React Native consumer app, Expo Router, native modules, mobile data fetch
 
 ## Code Anchors
 
-- Axios / token: `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/utils/axios.ts`
+- Axios / token: `$MOBILE/modules/core/utils/axios.ts`
 - Prefer MAP sections for additional mobile anchors as tasks expand
 
 ## Communication Graph

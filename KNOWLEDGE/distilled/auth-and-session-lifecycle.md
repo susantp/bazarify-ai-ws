@@ -29,16 +29,16 @@ Authentication is a cross-repository lifecycle, not a single-screen event. Stabl
 
 ## Implementation Anchors
 - Mobile auth transition authority:
-  - `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/components/AuthTransitionResolver.tsx`
+  - `$MOBILE/modules/auth/components/AuthTransitionResolver.tsx`
 - Mobile centralized auth state:
-  - `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/atoms/authStatusAtom.ts`
-  - `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/providers/coreProviders.tsx`
+  - `$MOBILE/modules/auth/atoms/authStatusAtom.ts`
+  - `$MOBILE/modules/core/providers/coreProviders.tsx`
 - OAuth transport normalization:
-  - `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/transport/normalizeOAuthCallback.ts`
-  - `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/domain/AuthCompletionEvent.ts`
+  - `$MOBILE/modules/auth/transport/normalizeOAuthCallback.ts`
+  - `$MOBILE/modules/auth/domain/AuthCompletionEvent.ts`
 - Consumer OAuth callback boundary:
-  - `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/auth/callback/route.ts`
-  - `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/auth/redirect/route.ts`
+  - `$CONSUMER/src/app/api/v1/auth/callback/route.ts`
+  - `$CONSUMER/src/app/api/v1/auth/redirect/route.ts`
 
 ## Source References
 - `MEMORY/behavioral-inconsistencies/auth-bootstrap-deadlock.md`

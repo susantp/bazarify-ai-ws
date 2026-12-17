@@ -1,5 +1,7 @@
 # Backend Tests Runbook
 
+Set the shell variables used below from the AI checkout as described in [Local checkout paths](../CORE/SOURCE_OF_TRUTH.md#local-checkout-paths). Stop if a lookup fails.
+
 ## Canonical command
 
 Run PHP commands through the FrankenPHP service controlled by the infra
@@ -7,7 +9,7 @@ repository. Start from the infra root and load both interpolation files; the
 infra-specific file alone is incomplete.
 
 ```bash
-cd /Users/apache/techbizz/bazzarify/infra
+cd "$INFRA"
 docker compose --env-file .env --env-file env/.infra/.env -f docker-compose-dev.yaml exec frankenphp php artisan test -vvv
 ```
 

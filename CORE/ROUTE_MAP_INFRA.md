@@ -1,6 +1,6 @@
 # Route Map — Infra
 
-Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify/infra`  )
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (resolved root: `$INFRA`  )
 See `CORE/SOURCE_OF_TRUTH.md`. Infra only — never treat this repo as the Laravel backend.
 
 ## Load When
@@ -18,14 +18,14 @@ Docker Compose service operations, infra configs, nesting layout questions, and 
 
 ## Code / Config Anchors
 
-- Compose: `/Users/apache/techbizz/bazzarify/infra/docker-compose.yaml`
-- Compose interpolation files: `/Users/apache/techbizz/bazzarify/infra/.env` and `/Users/apache/techbizz/bazzarify/infra/env/.infra/.env`
-- Backend working tree (separate Git root): `/Users/apache/techbizz/bazzarify/src/backend`
+- Compose: `$INFRA/docker-compose.yaml`
+- Compose interpolation files: `$INFRA/.env` and `$INFRA/env/.infra/.env`
+- Backend working tree (separate Git root): `$BACKEND`
 
 ## Production / full-stack runtime pattern
 
 ```bash
-cd /Users/apache/techbizz/bazzarify/infra
+cd "$INFRA"
 docker compose --env-file .env --env-file env/.infra/.env -f docker-compose.yaml <command> [service...]
 ```
 

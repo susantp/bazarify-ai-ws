@@ -25,13 +25,13 @@ its declared script. Port overrides are passed through the script; do not
 replace the script with a hand-written `next dev`, `bunx next dev`, or another
 custom server command.
 
-From `/Users/apache/techbizz/bazzarify/src/vendor`:
+From `$VENDOR`:
 
 ```bash
 bun run dev -- --port 3001
 ```
 
-From `/Users/apache/techbizz/bazzarify/src/consumer`:
+From `$CONSUMER`:
 
 ```bash
 bun run dev -- --port 3000
@@ -72,7 +72,7 @@ For local native checks:
 
 1. Start the consumer BFF on `3000` before launching the app.
 2. Use the declared mobile scripts from
-   `/Users/apache/techbizz/bazzarify/src/mobile/package.json`:
+   `$MOBILE/package.json`:
 
    ```bash
    bun run start
@@ -132,7 +132,7 @@ that requires the user, request the specific action once.
 Use the existing Android QA emulator and Metro even when macOS is locked.
 Run ADB from the host using its absolute SDK path. Request host escalation if
 the managed shell cannot reach the ADB server. The current SDK is at
-`/Users/apache/Library/Android/sdk`.
+`~/Library/Android/sdk`.
 
 ```sh
 android_sdk="${ANDROID_HOME:-$HOME/Library/Android/sdk}"

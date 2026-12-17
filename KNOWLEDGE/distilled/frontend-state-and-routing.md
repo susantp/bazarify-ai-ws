@@ -27,15 +27,15 @@ Frontend correctness depends on structural ownership, not reactive patching. UI 
 
 ## Implementation Anchors
 - Mobile route-group structure:
-  - `/Users/apache/techbizz/bazzarify/src/mobile/app/(guest)/_layout.tsx`
-  - `/Users/apache/techbizz/bazzarify/src/mobile/app/(public)/(tabs)/_layout.tsx`
-  - `/Users/apache/techbizz/bazzarify/src/mobile/app/(private)/(tabs)/_layout.tsx`
+  - `$MOBILE/app/(guest)/_layout.tsx`
+  - `$MOBILE/app/(public)/(tabs)/_layout.tsx`
+  - `$MOBILE/app/(private)/(tabs)/_layout.tsx`
 - Mobile runtime auth-driven components:
-  - `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/components/ProductPageBottomView.tsx`
-  - `/Users/apache/techbizz/bazzarify/src/mobile/modules/user/components/DeliveryAddressPicker.tsx`
+  - `$MOBILE/modules/core/components/ProductPageBottomView.tsx`
+  - `$MOBILE/modules/user/components/DeliveryAddressPicker.tsx`
 - Vendor hydration-safe UI boundary:
-  - `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/core/components/client/CookieConsentBanner.tsx`
-  - `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`
+  - `$VENDOR/src/modules/core/components/client/CookieConsentBanner.tsx`
+  - `$VENDOR/src/modules/vendor/domain/requireVendorStoreGuard.ts`
 
 ## Source References
 - `MEMORY/behavioral-inconsistencies/address-create-redirect-to-profile-from-cart-flow.md`

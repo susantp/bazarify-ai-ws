@@ -39,7 +39,7 @@ Audit steps for a new binary endpoint:
 - For each, open `handle()` and confirm the new path OR MIME is covered.
 - Reproduce via `curl -H 'Accept: application/zip'` (or target MIME) and confirm first 4 bytes match the target magic.
 
-Current Accept-gating middleware: `backend/Modules/AuthManagement/Http/Middleware/EnsureAcceptJson` (rooted at the `backend` sibling; absolute `/Users/apache/techbizz/bazzarify/src/backend/Modules/AuthManagement/Http/Middleware/EnsureAcceptJson`).
+Current Accept-gating middleware: `backend/Modules/AuthManagement/Http/Middleware/EnsureAcceptJson` (rooted at the `backend` sibling; absolute `$BACKEND/Modules/AuthManagement/Http/Middleware/EnsureAcceptJson`).
 
 ## Response Discipline Under Octane
 

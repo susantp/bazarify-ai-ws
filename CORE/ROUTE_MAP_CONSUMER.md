@@ -1,6 +1,6 @@
 # Route Map — Consumer
 
-Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify/src/consumer`  )
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (resolved root: `$CONSUMER`  )
 See `CORE/SOURCE_OF_TRUTH.md`. This sibling is a **proxy/BFF**, not the backend.
 
 ## Load When
@@ -22,12 +22,12 @@ target.
 
 ## Code Anchors
 
-- Auth API: `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/auth/**`
-- Consumer API: `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/consumers/**`
-- Axios util: `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/utils/axios.util.ts`
-- Schemas: `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/schemas/**`
-- Envelope helpers: `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/utils/jsonResponse.utils.ts`
-- ApiResponseSchema: `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/schemas/ApiResponseSchema.ts`
+- Auth API: `$CONSUMER/src/app/api/v1/auth/**`
+- Consumer API: `$CONSUMER/src/app/api/v1/consumers/**`
+- Axios util: `$CONSUMER/src/modules/core/utils/axios.util.ts`
+- Schemas: `$CONSUMER/src/modules/core/schemas/**`
+- Envelope helpers: `$CONSUMER/src/modules/core/utils/jsonResponse.utils.ts`
+- ApiResponseSchema: `$CONSUMER/src/modules/core/schemas/ApiResponseSchema.ts`
 
 ## Communication Graph
 

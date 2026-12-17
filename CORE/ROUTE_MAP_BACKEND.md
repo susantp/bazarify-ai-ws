@@ -1,6 +1,6 @@
 # Route Map — Backend
 
-Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (authored absolute path: `/Users/apache/techbizz/bazzarify/src/backend`)
+Sibling key / root: see `CORE/SOURCE_OF_TRUTH.md` (resolved root: `$BACKEND`)
 Remote: `git@github.com:susantp/ecommerce.git`  
 See `CORE/SOURCE_OF_TRUTH.md`. Git ops target this root, not `bazzarify-docker`.
 
@@ -19,12 +19,12 @@ Laravel/PHP API work, Modules, DTOs, Octane/FrankenPHP app code, backend tests, 
 
 ## Code Anchors
 
-- Bootstrap: `/Users/apache/techbizz/bazzarify/src/backend/bootstrap/app.php`
-- Modules: `/Users/apache/techbizz/bazzarify/src/backend/Modules/*`
-- DTOs: `/Users/apache/techbizz/bazzarify/src/backend/app/DTOs/*`
-- Envelope traits: `/Users/apache/techbizz/bazzarify/src/backend/Modules/Core/app/Traits/JsonResponseHandler.php`
-- Auth module: `/Users/apache/techbizz/bazzarify/src/backend/Modules/AuthManagement/**`
-- Route providers: `/Users/apache/techbizz/bazzarify/src/backend/Modules/*/app/Providers/RouteServiceProvider.php`
+- Bootstrap: `$BACKEND/bootstrap/app.php`
+- Modules: `$BACKEND/Modules/*`
+- DTOs: `$BACKEND/app/DTOs/*`
+- Envelope traits: `$BACKEND/Modules/Core/app/Traits/JsonResponseHandler.php`
+- Auth module: `$BACKEND/Modules/AuthManagement/**`
+- Route providers: `$BACKEND/Modules/*/app/Providers/RouteServiceProvider.php`
 
 ## Runtime (not git)
 

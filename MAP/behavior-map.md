@@ -1,4 +1,4 @@
-Workspace path authority: `CORE/SOURCE_OF_TRUTH.md`. Current repositories live under `/Users/apache/techbizz/bazzarify`; historical evidence may retain the old roots and is not an operational path authority. See `REPORTS/TASK-workspace-layout-migration-implementation.md` for the migration checkpoint and rollback mapping.
+Workspace path authority: `CORE/SOURCE_OF_TRUTH.md`. Resolve local roots with `python3 scripts/workspace.py <key>`; historical evidence may retain the old roots and is not an operational path authority. See `REPORTS/TASK-workspace-layout-migration-implementation.md` for the migration checkpoint and rollback mapping.
 
 # Behavior Map
 
@@ -8,13 +8,13 @@ Last merged: 2026-04-24 (absorbed `MEMORY/behavior-anchors.md`; shape retained a
 ## Auth Boundary Behavior
 
 Mapped files / patterns:
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/utils/axios.ts`
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/auth/**`
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/utils/axios.util.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/core/lib/utils.session.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/core/lib/utils.axios.ts`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/AuthManagement/**`
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/auth/user/route.ts`
+- `$MOBILE/modules/core/utils/axios.ts`
+- `$CONSUMER/src/app/api/v1/auth/**`
+- `$CONSUMER/src/modules/core/utils/axios.util.ts`
+- `$VENDOR/src/modules/core/lib/utils.session.ts`
+- `$VENDOR/src/modules/core/lib/utils.axios.ts`
+- `$BACKEND/Modules/AuthManagement/**`
+- `$CONSUMER/src/app/api/v1/auth/user/route.ts`
 
 Behavior to verify:
 - Token source and propagation headers (Sanctum is authority).
@@ -30,10 +30,10 @@ Behavior to verify:
 ## Consumer Domain API Surface
 
 Mapped files / patterns:
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/consumers/**`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Consumer/routes/**`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Consumer/app/Http/**`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/routes/api.php`
+- `$CONSUMER/src/app/api/v1/consumers/**`
+- `$BACKEND/Modules/Consumer/routes/**`
+- `$BACKEND/Modules/Consumer/app/Http/**`
+- `$BACKEND/Modules/OrderManagement/routes/api.php`
 
 Behavior to verify:
 - Response payload shape for home / search / product / vendor / cart / order endpoints.
@@ -43,11 +43,11 @@ Behavior to verify:
 ## Tenant Store Commerce — Store Assignment and Order Attribution (2026-09-28)
 
 Mapped files / patterns:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/**`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Tenancy/**`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/**`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/auth/**`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/order.management/**`
+- `$BACKEND/Modules/Vendor/**`
+- `$BACKEND/Modules/Tenancy/**`
+- `$BACKEND/Modules/OrderManagement/**`
+- `$VENDOR/src/modules/auth/**`
+- `$VENDOR/src/modules/order.management/**`
 
 Behavior to preserve:
 - Tenant owns stores; `assigned_vendor_user_uuid` is the current vendor assignment authority and assignment events are audit history. Operator assignment remains a separate operator-to-store authority.
@@ -61,11 +61,11 @@ Evidence: `REPORTS/TASK-tenant-store-commerce-operations-implementation.md` and 
 ## Vendor / Admin API Surface
 
 Mapped files / patterns:
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/**/routes/**`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/**/actions/**`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/**`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Marketing/**`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/**`
+- `$VENDOR/src/modules/**/routes/**`
+- `$VENDOR/src/modules/**/actions/**`
+- `$BACKEND/Modules/ProductManagement/**`
+- `$BACKEND/Modules/Marketing/**`
+- `$BACKEND/Modules/Vendor/**`
 
 Behavior to verify:
 - Namespace / path alignment (`/product-management`, `/marketing`, `/order-management`, `/vendor`).
@@ -91,9 +91,9 @@ Must preserve:
   guarded reversible migration to `DEPRECATED_product_draft_reviews`.
 
 Implementation:
-- Backend ticket module: `/Users/apache/techbizz/bazzarify/src/backend/Modules/AdminWorkflow/**`
-- Product-draft adapter: `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Listeners/ProjectAdminTicketStatusToProductDraft.php`
-- Vendor queue/detail: `/Users/apache/techbizz/bazzarify/src/vendor/src/app/(auth)/products/reviews/**` and `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/admin/workflow/**`
+- Backend ticket module: `$BACKEND/Modules/AdminWorkflow/**`
+- Product-draft adapter: `$BACKEND/Modules/ProductManagement/app/Listeners/ProjectAdminTicketStatusToProductDraft.php`
+- Vendor queue/detail: `$VENDOR/src/app/(auth)/products/reviews/**` and `$VENDOR/src/modules/admin/workflow/**`
 
 Proof:
 - Backend commit `6b79e6e` and vendor commit `b107a91` are pushed on
@@ -122,10 +122,10 @@ Must preserve:
 
 Implementation:
 - Backend edit regression:
-  `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/tests/Feature/Http/Controllers/Product/ProductDraftControllerTest.php`
+  `$BACKEND/Modules/ProductManagement/tests/Feature/Http/Controllers/Product/ProductDraftControllerTest.php`
 - Vendor publication action/view:
-  `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/actions/product.ts`
-  and `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/components/client/product/ProductInspectionView.tsx`
+  `$VENDOR/src/modules/product.management/actions/product.ts`
+  and `$VENDOR/src/modules/product.management/components/client/product/ProductInspectionView.tsx`
 
 Proof:
 - Backend `d2303af`/`22f5f28` and vendor `bed070a` are pushed on
@@ -151,9 +151,9 @@ Proof:
 ## Product Image Storage and Serving
 
 Mapped files / patterns:
-- `/Users/apache/techbizz/bazzarify/src/backend/config/filesystems.php`
-- `/Users/apache/techbizz/bazzarify/infra/docker-compose-dev.yaml`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/ui/ImageUploader.tsx`
+- `$BACKEND/config/filesystems.php`
+- `$INFRA/docker-compose-dev.yaml`
+- `$VENDOR/src/modules/product.management/ui/ImageUploader.tsx`
 
 Behavior to verify:
 - `IMAGE_DRIVER` selects local versus remote image storage; local development uses local storage and production asset serving remains deployment-specific.
@@ -175,11 +175,11 @@ Must preserve:
 - Vendor session and admin user-detail payloads do not reintroduce removed category_count or top-level product_authoring_ready compatibility fields. Product-import target-store readiness is a separate contract.
 
 Implementation:
-- Backend state and transitions: /Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Models/VendorOnboarding.php and Modules/Vendor/app/Onboarding/Domain/States/*
-- Coordination and projection: /Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Services/VendorOnboardingCoordinator.php
-- Backfill: /Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Console/BackfillVendorOnboarding.php
-- Vendor guards and schemas: /Users/apache/techbizz/bazzarify/src/vendor/src/modules/vendor/domain/storeRequirementNavigation.ts and src/modules/vendor/domain/schemas/store.ts
-- Operational procedure: /Users/apache/techbizz/bazzarify/brain/RUNBOOKS/vendor-onboarding-state-machine.md
+- Backend state and transitions: $BACKEND/Modules/Vendor/app/Models/VendorOnboarding.php and Modules/Vendor/app/Onboarding/Domain/States/*
+- Coordination and projection: $BACKEND/Modules/Vendor/app/Services/VendorOnboardingCoordinator.php
+- Backfill: $BACKEND/Modules/Vendor/app/Console/BackfillVendorOnboarding.php
+- Vendor guards and schemas: $VENDOR/src/modules/vendor/domain/storeRequirementNavigation.ts and src/modules/vendor/domain/schemas/store.ts
+- Operational procedure: $BRAIN/RUNBOOKS/vendor-onboarding-state-machine.md
 
 Proof:
 - Backend branch commits a97a34e and 394b132; vendor branch commits 7e46ca6 and 65f011e.
@@ -199,19 +199,19 @@ Backend namespaces:
 - `/api/v1/vendor/*`
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/*/app/Providers/RouteServiceProvider.php`
+- `$BACKEND/Modules/*/app/Providers/RouteServiceProvider.php`
 
 ## Response Envelope And DTO Contract
 
 Mapped files / patterns:
-- `/Users/apache/techbizz/bazzarify/src/backend/app/DTOs/ResponseDTO.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/app/DTOs/DataDTO.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/app/DTOs/MetaDataDTO.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Core/app/Traits/JsonResponseHandler.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/app/Http/Middleware/MeasureExecutionTime.php`
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/schemas/**`
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/schemas/ApiResponseSchema.ts`
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/utils/jsonResponse.utils.ts`
+- `$BACKEND/app/DTOs/ResponseDTO.php`
+- `$BACKEND/app/DTOs/DataDTO.php`
+- `$BACKEND/app/DTOs/MetaDataDTO.php`
+- `$BACKEND/Modules/Core/app/Traits/JsonResponseHandler.php`
+- `$BACKEND/app/Http/Middleware/MeasureExecutionTime.php`
+- `$CONSUMER/src/modules/core/schemas/**`
+- `$CONSUMER/src/modules/core/schemas/ApiResponseSchema.ts`
+- `$CONSUMER/src/modules/core/utils/jsonResponse.utils.ts`
 
 Behavior to verify:
 - Canonical envelope shape: `data: { message, payload }`, `metaData: { error, executionTime, errorCode }`.
@@ -227,8 +227,8 @@ Behavior to verify:
 Business failure semantics originate from domain / application-owned error types. Controllers, exception handlers, BFF route handlers, fetch helpers, and other framework edges translate those errors into transport-native responses only. Framework-native exceptions may still represent infrastructure / runtime faults but do not own business semantics.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/brain/KNOWLEDGE/INVARIANTS.md`
-- `/Users/apache/techbizz/bazzarify/brain/GOVERNANCE.md`
+- `$BRAIN/KNOWLEDGE/INVARIANTS.md`
+- `$BRAIN/GOVERNANCE.md`
 
 ## Module-First Hierarchical Packaging (2026-04-09)
 
@@ -244,17 +244,17 @@ Preferred shape (language-appropriate equivalents in non-Java repos):
 - `modules/<feature>/infrastructure/persistence/bootstrap`
 
 Anchor files:
-- `/Users/apache/techbizz/bazarify-backend/src/main/java/com/techbizz/bazarify/modules/productmanagement/`
-- `/Users/apache/techbizz/bazzarify/brain/KNOWLEDGE/INVARIANTS.md`
+- legacy Spring Boot repository: `bazarify-backend/src/main/java/com/techbizz/bazarify/modules/productmanagement/`
+- `$BRAIN/KNOWLEDGE/INVARIANTS.md`
 
 ## Search-First Selection Surfaces (2026-04-09)
 
 Large authenticated selection surfaces load current selections first and fetch additional options incrementally. Do not preload large option universes into initial server render for local filtering. Discovery state (search results / paginated options) stays separate from selected-state ownership so chosen items remain visible across result pages.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/app/(auth)/settings/store-onboarding/page.tsx`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/vendor/components/client/StoreOnboardingManagement.tsx`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/vendor/domain/store-actions.ts`
+- `$VENDOR/src/app/(auth)/settings/store-onboarding/page.tsx`
+- `$VENDOR/src/modules/vendor/components/client/StoreOnboardingManagement.tsx`
+- `$VENDOR/src/modules/vendor/domain/store-actions.ts`
 
 ## Backend-Owned Toggle Explanation (2026-04-09)
 
@@ -266,8 +266,8 @@ Variant availability anchor:
 - A raw `Availability` switch alone is semantically incomplete.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/ui/VariantGrid.tsx`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Models/Variant.php`
+- `$VENDOR/src/modules/product.management/ui/VariantGrid.tsx`
+- `$BACKEND/Modules/ProductManagement/app/Models/Variant.php`
 
 ## Eloquent Column vs Appended Attribute (2026-04-12)
 
@@ -276,18 +276,18 @@ Eloquent model constants are not all physical columns. `COL_*` constants represe
 Canonical example: `Variant::ATTR_AVAILABLE_TO_SELL` is an accessor / appended attribute, not a `variants.available_to_sell` column; selecting it directly causes SQL errors on real databases.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Models/Variant.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Consumer/app/Services/ProductService.php`
+- `$BACKEND/Modules/ProductManagement/app/Models/Variant.php`
+- `$BACKEND/Modules/Consumer/app/Services/ProductService.php`
 
 ## Cross-Service Communication Graph
 
 Mapped files / patterns:
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/configs/app.ts`
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/**`
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/**/route.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/core/lib/redis.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/core/domain/actions/actionRedis.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/auth/data/lib/auth-lib.ts`
+- `$MOBILE/modules/core/configs/app.ts`
+- `$CONSUMER/src/app/api/v1/**`
+- `$CONSUMER/src/app/api/v1/**/route.ts`
+- `$VENDOR/src/modules/core/lib/redis.ts`
+- `$VENDOR/src/modules/core/domain/actions/actionRedis.ts`
+- `$VENDOR/src/modules/auth/data/lib/auth-lib.ts`
 
 Behavior to verify:
 - Graph remains `mobile -> consumer -> api` for consumer flows.
@@ -301,8 +301,8 @@ Behavior to verify:
 ## Drift-Sensitive Legacy Risks (Observed)
 
 Changes here require explicit behavioral verification:
-- Hardcoded bearer token default in consumer axios defaults: `/Users/apache/techbizz/bazzarify/src/consumer/src/modules/core/utils/axios.util.ts`
-- Local-environment credential override in backend credential login controller: `/Users/apache/techbizz/bazzarify/src/backend/Modules/AuthManagement/app/Http/Controllers/CredentialsLoginController.php`
+- Hardcoded bearer token default in consumer axios defaults: `$CONSUMER/src/modules/core/utils/axios.util.ts`
+- Local-environment credential override in backend credential login controller: `$BACKEND/Modules/AuthManagement/app/Http/Controllers/CredentialsLoginController.php`
 
 ## Cart Merge Identity Canonicalization (2026-02-16)
 
@@ -313,8 +313,8 @@ Cart line merge uses a canonical variant UUID extractor across accepted DTO shap
 Merge equality invariant in cart service: product UUID equality AND canonical variant UUID equality (null-safe).
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Services/Cart.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/tests/Unit/Services/CartMergeIdentityTest.php`
+- `$BACKEND/Modules/OrderManagement/app/Services/Cart.php`
+- `$BACKEND/Modules/OrderManagement/tests/Unit/Services/CartMergeIdentityTest.php`
 
 ## Delivery Destination Canonicalization (2026-02-17)
 
@@ -329,13 +329,13 @@ Persistence invariant:
 - Both identical at order creation time.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Data/Order/DeliveryDestinationData.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Services/Order/DeliveryDestinationNormalizer.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Consumer/app/Http/Requests/Order/PlaceOrderRequest.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Services/Order/Creator.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/app/Models/OrderAddress.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/tests/Unit/Services/DeliveryDestinationNormalizerTest.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/OrderManagement/tests/Unit/Services/CreatorDeliveryDestinationPersistenceTest.php`
+- `$BACKEND/Modules/OrderManagement/app/Data/Order/DeliveryDestinationData.php`
+- `$BACKEND/Modules/OrderManagement/app/Services/Order/DeliveryDestinationNormalizer.php`
+- `$BACKEND/Modules/Consumer/app/Http/Requests/Order/PlaceOrderRequest.php`
+- `$BACKEND/Modules/OrderManagement/app/Services/Order/Creator.php`
+- `$BACKEND/Modules/OrderManagement/app/Models/OrderAddress.php`
+- `$BACKEND/Modules/OrderManagement/tests/Unit/Services/DeliveryDestinationNormalizerTest.php`
+- `$BACKEND/Modules/OrderManagement/tests/Unit/Services/CreatorDeliveryDestinationPersistenceTest.php`
 
 ## Configurable Delivery, Checkout Fees and Saved Promises (2026-11-28)
 
@@ -347,17 +347,17 @@ Anchor files:
 ## Vendor Store Ownership And Product Scope (2026-02-22)
 
 Mapped files / patterns:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Models/Product.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/database/migrations/2025_04_03_093850_create_products_table.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Controllers/Category/CategoryController.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/database/migrations/2025_03_30_223624_create_categories_table.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Models/Store.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/actions/product.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/hooks/useCreateProduct.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/hooks/useUpdateProduct.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/vendor/domain/store-actions.ts`
+- `$BACKEND/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
+- `$BACKEND/Modules/ProductManagement/app/Models/Product.php`
+- `$BACKEND/Modules/ProductManagement/database/migrations/2025_04_03_093850_create_products_table.php`
+- `$BACKEND/Modules/ProductManagement/app/Http/Controllers/Category/CategoryController.php`
+- `$BACKEND/Modules/ProductManagement/database/migrations/2025_03_30_223624_create_categories_table.php`
+- `$BACKEND/Modules/Vendor/app/Models/Store.php`
+- `$BACKEND/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
+- `$VENDOR/src/modules/product.management/actions/product.ts`
+- `$VENDOR/src/modules/product.management/hooks/useCreateProduct.ts`
+- `$VENDOR/src/modules/product.management/hooks/useUpdateProduct.ts`
+- `$VENDOR/src/modules/vendor/domain/store-actions.ts`
 
 Behavior to verify:
 - Product / category ownership authority is store-scoped (target), not fragmented user-scoped checks.
@@ -367,23 +367,23 @@ Behavior to verify:
 ## Store-Category Assignment Contract (2026-02-22)
 
 Mapped files / patterns:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/routes/v1/store.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/routes/api.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Controllers/Category/CategoryController.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/database/migrations/2025_04_20_071519_create_categorizables_table.php`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/actions/category.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/hooks/useCategory.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/hooks/useCreateProduct.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/hooks/useUpdateProduct.ts`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Controllers/Category/ViewAuthoringContextController.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Services/CategoryAuthoringContextBuilder.php`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/components/client/product/Create.tsx`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/components/client/product/Edit.tsx`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/hooks/useProductAuthoring.ts`
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/utils/productAuthoring.ts`
+- `$BACKEND/Modules/Vendor/routes/v1/store.php`
+- `$BACKEND/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
+- `$BACKEND/Modules/ProductManagement/routes/api.php`
+- `$BACKEND/Modules/ProductManagement/app/Http/Controllers/Category/CategoryController.php`
+- `$BACKEND/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
+- `$BACKEND/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
+- `$BACKEND/Modules/ProductManagement/database/migrations/2025_04_20_071519_create_categorizables_table.php`
+- `$VENDOR/src/modules/product.management/actions/category.ts`
+- `$VENDOR/src/modules/product.management/hooks/useCategory.ts`
+- `$VENDOR/src/modules/product.management/hooks/useCreateProduct.ts`
+- `$VENDOR/src/modules/product.management/hooks/useUpdateProduct.ts`
+- `$BACKEND/Modules/ProductManagement/app/Http/Controllers/Category/ViewAuthoringContextController.php`
+- `$BACKEND/Modules/ProductManagement/app/Services/CategoryAuthoringContextBuilder.php`
+- `$VENDOR/src/modules/product.management/components/client/product/Create.tsx`
+- `$VENDOR/src/modules/product.management/components/client/product/Edit.tsx`
+- `$VENDOR/src/modules/product.management/hooks/useProductAuthoring.ts`
+- `$VENDOR/src/modules/product.management/utils/productAuthoring.ts`
 
 Behavior to verify:
 - Store-category assignment persistence exists and remains FK-constrained.
@@ -412,74 +412,74 @@ Behavior to verify:
 ## Store-Category-Product Foundation (Phase A, 2026-02-22)
 
 Additive schema anchors:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/database/migrations/2026_02_22_120000_add_store_and_leaf_category_to_products_table.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/database/migrations/2026_02_22_120100_create_store_categories_table.php`
+- `$BACKEND/Modules/ProductManagement/database/migrations/2026_02_22_120000_add_store_and_leaf_category_to_products_table.php`
+- `$BACKEND/Modules/Vendor/database/migrations/2026_02_22_120100_create_store_categories_table.php`
 
 Backfill authority:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Console/BackfillStoreCategoryProductFoundation.php`
+- `$BACKEND/Modules/Vendor/app/Console/BackfillStoreCategoryProductFoundation.php`
 
 Command registration:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Providers/VendorServiceProvider.php`
+- `$BACKEND/Modules/Vendor/app/Providers/VendorServiceProvider.php`
 
 Sample runtime report:
-- `/Users/apache/techbizz/bazzarify/src/backend/storage/app/reports/store-category-product-foundation-backfill-report-20260223-000620.json`
+- `$BACKEND/storage/app/reports/store-category-product-foundation-backfill-report-20260223-000620.json`
 
 ## Store-Category-Product Enforcement (Phase 2, 2026-02-23)
 
 Product policy authority:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Policies/ProductPolicy.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Providers/ProductManagementServiceProvider.php`
+- `$BACKEND/Modules/ProductManagement/app/Policies/ProductPolicy.php`
+- `$BACKEND/Modules/ProductManagement/app/Providers/ProductManagementServiceProvider.php`
 
 Product controller policy usage + vendor scope:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/EditProduct.php`
+- `$BACKEND/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
+- `$BACKEND/Modules/ProductManagement/app/Http/Controllers/Product/EditProduct.php`
 
 Vendor assigned category tree endpoint:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Controllers/Category/CategoryController.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/routes/api.php`
+- `$BACKEND/Modules/ProductManagement/app/Http/Controllers/Category/CategoryController.php`
+- `$BACKEND/Modules/ProductManagement/routes/api.php`
 
 Admin store-category assignment endpoints:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/Vendor/routes/v1/store.php`
+- `$BACKEND/Modules/Vendor/app/Http/Controllers/Store/StoreController.php`
+- `$BACKEND/Modules/Vendor/routes/v1/store.php`
 
 Product ownership field persistence:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Data/Product/ProductCreateData.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Data/Product/ProductUpdateData.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
+- `$BACKEND/Modules/ProductManagement/app/Data/Product/ProductCreateData.php`
+- `$BACKEND/Modules/ProductManagement/app/Data/Product/ProductUpdateData.php`
+- `$BACKEND/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
 
 Exception envelope auth-deny mapping:
-- `/Users/apache/techbizz/bazzarify/src/backend/bootstrap/app.php`
+- `$BACKEND/bootstrap/app.php`
 
 Vendor UI category endpoint:
-- `/Users/apache/techbizz/bazzarify/src/vendor/src/modules/product.management/config/routes/category.ts`
+- `$VENDOR/src/modules/product.management/config/routes/category.ts`
 
 ## Product SKU Hard Enforcement (Phase 3, 2026-02-22)
 
 Store counter + store-scoped unique migration:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/database/migrations/2026_02_23_030000_create_store_product_sku_counters_and_store_scoped_sku_unique.php`
+- `$BACKEND/Modules/ProductManagement/database/migrations/2026_02_23_030000_create_store_product_sku_counters_and_store_scoped_sku_unique.php`
 
 SKU allocator authority:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Services/StoreProductSkuAllocator.php`
+- `$BACKEND/Modules/ProductManagement/app/Services/StoreProductSkuAllocator.php`
 
 Product create SKU resolution authority:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
+- `$BACKEND/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
 
 Store-scoped create request uniqueness:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Requests/CreateProductRequest.php`
+- `$BACKEND/Modules/ProductManagement/app/Http/Requests/CreateProductRequest.php`
 
 ## Product SKU Global Correction (2026-02-22)
 
 Global uniqueness corrective migration:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/database/migrations/2026_02_23_040000_correct_product_sku_to_global_unique.php`
+- `$BACKEND/Modules/ProductManagement/database/migrations/2026_02_23_040000_correct_product_sku_to_global_unique.php`
 
 Global allocator authority:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Services/GlobalProductSkuAllocator.php`
+- `$BACKEND/Modules/ProductManagement/app/Services/GlobalProductSkuAllocator.php`
 
 Product create global uniqueness validation:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Requests/CreateProductRequest.php`
+- `$BACKEND/Modules/ProductManagement/app/Http/Requests/CreateProductRequest.php`
 
 Product create global SKU assignment:
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
+- `$BACKEND/Modules/ProductManagement/app/Services/PersistenceStrategies/RetailProductStrategy.php`
 
 ## Mobile Auth Architecture (2026-02-17 -> 2026-03-10)
 
@@ -504,17 +504,17 @@ Evolution is captured chronologically; later anchors supersede earlier where the
 - UI component auth decisions (CTA visibility, protected action routing) are driven by centralized auth state, not component-level SecureStore checks.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/atoms/authStatusAtom.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/boot/tokenTask.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/utils/index.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/hooks/useBootstrapApp.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/providers/coreProviders.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/utils/authGuard.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/hooks/useLoginHook.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/app/(tabs)/guest/register.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/components/ProductPageBottomView.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/cart/hooks/useCartHook.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/user/components/DeliveryAddressPicker.tsx`
+- `$MOBILE/modules/auth/atoms/authStatusAtom.ts`
+- `$MOBILE/modules/auth/boot/tokenTask.ts`
+- `$MOBILE/modules/auth/utils/index.ts`
+- `$MOBILE/modules/core/hooks/useBootstrapApp.ts`
+- `$MOBILE/modules/core/providers/coreProviders.tsx`
+- `$MOBILE/modules/core/utils/authGuard.tsx`
+- `$MOBILE/modules/auth/hooks/useLoginHook.ts`
+- `$MOBILE/app/(tabs)/guest/register.tsx`
+- `$MOBILE/modules/core/components/ProductPageBottomView.tsx`
+- `$MOBILE/modules/cart/hooks/useCartHook.ts`
+- `$MOBILE/modules/user/components/DeliveryAddressPicker.tsx`
 
 ### Mobile Split Guest / App Roots (2026-02-17)
 - Route tree is structurally split into top-level `(guest)` and `(app)` groups.
@@ -524,12 +524,12 @@ Anchor files:
 - App root switching uses separate navigator components for auth domains; does not conditionally swap screens inside one persistent stack.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/components/AppLayout.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/providers/coreProviders.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/app/(app)/(tabs)/_layout.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/app/(guest)/guest/_layout.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/app/(app)/(tabs)/account/_layout.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/app/(app)/(tabs)/cart/_layout.tsx`
+- `$MOBILE/modules/core/components/AppLayout.tsx`
+- `$MOBILE/modules/core/providers/coreProviders.tsx`
+- `$MOBILE/app/(app)/(tabs)/_layout.tsx`
+- `$MOBILE/app/(guest)/guest/_layout.tsx`
+- `$MOBILE/app/(app)/(tabs)/account/_layout.tsx`
+- `$MOBILE/app/(app)/(tabs)/cart/_layout.tsx`
 
 ### Mobile Structural Auth Ownership Completion (2026-02-17)
 - Auth-domain normalization no longer uses non-root `router.replace` in unauthorized / logout paths.
@@ -538,11 +538,11 @@ Anchor files:
 - Root auth tree selection (`(app)` vs `(guest)`) is the sole auth-domain navigation authority.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/components/AppLayout.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/utils/axios.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/utils/token.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/account/hooks/settings/useSettingScreen.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/utils/authGuard.tsx`
+- `$MOBILE/modules/core/components/AppLayout.tsx`
+- `$MOBILE/modules/core/utils/axios.ts`
+- `$MOBILE/modules/auth/utils/token.ts`
+- `$MOBILE/modules/account/hooks/settings/useSettingScreen.tsx`
+- `$MOBILE/modules/core/utils/authGuard.tsx`
 
 ### Mobile Auth Transition Resolver Authority (2026-02-17)
 - Auth transition navigation has a single authority: `AuthTransitionResolver`.
@@ -552,9 +552,9 @@ Anchor files:
 - Non-resolver layers must not navigate due to auth state changes.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/components/AuthTransitionResolver.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/providers/coreProviders.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/utils/authRedirect.ts`
+- `$MOBILE/modules/auth/components/AuthTransitionResolver.tsx`
+- `$MOBILE/modules/core/providers/coreProviders.tsx`
+- `$MOBILE/modules/core/utils/authRedirect.ts`
 
 ### Mobile Public-Shell Auth Entry Model (2026-03-10)
 - Mobile capability structure is effectively two-domain: `/(public)` always-mounted public capability; `/(private)` authenticated-only capability.
@@ -564,22 +564,22 @@ Anchor files:
 - Protected intent handoff still lands in auth-entry flow first; resolver-owned transition completes authenticated navigation after login.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/mobile/app/(public)/_layout.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/app/(public)/auth/login.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/app/(public)/auth/register.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/components/PublicAuthEntryBoundary.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/providers/coreProviders.tsx`
+- `$MOBILE/app/(public)/_layout.tsx`
+- `$MOBILE/app/(public)/auth/login.tsx`
+- `$MOBILE/app/(public)/auth/register.tsx`
+- `$MOBILE/modules/auth/components/PublicAuthEntryBoundary.tsx`
+- `$MOBILE/modules/core/providers/coreProviders.tsx`
 
 ### Expo Router Mountable Auth Group Rule (2026-02-17)
 - A route group must directly own its navigator (`_layout.tsx`) and route files to be mountable from root `Stack.Screen name="(<group>)"`.
 - Extra nested subfolder under a route group (for the same logical auth tree) can break root auth-tree mounting and produce route-name mismatch warnings.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/mobile/app/(guest)/_layout.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/providers/coreProviders.tsx`
+- `$MOBILE/app/(guest)/_layout.tsx`
+- `$MOBILE/modules/core/providers/coreProviders.tsx`
 
 ### Root Route Ownership (2026-02-17)
-- Root `/` must be explicitly owned by `/Users/apache/techbizz/bazzarify/src/mobile/app/index.tsx` redirect logic.
+- Root `/` must be explicitly owned by `$MOBILE/app/index.tsx` redirect logic.
 - Auth tree split requires a canonical entry redirect to avoid implicit root / default route competition.
 
 ### Mobile OAuth Redirect + Resolver Ownership (2026-02-18)
@@ -590,10 +590,10 @@ Anchor files:
 - Guest path classification for redirect-intent filtering uses route-group semantics (`/(guest)` and `/(guest)/*`).
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/services/oAuthLogin.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/app/index.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/components/AuthTransitionResolver.tsx`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/core/utils/axios.ts`
+- `$MOBILE/modules/auth/services/oAuthLogin.ts`
+- `$MOBILE/app/index.tsx`
+- `$MOBILE/modules/auth/components/AuthTransitionResolver.tsx`
+- `$MOBILE/modules/core/utils/axios.ts`
 
 ### OAuth Return Data-Only Cross-Repo Contract (2026-02-18)
 - Consumer OAuth return endpoints emit app-scheme callback URI that is non-route (`bazzarify://oauth-native-callback`), aligned with mobile AuthSession callback URI.
@@ -601,10 +601,10 @@ Anchor files:
 - OAuth completion is resolver-owned for final auth-domain landing; callback URL is treated as transport payload entry, not an auth-screen route destination.
 
 Anchor files:
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/auth/callback/route.ts`
-- `/Users/apache/techbizz/bazzarify/src/consumer/src/app/api/v1/auth/redirect/route.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/services/oAuthLogin.ts`
-- `/Users/apache/techbizz/bazzarify/src/mobile/modules/auth/components/AuthTransitionResolver.tsx`
+- `$CONSUMER/src/app/api/v1/auth/callback/route.ts`
+- `$CONSUMER/src/app/api/v1/auth/redirect/route.ts`
+- `$MOBILE/modules/auth/services/oAuthLogin.ts`
+- `$MOBILE/modules/auth/components/AuthTransitionResolver.tsx`
 
 ### Transport -> Domain Normalization Ownership (2026-02-18)
 External transport data is converted into domain-safe structures before entering business logic. Auth state mutations only consume normalized domain values, never raw URL or request params.
@@ -828,12 +828,12 @@ Must preserve:
 
 Implementation anchors:
 
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Data/Product/ProductAuthoringFieldData.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Data/Product/ProductAuthoringSchemaData.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Services/ProductAuthoringSchemaBuilder.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Services/CategoryAuthoringContextBuilder.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/tests/Unit/ProductAuthoringSchemaBuilderTest.php`
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/tests/Feature/Http/Controllers/Product/ProductAuthoringBootstrapTest.php`
+- `$BACKEND/Modules/ProductManagement/app/Data/Product/ProductAuthoringFieldData.php`
+- `$BACKEND/Modules/ProductManagement/app/Data/Product/ProductAuthoringSchemaData.php`
+- `$BACKEND/Modules/ProductManagement/app/Services/ProductAuthoringSchemaBuilder.php`
+- `$BACKEND/Modules/ProductManagement/app/Services/CategoryAuthoringContextBuilder.php`
+- `$BACKEND/Modules/ProductManagement/tests/Unit/ProductAuthoringSchemaBuilderTest.php`
+- `$BACKEND/Modules/ProductManagement/tests/Feature/Http/Controllers/Product/ProductAuthoringBootstrapTest.php`
 
 Proof: the P4 phase passed with 121 ProductManagement tests and 510 assertions,
 PHPStan/Larastan, explicit-file containerized Pint, and `git diff --check`.
@@ -873,7 +873,7 @@ Must preserve:
 
 Implementation anchor:
 
-- `/Users/apache/techbizz/bazzarify/src/backend/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
+- `$BACKEND/Modules/ProductManagement/app/Http/Controllers/Product/ProductController.php`
 
 Proof: backend commit `2ef0c4a` passed 3 focused delete tests / 6 assertions,
 the 81-test ProductManagement feature suite / 371 assertions, PHPStan/Larastan,
@@ -898,10 +898,10 @@ Must preserve:
 
 Implementation:
 
-- Current dashboard surface: `/Users/apache/techbizz/bazarify-vendor/src/app/(auth)/page.tsx` and `src/modules/dashboard/components/server/DashboardContainer.tsx`.
-- Current attention renderer: `/Users/apache/techbizz/bazarify-vendor/src/modules/dashboard/components/client/DashboardAttentionList.tsx`.
-- Existing onboarding projection and readiness guards: `/Users/apache/techbizz/bazarify-vendor/src/modules/vendor/domain/requireVendorStoreGuard.ts`, `src/modules/vendor/domain/schemas/store.ts`, and `/Users/apache/techbizz/bazarify-vendor/src/app/(auth)/store-required/page.tsx` / `store-remediation/page.tsx`.
-- Existing backend dashboard authority: `/Users/apache/techbizz/bazzarify/src/backend/Modules/Dashboard/**`.
+- Current dashboard surface: `$VENDOR/src/app/(auth)/page.tsx` and `src/modules/dashboard/components/server/DashboardContainer.tsx`.
+- Current attention renderer: `$VENDOR/src/modules/dashboard/components/client/DashboardAttentionList.tsx`.
+- Existing onboarding projection and readiness guards: `$VENDOR/src/modules/vendor/domain/requireVendorStoreGuard.ts`, `src/modules/vendor/domain/schemas/store.ts`, and `$VENDOR/src/app/(auth)/store-required/page.tsx` / `store-remediation/page.tsx`.
+- Existing backend dashboard authority: `$BACKEND/Modules/Dashboard/**`.
 - Implemented first slice: backend `DashboardAccess` gates vendor KPI summaries; `VendorOnboardingSurfaceService` and `VendorOnboardingSurfaceController` expose `GET /api/v1/vendor/onboarding/surface`; vendor `/onboarding` renders the controlled response; incomplete navigation points to onboarding; dashboard denial redirects to onboarding; empty attention omits the whole card.
 - The response uses only the existing four onboarding states and existing next-action values. The finite vendor schema and fixed renderer are the controlled component registry; arbitrary backend markup is not accepted.
 - Store-type onboarding defaults are required deployment bootstrap data: the backend command validates every active store type against a usable sellable onboarding set, seeds only a completely absent bootstrap, validates already-ready data without writes, and fails closed on partial configuration. A release/init job must complete it before API exposure; Docker/infra must not embed it in the serving-process entrypoint.
@@ -936,14 +936,14 @@ commands here; the source-of-truth env files and service names can change.
 `consumer`, `vendor`, and `app` (`mobile`) use Bun as default package manager / runtime.
 
 Evidence anchors:
-- `/Users/apache/techbizz/bazzarify/src/consumer/bun.lock`
-- `/Users/apache/techbizz/bazzarify/src/vendor/bun.lock`
-- `/Users/apache/techbizz/bazzarify/src/mobile/bun.lock`
+- `$CONSUMER/bun.lock`
+- `$VENDOR/bun.lock`
+- `$MOBILE/bun.lock`
 
 Preferred execution roots:
-- `cd /Users/apache/techbizz/bazzarify/src/consumer`
-- `cd /Users/apache/techbizz/bazzarify/src/vendor`
-- `cd /Users/apache/techbizz/bazzarify/src/mobile`
+- `cd "$CONSUMER"`
+- `cd "$VENDOR"`
+- `cd "$MOBILE"`
 
 Preferred pattern: `bun install`; `bun run <script>`.
 
