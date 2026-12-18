@@ -37,7 +37,7 @@ Rules for use:
 - "Backend" always means the `backend` sibling above (`$BACKEND`, remote `susantp/ecommerce.git`), never `bazzarify-docker`.
 - Any list of siblings (enumerations in invariants, skills, runbooks, change-log entries) MUST include `backend` alongside `bazzarify-vendor`, `bazzarify-consumer`, `bazzarify-app`, and `bazzarify-docker`. Omitting `backend` from such a list is a brain defect.
 - Git operations (`git status`, `git log`, commits, hooks, `core.hooksPath`) for backend work target the `backend` repo at `$BACKEND`, not `bazzarify-docker`. The two repos have independent branches and remotes.
-- Runtime command execution starts from the infra sibling root and loads both Compose interpolation files in order: `cd "$INFRA" && docker compose --env-file .env --env-file env/.infra/.env -f <compose-file> <command> [service...]`. The root `.env` supplies the stack configuration; `env/.infra/.env` supplies infra overrides. The latter is incomplete by itself. Inspect the active Compose file for branch-specific service names before execution.
+- Compose execution starts from the infra sibling root. The standard setup loads `.env` then `env/.infra/.env` in that order; the local ignored-overlay setup may instead use `.env` followed by `docker-compose-dev.yaml`, `.env.local.d/compose.yaml`, and `.env.local.d/api.yaml`. These are distinct configurations: use the local startup and service-selection details in `RUNBOOKS/local-sibling-runtime.md` and verify which config owns any running containers before starting services. Never assume ignored files exist in a fresh clone.
 - Adding a new sibling requires updating this table and workspace.json in the same change that introduces the reference.
 
 ## Workspace layout migration

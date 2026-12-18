@@ -8,6 +8,13 @@ This runbook is the repeatable local procedure for vendor browser validation. It
 is intentionally local-only: seeded personas and login shortcuts must never be
 enabled or copied into a production environment.
 
+For the host-local Docker/FrankenPHP stack, its ignored overlay prerequisites,
+ports, and persistent lifecycle, use the canonical
+[Local Sibling Runtime](local-sibling-runtime.md#local-docker-backend-stack)
+section. The Compose commands below retain the standard `.env` plus
+`env/.infra/.env` setup for checkouts that provide it; do not combine the two
+configurations or assume ignored local overlays exist in another clone.
+
 ## Local Preconditions
 
 1. Confirm the local hostnames resolve before starting UI validation:
