@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -13,12 +14,42 @@ from urllib.parse import urlsplit
 
 def normalize(remote):
     remote = remote.strip()
-    if remote.startswith("git@"):
-        remote = "ssh://" + remote.replace(":", "/", 1)
-    url = urlsplit(remote)
-    if url.scheme not in ("https", "ssh") or not url.hostname:
+    scp_url = re.fullmatch(r"[^@]+@([^:]+):(.+)", remote)
+    if scp_url:
+        scheme, host, path = "ssh", scp_url.group(1), scp_url.group(2)
+    else:
+        url = urlsplit(remote)
+        if url.scheme not in ("https", "ssh") or not url.hostname:
+            return ""
+        scheme, host, path = url.scheme, url.hostname, url.path.lstrip("/")
+
+    if scheme == "ssh":
+        host = effective_ssh_hostname(host)
+    if not host or not path:
         return ""
-    return (url.hostname + url.path).lower().rstrip("/").removesuffix(".git")
+    return (host + "/" + path).lower().rstrip("/").removesuffix(".git")
+
+
+def effective_ssh_hostname(host):
+    """Resolve an SSH config alias, then compare its canonical host strictly."""
+    host = host.lower().rstrip(".")
+    if host == "github.com":
+        return host
+    try:
+        result = subprocess.run(
+            ["ssh", "-G", host],
+            env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
+            capture_output=True, text=True, timeout=2,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    if result.returncode != 0:
+        return ""
+    for line in result.stdout.splitlines():
+        key, _, value = line.partition(" ")
+        if key.lower() == "hostname" and value.strip():
+            return value.strip().lower().rstrip(".")
+    return ""
 
 
 def origin(path):
@@ -26,7 +57,7 @@ def origin(path):
     result = subprocess.run(
         ["git", "-C", str(path), "config", "--local", "--get", "remote.origin.url"],
         env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
-        capture_output=True, text=True, timeout=1,
+        capture_output=True, text=True, timeout=3,
     )
     return normalize(result.stdout) if result.returncode == 0 else ""
 

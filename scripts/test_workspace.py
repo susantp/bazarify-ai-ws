@@ -5,6 +5,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bazarify_context_hook as hook
@@ -52,6 +54,26 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(repos["backend"].path, self.root / "api")
         self.assertEqual(repos["infra"].path, self.root / "projects/infra")
         self.assertEqual(repos["brain"].path, self.brain)
+
+    def test_ssh_alias_normalizes_to_effective_github_host(self):
+        result = SimpleNamespace(returncode=0, stdout="hostname github.com\n")
+        with patch.object(workspace.subprocess, "run", return_value=result) as run:
+            remote = workspace.normalize("git@gh-susantp:susantp/bazarify-ai-ws.git")
+        self.assertEqual(remote, "github.com/susantp/bazarify-ai-ws")
+        self.assertEqual(run.call_args.args[0], ["ssh", "-G", "gh-susantp"])
+
+    def test_ssh_alias_to_other_host_does_not_match_canonical_github_origin(self):
+        result = SimpleNamespace(returncode=0, stdout="hostname gitlab.example\n")
+        with patch.object(workspace.subprocess, "run", return_value=result):
+            remote = workspace.normalize("git@gh-susantp:susantp/bazarify-ai-ws.git")
+        self.assertNotEqual(remote, "github.com/susantp/bazarify-ai-ws")
+
+    def test_ssh_alias_resolution_failure_is_not_accepted(self):
+        result = SimpleNamespace(returncode=255, stdout="")
+        with patch.object(workspace.subprocess, "run", return_value=result):
+            self.assertEqual(
+                workspace.normalize("git@unresolved:susantp/bazarify-ai-ws.git"), ""
+            )
 
     def test_reject_invalid_override(self):
         for key, value in (("unknown", "api"), ("backend", "infra"), ("brain", "..")):
