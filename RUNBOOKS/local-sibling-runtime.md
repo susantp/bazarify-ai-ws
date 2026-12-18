@@ -886,3 +886,29 @@ diagnose that installed toolchain before carrying forward a baseline waiver.
 - Vendor-authenticated browser checks: `RUNBOOKS/vendor-runtime-verification.md`
 - Native ownership boundary: `CORE/ROUTE_MAP_MOBILE.md`
 - Consumer proxy boundary: `CORE/ROUTE_MAP_CONSUMER.md`
+
+## Infra production origin TLS handoff (2026-12-17)
+
+At this handoff, Infra `bazzarify-config` is the active/latest line; no
+`release-next` promotion was performed. The tracked Cloudflare Origin CA
+certificate has public SHA-256 fingerprint
+`20:78:D3:0C:F6:5C:E9:18:48:C3:C5:37:D6:31:9E:C4:6C:24:4D:8A:CB:09:02:1B:E6:9F:3C:C3:95:5B:47:10`.
+A matching private key is tracked in Git and must be treated as exposed.
+Production use is **unknown**. Existing evidence covers local TLS tests only;
+no approved, documented read-only production-origin access procedure or
+production deployment record was found. The Cloudflare edge certificate is
+not evidence of which certificate the origin serves.
+
+For a future read-only verification, first resolve Infra from Brain and verify
+its configured status. Use only an already documented, owner-approved method
+that identifies the production origin. Compare the certificate observed by
+that method (SHA-256 fingerprint, serial, and SAN) with the tracked certificate
+and an existing production deployment or Cloudflare origin-certificate
+inventory. If the documented method is absent, ambiguous, or shows only the
+Cloudflare edge, stop and report production status as unknown; do not discover
+an origin, bypass Cloudflare, or use the tracked key. Any certificate rotation
+or repository/history remediation requires separate authorization.
+
+The user canceled all work on historical `pgdata.tar.gz` from `f7f183a`.
+Do not inspect, restore, query, or clean up that archive unless separately
+authorized.

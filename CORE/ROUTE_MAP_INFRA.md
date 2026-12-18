@@ -15,7 +15,8 @@ Docker Compose service operations, infra configs, nesting layout questions, and 
 - `RUNBOOKS/backend-tests-runbook.md` when tests run in container
 - `RUNBOOKS/tenant-host-resolution.md` when changing frontend host routing
 - `RUNBOOKS/local-sibling-runtime.md` → Local Docker backend stack when using
-  the ignored local overlays, preserving local data, or checking host runtimes
+  ignored local overlays, preserving local data, checking host runtimes, and
+  the Infra origin TLS handoff
 - `MEMORY/DO_NOT_REPEAT.md` (backend≠docker)
 
 ## Code / Config Anchors
