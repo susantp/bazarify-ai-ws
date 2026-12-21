@@ -39,9 +39,17 @@ Backend and Vendor `release-next` include the branding/main merge; Consumer and 
 
 ## Assumptions
 
-- Closed beta means a deliberately invited, geographically bounded group using real vendor and buyer accounts, with COD as the sole collection method unless a separate product decision changes that.
-- The first beta can use an intentionally small curated catalogue. Importing every backup product is not a prerequisite unless the selected catalogue depends on that import.
-- Production access and public production rollout are not part of this plan. Google Play testing tracks and eventual production-access eligibility are separate gates.
+- The user has approved the seven beta scope decisions recorded in `REPORTS/TASK-closed-beta-readiness-plan.md` → “Agreed beta scope”. Those are product decisions, not verification that current code or deployments enforce them.
+- The selected environment is production with invite controls for both vendors and buyers. The intended source refs are `release-next` in all four app repositories; actual deployed SHAs remain unverified.
+- Country, city, currency and delivery timezone are selected as Nepal (`ne` dynamic selector), Kathmandu, NPR, and `Asia/Kathmandu`. The `ne` versus `NP` delivery-rule representation and effective city restriction still require technical verification.
+- Cohort scope is 2–3 invited vendors, one store each, and 20–30 invited buyers. The catalogue scope includes the existing 1,193-product backup catalogue and vendor-created products. No data import is authorized by this decision record.
+- Vendor-managed delivery, COD collection and refunds are the approved operating model. Cancellation is allowed until dispatch; return eligibility is limited to damaged, incorrect or defective items; platform commission is zero during beta.
+- The user will handle support/feedback through email and WhatsApp. Bazarify owns privacy/account deletion. Account deletion should anonymize personal data while retaining necessary transaction records. Contact details, retention periods, and any unassigned retention owner remain unresolved.
+- Google Play Console, signing and releases are managed by the user. Closed testing is for the invited buyer cohort (20–30); direct APK distribution is excluded. Play account type/date and actual EAS configuration remain unverified.
+- Beta product scope includes Bazarify marketplace branding and vendor-customizable store branding. The latest Brain checkpoint describes configurable-branding Slice C as planned, so this scope is not evidence that store branding is already delivered to all four current release refs.
+- Public registration, online payments, iOS distribution, commissions, coupons/promotions, loyalty/rewards, advanced analytics, multi-store participation, automated returns/refunds and in-app support chat are deferred.
+
+These decisions do not close CB-01 by themselves. Open blockers include support email/WhatsApp details, retention periods and accountable retention owner, the `ne`/`NP` and Kathmandu enforcement proof, vendor role authority for store coverage, invite-gate behavior, Play account type/date and EAS settings, and deployed SHAs.
 
 ## Root cause analysis
 
@@ -57,7 +65,7 @@ The main readiness gap is evidence and release control rather than absence of al
 
 ## Solution strategy
 
-Use the independently deliverable stories in `TASK-closed-beta-readiness-plan.md`. Close policy and environment decisions first; then resolve deletion/privacy and production auth safety, verify service configuration and operational data, run a native release-candidate journey, and finally prepare/upload to a closed Play track. Treat eventual production access as a separate decision after closed testing.
+Use the independently deliverable stories in `TASK-closed-beta-readiness-plan.md`. The approved scope is an invite-only production beta in Nepal, limited to Kathmandu, NPR and `Asia/Kathmandu`, with 2–3 vendors (one store each) and 20–30 buyers. Close remaining policy and evidence decisions first; harden auth and enforce separate vendor/buyer invites; verify hosted services, one-store vendor operations, city coverage and catalogue paths; deliver vendor-customizable store branding; then run the native release-candidate journey and prepare the user-managed Play closed track. These are approved product choices, not evidence that current code or deployments enforce them. The backup catalogue may be supported and assessed without loading its data; any import remains blocked pending separate authorization. Treat eventual production access as a separate decision after closed testing.
 
 ## Side effects
 

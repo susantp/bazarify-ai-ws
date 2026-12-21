@@ -1,26 +1,36 @@
-# Current checkpoint — closed beta readiness plan (2026-12-17)
+# Current checkpoint — closed beta scope recorded, CB-01 open (2026-12-17)
 
 The invited-vendor and buyer closed beta assessment is persisted in
 [`REPORTS/TASK-closed-beta-readiness-analysis.md`](../REPORTS/TASK-closed-beta-readiness-analysis.md)
 and its story-level master plan is
 [`REPORTS/TASK-closed-beta-readiness-plan.md`](../REPORTS/TASK-closed-beta-readiness-plan.md).
-This checkpoint is documentation-only: no app implementation, tests, deployment,
-Play Console action, sibling edit, commit, or push was performed. Infra is
-excluded.
+The user approved the seven scope decisions recorded under “Agreed beta scope”
+in the master plan: Nepal (`ne`), Kathmandu, NPR, Asia/Kathmandu; production
+with invite controls for vendors and buyers; 2–3 vendors / one store each and
+20–30 buyers; both backup and vendor-created product sources; vendor-managed
+delivery/COD/refunds with zero commission; user-managed email/WhatsApp support
+and Bazarify-owned privacy/deletion; Android Play closed testing; and the
+listed in-scope/deferred features. These are product choices, not verified
+capabilities or deployment facts. Infra remains excluded.
 
-Current reviewed `release-next` baselines: Backend
+Current reviewed source `release-next` baselines: Backend
 `925ef5f6bd77cb9c8f2ebb1600f85c49db658dad`, Vendor
 `94bb51bf1e1f68663b873d620203815cf448cf22`, Consumer
 `a89c79dd1138d6353a82efaaa1672c4de32f73c6`, Mobile
 `1abd4d51fdf94255d12ee3f493c40076dd19d2ba`. Reconcile again before future
-implementation. No live Cloud/Vercel deployment or Play Console evidence was
-collected.
+implementation. Production deployment SHAs, invite enforcement, single-city
+coverage, `ne`/`NP` mapping, vendor admin authority, Play account type/date and
+EAS configuration remain unverified. Support contact details and retention
+period/accountable owner are still open.
 
-The first next step is CB-01, freeze the beta operating contract and decisions.
-Then implement CB-02 account deletion/privacy, CB-03 hosted auth safety, and
-CB-04 Android closed-track build configuration as separate approved slices.
-Keep the existing configurable-branding checkpoint and history below this
-entry intact.
+CB-01 remains open until its blockers have owners and accepted evidence paths.
+Then handle CB-02 privacy/deletion, CB-03 auth safety, CB-04 Play build config,
+and CB-10 invite enforcement as separate slices. CB-12 store branding is in
+scope and follows the existing configurable-branding Slice C plan. CB-11 backup
+catalogue import remains blocked pending separate explicit authorization. No
+implementation, data import, archive work, deployment, tests, Play Console
+changes, sibling edits or Git delivery occurred. The prior branding checkpoint
+and history remain below this entry.
 
 # Active Context — configurable branding
 
