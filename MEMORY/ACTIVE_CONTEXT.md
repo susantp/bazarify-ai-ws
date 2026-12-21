@@ -1,3 +1,27 @@
+# Current checkpoint — closed beta readiness plan (2026-12-17)
+
+The invited-vendor and buyer closed beta assessment is persisted in
+[`REPORTS/TASK-closed-beta-readiness-analysis.md`](../REPORTS/TASK-closed-beta-readiness-analysis.md)
+and its story-level master plan is
+[`REPORTS/TASK-closed-beta-readiness-plan.md`](../REPORTS/TASK-closed-beta-readiness-plan.md).
+This checkpoint is documentation-only: no app implementation, tests, deployment,
+Play Console action, sibling edit, commit, or push was performed. Infra is
+excluded.
+
+Current reviewed `release-next` baselines: Backend
+`925ef5f6bd77cb9c8f2ebb1600f85c49db658dad`, Vendor
+`94bb51bf1e1f68663b873d620203815cf448cf22`, Consumer
+`a89c79dd1138d6353a82efaaa1672c4de32f73c6`, Mobile
+`1abd4d51fdf94255d12ee3f493c40076dd19d2ba`. Reconcile again before future
+implementation. No live Cloud/Vercel deployment or Play Console evidence was
+collected.
+
+The first next step is CB-01, freeze the beta operating contract and decisions.
+Then implement CB-02 account deletion/privacy, CB-03 hosted auth safety, and
+CB-04 Android closed-track build configuration as separate approved slices.
+Keep the existing configurable-branding checkpoint and history below this
+entry intact.
+
 # Active Context — configurable branding
 
 ## Current checkpoint — Slice B delivered; Slice C handoff sent (updated 2026-12-17)
