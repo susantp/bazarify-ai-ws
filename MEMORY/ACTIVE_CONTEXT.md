@@ -29,23 +29,29 @@ identity verified, with no Bazarify app entry; this is unverified. CB-04 and
 CB-08 plus Play-specific release work are deferred; Mobile product/privacy work
 continues.
 
-CB-02 requirements now cover all account classes; fresh registered-phone OTP,
-explicit final confirmation and a reversible seven-day grace after blockers
-resolve; role-specific blocker resolution; 30-day anonymization and the
-approved account/transaction data outcomes; 7-day carts within a 30-day cap,
-30-day clearable search history and grace-period expiry; and owner-approved
-holds, non-identifying six-year audit, audited exceptions, retries, alerts,
-no-PII logs, restore suppression and quarterly policy review. The detailed
-[analysis](../REPORTS/TASK-closed-beta-cb-02-account-deletion-privacy-analysis.md)
-and [implementation plan](../REPORTS/TASK-closed-beta-cb-02-account-deletion-privacy-plan.md)
-separate approved requirements from proposed design. This is policy only;
-legal review, provider proof, SMS failure handling and code/tests remain open. CB-03 now owns source auth-token/header log redaction. Play release work
+CB-02 requirements cover every account class; fresh registered-phone OTP,
+explicit final confirmation, blocker-first seven-day grace and day-30
+anonymization; the approved personal/financial data outcomes; 7-day cart and
+30-day clearable search retention; holds; no-PII logs; and quarterly policy
+review. The user also approved all seven CB-02A refinements: manual owner-
+approved beta phone recovery with replacement-phone OTP; non-blocking
+informational SMS retries at 5m/30m/2h/24h; exact retained transaction fields
+with severed account links; a six-year restricted append-only admin audit;
+owner-approved two-party-OTP vendor transfer and one store/vendor; hourly and
+14/21/27/30-day monitoring with email/WhatsApp escalation and a restricted
+status/retry dashboard; and isolated 30-day-backup restore with a separate
+protected replay register plus quarterly restore/replay policy. The detailed
+[analysis](../REPORTS/TASK-closed-beta-cb-02-account-deletion-privacy-analysis.md),
+[plan](../REPORTS/TASK-closed-beta-cb-02-account-deletion-privacy-plan.md) and
+[CB-02A contract](../REPORTS/TASK-closed-beta-cb-02a-data-inventory-lifecycle-contract.md)
+separate approved decisions, local source findings and unverified hosted
+behavior. Legal/accounting field approval, provider/restore evidence, CB-03
+log remediation and implementation tests remain open. CB-03 now owns source auth-token/header log redaction. Play release work
 CB-04/CB-08 stays deferred. CB-12 store branding follows the existing Slice C
 plan. CB-11 import remains blocked pending separate authorization.
 
 Phase 1 is committed/pushed to Brain `origin/main` at
-`ec96f2aca0124c04172cce81c31822ad3adb2654`. The revised CB-02 analysis and
-plan, parent story and this checkpoint are local and uncommitted for review.
+`ec96f2aca0124c04172cce81c31822ad3adb2654`. The revised CB-02 analysis/plan, finalized CB-02A contract, parent story and this checkpoint contain local uncommitted planning updates. No implementation or app changes were made.
 No app implementation, data import, archive work, deployment, Play action,
 tests, provider provisioning, scheduling or sibling edits occurred. The prior
 branding checkpoint and history remain below this entry.
