@@ -17,23 +17,24 @@ Read the paired [analysis](TASK-closed-beta-readiness-analysis.md) for evidence,
 
 ## Agreed beta scope
 
-The following seven decisions were approved by the user on 2026-12-17. They set product scope; they do **not** prove that current code or deployments implement/enforce it.
+The following seven decisions were approved by the user on 2026-12-17. They set product scope; they do **not** prove that current code or deployments implement/enforce it. CB-01 is complete as a planning and operating-decision record. Evidence and operational setup assigned below remain separate mandatory gates and are not marked passed.
 
 1. **Location and money:** Nepal, retaining the `ne` dynamic selector; Kathmandu only; NPR; `Asia/Kathmandu`. Vendor-defined delivery coverage is limited to Kathmandu. Verify `ne` versus the `NP` value used by delivery rules, actual city enforcement, and the admin permissions needed for vendors to manage coverage.
 2. **Environment and release baseline:** production with invite controls for both vendors and buyers. Backend/Laravel Cloud, Vendor and Consumer BFF/Vercel, and Mobile/Android Play closed testing. `release-next` is the intended source branch for all four repositories; actual deployed SHAs are unknown.
 3. **Participants and products:** 2–3 invited vendors, exactly one beta store per vendor, and 20–30 invited buyers. Support the existing 1,193-product backup catalogue and vendor-created products. Vendors manage their product pricing and stock. This decision does not authorize importing the backup catalogue or resuming any `pgdata.tar.gz` work.
 4. **Fulfillment and money collection:** vendors handle delivery, COD collection and refunds. Cancellation is permitted until dispatch. Returns are limited to damaged, incorrect or defective items. No platform commission during beta.
-5. **Support and privacy:** the user handles support/feedback by email and WhatsApp. Bazarify owns privacy and account deletion. Deletion anonymizes personal data while retaining necessary transaction records. Support contact details, retention periods, and any unassigned owner for retention obligations remain open.
-6. **Android testing:** the user manages Play Console, signing and releases. Google Play closed testing is for the invited 20–30 buyers; no direct APK distribution. Play account type/date and actual EAS configuration remain unverified.
+5. **Support and privacy:** before launch, provision `support@bazarify.com`, `privacy@bazarify.com`, and a dedicated WhatsApp Business number. These are planned contacts, not yet provisioned. The user is personally accountable; Bazarify is responsible for privacy/retention operations; vendors are responsible for their own accounting. The operational retention schedule, subject to applicable legal obligations, is: necessary transaction/order, invoice/financial, refund and COD reconciliation records — six years from the end of the relevant fiscal year; anonymize deleted-account personal information within 30 days; delete saved addresses on account deletion; abandoned carts — 30 days; app/access logs — 90 days; support conversations — 12 months; rolling backups — 30 days. Preserve records and exceptions required for disputes, investigations and legal holds. Before launch, review the schedule and each retained record category against applicable law and accounting duties; this plan does not claim legal compliance.
+6. **Android testing:** the user manages Play Console, signing and releases. Google Play closed testing is for the invited 20–30 buyers; no direct APK distribution. The user reports an existing personal Play account created after November 13, 2023 and identity verification complete, with no Bazarify app entry yet; this has not been independently verified. Defer CB-04, CB-08 and Play-specific release work for now. Preserve them as later distribution gates; Mobile buyer functionality and privacy remain in scope.
 7. **Features and brand:** preserve Bazarify marketplace branding and include vendor-customizable store branding. Include vendor onboarding, tenant isolation, catalogue/inventory, discovery/search, cart/checkout, configurable delivery, COD, order tracking/fulfillment, deletion/privacy, and invite-only access. Defer online payments, iOS distribution, public registration, platform commissions, coupons/promotions, loyalty/rewards, advanced analytics, multi-store participation, automated returns/refunds, and in-app support chat.
 
-## Remaining decisions and evidence blockers
+## Assigned follow-up evidence and operational gates
 
-- Set the support email address and WhatsApp contact; name an accountable retention owner and retention periods for data that must remain after anonymization.
-- Verify how the `ne` dynamic selector maps to delivery rules (`NP` in examples), and prove active store rules reject destinations outside Kathmandu.
-- Verify whether the invited vendor role is a tenant admin or another role; current Backend policy writes require `TenantRole::ADMIN`.
-- Verify invite gating on both vendor and buyer registration in production. Do not treat the approved requirement as an existing capability.
-- Confirm Play account type/creation date and inspect current EAS profiles, credentials and deployed SHAs.
+- **CB-02 (Backend, Vendor, Consumer, Mobile):** translate the approved retention schedule into deletion, anonymization, access-revocation, exception, backup-expiry and restore behavior; review privacy/legal text against applicable Nepal and platform obligations. Required contact details must be provisioned before launch; user is personally accountable, and Bazarify owns the operational privacy process. No compliance claim until the documented review and evidence pass.
+- **CB-05 (Backend, Vendor, Consumer):** capture actual Laravel Cloud/Vercel deployment SHAs, reconcile them with intended `release-next` sources, and verify hosted configuration/rollback. The approved source refs are not deployment evidence.
+- **CB-06/CB-07 (Backend, Vendor, all app surfaces):** verify `ne` versus `NP`, Kathmandu-only rejection, effective delivery policy and vendor role permissions; prove seller/store and catalogue scope. These approved decisions are not yet enforced evidence.
+- **CB-10 (Backend, Vendor, Consumer, Mobile):** prove invite-only access for vendor and buyer paths in production, including direct API paths.
+- **CB-04/CB-08 (Mobile and user/release owner; deferred):** later verify the reported Play account details, EAS profiles, signing, closed-track configuration, policies and tester access before any Play release. No Play-specific release work is authorized in this phase.
+- **CB-09 (user/release owner):** provision the planned support email addresses and dedicated WhatsApp Business number, confirm reachability, and publish them only after provisioning.
 - The backup catalogue is in scope, but its import is not authorized. A separate explicit approval is required before loading data; until then, do not represent the backup products as present in beta.
 - Store branding Slice C remains planned in the existing configurable-branding plan; it must be delivered and verified before claiming vendor-customizable store branding is available.
 
@@ -47,17 +48,17 @@ Stories are independently deliverable, have stable IDs, and should each use the 
 - **Owner:** Product/release owner; Brain records the accepted decisions
 - **Dependencies:** None
 - **Scope:** Define invite cohort, geography, environment, COD-only terms, catalogue target, support and escalation, refund/cancellation procedure, privacy owner, and Play account path. Identify excluded capabilities.
-- **Acceptance criteria:** The seven agreed decisions above are recorded without changing their scope. The brief specifies production with invite-only vendor and buyer access; the 2–3 vendor / one-store-each and 20–30 buyer cohort; Kathmandu/NPR/`Asia/Kathmandu`; vendor-run Kathmandu delivery and COD; support channels; privacy/deletion intent; Play closed testing with no direct APK; both catalogue sources; and every deferred feature. It explicitly lists unresolved contact/retention ownership and period, `ne`/`NP` mapping, city enforcement, vendor authority, Play account/EAS state and deployed SHAs. CB-01 remains open until those blockers have owners and required evidence or an explicit accepted deferral.
-- **Evidence required:** User-approved decision record, named owners and resolution path for each blocker, and traceable links to this plan and relevant operational procedures.
+- **Acceptance criteria:** The seven agreed decisions and follow-up ownership/gates above are recorded. User reports and unverified source/deployment evidence are distinguished. CB-01 closes as the planning/operating-decision record only; it does not pass CB-02/04/05/06/07/08/09/10 or any release gate.
+- **Evidence required:** User-approved decision record, explicit owner/story/gate assignment for each pending item, and traceable links to this plan and relevant operational procedures.
 
 ### CB-02 — Implement account deletion and truthful privacy surfaces
 
 - **Priority:** P0
 - **Owners:** Mobile, Consumer, Backend
-- **Dependencies:** CB-01 for retention and legal/product decisions
-- **Scope:** Provide a discoverable in-app deletion request, an external web request resource, a real Backend-owned deletion/request lifecycle, accurate response states, and accessible privacy/terms surfaces. Anonymize personal data on deletion while retaining necessary transaction records under a documented schedule and accountable owner; do not claim immediate deletion if processing is asynchronous.
-- **Acceptance criteria:** A signed-in buyer can find and submit an in-app request; a user without the app can submit an external request; identity is safely verified; backend processing is idempotent; personal data is anonymized and only approved necessary transaction records remain; access is revoked according to policy; the app/web accurately explain status, retention and support channels. This story cannot close until contact details, retention periods and accountable retention ownership are resolved.
-- **Evidence required:** Backend tests for authorization, request idempotency, anonymization and retained records; Consumer route/schema tests; Mobile native navigation and request-state verification; accessible policy/deletion links and reviewed policy text; cross-account denial proof. No real account deletion during tests.
+- **Dependencies:** CB-01 decision record; CB-05 hosted deployment evidence and CB-08 later policy/distribution integration where required
+- **Scope:** Provide discoverable in-app and external web deletion requests, a Backend-owned identity-verified request lifecycle, accurate status, and accessible privacy/terms surfaces. Implement the approved schedule: delete saved addresses when an account is deleted; anonymize personal information within 30 days; remove abandoned carts after 30 days; keep app/access logs 90 days and support conversations 12 months; preserve necessary order/invoice/financial/refund/COD reconciliation records for six years from the relevant fiscal-year end unless law, dispute, investigation or legal hold requires a different duration. Rolling backups expire after 30 days; ensure restored copies cannot silently reintroduce deleted data. Vendor accounting remains vendor-owned. Do not claim immediate deletion if work is asynchronous.
+- **Acceptance criteria:** A signed-in buyer can find and submit an in-app request; a user without the app can submit an external request; identity is safely verified without exposing or changing another account; Backend processing is idempotent; personal information is anonymized within 30 days and only the approved minimal transaction records remain; saved addresses are removed on account deletion; access is revoked at the correct lifecycle point; carts, logs, support conversations and backups follow their schedules; disputes/investigations/legal holds preserve only scoped records and have release/expiry handling; restore procedures reapply deletion/anonymization before restored data is accessible; the app and web truthfully explain process timing, retained categories, exceptions and contact routes. Privacy and retention text receives documented legal review before launch. No claim that the approved schedule satisfies all legal obligations until reviewed.
+- **Evidence required:** Backend tests for authorization, identity proof, idempotency, linkage, anonymization and retained records; Consumer route/schema tests; Mobile native navigation/request-state verification; backup expiry and restore/replay proof; data inventory and deletion matrix across primary stores, providers and logs; accessible policy/deletion links; user-owner and legal review sign-off; cross-account denial and no-real-account-deletion evidence.
 
 ### CB-03 — Make verification auth safe for hosted environments
 
@@ -70,7 +71,7 @@ Stories are independently deliverable, have stable IDs, and should each use the 
 
 ### CB-04 — Add a safe Android closed-test build/submission path
 
-- **Priority:** P0
+- **Priority:** P1, **deferred by user decision; not authorized in this phase**
 - **Owner:** Mobile
 - **Dependencies:** CB-01; can proceed in parallel with CB-02/CB-03
 - **Scope:** Inspect the current EAS profiles and configure an explicit Google Play closed-test submission path controlled by the user. No direct APK distribution. Separate closed testing from production. Verify package/version source, API origin, target API, signing and Maps key restrictions.
@@ -99,14 +100,14 @@ Stories are independently deliverable, have stable IDs, and should each use the 
 
 - **Priority:** P1
 - **Owners:** Backend, Vendor, Consumer, Mobile
-- **Dependencies:** CB-02, CB-03, CB-04, CB-05, CB-06, CB-10, CB-12; CB-11 data-path evidence if backup products are included in the live cohort
-- **Scope:** Verify vendor onboarding, tenant isolation, one-store-per-vendor scope, catalogue/inventory, search/discovery, address, cart/checkout, Kathmandu-only delivery, NPR/COD, order tracking/fulfillment and deletion/privacy on the intended production releases. Exercise invite-only vendor and buyer entry. Verify both vendor-created and backup catalogue code paths without loading backup data unless CB-11 is separately approved.
+- **Dependencies:** CB-02, CB-03, CB-05, CB-06, CB-10, CB-12; CB-11 data-path evidence if backup products are included in the live cohort.
+- **Scope:** Verify vendor onboarding, tenant isolation, one-store-per-vendor scope, catalogue/inventory, search/discovery, address, cart/checkout, Kathmandu-only delivery, NPR/COD, order tracking/fulfillment and deletion/privacy on the intended production releases. Exercise invite-only vendor and buyer entry. Verify both vendor-created and backup catalogue code paths without loading backup data unless CB-11 is separately approved. Native functionality verification uses an approved non-Play build; Play-specific distribution remains deferred to CB-04/CB-08.
 - **Acceptance criteria:** Only invited vendors/buyers can register/access beta capabilities; each beta vendor has one authorized store; buyers see sellable products and a current server quote only for Kathmandu; non-Kathmandu addresses are unavailable; NPR totals reconcile with inventory, allocation and saved delivery snapshot; commission is zero; stale quotes/stock and retry attempts cannot create duplicate orders; vendor actions remain tenant/store scoped; vendor fulfillment, COD, cancellation-until-dispatch and eligible returns follow policy; deletion requests anonymize personal data while retaining only approved transaction records; failures are visible and recoverable.
-- **Evidence required:** Native Android release-candidate session; Vendor browser session; sanitized BFF/Backend traces and persisted-record assertions; automated focused tests on exact deployed SHAs; invite, tenant/foreign-owner, one-store, city, currency, quote-staleness and duplicate-submit proofs; deletion/privacy evidence. Do not create real customer orders or delete real accounts for verification without separate approval.
+- **Evidence required:** Native Android session using an explicitly supported non-Play verification build; Vendor browser session; sanitized BFF/Backend traces and persisted-record assertions; automated focused tests on exact deployed SHAs; invite, tenant/foreign-owner, one-store, city, currency, quote-staleness and duplicate-submit proofs; deletion/privacy evidence. Do not create real customer orders or delete real accounts for verification without separate approval.
 
 ### CB-08 — Complete Play policy, listing and reviewer readiness
 
-- **Priority:** P1
+- **Priority:** P1, **deferred by user decision; not authorized in this phase**
 - **Owner:** User/release owner with Mobile support; user manages Play Console, signing and release actions
 - **Dependencies:** CB-02, CB-04, CB-07, CB-10, CB-12; CB-01 account type/date decision
 - **Scope:** Complete Play app details, Nepal/Kathmandu availability, NPR display, privacy/deletion URL and Data safety, listing/store assets for Bazarify marketplace and vendor-customizable stores, tester/reviewer instructions and support contact. Set a closed track for the invited 20–30 buyers only.
@@ -154,23 +155,26 @@ Stories are independently deliverable, have stable IDs, and should each use the 
 ```text
 CB-01
  ├─ CB-02 ─────────────────────────────────┐
- ├─ CB-03 ─ CB-10 ─ CB-05 ─ CB-06 ─ CB-12 ─┼─ CB-07 ─ CB-08 ─ CB-09
- ├─ CB-04 ──────────────────────────────────┘
+ ├─ CB-03 ─ CB-10 ─ CB-05 ─ CB-06 ─ CB-12 ─┼─ CB-07 ─┐
+ └─ CB-04 (deferred) ────────────────────────────── CB-08 ─ CB-09
+                                                   └────────┘
  └─ CB-11* (optional; separate authorization)
 ```
 
-`CB-11*` proceeds only after separate import authorization and is an additional CB-07 dependency only if backup items are required in the live cohort. Critical path: **CB-01 → CB-03 → CB-10 → CB-05 → CB-06 → CB-12 → CB-07 → CB-08 → CB-09**. CB-02 is an independent privacy blocker before Play testing and also gates CB-08. CB-04 can progress in parallel after CB-01. Do not start CB-07 against unknown deployment refs or unapproved live data.
+`CB-11*` proceeds only after separate import authorization and is an additional CB-07 dependency only if backup items are required in the live cohort. The product-readiness path is **CB-01 → CB-03 → CB-10 → CB-05 → CB-06 → CB-12 → CB-07 → CB-09**. The deferred Play path adds CB-04 and CB-08 before any Play closed-test release. CB-02 is an independent privacy blocker before cohort operation and also gates CB-08. Do not start CB-07 against unknown deployment refs or unapproved live data.
 
 ## Release gates
 
-1. **Scope gate:** CB-01’s seven choices are captured, then its open contact/retention, country-code, city-enforcement, permission, Play-account and deployment-evidence blockers have named owners and accepted resolution paths.
+1. **Decision gate:** CB-01’s seven choices, retention schedule, ownership and support plan are recorded. CB-01 completion does not pass any technical/operational evidence gate.
 2. **Security/privacy gate:** CB-02, CB-03 and CB-10 accepted; deletion/anonymization policy is real and invite-only access for both vendors and buyers is enforced in production.
 3. **Operational gate:** CB-05/06 accepted; deployed release SHAs are reconciled; exactly one store per invited vendor is ready; inventory and vendor-created catalogue flows are healthy; coverage is Kathmandu-only, quotes use NPR/`Asia/Kathmandu`, COD is vendor-operated, and commission is zero.
 4. **Brand/product gate:** CB-12 is delivered and CB-07 passes on native Android and Vendor browser against intended production releases, including isolation, invite-only entry, catalogue, order and deletion/privacy behavior. Backup data is not represented as live unless separately imported under CB-11 authorization.
-5. **Closed-test gate:** CB-04 and CB-08 accepted; AAB, policy/track setup and the 20–30 invited buyer cohort are ready. The first Play upload is its own explicitly authorized release action; no direct APK distribution.
+5. **Deferred closed-test gate:** CB-04 and CB-08 remain blocked/deferred until separately authorized; then verify AAB, policy/track setup and the invited buyer cohort. The first Play upload is its own explicitly authorized release action; no direct APK distribution.
 6. **Cohort gate:** CB-09 records an invite/continue/hold decision, with email/WhatsApp support contacts and an accountable operator. Public registration and eventual production access remain separate.
 
 ## Closed testing versus production access
+
+The user reports that the existing personal Play account was created after November 13, 2023 and identity verification is complete, but it has no Bazarify app entry. This report is not independently verified. CB-04/CB-08 and all Play-specific release work are deferred for now. When resumed, verify the Play Console account state and current requirements before submission.
 
 Closed testing is an invited Play testing track and does not itself authorize public launch. For personal developer accounts created after November 13, 2023, Google requires at least 12 testers opted in continuously for 14 days before the developer may apply for production access. That requirement is conditional on the account type/date; confirm it in Play Console. Completing it is an eligibility step, not automatic production approval. See [Google Play testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en-CA-3).
 
@@ -199,7 +203,7 @@ No invariant or architecture ownership changes are proposed by this plan.
 
 - For each story, verify against the exact candidate refs, focused unit/contract/integration tests, and real native/browser behavior appropriate to its boundary.
 - For hosted stories, capture deployment SHA and sanitized environment evidence; do not substitute local test evidence for deployment proof.
-- For Mobile/Play, inspect the actual AAB package, version and target API; confirm selected submission track, app-signing identity, privacy links, Data safety and tester access.
+- For Mobile/Play, after CB-04/CB-08 are separately resumed, inspect the actual AAB package, version and target API; confirm selected submission track, app-signing identity, privacy links, Data safety and tester access.
 - At every story Verification Gate, record changed paths, test outputs, runtime evidence, remaining risks and rollback. Do not combine story acceptance with an unapproved deployment or upload.
 - Final documentation check: all story IDs and dependencies resolve, every acceptance criterion maps to evidence, all Brain links resolve, and historical report bodies remain unchanged.
 
@@ -209,8 +213,8 @@ Deliver one story per independently reviewable slice. CB-02 crosses three repos 
 
 ## Recommended first story
 
-CB-01 remains the first story and is **not complete**: the seven scope choices are accepted, but support contacts, retention periods/accountability and technical proof items remain open. Close those decisions and assign evidence owners first. Then CB-02, CB-03, CB-04 and CB-10 can proceed as separate slices; CB-05 follows CB-03 and CB-10. Do not start CB-11 data import without separate user authorization.
+CB-01 is complete as a planning/operating-decision record, not a technical readiness gate. Next is CB-02 analysis/plan and implementation review; technical evidence then follows its assigned CB-03/05/06/07/09/10 stories. CB-04/08 stay deferred pending a later user decision. Do not start CB-11 data import without separate user authorization.
 
 ## Resumable checkpoint
 
-The current task is documentation-only planning. The user approved the seven CB-01 scope choices; CB-01 remains open for the blockers listed above. No app implementation, data import, `pgdata.tar.gz` work, tests, deployment checks, Play Console changes, branch changes, commits or pushes occurred in this update. To resume, read this plan and `TASK-closed-beta-readiness-analysis.md`; finish CB-01 owners/open items, then separately plan/authorize CB-02, CB-03, CB-04 and CB-10. Keep CB-11 blocked until separate explicit import authorization. Re-resolve each sibling and reconcile current `release-next` refs before future work; actual production SHAs remain unknown.
+The user approved the seven CB-01 decisions, the retention schedule and support ownership. CB-01 is complete as a planning record only; assigned evidence and launch gates remain open. No app implementation, data import, `pgdata.tar.gz` work, deployment checks or Play Console changes occurred in this update. CB-02 is being prepared as a local Brain analysis/plan draft. CB-04/08 Play-specific work is deferred; CB-11 import remains blocked pending separate explicit authorization. Re-resolve siblings and reconcile current `release-next` refs before future work; actual production SHAs remain unknown.

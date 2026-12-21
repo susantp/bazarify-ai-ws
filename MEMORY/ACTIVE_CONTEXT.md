@@ -1,17 +1,20 @@
-# Current checkpoint — closed beta scope recorded, CB-01 open (2026-12-17)
+# Current checkpoint — CB-01 decisions recorded; CB-02 draft in progress (2026-12-17)
 
 The invited-vendor and buyer closed beta assessment is persisted in
 [`REPORTS/TASK-closed-beta-readiness-analysis.md`](../REPORTS/TASK-closed-beta-readiness-analysis.md)
 and its story-level master plan is
 [`REPORTS/TASK-closed-beta-readiness-plan.md`](../REPORTS/TASK-closed-beta-readiness-plan.md).
-The user approved the seven scope decisions recorded under “Agreed beta scope”
-in the master plan: Nepal (`ne`), Kathmandu, NPR, Asia/Kathmandu; production
-with invite controls for vendors and buyers; 2–3 vendors / one store each and
-20–30 buyers; both backup and vendor-created product sources; vendor-managed
-delivery/COD/refunds with zero commission; user-managed email/WhatsApp support
-and Bazarify-owned privacy/deletion; Android Play closed testing; and the
-listed in-scope/deferred features. These are product choices, not verified
-capabilities or deployment facts. Infra remains excluded.
+CB-01 is complete as a planning/operating-decision record only. The approved
+scope remains Nepal (`ne`), Kathmandu, NPR, Asia/Kathmandu; production with
+separate vendor/buyer invite controls; 2–3 vendors / one store each and 20–30
+buyers; both backup and vendor-created product sources; vendor-managed
+delivery/COD/refunds, cancellation until dispatch, limited returns, and zero
+commission; Bazarify-owned privacy with the user personally accountable; and
+the listed product scope/deferred features. Before launch, the user plans to
+provision support@bazarify.com, privacy@bazarify.com, and a dedicated WhatsApp
+Business number. Approved retention periods are in the plan; legal/accounting
+review remains required. None of these decisions establishes current technical
+enforcement or hosted deployment facts. Infra remains excluded.
 
 Current reviewed source `release-next` baselines: Backend
 `925ef5f6bd77cb9c8f2ebb1600f85c49db658dad`, Vendor
@@ -19,18 +22,23 @@ Current reviewed source `release-next` baselines: Backend
 `a89c79dd1138d6353a82efaaa1672c4de32f73c6`, Mobile
 `1abd4d51fdf94255d12ee3f493c40076dd19d2ba`. Reconcile again before future
 implementation. Production deployment SHAs, invite enforcement, single-city
-coverage, `ne`/`NP` mapping, vendor admin authority, Play account type/date and
-EAS configuration remain unverified. Support contact details and retention
-period/accountable owner are still open.
+coverage, `ne`/`NP` mapping, vendor admin authority, Play account details and
+EAS configuration remain unverified. Planned support contacts are not yet
+provisioned. The user reports a personal Play account created after 2023-11-13,
+identity verified, with no Bazarify app entry; this is unverified. CB-04 and
+CB-08 plus Play-specific release work are deferred; Mobile product/privacy work
+continues.
 
-CB-01 remains open until its blockers have owners and accepted evidence paths.
-Then handle CB-02 privacy/deletion, CB-03 auth safety, CB-04 Play build config,
-and CB-10 invite enforcement as separate slices. CB-12 store branding is in
-scope and follows the existing configurable-branding Slice C plan. CB-11 backup
-catalogue import remains blocked pending separate explicit authorization. No
-implementation, data import, archive work, deployment, tests, Play Console
-changes, sibling edits or Git delivery occurred. The prior branding checkpoint
-and history remain below this entry.
+Follow-up evidence is assigned to CB-02 (privacy/deletion, retention/legal
+review, and support contact provisioning), CB-03/CB-05 (production auth and
+deployed SHAs), CB-06/CB-07 (coverage, country mapping and vendor permissions),
+CB-10 (vendor/buyer invite enforcement), and deferred CB-04/CB-08 (Play release
+gates). CB-12 store branding follows the existing configurable-branding Slice
+C plan. CB-11 backup import remains blocked pending separate explicit
+authorization. Phase 1 is documented for the authorized Brain commit/push;
+phase 2 prepares local CB-02 analysis/plan drafts. No app implementation,
+import, archive work, deployment, Play action, tests, or sibling edits occurred.
+The prior branding checkpoint and history remain below this entry.
 
 # Active Context — configurable branding
 
