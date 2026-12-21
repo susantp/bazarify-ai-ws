@@ -1,4 +1,4 @@
-# Current checkpoint — CB-01 decisions recorded; CB-02 draft in progress (2026-12-17)
+# Current checkpoint — CB-02 requirements finalized; implementation open (2026-12-17)
 
 The invited-vendor and buyer closed beta assessment is persisted in
 [`REPORTS/TASK-closed-beta-readiness-analysis.md`](../REPORTS/TASK-closed-beta-readiness-analysis.md)
@@ -29,16 +29,26 @@ identity verified, with no Bazarify app entry; this is unverified. CB-04 and
 CB-08 plus Play-specific release work are deferred; Mobile product/privacy work
 continues.
 
-Follow-up evidence is assigned to CB-02 (privacy/deletion, retention/legal
-review, and support contact provisioning), CB-03/CB-05 (production auth and
-deployed SHAs), CB-06/CB-07 (coverage, country mapping and vendor permissions),
-CB-10 (vendor/buyer invite enforcement), and deferred CB-04/CB-08 (Play release
-gates). CB-12 store branding follows the existing configurable-branding Slice
-C plan. CB-11 backup import remains blocked pending separate explicit
-authorization. Phase 1 is documented for the authorized Brain commit/push;
-phase 2 prepares local CB-02 analysis/plan drafts. No app implementation,
-import, archive work, deployment, Play action, tests, or sibling edits occurred.
-The prior branding checkpoint and history remain below this entry.
+CB-02 requirements now cover all account classes; fresh registered-phone OTP,
+explicit final confirmation and a reversible seven-day grace after blockers
+resolve; role-specific blocker resolution; 30-day anonymization and the
+approved account/transaction data outcomes; 7-day carts within a 30-day cap,
+30-day clearable search history and grace-period expiry; and owner-approved
+holds, non-identifying six-year audit, audited exceptions, retries, alerts,
+no-PII logs, restore suppression and quarterly policy review. The detailed
+[analysis](../REPORTS/TASK-closed-beta-cb-02-account-deletion-privacy-analysis.md)
+and [implementation plan](../REPORTS/TASK-closed-beta-cb-02-account-deletion-privacy-plan.md)
+separate approved requirements from proposed design. This is policy only;
+legal review, provider proof, SMS failure handling and code/tests remain open. CB-03 now owns source auth-token/header log redaction. Play release work
+CB-04/CB-08 stays deferred. CB-12 store branding follows the existing Slice C
+plan. CB-11 import remains blocked pending separate authorization.
+
+Phase 1 is committed/pushed to Brain `origin/main` at
+`ec96f2aca0124c04172cce81c31822ad3adb2654`. The revised CB-02 analysis and
+plan, parent story and this checkpoint are local and uncommitted for review.
+No app implementation, data import, archive work, deployment, Play action,
+tests, provider provisioning, scheduling or sibling edits occurred. The prior
+branding checkpoint and history remain below this entry.
 
 # Active Context — configurable branding
 
