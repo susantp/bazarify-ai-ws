@@ -91,21 +91,32 @@ unverified. CB-03A drafts are local and uncommitted. No implementation, app
 tests, credential access/testing, revocation/rotation, live checks, provider
 actions, sibling edits or deployment occurred.
 
-The user has now approved six additional CB-03A decisions. Gitleaks covers
-Brain and all four apps, with local pre-commit and required Actions push/PR
-gates, an initial full-history scan plan, merge-blocking unresolved findings
-and narrow owner-approved quarterly-reviewed exclusions. The shared four-app
-event schema is an allowlist with pseudonymized IDs, masked/pseudonymized IP,
+The user approved six additional CB-03A decisions. Gitleaks covers Brain and
+all four apps, with local pre-commit and required Actions push/PR gates, an
+initial full-history scan, merge-blocking unresolved findings and narrow
+owner-approved quarterly-reviewed exclusions. The shared four-app event
+schema is an allowlist with pseudonymized IDs, masked/pseudonymized IP,
 minimized device fields, central pre-export redaction and strict exclusions.
 Operational and protected security logs have a 90-day maximum, admin/deletion
 audits six years, and owner-approved off-by-default debug has a 30-minute
 default, two-hour approval ceiling and seven-day log cap while `APP_DEBUG`
 stays off. The user/platform owner handles revocation/rotation, sensitive-data
-incident assessment and any separately approved history rewrite. The CB-03A
-analysis and plan, parent plan and master plan now reflect these policies.
-Provider feasibility, sanitized CB-05 evidence and implementation remain open;
-no scan or credential action was performed. These Brain changes are local and
-uncommitted.
+incident assessment and any separately approved history rewrite.
+
+CB-03A1 source containment is implemented and pushed: Backend
+`5f085e6dde35a5bb0e02b21d8719c3d13a4a5235` and Consumer
+`add4e05ea9268de4bcfab48b0686b84bd747d6f1`, each verified at its matching
+remote feature branch. Sanitized implementation and verification records are
+in the [implementation report](../REPORTS/TASK-closed-beta-cb-03a1-source-remediation-implementation.md)
+and [verification report](../REPORTS/TASK-closed-beta-cb-03a1-source-remediation-verification.md).
+Registration and route tests pass on baseline and current under PHP 8.5.14;
+PHP 8.5.13 is unavailable. The same registration
+test fails identically on both under PHP 8.6.1 due to `spl_object_hash()`
+deprecation behavior, and three existing Backend authentication tests remain
+skipped. Consumer auth checks pass 7/7. These version/skipped-test exceptions
+remain open; the possible credential exposure remains an owner-led incident
+and is not resolved by source cleanup. No credential action, production check,
+full-history scan or release promotion occurred.
 
 # Active Context — configurable branding
 
