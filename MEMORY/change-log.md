@@ -1701,3 +1701,7 @@ Completed the interaction fallback with verified native Home → Cart → Home n
 # 2026-12-09 — Configurable branding Slice B
 
 Delivered tenant workspace branding and portal identity to Backend and Vendor `branding/main`; no `release-next` promotion occurred. Slice B verification and exact refs are in the paired branding reports. Infra routing guidance now distinguishes production `docker-compose.yaml` from local backend development using `docker-compose-dev.yaml` with the source checkout mounted at `/app`.
+
+# 2026-12-17 — CB-03A2 Gitleaks and promotion policy
+
+Recorded the approved five-repository Gitleaks policy and clarified the branch-promotion runbook for allowed feature pushes, green-check story delivery, PR-only application `release-next`/production targets, and Brain direct-main allowance. GitHub branch-protection configuration remains a separate explicit owner-authorization gate; scanner/configuration and protection controls are still planned, not verified or enforced. Detailed decisions and implementation acceptance criteria are in the CB-03A2 analysis and plan.

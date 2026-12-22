@@ -118,6 +118,24 @@ remain open; the possible credential exposure remains an owner-led incident
 and is not resolved by source cleanup. No credential action, production check,
 full-history scan or release promotion occurred.
 
+CB-03A2 decisions are now finalized in the [Gitleaks analysis](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-analysis.md)
+and [implementation plan](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-plan.md).
+Brain will hold the canonical security policy/config template; five repos
+will have independently executable configs at one exact approved version.
+All-branch scanning, full SHA/checksum verification, manual monthly reviewed
+upgrades, synthetic regressions, sanitized output, random non-secret-derived
+IDs and a user-only exclusion register with mandatory expiry/quarterly review
+are required. Direct feature pushes remain allowed, but story delivery needs
+green scanner checks. App `release-next` and production are PR-only with
+required checks and no direct pushes; Brain direct `main` pushes remain
+allowed during beta. GitHub protection changes require separate owner approval.
+The updated promotion runbook labels these as approved targets, not enforced
+controls: current scanner coverage, private-repo protection capability,
+required-check status and all-branch evidence remain unverified. No scan,
+scanner installation, config/hook/workflow change or GitHub setting was made.
+The CB-03A2 docs and aligned plan/runbook/checkpoint edits are local and
+uncommitted for review.
+
 # Active Context — configurable branding
 
 ## Current checkpoint — Slice B delivered; Slice C handoff sent (updated 2026-12-17)
