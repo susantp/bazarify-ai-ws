@@ -79,8 +79,33 @@ owner-only beta operations. These are policy decisions, not proof of
 implementation. Progressive cooldown thresholds, sensitive-operation/recheck
 matrix, notification channel/failure behavior, current role-authority mapping,
 and the CB-05 evidence owner remain implementation/evidence items. The
-analysis, plan and master-plan CB-03 updates are local and uncommitted. No
-implementation or app tests were authorized or run.
+analysis, plan and master-plan CB-03 updates were pushed to Brain `origin/main`
+at `72f4ebe4d3c009f64211ba7bb5a187f1987bbf04`. CB-03A now has a local source
+analysis and implementation plan in
+[`REPORTS/TASK-closed-beta-cb-03a-credential-logging-analysis.md`](../REPORTS/TASK-closed-beta-cb-03a-credential-logging-analysis.md)
+and
+[`REPORTS/TASK-closed-beta-cb-03a-credential-logging-plan.md`](../REPORTS/TASK-closed-beta-cb-03a-credential-logging-plan.md).
+The four-app source snapshots matched the parent CB-03 baselines and were
+clean; scanner, hosted retention and export-time redaction evidence remains
+unverified. CB-03A drafts are local and uncommitted. No implementation, app
+tests, credential access/testing, revocation/rotation, live checks, provider
+actions, sibling edits or deployment occurred.
+
+The user has now approved six additional CB-03A decisions. Gitleaks covers
+Brain and all four apps, with local pre-commit and required Actions push/PR
+gates, an initial full-history scan plan, merge-blocking unresolved findings
+and narrow owner-approved quarterly-reviewed exclusions. The shared four-app
+event schema is an allowlist with pseudonymized IDs, masked/pseudonymized IP,
+minimized device fields, central pre-export redaction and strict exclusions.
+Operational and protected security logs have a 90-day maximum, admin/deletion
+audits six years, and owner-approved off-by-default debug has a 30-minute
+default, two-hour approval ceiling and seven-day log cap while `APP_DEBUG`
+stays off. The user/platform owner handles revocation/rotation, sensitive-data
+incident assessment and any separately approved history rewrite. The CB-03A
+analysis and plan, parent plan and master plan now reflect these policies.
+Provider feasibility, sanitized CB-05 evidence and implementation remain open;
+no scan or credential action was performed. These Brain changes are local and
+uncommitted.
 
 # Active Context — configurable branding
 
