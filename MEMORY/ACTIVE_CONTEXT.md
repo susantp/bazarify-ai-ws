@@ -1,3 +1,18 @@
+# Current checkpoint — CB-03A2 synthetic verification complete; implementation local (2026-12-22)
+
+The CI workflow maintenance reports and checkpoint were committed and pushed to Brain origin/main at 5bd16d30a248b94ee45c1381cc89ea7f6d35e2b4.
+
+CB-03A2 now has local implementation and verification reports:
+[implementation](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-implementation.md) and
+[verification](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md).
+Five isolated codex/cb-03a2-gitleaks worktrees remain uncommitted and unpushed. Their bases are Brain main 5bd16d30a248b94ee45c1381cc89ea7f6d35e2b4, Backend release-next 925ef5f6bd77cb9c8f2ebb1600f85c49db658dad, Consumer release-next a89c79dd1138d6353a82efaaa1672c4de32f73c6, Vendor release-next 94bb51bf1e1f68663b873d620203815cf448cf22, and Mobile release-next 1abd4d51fdf94255d12ee3f493c40076dd19d2ba.
+
+Gitleaks 8.30.1 and pre-commit 4.3.0 passed synthetic-only checks. Actual local hook installs were exercised only in disposable repositories; no real hooks were installed. Linux x64 passed the complete download/checksum wrapper test in a Docker linux/amd64 container. Linux ARM64 passed the complete wrapper checksum, extraction, version and clean synthetic-scan path in a network-disabled container using a fixture-only download shim. macOS x64 remains untested. See the verification report for per-repo results and enforcement gaps.
+
+The user accepted the local synthetic verification gate with documented exceptions and authorized local commits in these five implementation worktrees only. Static trigger review found that a first feature-branch push is rejected before scanner setup because GitHub's `before` SHA is all-zero; the push itself has already completed. Later pushes scan only the bounded before-to-head range with the branch-authored advisory workflow. Trusted PR range scanning uses the default-branch workflow and is not available yet because the workflow is absent from all five current `origin/main` refs. Missing refs fail closed; no unbounded/full-history fallback exists. No actual repository/history scan, hosted Actions run, merge, push, production change or credential action occurred. Branch protections and required checks remain unverified, and local pre-commit can be skipped. Preserve the five implementation worktrees; do not infer that scanning or delivery enforcement is complete.
+
+---
+
 # Current checkpoint — CI workflow maintenance verified (2026-12-22)
 
 The Backend PHPStan and Consumer release-next CI changes are delivered to their

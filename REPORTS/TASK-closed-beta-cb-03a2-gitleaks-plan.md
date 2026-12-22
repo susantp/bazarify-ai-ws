@@ -4,9 +4,15 @@
 
 Implement the approved Gitleaks policy across Brain, Backend, Vendor, Consumer and Mobile without exposing findings, suppressing unresolved issues, or conflating source scanning with credential incident closure.
 
+## Current execution status (2026-12-22)
+
+Implementation and evidence are in the [implementation report](TASK-closed-beta-cb-03a2-gitleaks-implementation.md) and [verification report](TASK-closed-beta-cb-03a2-gitleaks-verification.md). The five uncommitted local branches add 1,000-commit-bounded push and PR ranges, fail closed on absent/incomplete history, and use a default-branch trusted scanner/config for the PR data checkout. Actual pre-commit and range synthetic tests passed for all five repositories. No real repository/history scans, hosted runs, settings changes or pushes occurred.
+
+The trusted PR workflow is not present on any current origin/main, so it is not active until separately delivered there. The push workflow is branch-authored and advisory. GitHub Free supports required branch protections for public repositories; private repositories require a paid plan. Repo visibility and Actions policies were not checked. Do not claim hosted or merge enforcement.
+
 ## Confirmed facts
 
-Policy is approved as recorded in the [CB-03A analysis](TASK-closed-beta-cb-03a-credential-logging-analysis.md) and the [CB-03A2 analysis](TASK-closed-beta-cb-03a2-gitleaks-analysis.md). CB-03A1 source remediation is pushed, while owner incident assessment is still open. Existing tracked scanner coverage is not established in Brain or the four application repos. Resolve roots and reconcile all branches at implementation time. The exact version must be selected through owner-approved synthetic testing; it is not selected or enforced yet.
+Policy is approved as recorded in the [CB-03A analysis](TASK-closed-beta-cb-03a-credential-logging-analysis.md) and the [CB-03A2 analysis](TASK-closed-beta-cb-03a2-gitleaks-analysis.md). CB-03A1 source remediation is pushed, while owner incident assessment is still open. Existing tracked scanner coverage is not established in Brain or the four application repos. Resolve roots and reconcile all branches at implementation time. At planning time the version was unselected. The follow-on implementation selected Gitleaks 8.30.1 after synthetic verification; it remains local and is not enforced by GitHub branch protection.
 
 ## Assumptions
 
@@ -40,7 +46,7 @@ Out of scope: credential validity testing, credential use, automatic revocation 
 - **Output handling:** redact findings fully before shared output. Brain may contain sanitized metadata only. Raw reports are reviewable only in a restricted authorized location and are never persisted as CI artifacts or detailed automatic PR comments. Remove task-created temporary reports securely after authorized review. Model a completed scan with a finding separately from execution/setup failure and output-sanitization failure; all three are non-green and block promotion. On sanitization failure, stop immediately without displaying or persisting the raw report.
 - **Branch and promotion policy:** scan every branch in all five repositories. Direct feature-branch pushes are allowed and receive post-push checks; a failed check does not undo an already completed push and must block story delivery. Feature-to-story delivery remains controlled and requires green scanner checks before the approved destination merge. Application `release-next` and production branches are PR-only with required checks and no direct pushes. Brain direct `main` pushes remain allowed during beta, subject to the scanner. Existing unmerged features, including CB-03A1, must pass before promotion. A post-push Actions result alone cannot protect an unprotected feature or Brain `main` branch. GitHub protection configuration is a separate gate requiring explicit owner authorization and verified private-repository capability. Until protections are authorized, configured, and verified, record this as approved policy but not enforced and do not claim application release/production refs are protected. See the [branch-promotion runbook](../RUNBOOKS/git-branch-promotion.md).
 
-These decisions define policy; no scanner, version, config, hook, workflow, required check or branch protection is installed or enforced by this plan-only phase.
+The local implementation phase has added the pinned scanner, configs, wrappers, disposable-fixture-tested pre-commit definitions and workflows to five uncommitted isolated worktrees. No hook was installed in a configured checkout, no hosted workflow ran, and no required check or branch protection was configured or verified. The planned hosted and full-history rollout remains incomplete.
 
 ## Solution strategy
 

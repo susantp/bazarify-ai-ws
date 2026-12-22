@@ -1,0 +1,128 @@
+# CB-03A2 Gitleaks rollout — verification
+
+**Date:** 2026-12-22
+**Mode:** APPLY / verification
+**Scope:** Synthetic fixtures only; no repository/history scan or hosted workflow.
+
+## Local delivery acceptance and automatic-trigger review (2026-12-22)
+
+The user accepted the local synthetic verification gate with documented exceptions and authorized local commits in the five isolated implementation worktrees only. Pushes, merges, PR creation, hosted runs, real-repository scans and full-history scans remain out of scope.
+
+All five workflow copies have the same trigger/range behavior. A push to any branch triggers after the push. On the first push of a new branch, GitHub supplies an all-zero `before` SHA; the wrapper rejects that value before scanner setup, so the job fails without scanning or falling back to history. The branch push itself has already occurred. On later pushes, the branch-authored wrapper checks `before..head`, including intermediate and merge commits, with a 1,000-commit cap. Missing ancestry or a larger range fails closed; it never deepens without a bound or scans the full repository history. The range data can include commits already on the pushed branch; the workflow definition, wrapper and config are branch-authored, so this remains advisory.
+
+PR events are limited to opened, synchronize, reopened and ready-for-review, without a branch filter. `pull_request_target` would run a workflow from the base repository default branch and use that trusted scanner/config against the PR head range. The range is merge-base-to-head, capped at 1,000 commits. Missing trusted workflow, unavailable merge-base or incomplete shallow refs prevent the trusted scan; no fallback scans all history. The current five origin/main refs lack this workflow, so no hosted PR behavior was exercised. No other secret-scanning workflow was found in the five local workflow directories by static name/content search.
+
+The local verification exceptions remain: no hosted or real-repository scan; no full-history coverage; first feature-branch push fails the scanner job; trusted PR workflow is absent from default branches; push workflow is branch-authored/advisory; GitHub protections and repo visibility are unverified; local hooks can be skipped; and macOS x64 is untested. Linux ARM64 full-wrapper synthetic verification is complete as detailed below.
+
+## Hardening follow-up (2026-12-22)
+
+The existing actual pre-commit hook fixture suite and range regression suite were rerun against all five updated configs. Results were identical for Brain, Backend, Consumer, Vendor and Mobile:
+
+| Synthetic check | Result in each repository |
+| --- | --- |
+| Clean actual pre-commit commit | Pass |
+| Staged canary, including inline allow attempt | Blocked; marker absent from output |
+| Synthetic .gitleaksignore fingerprint | Did not suppress finding |
+| Malformed config and version mismatch | Blocked with generic output |
+| Existing synthetic commit-msg hook sentinel | Preserved |
+| Explicit pre-commit SKIP | Confirmed bypass in disposable fixture |
+| Push range with canary added, then removed | Blocked |
+| Trusted PR range with candidate config tampered and marker removed | Blocked using separate trusted config |
+| Empty range | Pass |
+| New-branch zero base, missing SHA, unavailable PR base and shallow missing base | Fail closed |
+| 1,001-commit range | Blocked before scanner setup |
+
+A separate synthetic merge-only marker was detected with the merge-diff option. Range runs use a 1,000-commit cap, fetch depth 1,000 and a 120-second scanner timeout. No range failure falls back to an unbounded fetch or full-history scan. The PR fixture invoked the trusted worktree wrapper/config; the candidate workflow/config were treated as data and not executed.
+
+Linux ARM64 passed the actual wrapper checksum, extraction, version and clean synthetic-scan path in a network-disabled disposable Ubuntu container. The official archive was supplied through a fixture-only curl shim; checksum and binary verification were performed by the real wrapper. Linux x64 passed the wrapper download/checksum path in a Docker linux/amd64 container. That architecture matches GitHub ubuntu-latest x64 but was locally emulated, not a hosted runner. macOS ARM64 passed earlier; macOS x64 remains untested.
+
+## Trust and enforcement limits
+
+GitHub's current documentation says protected branches and rulesets are available on Free for public repositories; private repositories require Pro, Team or Enterprise. Repository visibility was not checked in this task. If these repositories are private on Free, GitHub cannot require this check or block protected-branch pushes/merges. See [GitHub protected-branch plan availability](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) and [ruleset plan availability](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets).
+
+GitHub documents that pull_request_target workflow definitions come from the default branch and warns against executing untrusted PR code with secrets or a privileged token. All five current origin/main refs were inspected and lack the Gitleaks workflow. Therefore the local release-next workflow files cannot yet run the trusted PR check. On public repositories, GitHub's documented default Actions event policy blocks pull_request_target unless permitted by repository Actions policy; that setting was not inspected or changed. See [secure use of pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
+
+Even after a trusted default-branch workflow exists, a push event uses workflow/scanner files from the pushed branch and runs after the push. Candidate changes can weaken that advisory job. Branch protection/required-check settings and repository visibility remain separate owner gates. Pre-commit is not installed automatically and can be bypassed. Scanner coverage does not include full history, LFS payloads or submodule contents; those require separate assessment and authorization.
+
+No real repository/history scan, hosted workflow, settings change, hook installation in a configured worktree, push, merge, credential action or production access occurred. All five implementation branches and their unrelated source worktrees were preserved.
+## Problem statement
+
+Verify that the local Gitleaks wrapper and actual pre-commit hook fail closed without exposing synthetic match material, and establish which platform binaries and enforcement properties were tested.
+
+## Confirmed facts
+
+### Installed local hooks
+
+Pre-commit 4.3.0 was installed in a temporary isolated Python environment. For each of Brain, Backend, Consumer, Vendor and Mobile, the current configuration was copied to a disposable synthetic Git repository, then the actual pre-commit hook was installed and exercised with synthetic commits.
+
+| Repository | Clean commit | Synthetic staged finding | Config/version failures | Synthetic pre-existing commit-msg hook |
+| --- | --- | --- | --- | --- |
+| Brain | Pass | Blocked, no marker in output | Blocked, sanitized | Preserved |
+| Backend | Pass | Blocked, no marker in output | Blocked, sanitized | Preserved |
+| Consumer | Pass | Blocked, no marker in output | Blocked, sanitized | Preserved |
+| Vendor | Pass | Blocked, no marker in output | Blocked, sanitized | Preserved |
+| Mobile | Pass | Blocked, no marker in output | Blocked, sanitized | Preserved |
+
+The synthetic canary included an inline Gitleaks allow comment; it still blocked. A synthetic ignore-file entry also failed to suppress the staged finding. A clean working-tree scan passed in every fixture. The scanner stdout/stderr was not forwarded by the wrapper. The wrapper produced only generic state and a random scan ID.
+
+The pre-commit SKIP environment variable bypassed the local hook in a disposable fixture. This confirms that hook installation and local hook success cannot enforce delivery policy.
+
+### Scanner binary and platform checks
+
+- The macOS ARM64 v8.30.1 archive download and checksum path passed in the earlier synthetic-only verification slice.
+- Linux x64: an Ubuntu 24.04 container forced to linux/amd64 ran the complete wrapper download/checksum/version path and a clean synthetic scan. This container architecture matches GitHub’s documented ubuntu-latest x64 architecture, but it is Docker emulation on the local ARM64 host, not a GitHub-hosted runner.
+- Linux ARM64: the full wrapper checksum, extraction, version and clean synthetic-scan path passed in a network-disabled disposable ARM64 Ubuntu container. The official archive was supplied through a fixture-only `curl` shim; the real wrapper performed checksum and binary verification. No application repository was mounted.
+- macOS x64 was not exercised.
+- A deliberately invalid archive failed closed without revealing its payload. Synthetic version mismatch and malformed-config tests blocked across all five installed hooks.
+
+### Configuration and repository state
+
+- All five root configs, pre-commit files, scanner wrappers and workflow files were byte-identical. Brain’s canonical template matched all five root config copies.
+- YAML parsing, Bash syntax and whitespace checks passed.
+- Original configured source worktrees remain clean. Implementation changes remain uncommitted in isolated local codex/cb-03a2-gitleaks worktrees at their verified branch bases. No real repository or Git history scan, hosted workflow, merge, push, hook install, settings change or credential action occurred.
+
+## Assumptions
+
+Gitleaks v8.30.1 remains the approved version for review. GitHub-hosted runner architecture documentation is current at https://docs.github.com/en/actions/reference/runners/github-hosted-runners.
+
+## Root cause analysis
+
+Local and hosted controls have different trust boundaries. The hook checks staged content but is optional and explicitly bypassable. Push checks use branch-authored workflow/scanner files and are advisory. PR checks invoke default-branch trusted scanner/config against separately checked-out candidate data; that workflow is absent from all five current default-branch refs, so this trust boundary is not yet active in hosted CI. Without independently protected required checks, a push can complete before its result.
+
+## Affected modules
+
+All five repository root configs, pre-commit hook definitions, scanner wrappers, GitHub Actions workflows, and Brain implementation/verification records.
+
+## Solution strategy
+
+Keep local checks as fast feedback, and treat them as advisory. Before claiming delivery enforcement, separately authorize and configure branch protection/required checks, verify private-repository capability, and ensure the authoritative scanner job/config cannot be weakened by the same untrusted change it evaluates. Keep full-history scans behind the already approved separate authorization and safe-output gate.
+
+## Side effects
+
+None in configured source checkouts or hosted settings. Synthetic repositories, the temporary pre-commit environment and test caches were created under temporary storage. The five implementation worktrees were preserved.
+
+## Verification steps and outcomes
+
+1. Installed pre-commit 4.3.0 in an isolated environment and installed the actual configured hook in five synthetic Git repositories: passed.
+2. Clean synthetic commits and clean working-tree scans: passed in all five fixtures.
+3. Staged canary with inline allow comment: blocked in all five; no marker appeared in captured output.
+4. Malformed config and scanner-version mismatch: blocked with generic output.
+5. Synthetic Gitleaks ignore-file entry: did not suppress the staged finding.
+6. Synthetic pre-existing commit-msg hook sentinels in disposable fixtures: preserved during pre-commit installation.
+7. Explicit SKIP of the local hook: confirmed to bypass it in a disposable fixture.
+8. macOS ARM64 and Linux x64 wrapper paths passed. Linux ARM64 full wrapper checksum/extraction/version/clean-scan path passed with a fixture-only download shim in a network-disabled container. macOS x64 remains unverified.
+9. Parity, YAML parsing, shell syntax and whitespace checks: passed.
+10. No real repo/history scan, GitHub Actions run, branch-protection change or Git push occurred.
+
+## Enforcement gaps and next gates
+
+- A local hook is not automatically installed and can be bypassed with SKIP, Git no-verify behavior or an alternate hooks path.
+- The workflow’s push check runs after the push. A failing status cannot prevent that push without branch rules.
+- The shallow checkout scans current files only; it does not detect secrets removed in earlier commits.
+- The PR workflow uses `pull_request_target` and invokes scanner/config from the default branch against separately checked-out PR data. Candidate code, config and workflow are not executed. The workflow is absent from all five default-branch refs, so hosted trusted PR checks remain unavailable until the workflow is separately delivered there. The push workflow remains branch-authored and advisory; candidate changes can weaken it.
+- Same-version parity is verified across these local worktrees but is not automatically compared against Brain authority on every hosted run.
+- GitHub branch protections, required check settings and private-repository capability remain unverified and require separate owner authorization. No enforcement claim is made.
+
+## Recommended next step
+
+Review the local implementation branches. Then, under separate authorization, decide how to make the scanner workflow/config independently trustworthy and verify the required-check settings before promoting any app branch. Keep all-history scans separate until those controls and output handling are approved.

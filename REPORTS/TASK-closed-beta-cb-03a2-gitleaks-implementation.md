@@ -1,0 +1,52 @@
+# CB-03A2 Gitleaks rollout — implementation
+
+**Date:** 2026-12-22
+**Mode:** APPLY
+**Scope:** Local synthetic-only implementation across Brain, Backend, Consumer, Vendor and Mobile.
+
+## Hardening follow-up (2026-12-22)
+
+The five existing local implementation worktrees now use bounded commit-range checks. Push mode validates the event before/head SHAs and scans that range, including merge diffs. PR mode computes the merge base from bounded local refs and scans merge-base to head. All refs are exact 40-character SHAs, the head is verified, and the range is capped at 1,000 commits. New-branch zero bases, missing refs, non-ancestor bases, unresolved merge bases, shallow boundaries and over-limit ranges fail closed; there is no unbounded fetch/deepen fallback.
+
+The PR workflow uses pull_request_target. GitHub loads this workflow from the repository default branch. It checks out default-branch scanner/config separately from target-base history and PR head data, uses contents:read with checkout credentials not persisted, disables submodules/LFS, and executes only the trusted scanner. The candidate worktree is never used as a script/config source. All five current origin/main refs lack this workflow, so the local PR workflow is not active until the trusted file is delivered to each default branch. No hosted event was run.
+
+The push workflow scans the bounded range with the candidate branch copy. It requests read-only contents permission and does not persist checkout credentials, but its YAML and scanner wrapper can be altered on that same branch. Treat it as a post-push advisory check; it is not a trusted required gate. The exact residual GitHub Free limits and owner gates are in the [verification report](TASK-closed-beta-cb-03a2-gitleaks-verification.md).
+
+## Problem statement
+
+Implement the approved pinned Gitleaks gate without scanning repository content/history, publishing scanner output, or changing live repository hooks and settings.
+
+## Confirmed facts
+
+- All five configured roots resolved through Brain. Clean isolated worktrees were created on local branch codex/cb-03a2-gitleaks from Brain main 5bd16d30a248b94ee45c1381cc89ea7f6d35e2b4, Backend release-next 925ef5f6bd77cb9c8f2ebb1600f85c49db658dad, Consumer release-next a89c79dd1138d6353a82efaaa1672c4de32f73c6, Vendor release-next 94bb51bf1e1f68663b873d620203815cf448cf22, and Mobile release-next 1abd4d51fdf94255d12ee3f493c40076dd19d2ba.
+- The selected scanner is Gitleaks 8.30.1. Its official release page identified it as the latest stable release at verification time: https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1.
+- Brain contains a canonical policy, TOML config template and empty sanitized exception register. Each of the five worktrees has an identical root config, pre-commit configuration, wrapper and GitHub Actions workflow. Runtime checks are self-contained within each repository.
+- The wrapper pins release checksums for macOS ARM64/x64 and Linux ARM64/x64, verifies the installed binary version, suppresses scanner output and creates no raw report. It disables both inline allow comments and repository-local Gitleaks ignore files.
+- Each workflow pins actions/checkout to full SHA 3d3c42e5aac5ba805825da76410c181273ba90b1 and requests read-only contents permission. Push mode scans a bounded event commit range using the branch copy and is advisory. PR mode is `pull_request_target`; it invokes the default-branch scanner/config against separately checked-out candidate data. Both ranges cap at 1,000 commits and fail closed when required ancestry is unavailable. The wrapper uses `--log-opts=-m` so merge commits are included. The trusted PR workflow is not active until present on each default branch.
+- Existing configured source checkouts are clean. The five implementation worktrees remain uncommitted and unpushed. No actual repository, Git history, workflow, credential or production service was scanned or changed.
+
+## Assumptions
+
+The selected Gitleaks release and official checksums remain acceptable for the local review. GitHub branch protection and required-check configuration are separate, unauthorized actions and are not assumed to exist.
+
+## Root cause analysis
+
+No consistent repository-local scanner config, staged hook integration and Actions workflow was established across the five repositories. A local hook alone is bypassable and is not installed automatically.
+
+## Affected modules
+
+The five repository root configs, pre-commit definitions, scripts/security/gitleaks-check.sh wrappers, Brain policy/template/register, and .github/workflows/gitleaks.yml files.
+
+## Solution strategy
+
+Use one byte-identical default-rule config and wrapper across all repositories. The wrapper verifies the exact scanner version and platform archive digest, scans staged content for the local hook or checked-out files in CI, and emits only a generic status with a random opaque scan ID. The CI checkout uses a full Action SHA and minimal permissions.
+
+## Side effects
+
+- Contributors must install the local hook with pre-commit install. Existing hooks are left alone; installation must stop if an existing pre-commit hook would need overwriting.
+- Gitleaks 8.30.1 is manually pinned. No auto-upgrade process or GitHub branch protection is configured here.
+- The workflow is a file-level scan of a shallow checked-out tree, not a full-history scan.
+
+## Verification steps
+
+Actual installed pre-commit hook tests, cross-repository parity, redaction, failure, checksum and architecture evidence are in the [verification report](TASK-closed-beta-cb-03a2-gitleaks-verification.md). See the [approved plan](TASK-closed-beta-cb-03a2-gitleaks-plan.md) for gates that remain separate.
