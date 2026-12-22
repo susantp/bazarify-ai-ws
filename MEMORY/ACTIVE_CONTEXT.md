@@ -50,11 +50,21 @@ log remediation and implementation tests remain open. CB-03 now owns source auth
 CB-04/CB-08 stays deferred. CB-12 store branding follows the existing Slice C
 plan. CB-11 import remains blocked pending separate authorization.
 
-Phase 1 is committed/pushed to Brain `origin/main` at
-`ec96f2aca0124c04172cce81c31822ad3adb2654`. The revised CB-02 analysis/plan, finalized CB-02A contract, parent story and this checkpoint contain local uncommitted planning updates. No implementation or app changes were made.
-No app implementation, data import, archive work, deployment, Play action,
-tests, provider provisioning, scheduling or sibling edits occurred. The prior
-branding checkpoint and history remain below this entry.
+The five finalized CB-02 documentation files were committed to Brain at
+`c869d0208e35cdd718bb961efaba9e5c49b260e7`, pushed normally, and verified at
+live `origin/main`. The CB-02A source review and CB-03 analysis/plan are now
+local uncommitted planning documents. The review found source credential/log
+exposure, an environment-configurable local OTP/bypass, unbounded Sanctum PAT
+configuration, local-only Mobile logout and a bearer in an OAuth deep-link
+query. Values are not recorded. Hosted validity, configuration and historical
+log exposure remain unknown. CB-02A technical readiness is open pending legal,
+provider, restore and cross-store evidence. CB-03 is a P0 cross-app security
+story; its plan covers source/log containment, production OTP isolation, token
+lifetime/revocation, role/tenant checks and OAuth/BFF boundaries. CB-10 remains
+the separate invite-enforcement owner; CB-05 supplies hosted evidence. No
+implementation, tests, data
+import, archive work, deployment, Play action, provisioning, scheduling or
+sibling edits occurred. The prior branding checkpoint and history remain below.
 
 # Active Context — configurable branding
 
