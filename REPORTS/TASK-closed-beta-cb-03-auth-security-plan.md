@@ -10,7 +10,7 @@ This is a documentation plan only. It authorizes no source edits, secret use or 
 
 Use the evidence and limits in [CB-03 analysis](TASK-closed-beta-cb-03-auth-security-analysis.md). Current reviewed local `release-next` SHAs are Backend `925ef5f6bd77cb9c8f2ebb1600f85c49db658dad`, Vendor `94bb51bf1e1f68663b873d620203815cf448cf22`, Consumer `a89c79dd1138d6353a82efaaa1672c4de32f73c6`, and Mobile `1abd4d51fdf94255d12ee3f493c40076dd19d2ba`. Re-resolve and reconcile each candidate and deployed ref before implementation.
 
-Treat bearer-shaped source material, the commented credential override, and existing token/header logs as exposed until the owners establish otherwise. This plan does not test, reveal, revoke or rotate them. Treat actual production provider, environment, cookie attributes, token expiry, log retention and route access as unknown until CB-05 supplies authorized evidence.
+Treat suspected source credential exposure as compromised pending investigation. The user/platform owner owns credential incidents; agents detect, report and propose only, with explicit authorization before revocation/rotation. This plan does not test, reveal, revoke or rotate credentials. Treat actual production provider, environment, cookie attributes, token expiry, log retention and route access as unknown until CB-05 supplies authorized evidence.
 
 ## Scope
 
@@ -23,52 +23,57 @@ Treat bearer-shaped source material, the commented credential override, and exis
 
 Out of scope: implementing CB-10 invite controls, changing closed-beta product policy, production or provider access, secret rotation, account recovery bypass, Infra, Play testing/release, and user-data/backup work.
 
+The eight approved CB-03 decisions are summarized in the paired [analysis](TASK-closed-beta-cb-03-auth-security-analysis.md#user-approved-cb-03-security-decisions-2026-12-17). They are binding scope for this plan, not technical or hosted proof.
+
 ## Proposed phased implementation sequence
 
 Each phase needs its own reviewed feature slice and Verification Gate. Reconcile current candidate and deployed SHAs before code. Keep synthetic identities and credentials out of source and public documentation.
 
 ### CB-03A — contain source and log exposure
 
-**Owners:** Consumer and Backend, with Vendor and Mobile log owners. **Priority:** P0. **Dependencies:** user/credential owners must separately authorize any revocation or rotation; CB-05 evidence is needed for historical hosted logs.
+**Owners:** Consumer, Backend, Vendor and Mobile; the user/platform owner owns credential incidents. **Priority:** P0. **Dependencies:** explicit user authorization is required before credential revocation/rotation; CB-05 evidence is needed for hosted logs.
 
-- Remove committed bearer-shaped source configuration and commented credential material. Source changes must replace privileged fallback credentials with explicitly scoped environment configuration or user-scoped tokens; no checked-in usable bearer fallback.
-- Redact Backend request headers, OAuth request/response payloads, generated tokens, OTP/provider response, phone suffixes and PII. Apply equivalent safe-field logging in Vendor, Consumer and Mobile, including authentication exceptions.
-- Use structured event identifiers and non-sensitive diagnostics; ensure exception serialization does not emit request config/headers or session payloads.
+- Remove hardcoded credentials from code and comments; use managed secrets. Agents detect, report and propose only. Treat suspected exposure as compromised pending investigation; the user/platform owner explicitly authorizes revocation or rotation. Document confirmed incidents with sanitized evidence only.
+- Redact in every environment before log export. Never record raw auth headers or payloads, tokens, passwords, OTPs, cookies, secrets or PII. Use sanitized structured events and non-sensitive diagnostics; exceptions must not emit request config, headers or session payloads.
+- Enforce automated secret scanning across Backend, Vendor, Consumer and Mobile at pre-commit and CI. Add synthetic leakage tests for every app.
+- Keep app-log retention at 90 days; keep approved six-year admin/security audits separate. Elevated production debug requires prior owner approval, audit and automatic expiry, and redaction remains enabled.
 
-**Acceptance:** repository search and tests find no credential literals, OTPs, bearer/session values or full auth headers in app logs; synthetic login/OTP/OAuth errors emit safe correlation and category fields only. Credential ownership and any required revocation are recorded through the authorized owner process, without embedding the value in Brain.
+**Acceptance:** current source/builds contain no hardcoded credentials, including comments; mandatory scanners run at pre-commit and CI in every app; all-environment synthetic log tests prove redaction before export and structured safe events; debug expires automatically and cannot disable redaction; app logs follow 90-day retention and admin audit remains separate at six years. Agents do not revoke or rotate without explicit user authorization.
 
 ### CB-03B — fail-closed production verification and brute-force controls
 
 **Owners:** Backend; CB-05 supplies hosted environment evidence. **Priority:** P0. **Dependencies:** CB-01 runtime decision, CB-02 fresh-OTP contract.
 
-- Make local static OTP and test-persona throttle bypass impossible under production settings, even when explicit provider and environment values conflict. Fail closed at configuration/boot or route authorization.
-- Keep verification personas and bypass allowlists out of production builds/configuration; replace public source values with non-production fixtures only where genuinely required.
-- Apply independent per-IP and normalized account/phone/device controls for sends and checks, plus appropriate global/provider protection. Add bounded attempt counts, cooldowns, replay prevention, idempotent request semantics and neutral account responses.
+- Preserve local development conveniences behind explicit opt-in. Production dev routes and test-persona bypasses are unavailable; unsafe provider/configuration/builds fail closed. No static OTP, verification persona or bypass in production.
+- Keep test fixtures outside production build/configuration and make production isolation mandatory in automated tests.
+- Enforce six-digit OTP valid for five minutes. Five failed checks cause a 15-minute lockout. Resend is no sooner than 60 seconds; each normalized phone is limited to five sends per 15 minutes and 15 per day. Separate OTPs by purpose; new code invalidates the prior one without resetting failures. Backend enforces counters, progressive cooldown after repeated lockouts, and admin alerts.
 - Keep CB-02 fresh registered-phone OTP mandatory during outages. Distinguish authentication OTP from CB-02A informational SMS; notification retry failure cannot bypass OTP or extend deletion deadlines.
 
-**Acceptance:** automated route/config tests cover production, local and development, explicit local-provider selection, wrong/missing `APP_ENV`, the test header/persona combination and reverse-proxy IP handling. Production rejects every bypass and local fixed-code provider. OTP send/check tests prove expiry, single use, failed-attempt limits, dual-key throttling, safe enumeration behavior and no OTP/provider secrets in responses/logs.
+**Acceptance:** route/config tests cover local, development and production; explicit local provider; missing/conflicting environment; dev route; test header/persona; and proxy IP handling. Production blocks every development path and unsafe deployment. OTP tests prove five-minute expiry, single use, five failures/15-minute lockout, 60-second resend, five-per-15-minute and 15-per-day send caps, purpose isolation, prior-code invalidation without failure reset, progressive cooldown/admin alert and non-enumerating errors. No OTP/provider secret reaches responses or logs. Fresh OTP remains mandatory during outages.
 
 ### CB-03C — server token and session lifecycle
 
-**Owners:** Backend, Vendor and Mobile; Consumer contract parity. **Priority:** P1. **Dependencies:** decision on lifetime and device/all-device logout; CB-02 needs revocation behavior for deletion/cancellation.
+**Owners:** Backend, Vendor and Mobile; Consumer contract parity. **Priority:** P1. **Dependencies:** the approved lifetime/revocation matrix below; CB-02 needs this server behavior for deletion/cancellation.
 
-- Define server-enforced absolute and idle lifetimes, token rotation/refresh, ability/audience scope and revocation rules. Do not treat client-only expiry as revocation.
-- Add explicit current-device and all-device revocation behavior; align Backend logout, Vendor cookie/Redis removal, Consumer transport and Mobile logout. Reconcile Vendor’s token-keyed cache and cleanup key.
-- Decide and implement password-reset token invalidation and the CB-02 confirmation/cancellation lifecycle. Ensure a revoked token cannot be accepted through a stale cookie/cache.
+- Enforce access-token / idle / absolute lifetime: buyer 30m/30d/90d; vendor and staff 15m/12h/7d; platform admin 15m/30m/12h. Automatically renew with refresh-token rotation. Background activity never extends idle; the absolute cap always applies.
+- Enforce concurrent-session caps: buyer five, vendor/staff three, platform admin one. Provide active-session UI and remote logout. At the limit, revoke the oldest session and notify the user about the new device.
+- Support server revocation of current or all sessions. Sensitive changes revoke applicable sessions; compromise, recovery, deletion confirmation, suspension and phone change revoke all. Offline logout clears locally immediately and tells the user server revocation is unconfirmed.
+- Require fresh OTP for the approved sensitive-operation matrix. Align Backend revocation, Vendor cookie/Redis cleanup, Consumer transport and Mobile logout; reject stale cookies/cache and replayed refresh tokens.
 - Preserve least-privilege token issuance for buyer, vendor, staff and platform admin. No static shared bearer is a substitute for user identity.
 
-**Acceptance:** synthetic tests prove expiry and revocation at Backend and across Vendor, Consumer and Mobile; current-device logout has the approved scope; password-reset and CB-02 final confirmation revoke according to the signed contract; stale cache/cookie and replayed refresh fail; no unrelated users’ sessions or tenant state are exposed.
+**Acceptance:** tests prove each approved token/idle/absolute lifetime, renewal/rotation, no background idle extension, absolute cap, concurrency limit, oldest-session eviction, new-device notification, current/all-session remote logout, and specified revocations. Offline clients immediately clear locally and disclose uncertain server revocation. Fresh OTP is enforced for approved sensitive operations; stale cookie/cache and replayed refresh fail without affecting unrelated sessions/tenants.
 
 ### CB-03D — role, tenant and OAuth/BFF boundaries
 
 **Owners:** Backend, Vendor, Consumer, Mobile. **Priority:** P1. **Dependencies:** CB-03B/C, API envelope/schema parity, CB-10 invite boundary.
 
-- Audit each sensitive API route, Vendor server action and page, Consumer proxy route and Mobile direct-link mutation against Backend user/role/tenant/store authorization. Route groups and client navigation are not authorization.
-- Require persona/role eligibility when issuing buyer/vendor/admin tokens, not only when accessing a later page. Preserve the existing Vendor workspace capability and Backend admin checks, and cover every relevant action.
-- Replace the OAuth bearer-in-query callback with a reviewed one-time, state-bound exchange (PKCE or equivalent) if compatible with the native flow. If transitional bearer delivery is retained, document and test strict lifetime, audience, replay, URL/log/cache/referrer and custom-scheme controls.
+- Audit each sensitive API route, Vendor action/page, Consumer proxy and Mobile direct-link mutation against Backend role, tenant, store and record ownership. Deny by default; Laravel authorizes each protected request.
+- Require explicit staff grants. During beta, delivery, branding and staff management are vendor-owner-only. Map platform-admin, tenant-admin, vendor-owner and staff semantics. Platform access to a private tenant needs justification and audit; no silent impersonation. Preserve CB-02’s separate narrow, audited exceptions.
+- Require persona eligibility at token issuance and at each sensitive resource. Preserve existing Backend/Vendor checks but prove complete route/action coverage.
+- Use authorization code plus PKCE for required OAuth and never place tokens in redirects. Defer optional social login until after beta. Future social users require verified phone and applicable invitation, with no automatic account linking without explicit verification.
 - Keep Mobile → Consumer → Backend for buyer flows. Consumer validates required tokens and envelopes but never creates identity or substitutes the Backend grant.
 
-**Acceptance:** cross-role and cross-tenant synthetic matrices deny buyer/vendor/admin mismatches and foreign store/order/address access; API tests cover direct calls and stale/altered host context; public BFF routes cannot use a privileged shared credential; OAuth state/nonce replay and callback substitution are rejected; no bearer appears in URL, logs, cache or telemetry under the approved exchange design.
+**Acceptance:** cross-role and cross-tenant tests prove deny-by-default on direct Backend calls and all clients; staff need explicit grants; delivery/branding/staff management require vendor-owner role; platform private-tenant access is justified/audited and not impersonation. CB-02 exceptions remain narrow. Required OAuth uses code+PKCE, checks state/nonce and denies replay; no token appears in redirects. Optional social login is unavailable in beta; future linking requires verified phone plus invite.
 
 ### CB-03E — integrated security readiness gate
 
@@ -76,9 +81,9 @@ Each phase needs its own reviewed feature slice and Verification Gate. Reconcile
 
 - Run focused auth, provider, role/tenant, session and log tests on exact candidate SHAs.
 - Capture sanitized production configuration/denial evidence and deployed SHAs through authorized read-only access. Confirm provider, token TTL/revocation, logging redaction and least-privilege reviewer access without probing credentials or real user data.
-- Document operational incident/revocation and account lockout support actions. Keep reviewer-account instructions in the authorized release process, not source or public Brain artifacts. Defer Play-specific review until CB-04/CB-08 is resumed.
+- Document owner-led credential-incident response, progressive lockout escalation and sanitized investigation records. The user/platform owner owns incidents; agents detect/report/propose only and require explicit authorization before revocation/rotation. Keep reviewer-account instructions in authorized release process, not source or public Brain artifacts. Defer Play review until CB-04/CB-08 resumes.
 
-**Acceptance:** all CB-03 criteria map to test and sanitized runtime evidence; no credential/OTP/token/header/PII leak remains; production bypass/local provider tests fail closed; route/tenant and revocation proofs pass; owners approve outstanding incident and support procedure. CB-07 cannot pass its security gate until CB-03 and CB-10 are independently accepted.
+**Acceptance:** all criteria map to synthetic tests and sanitized runtime evidence; secret scanners are mandatory in each app pre-commit/CI; no prohibited auth data is logged/exported; production isolation, OTP bounds, session policy/revocation, tenant/role denial and OAuth code+PKCE pass. The user/platform owner owns credential incidents. CB-07 remains gated on CB-03 and CB-10 acceptance.
 
 ## Cross-story dependencies
 
@@ -88,15 +93,15 @@ Each phase needs its own reviewed feature slice and Verification Gate. Reconcile
 - **CB-10:** invite enforcement remains owned by CB-10; CB-03 supplies the production-safe auth/identity path and must not mark invite-only registration complete.
 - **CB-07:** depends on separate CB-02, CB-03, CB-05 and CB-10 acceptance. CB-04/08 remain deferred.
 
-## Decisions for user review before APPLY
+## Implementation details and evidence to resolve before APPLY
 
-1. **Credential exposure:** confirm the owners will treat the source-contained bearer and commented credential as exposed and use their normal authorized revoke/rotate process. No secret value is requested or included here.
-2. **Token policy:** choose absolute/idle lifetime, refresh policy, device logout versus all-device logout, revocation on password reset, and how Vendor/Mobile sessions expire when offline.
-3. **OTP controls:** approve per-IP/per-phone/per-device request and verification caps, cooldown/lockout, provider outage messaging and anti-enumeration policy. Keep OTP mandatory.
-4. **Persona scope:** decide whether dev-only verification personas remain necessary, who owns them, how credentials are provisioned outside source, and how the production build proves they are absent.
-5. **OAuth:** approve the one-time code/state/PKCE approach or the strict interim bearer redirect contract for native login.
-6. **Role owners:** confirm who administers platform/staff roles and verifies that Vendor token issuance rejects non-vendor identities.
-7. **Support and incident owners:** assign sanitized provider/log evidence, account lockout escalation and credential-compromise response. Play reviewer-account policy remains deferred.
+1. **Progressive cooldown:** select escalation intervals after repeat 15-minute lockouts and the condition that triggers admin alerts.
+2. **Sensitive-operation matrix:** review the operation list and fresh-OTP recheck window before implementation. The mandatory fresh OTP policy is approved and must not be weakened.
+3. **New-device notification:** confirm notification channel/provider and the safe failure behavior; notifying on a new device is already approved.
+4. **Authority mapping:** map the current platform-admin, tenant-admin, vendor-owner and staff roles to approved grants. Define acceptable justification and audit evidence for private platform-tenant access.
+5. **CB-05 evidence owner:** assign who supplies sanitized production provider/environment, managed-secret, token, log-export and deployment evidence. Do not copy production values into Brain.
+
+Credential-incident ownership is decided: the user/platform owner owns incidents; agents detect, report and propose only and require explicit authorization before any revocation or rotation. No secret value is included. Play reviewer-account policy remains deferred.
 
 ## Side effects and rollback
 

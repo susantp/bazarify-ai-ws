@@ -66,6 +66,22 @@ implementation, tests, data
 import, archive work, deployment, Play action, provisioning, scheduling or
 sibling edits occurred. The prior branding checkpoint and history remain below.
 
+The user has since approved eight CB-03 security policies, recorded in the
+[analysis](../REPORTS/TASK-closed-beta-cb-03-auth-security-analysis.md) and
+[implementation plan](../REPORTS/TASK-closed-beta-cb-03-auth-security-plan.md)
+and summarized in the master plan: owner-controlled credential incidents;
+all-environment pre-export redaction with 90-day app logs and separate six-year
+audits; bounded six-digit OTP and lockouts; production isolation of local
+bypasses; role-specific access/idle/absolute session lifetimes and revocation;
+session caps and user-visible logout; phone OTP with OAuth code+PKCE (optional
+social login deferred); and deny-by-default Laravel tenant authorization with
+owner-only beta operations. These are policy decisions, not proof of
+implementation. Progressive cooldown thresholds, sensitive-operation/recheck
+matrix, notification channel/failure behavior, current role-authority mapping,
+and the CB-05 evidence owner remain implementation/evidence items. The
+analysis, plan and master-plan CB-03 updates are local and uncommitted. No
+implementation or app tests were authorized or run.
+
 # Active Context — configurable branding
 
 ## Current checkpoint — Slice B delivered; Slice C handoff sent (updated 2026-12-17)
