@@ -1,3 +1,38 @@
+# Current checkpoint — CI workflow maintenance verified (2026-12-22)
+
+The Backend PHPStan and Consumer release-next CI changes are delivered to their
+feature branches. The detailed sanitized evidence is in
+[the CI workflow implementation report](../REPORTS/TASK-ci-workflow-maintenance-implementation.md) and its [verification report](../REPORTS/TASK-ci-workflow-maintenance-verification.md).
+
+Backend codex/ci-phpstan-php85 is at live origin SHA
+940b690bbe51011ae967157d9a8d8ad4654f4685; release-next remains
+925ef5f6bd77cb9c8f2ebb1600f85c49db658dad. The PHPStan workflow pins PHP
+8.5 and includes its own workflow path in the push filter. Hosted Actions run
+[#439](https://github.com/susantp/ecommerce/actions/runs/51030147657) passed
+on PHP 8.5.14, including Composer dependency installation and PHPStan. No
+Backend PR was opened.
+
+Consumer codex/consumer-actions-release-next is at live origin SHA
+45c5b812e7017090bbe50bef1203a85a9902797b; release-next remains
+a89c79dd1138d6353a82efaaa1672c4de32f73c6. Draft
+[PR #7](https://github.com/susantp/bazzarify-consumer/pull/7) targets
+release-next. Hosted Actions
+[run #19](https://github.com/susantp/bazzarify-consumer/actions/runs/51029428548)
+passed install, test, lint, TypeScript and Next build. Local tests (46/46),
+lint (0 errors, 29 warnings) and TypeScript passed; local build could not
+fetch Google Fonts in the sandbox, while hosted build passed. The main Docker
+workflow is unchanged. PR #7 remains draft; no merge or release promotion
+occurred.
+
+Both feature push runs were initially absent because of existing workflow
+filters. Backend's minimal self-path filter addition enabled run #439;
+Consumer's pull-request trigger ran for PR #7. No manual workflow run,
+security scan, production action, secret/settings change, merge or release
+push occurred. Temporary test artifacts/worktrees were removed. These Brain
+documentation changes are local and uncommitted for review.
+
+---
+
 # Current checkpoint — CB-02 requirements finalized; implementation open (2026-12-17)
 
 The invited-vendor and buyer closed beta assessment is persisted in
