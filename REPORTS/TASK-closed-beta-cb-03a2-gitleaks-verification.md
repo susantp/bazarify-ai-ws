@@ -18,6 +18,20 @@ The local verification exceptions remain: no hosted or real-repository scan; no 
 
 First-push synthetic tests passed with actual Gitleaks v8.30.1 for Brain, Backend, Consumer, Vendor and Mobile: clean mapped first push passed; a synthetic finding added then removed in the range blocked without exposing the marker; missing and invalid bases failed closed; a later clean push passed; and a 1,001-commit mapped range blocked before scanner execution. All fixtures were disposable and isolated. No configured repository/history was scanned.
 
+### Hosted first-push runs
+
+After explicitly authorized pushes, the live feature refs matched the intended local SHAs. Each first-push run was a `push` event. The mapped base checkout and “Scan pushed commit range” steps both succeeded, and each Gitleaks job concluded success:
+
+| Repo | Live SHA | Base ref | Merge base | Range commits | Run |
+|---|---|---|---|---:|---|
+| Brain | `ce6df8806d385af78e58a42018b63ea4e50ce726` | `main` | `5bd16d30a248b94ee45c1381cc89ea7f6d35e2b4` | 4 | [51313009358](https://github.com/susantp/bazarify-ai-ws/actions/runs/51313009358) |
+| Backend | `009d06678bc51caf704603c88cc0c61757131d7e` | `release-next` | `925ef5f6bd77cb9c8f2ebb1600f85c49db658dad` | 3 | [51313319422](https://github.com/susantp/ecommerce/actions/runs/51313319422) |
+| Consumer | `e6beb47e93e3c9e6ef4d1089d0a097e1fd34e8da` | `release-next` | `a89c79dd1138d6353a82efaaa1672c4de32f73c6` | 3 | [51313436016](https://github.com/susantp/bazzarify-consumer/actions/runs/51313436016) |
+| Vendor | `2407668df0a8b824d83a5dd8f758d8da76434b77` | `release-next` | `94bb51bf1e1f68663b873d620203815cf448cf22` | 3 | [51313576819](https://github.com/susantp/bazzarify-vendor/actions/runs/51313576819) |
+| Mobile | `9f8c92acd545ebc2188aabce3d68a700fbb66aa5` | `release-next` | `1abd4d51fdf94255d12ee3f493c40076dd19d2ba` | 3 | [51313665427](https://github.com/susantp/bazzarify-app/actions/runs/51313665427) |
+
+These are bounded feature ranges, not full-history scans. The push workflows are branch-authored and advisory. The trusted PR workflow remains absent from the actual default branch of each repository; these passing push jobs do not prove PR enforcement or branch protection.
+
 ## Hardening follow-up (2026-12-22)
 
 The existing actual pre-commit hook fixture suite and range regression suite were rerun against all five updated configs. Results were identical for Brain, Backend, Consumer, Vendor and Mobile:
@@ -48,7 +62,7 @@ GitHub documents that pull_request_target workflow definitions come from the def
 
 Even after a trusted default-branch workflow exists, a push event uses workflow/scanner files from the pushed branch and runs after the push. Candidate changes can weaken that advisory job. Branch protection/required-check settings and repository visibility remain separate owner gates. Pre-commit is not installed automatically and can be bypassed. Scanner coverage does not include full history, LFS payloads or submodule contents; those require separate assessment and authorization.
 
-No real repository/history scan, hosted workflow, settings change, hook installation in a configured worktree, push, merge, credential action or production access occurred. All five implementation branches and their unrelated source worktrees were preserved.
+No real-repository or full-history scan, settings change, hook installation in a configured worktree, merge, credential action or production access occurred. The explicitly authorized five feature-branch pushes and bounded hosted Gitleaks runs are recorded above. All five configured source worktrees remain preserved.
 ## Problem statement
 
 Verify that the local Gitleaks wrapper and actual pre-commit hook fail closed without exposing synthetic match material, and establish which platform binaries and enforcement properties were tested.
@@ -116,7 +130,7 @@ None in configured source checkouts or hosted settings. Synthetic repositories, 
 7. Explicit SKIP of the local hook: confirmed to bypass it in a disposable fixture.
 8. macOS ARM64 and Linux x64 wrapper paths passed. Linux ARM64 full wrapper checksum/extraction/version/clean-scan path passed with a fixture-only download shim in a network-disabled container. macOS x64 remains unverified.
 9. Parity, YAML parsing, shell syntax and whitespace checks: passed.
-10. No real repo/history scan, GitHub Actions run, branch-protection change or Git push occurred.
+10. Five authorized first-push runs completed successfully on the bounded mapped ranges listed above. No real-repository/full-history scan or branch-protection change occurred.
 
 ## Enforcement gaps and next gates
 

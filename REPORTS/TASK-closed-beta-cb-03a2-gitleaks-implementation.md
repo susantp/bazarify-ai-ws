@@ -14,6 +14,20 @@ The PR workflow uses pull_request_target. GitHub loads this workflow from the re
 
 The push workflow scans the bounded range with the candidate branch copy. It requests read-only contents permission and does not persist checkout credentials, but its YAML and scanner wrapper can be altered on that same branch. Treat it as a post-push advisory check; it is not a trusted required gate. The exact residual GitHub Free limits and owner gates are in the [verification report](TASK-closed-beta-cb-03a2-gitleaks-verification.md).
 
+## Controlled first-push delivery (2026-12-22)
+
+The five same-named feature refs were pushed normally after base/range preflight. Live origin SHAs match the local tips. The first push used the explicit mapped base, and every hosted Gitleaks job completed successfully with both base checkout and bounded scan steps successful:
+
+| Repo | Live feature SHA | Mapped base / merge base | Commits scanned | Hosted run |
+|---|---|---|---:|---|
+| Brain | `ce6df8806d385af78e58a42018b63ea4e50ce726` | `main` / `5bd16d30a248b94ee45c1381cc89ea7f6d35e2b4` | 4 | [run 1](https://github.com/susantp/bazarify-ai-ws/actions/runs/51313009358) |
+| Backend | `009d06678bc51caf704603c88cc0c61757131d7e` | `release-next` / `925ef5f6bd77cb9c8f2ebb1600f85c49db658dad` | 3 | [run 1](https://github.com/susantp/ecommerce/actions/runs/51313319422) |
+| Consumer | `e6beb47e93e3c9e6ef4d1089d0a097e1fd34e8da` | `release-next` / `a89c79dd1138d6353a82efaaa1672c4de32f73c6` | 3 | [run 1](https://github.com/susantp/bazzarify-consumer/actions/runs/51313436016) |
+| Vendor | `2407668df0a8b824d83a5dd8f758d8da76434b77` | `release-next` / `94bb51bf1e1f68663b873d620203815cf448cf22` | 3 | [run 1](https://github.com/susantp/bazzarify-vendor/actions/runs/51313576819) |
+| Mobile | `9f8c92acd545ebc2188aabce3d68a700fbb66aa5` | `release-next` / `1abd4d51fdf94255d12ee3f493c40076dd19d2ba` | 3 | [run 1](https://github.com/susantp/bazzarify-app/actions/runs/51313665427) |
+
+The scan intervals are each merge-base-to-feature-head, never full history. These push checks remain branch-authored and advisory; success does not establish required-check or protected-branch enforcement. No PR or merge was created.
+
 ## Problem statement
 
 Implement the approved pinned Gitleaks gate without scanning repository content/history, publishing scanner output, or changing live repository hooks and settings.
