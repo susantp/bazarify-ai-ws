@@ -32,11 +32,14 @@ files alone.
 
 Push checks use the event's before/head commits and PR checks scan the merge
 base-to-head range, including intermediate commits and merge diffs. Both use a
-maximum range of 1,000 commits with a 1,000-commit shallow fetch. A new branch,
-missing ref, non-ancestor push base, unresolved merge base, shallow boundary
-or range over the cap fails closed; never deepen without a bound or fall back
-to full history. Current tree state alone is insufficient because an
-intermediate secret may later have been removed.
+maximum range of 1,000 commits with a 1,000-commit shallow fetch. The current
+CB-03A2 feature branch has an explicit Brain `main` or app `release-next` base
+mapping. A new branch without a verified explicit base mapping fails closed;
+story-based feature branches must name their actual story base. Missing refs,
+non-ancestor push base, unresolved merge base, shallow boundary or range over
+the cap also fails closed. Never deepen without a bound or fall back to full
+history. Current tree state alone is insufficient because an intermediate
+secret may later have been removed.
 
 The trusted PR scanner and config come from the repository default branch.
 The PR candidate is checked out as data with read-only contents permission,
