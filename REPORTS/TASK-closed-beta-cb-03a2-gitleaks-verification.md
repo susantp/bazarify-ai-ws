@@ -14,7 +14,9 @@ All five workflow copies have the same trigger/range behavior. A push to any bra
 
 PR events are limited to opened, synchronize, reopened and ready-for-review, without a branch filter. `pull_request_target` would run a workflow from the base repository default branch and use that trusted scanner/config against the PR head range. The range is merge-base-to-head, capped at 1,000 commits. Missing trusted workflow, unavailable merge-base or incomplete shallow refs prevent the trusted scan; no fallback scans all history. The trusted workflow is absent from all five actual default refs, so no hosted PR behavior was exercised. No other secret-scanning workflow was found in the five local workflow directories by static name/content search.
 
-The local verification exceptions remain: no hosted or real-repository scan; no full-history coverage; unlisted new branches fail closed until mapped; trusted PR workflow is absent from default branches; push workflow is branch-authored/advisory; GitHub protections remain unverified; local hooks can be skipped; macOS x64 is untested; and the new first-push path used a fixture scanner shim rather than re-running the pinned Gitleaks binary. Linux ARM64 full-wrapper synthetic verification is complete as detailed below.
+The local verification exceptions remain: no hosted or real-repository scan; no full-history coverage; unlisted new branches fail closed until mapped; trusted PR workflow is absent from default branches; push workflow is branch-authored/advisory; GitHub protections remain unverified; local hooks can be skipped; and macOS x64 is untested. The pinned macOS ARM64 Gitleaks v8.30.1 archive passed its exact SHA-256 check and version check; the new first-push cases below used that actual binary.
+
+First-push synthetic tests passed with actual Gitleaks v8.30.1 for Brain, Backend, Consumer, Vendor and Mobile: clean mapped first push passed; a synthetic finding added then removed in the range blocked without exposing the marker; missing and invalid bases failed closed; a later clean push passed; and a 1,001-commit mapped range blocked before scanner execution. All fixtures were disposable and isolated. No configured repository/history was scanned.
 
 ## Hardening follow-up (2026-12-22)
 
@@ -71,7 +73,7 @@ The pre-commit SKIP environment variable bypassed the local hook in a disposable
 
 ### Scanner binary and platform checks
 
-- The macOS ARM64 v8.30.1 archive download and checksum path passed in the earlier synthetic-only verification slice.
+- The macOS ARM64 v8.30.1 archive download, published SHA-256 verification, extraction and version check passed in this follow-up.
 - Linux x64: an Ubuntu 24.04 container forced to linux/amd64 ran the complete wrapper download/checksum/version path and a clean synthetic scan. This container architecture matches GitHub’s documented ubuntu-latest x64 architecture, but it is Docker emulation on the local ARM64 host, not a GitHub-hosted runner.
 - Linux ARM64: the full wrapper checksum, extraction, version and clean synthetic-scan path passed in a network-disabled disposable ARM64 Ubuntu container. The official archive was supplied through a fixture-only `curl` shim; the real wrapper performed checksum and binary verification. No application repository was mounted.
 - macOS x64 was not exercised.

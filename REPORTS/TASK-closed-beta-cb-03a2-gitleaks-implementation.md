@@ -6,7 +6,7 @@
 
 ## Hardening follow-up (2026-12-22)
 
-The first-push path now uses an explicit base mapping for the current branch only: Brain `codex/cb-03a2-gitleaks` → `main`; Backend, Consumer, Vendor and Mobile same-named feature branch → `release-next`. An additional shallow checkout supplies that base without persisted checkout credentials. The wrapper computes merge-base against the pushed head and scans only that bounded range. Any other new branch has no mapping and fails closed until its actual story/release base is explicitly configured; it does not infer a base from a naming convention or default branch.
+The first-push path now uses an explicit base mapping for the current branch only: Brain `codex/cb-03a2-gitleaks` → `main`; Backend, Consumer, Vendor and Mobile same-named feature branch → `release-next`. A job-level environment value makes the mapping available to both the conditional checkout and scanner steps. An additional shallow checkout supplies that base without persisted checkout credentials. The wrapper computes merge-base against the pushed head and scans only that bounded range. Any other new branch has no mapping and fails closed until its actual story/release base is explicitly configured; it does not infer a base from a naming convention or default branch.
 
 The five existing local implementation worktrees now use bounded commit-range checks. Push mode validates the event before/head SHAs and scans that range, including merge diffs. PR mode computes the merge base from bounded local refs and scans merge-base to head. All refs are exact 40-character SHAs, the head is verified, and the range is capped at 1,000 commits. New-branch zero bases, missing refs, non-ancestor bases, unresolved merge bases, shallow boundaries and over-limit ranges fail closed; there is no unbounded fetch/deepen fallback.
 
@@ -25,7 +25,7 @@ Implement the approved pinned Gitleaks gate without scanning repository content/
 - Brain contains a canonical policy, TOML config template and empty sanitized exception register. Each of the five worktrees has an identical root config, pre-commit configuration, wrapper and GitHub Actions workflow. Runtime checks are self-contained within each repository.
 - The wrapper pins release checksums for macOS ARM64/x64 and Linux ARM64/x64, verifies the installed binary version, suppresses scanner output and creates no raw report. It disables both inline allow comments and repository-local Gitleaks ignore files.
 - Each workflow pins actions/checkout to full SHA 3d3c42e5aac5ba805825da76410c181273ba90b1 and requests read-only contents permission. Push mode scans a bounded event commit range using the branch copy and is advisory. PR mode is `pull_request_target`; it invokes the default-branch scanner/config against separately checked-out candidate data. Both ranges cap at 1,000 commits and fail closed when required ancestry is unavailable. The wrapper uses `--log-opts=-m` so merge commits are included. The trusted PR workflow is not active until present on each default branch.
-- Existing configured source checkouts are clean. The five implementation worktrees remain uncommitted and unpushed. No actual repository, Git history, workflow, credential or production service was scanned or changed.
+- Existing configured source checkouts are clean. Each of the five implementation branches has three local commits, is clean, and remains unpushed. No actual repository, Git history, credential or production service was scanned or changed.
 
 ## Assumptions
 
