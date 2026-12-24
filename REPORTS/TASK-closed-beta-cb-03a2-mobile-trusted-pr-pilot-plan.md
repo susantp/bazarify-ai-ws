@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-24
 **Mode:** PLAN_ONLY with authorized bootstrap outcome recorded
-**Status:** Bootstrap PR #37 was merged after the owner-only initial review exception and separate explicit merge authorization. Live `main` is `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9`. Advisory push scans passed. Trusted PR-path hosted proof and required-check enforcement remain pending; this did not bypass an enforced GitHub rule.
+**Status:** Bootstrap PR #37 is merged at live `main` `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9`. An Active Actions policy now permits only `push` and `pull_request_target` for `.github/workflows/gitleaks.yml`. Advisory run #10 passed; trusted PR run #11 was attributed to PR #39's exact head but its scan step failed with an opaque wrapper error. A clean trusted pass is not established; required-check enforcement remains separately gated. PR #39 was closed without merging and its temporary remote ref was deleted.
 
 ## Problem statement
 
@@ -23,7 +23,7 @@ Pilot the CB-03A2 trusted Gitleaks PR check in the public Mobile repository with
 ## Assumptions and unresolved evidence
 
 - The local `origin/main` SHA matched the GitHub `main` SHA at planning time. Recheck live `main` and open PRs immediately before creating a future pilot branch.
-- Actions are enabled with all actions allowed, but trusted `pull_request_target` behavior has no hosted proof because the workflow is absent from `main`. Require an exact-commit, least-privilege test after the trusted workflow is bootstrapped.
+- GitHub's public-repository policy initially blocked `pull_request_target`; the exact workflow-scoped Actions policy is now Active. The first trusted run after that policy reached the scan step but failed opaquely. A clean trusted pass and trustworthy diagnosis remain outstanding.
 - No branch rules currently protect Mobile `main`; configuring a target and required status check needs separate owner authorization. The current Actions repository default is write-capable, so explicit workflow-level permissions are mandatory.
 - An independent review gate cannot be met with the current zero-collaborator access list. The owner approved the owner-only review exception for the initial bootstrap only. No collaborator invitation, merge, or bypass is authorized. The exception does not waive a branch rule if one is later enforced.
 - Consumer and Vendor Vercel production branches and latest Ready deployments are now verified in signed-in UI. Consumer `release-next` is production-impacting, and Vendor also deploys production from `release-next` even though its GitHub default is `main`. These observations do not authorize deployment or branch promotion.
@@ -92,14 +92,87 @@ Vercel's documented behavior is that commits to a project's configured productio
 - The bootstrap PR had no trusted PR run because `main` did not contain the workflow when that PR was opened. A synthetic PR against the now-bootstrapped `main` remains necessary to prove the trusted path. No full-history scan ran; historic exposure is unknown. Required-check settings, rulesets, invitations and other repository settings were not changed. New first pushes without an explicit trusted base mapping fail closed.
 - Temporary fixtures and the isolated actionlint binary were removed. No application runtime, EAS, Play, deployment, credential or user-data action occurred.
 
+## Trusted PR verification attempt — blocked before job startup (2026-12-24)
+
+- Reverified the configured Mobile repository and live `main` at `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9`. Created a disposable synthetic-only head `codex/cb-03a2-pr-proof-32a2e95e-check1` from that base and opened draft [PR #38](https://github.com/susantp/bazzarify-app/pull/38). Its single commit `33bf7b14bd245317f8db1210e97ed89c2e603b68` changed only a candidate Gitleaks config, a harmless candidate canary script, and a synthetic fixture. The candidate config attempted to disable default rules; it contained no credential and was never executed by the trusted path.
+- The advisory push run [#7](https://github.com/susantp/bazzarify-app/actions/runs/51536649772) passed on the synthetic head. This is push-path evidence only.
+- The `pull_request_target` run [#8](https://github.com/susantp/bazzarify-app/actions/runs/51536712634) concluded `startup_failure` before creating any job. The signed-in Actions UI gave the concrete reason: GitHub restricts `pull_request_target` on public repositories by default unless an Actions policy allows the event. The run had no job records; this is a repository-level policy blocker, not a Gitleaks detection result or runner-step failure.
+- The clean trusted check therefore did not pass, and candidate tamper resistance, marker detection, trusted redaction, and non-execution of candidate code remain unverified in hosted PR context. No trusted job ran, so do not infer any of these results from the successful advisory run. No workflow retry or Actions policy change was made.
+- PR #38 was closed without merging. GitHub deleted its remote synthetic branch, and the isolated local worktree and local branch were removed. `main` and its workflow/settings were untouched.
+- **Next gate at that time:** owner review of a narrowly scoped Actions policy. This was later authorized and saved; see the verification section below. Do not infer trusted-check success from the earlier advisory push run.
+
+## Trusted PR verification after scoped policy (2026-12-24)
+
+### Effective Actions policy
+
+Before saving, the signed-in repository Actions Policies page showed no existing policies. The user explicitly authorized a repository policy only for this workflow and these events. GitHub's saved policy was read back in its editor as Active:
+
+- Name: `Allow Gitleaks workflow push and trusted PR events`.
+- Included workflow path: `.github/workflows/gitleaks.yml` only.
+- Allowed events: `push` and `pull_request_target` only.
+- Actor restriction: off. Lockfile requirement: off.
+- No repository-wide allowance, branch ruleset/protection, required-check configuration, or other setting was changed.
+
+The `pull_request_target` caution was reviewed. The workflow at `main` sets `permissions: contents: read`, checks out the trusted scanner/configuration from the default branch, checks candidate content into a separate directory as data, and runs no candidate scripts, builds, dependency installs, or tests. Checkout credentials are not persisted. These controls were confirmed from live `main` before testing.
+
+### Disposable attempt and result
+
+- Live Mobile `main` was fetched and verified at `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9`. No open PR existed. A unique temporary branch was created at that base through GitHub's ref API, then received one harmless clean fixture commit. Branch creation first made the subsequent push range bounded from the known `main` ref rather than an all-zero first-push event.
+- Draft [PR #39](https://github.com/susantp/bazzarify-app/pull/39) targeted `main` with base SHA `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9` and head SHA `71919908f45d0c3b7c410d0d771ad22cbdb9b9fa`. It changed one synthetic text fixture only.
+- The advisory push run [#10](https://github.com/susantp/bazzarify-app/actions/runs/51547868571) passed on the one-commit push range `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9..71919908f45d0c3b7c410d0d771ad22cbdb9b9fa`.
+- GitHub separately created **Gitleaks Trusted PR** run [#11](https://github.com/susantp/bazzarify-app/actions/runs/51547943594) and attributed it to PR #39 and the same exact head SHA. Setup and all three trusted/base/candidate checkouts passed. The trusted scan step then returned failure with only the wrapper's generic `Gitleaks check blocked` message and an opaque scan reference. The wrapper suppresses Gitleaks stdout and stderr. Since that same message covers scanner findings as well as checksum/download/runtime and other guarded failures, the available hosted evidence cannot distinguish a detected finding from an infrastructure/runtime error.
+- The clean trusted case therefore **did not pass**. No synthetic detection, redaction or candidate-config tampering test was run. These are pending, not passed. The successful advisory push check is not trusted-PR evidence.
+- PR #39 was closed without merging. The temporary remote branch was deleted, and the temporary worktree/local branch were removed. A fresh remote check confirmed `main` remained `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9` and the temporary branch ref was absent. No application code, default branch, deployment, credential, user data, or required-check setting changed.
+
+### Blocker and next gate
+
+An authorized repository maintainer must privately diagnose the scan reference from run #11, or revise the wrapper to safely distinguish scanner findings from infrastructure failures without emitting secret material, then obtain a clean trusted PR pass. Only after that clean pass should the harmless synthetic detection/redaction and candidate-config-isolation cases run. Do not report this trusted check as operational yet. Leave the Active workflow-scoped Actions policy in place as authorized; branch protection and required-check enforcement remain separately gated.
+
 ## Affected modules
 
 The four Mobile GitHub workflow/security files listed in the implementation slice were merged. No application code changed.
 
 ## Side effects
 
-The merge adds bounded Gitleaks push and trusted PR workflow paths plus the local staged-content hook configuration. The only hosted runs were bounded push scans. No application, Vercel, EAS or Play deployment occurred.
+The merge adds bounded Gitleaks push and trusted PR workflow paths plus the local staged-content hook configuration. The pilot changed only the scoped Mobile Actions workflow-execution policy, opened and closed disposable PR #39 without merging, pushed/deleted its temporary branch, and removed its local test worktree. `main` remained unchanged. No application, Vercel, EAS or Play deployment occurred.
 
 ## Verification steps
 
-The current refs, PR file list, workflow jobs and run logs were checked through GitHub and the configured Mobile worktree. `actionlint` and the actual pinned Gitleaks wrapper were exercised against disposable synthetic fixtures only. No full-history or real-credential scan was performed. Trusted PR-path behavior remains unverified until the next synthetic PR.
+The current refs, PR file list, workflow jobs, policy readback and run logs were checked through GitHub and the configured Mobile worktree. `actionlint` and the actual pinned Gitleaks wrapper were exercised against disposable synthetic fixtures only before the policy attempt. No full-history or real-credential scan was performed. The latest hosted trusted-PR attempt is documented above: GitHub attributed the job correctly, but the wrapper failure was opaque, so trusted behavior remains unverified.
+
+## Local diagnosis and wrapper fix — 2026-12-24
+
+- Read-only GitHub diagnostics reconfirmed PR #39's base `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9`, head `71919908f45d0c3b7c410d0d771ad22cbdb9b9fa`, and failed trusted job #11. Its scanner step was the only failing step; setup and trusted/base/candidate checkouts passed. Existing logs remain generic and did not reveal the cause.
+- Reproduced in disposable independent trusted, base, and candidate checkouts at those exact commits with pinned Gitleaks 8.30.1. The trusted wrapper failed before scanning: it called `git fetch --no-local`, and Git reported that `fetch` does not support that option. Removing the unsupported option allowed the same bounded one-commit PR #39 range to pass locally. This explains the hosted failure from source and reproduction; the past hosted run itself has not been rerun.
+- The wrapper now emits fixed, sanitized reason codes for invalid arguments/repository/range, range-fetch and range-limit failures, scanner installation/download, checksum mismatch, version mismatch, invalid config, scan findings, scanner execution failure, and correlation-ID/output-sanitization failure. It never prints scanner output or untrusted values. Gitleaks uses an explicit exit code `10` for findings so the wrapper can distinguish findings from other scan failures. A clean-directory config preflight detects invalid config before scanning. The bounded 1,000-commit cap, trusted config path, candidate-as-data boundary, pinned version/checksums and fail-closed handling remain in place.
+- Verification passed locally: `bash -n`; `actionlint` v1.7.12; exact PR #39 clean synthetic range; harmless custom-rule detection across a marker-added then marker-removed commit; candidate `.gitleaks.toml` tampering did not suppress the trusted config; and injected failures produced only their expected safe categories for arguments, refs, config, download, checksum, version, scan execution and correlation-ID generation. Detection output contained no marker. The Gitleaks 8.30.1 official Darwin ARM64 archive matched the existing wrapper checksum. No real repository history or credentials were scanned.
+- Only `scripts/security/gitleaks-check.sh` changed in the isolated local Mobile branch `codex/cb-03a2-mobile-pr39-diagnostics`, based on verified `main` `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9`. The change is locally committed at `deebbc84961ac7e2411cbb173562a5fca378ef06` and remains unpushed. PR #39 remains closed and no hosted run or new PR was created.
+
+### Next gate
+
+Review the local Mobile diff and tests. A separate authorization is required before publishing this fix or opening a new trusted-PR verification. The locally passing synthetic result is not hosted evidence; only a future bounded trusted run on a reviewed PR can establish hosted behavior. Required-check enforcement remains separately gated.
+
+## Cross-machine resume handoff
+
+### Verified state
+
+- Start in the Brain checkout and follow its mandatory kernel. Resolve Mobile with `python3 scripts/workspace.py mobile` before reading its repository or running Git commands. Use only that configured repository; do not search for or substitute another checkout.
+- A fresh SSH read of the configured Mobile origin confirmed `main` at `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9`. The exact diagnostics branch `codex/cb-03a2-mobile-pr39-diagnostics` was absent from the remote refs. The key was available and SSH succeeded.
+- The local diagnostic commit is `deebbc84961ac7e2411cbb173562a5fca378ef06`, based directly on that `main`, with one file changed: `scripts/security/gitleaks-check.sh`. It is not published. The full cross-repo correction branch commits and their local-only status are listed in the Brain Active Context checkpoint.
+- The workflow at live `main` maps only `codex/cb-03a2-mobile-pr-pilot` to `main` for an all-zero first-push event. There is no mapping for the diagnostic branch. The wrapper correctly fails closed with an empty/unapproved first-push base; no push or PR was attempted. Do not add a mapping or use another branch without explicit owner direction.
+- Actual pinned Gitleaks 8.30.1, after official archive SHA-256 verification, passed local synthetic Linux x64 checks for clean bounded scan, intermediate add/remove detection and redaction, candidate-config isolation, invalid and 1,001-commit ranges failing closed, and sanitized malformed-config handling. This ran in emulated Linux x64 Docker on an ARM64 host. No GitHub-hosted run, real credential scan, or full-history scan occurred. Temporary test files were removed.
+
+### What transfers and what does not
+
+Brain contains the sanitized cause, intended wrapper behavior, test cases/results, exact verified Mobile base and local commit ID, and the first-push blocker. It does not contain the raw diff or the unpushed Mobile Git object. Therefore, the exact implementation cannot be fetched or reconstructed byte-for-byte from a new machine using Brain alone. If the original local branch is unavailable, recreate the fix from the verified `main` after approval by inspecting the trusted wrapper and implementing the documented safe failure classification and supported bounded fetch behavior. Do not infer that an old chat's permission authorizes this work.
+
+### Safe resume sequence
+
+1. In a new session, open Brain first; read `AGENTS.md`, `CORE/DIRECTIVES.md`, `CORE/TASK_LIFECYCLE.md`, and `CORE/CONTEXT_ROUTER.md`, then the architecture route map, this report, and `MEMORY/ACTIVE_CONTEXT.md`. Resolve the Mobile key from Brain and stop if it is not `ok`.
+2. From the resolver-returned Mobile root, refresh only `origin/main` and the exact diagnostic branch ref. Confirm `main` still equals the recorded base, whether the diagnostic branch exists, and whether an equivalent PR already exists. Do not use stale tracking refs as live evidence.
+3. Before implementing or publishing, obtain explicit owner direction on the bounded first-push base/delivery route. The original narrow mapping is missing by design; without an approved mapping, stop before push. Any new mapping must be branch-specific and preserve no-unbounded-fallback behavior.
+4. If the local commit is unavailable, recreate the single-file wrapper correction from the verified base. Keep the trusted configuration and candidate-as-data boundary, fixed sanitized categories, scanner-finding distinction, range cap, checksum/version verification, and fail-closed error handling. Do not add a broad fallback or expose scanner output.
+5. Rerun `bash -n`, actionlint on the trusted workflow, and actual pinned Gitleaks synthetic tests in disposable trusted/base/candidate repositories: clean range; intermediate marker added then removed with redacted failure; candidate config tampering; missing, malformed and over-limit ranges; and sanitized configuration/download/checksum/version/execution errors. Verify binary checksums before use and remove only test resources created for the run.
+6. Present the exact diff and local evidence, then stop for affirmative authorization before publication. If authorized and the first-push scope is valid, push only the named diagnostics branch and verify remote SHA plus the automatic advisory scan's exact bounded range and result. Stop on absent, skipped, failed, or unbounded evidence. A corrective PR still executes the old trusted wrapper from current `main`; a trusted PR proof needs a separately authorized correction merge and a later clean trusted run. No merge, setting change, required-check enforcement, deployment, production access, credential action, or full-history scan follows automatically.
+
+The main chat is the work surface. Side chats may coordinate or monitor only after explicit user instruction; they do not receive implicit authority from this report. Do not hardcode a conversation ID or model requirement. This handoff is evidence and sequencing, not authorization for its next action.
