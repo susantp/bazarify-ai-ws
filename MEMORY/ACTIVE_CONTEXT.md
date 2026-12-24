@@ -1,3 +1,39 @@
+# Current checkpoint — CB-03A2 Mobile trusted PR pilot plan finalized locally (2026-12-24)
+
+The local Mobile pilot plan is
+[`REPORTS/TASK-closed-beta-cb-03a2-mobile-trusted-pr-pilot-plan.md`](../REPORTS/TASK-closed-beta-cb-03a2-mobile-trusted-pr-pilot-plan.md).
+GitHub verified `susantp/bazzarify-app` as public, default `main` at
+`6922c247fb5fe16ffca71fe7207486f8faf4106e`, with admin access and no open PRs.
+`main` has no workflow files, no classic branch protections, and no effective
+required checks. The active `dnt push` ruleset has 0 targets, so its PR/one-
+approval, deletion and force-push rules do not apply; its bypass list is empty.
+Mobile Actions are enabled with all actions allowed, full-SHA pinning not
+required, default token read/write and PR creation/approval enabled. Fork
+workflow approval is required for first-time contributors. Any pilot workflow
+must explicitly use read-only permissions. Access settings show zero
+collaborators, so there is no independent eligible reviewer. The existing
+`codex/cb-03a2-gitleaks` branch contains a 544-file app diff and is not a pilot
+head. The plan proposes a fresh security-only branch from newly verified
+`main`; no branch, PR, scan, workflow run, merge, invitation, or setting change
+occurred. The owner approved an owner-only review exception for the initial
+bootstrap diff review only. It does not authorize PR merge or bypass an
+enforced GitHub rule. A separate authorization is required to open a PR; a
+separate merge approval remains necessary. No invitation or ruleset setting
+change is authorized.
+
+Signed-in Vercel settings and overview pages confirm Consumer and Vendor are
+linked to their respective GitHub repositories and both Production environments
+track `release-next`. The latest Ready production cards observed were Consumer
+commit `a89c79dd1138d6353a82efaaa1672c4de32f73c6` (Dec 6) and Vendor commit
+`94bb51bf1e1f68663b873d620203815cf448cf22` (Dec 18). Consumer's GitHub default
+is `release-next`; Vendor's is `main`, so Vendor has a default/production branch
+mismatch. Earlier Vercel MCP lookups returned 403; signed-in UI provided the
+current evidence. The local plan records the findings and rollout gates. The owner approved
+an owner-only review exception for the initial bootstrap diff review only.
+Any PR creation or merge still needs separate authorization. Ruleset targeting
+and required-check settings also need separate authorization. No tests or
+scans ran for this documentation-only update.
+
 # Current checkpoint — CI workflow maintenance verified (2026-12-22)
 
 The Backend PHPStan and Consumer release-next CI changes are delivered to their
