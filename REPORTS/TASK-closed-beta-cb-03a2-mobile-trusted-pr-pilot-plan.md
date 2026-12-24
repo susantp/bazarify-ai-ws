@@ -1,14 +1,14 @@
 # CB-03A2 Mobile Trusted PR Pilot Plan
 
 **Date:** 2026-12-24
-**Mode:** PLAN_ONLY
-**Status:** Planning finalized. The owner approved an owner-only review exception for the initial Mobile bootstrap only. This is not merge authorization and does not bypass any enforced GitHub rule. The pilot branch remains local and unpushed.
+**Mode:** PLAN_ONLY with authorized bootstrap outcome recorded
+**Status:** Bootstrap PR #37 was merged after the owner-only initial review exception and separate explicit merge authorization. Live `main` is `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9`. Advisory push scans passed. Trusted PR-path hosted proof and required-check enforcement remain pending; this did not bypass an enforced GitHub rule.
 
 ## Problem statement
 
 Pilot the CB-03A2 trusted Gitleaks PR check in the public Mobile repository with the smallest security-only change set. The pilot must prove the workflow and scanner remain trusted while the PR head is treated only as data. It must not bring the unrelated Mobile application work on the existing Gitleaks feature branch into `main`.
 
-## Confirmed facts
+## Confirmed facts at preflight (before PR #37 was merged)
 
 - GitHub identifies the exact repository as `susantp/bazzarify-app`: public, default branch `main`, and the connected account has admin permission. The live `main` head observed through GitHub is `6922c247fb5fe16ffca71fe7207486f8faf4106e`.
 - GitHub's open-PR search returned no open Mobile PRs.
@@ -80,16 +80,26 @@ Vercel's documented behavior is that commits to a project's configured productio
 - Parent: [CB-03A2 trusted PR workflow rollout plan](https://github.com/susantp/bazarify-ai-ws/blob/codex/cb-03a2-gitleaks/REPORTS/TASK-closed-beta-cb-03a2-trusted-pr-workflow-plan.md).
 - GitHub's `pull_request_target` behavior and untrusted-code warning: [secure use guidance](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
 - Public repositories on GitHub Free are eligible for protected branch rules; the actual Mobile rule state still needs readback: [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
-- The owner-only review exception is approved for the initial bootstrap diff review only. Before opening a PR, the user must separately authorize PR creation. Before merging, obtain a separate explicit merge authorization and ensure no enforced rule is bypassed. Any invitation, ruleset targeting, approval-count change, or required-check setting change requires separate authorization. No scan, merge, invitation, or settings change is authorized by this plan.
+- The owner-only review exception applies only to review of the initial bootstrap diff. PR #37 creation and merge have since been separately authorized and completed without bypassing an enforced rule. The next trusted synthetic PR requires separate authorization. Any invitation, ruleset targeting, approval-count change, or required-check setting change also requires separate authorization; none was performed here.
+
+## Execution and verification outcome — 2026-12-24
+
+- PR #37 merged with expected head `72d661e51b5880558a812e56dfc2d438f7b0e0b5`; result is live `main` `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9`. The merge contains exactly the four files listed in the implementation slice. The remote feature branch was not deleted.
+- `actionlint` v1.7.12 passed after the official asset matched both GitHub release API digest and upstream checksum manifest. The workflow uses a dynamic job name: **Gitleaks Advisory Push** for `push`, **Gitleaks Trusted PR** for `pull_request_target`. One unconditional job avoids a skipped job emitting the trusted name on push. Hosted push run #3 confirmed the advisory check name.
+- Actual Gitleaks 8.30.1 synthetic-only tests passed: clean first push mapped to `main`; an added-then-removed synthetic finding was detected and redacted; missing/malformed bases and a 1,001-commit range failed closed; and a candidate config disabling defaults could not suppress the trusted scan while a candidate canary was not executed.
+- Correction: the earlier AWS-shaped synthetic text was not detected by the default config, so the first marker assertion was inconclusive. The final test used a random, non-valid token-shaped marker and confirmed detection/redaction. No synthetic values are retained here.
+- Hosted advisory run [#3](https://github.com/susantp/bazzarify-app/actions/runs/51519050435) passed for `264436b3fa7dbca1554979b2ad0e90b0e84ded11` → `72d661e51b5880558a812e56dfc2d438f7b0e0b5` (one commit). Post-merge run [#4](https://github.com/susantp/bazzarify-app/actions/runs/51520702554) passed for prior `main` `6922c247fb5fe16ffca71fe7207486f8faf4106e` → merge `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9` (three commits). The first-push advisory run also passed at the initial pilot commit.
+- The bootstrap PR had no trusted PR run because `main` did not contain the workflow when that PR was opened. A synthetic PR against the now-bootstrapped `main` remains necessary to prove the trusted path. No full-history scan ran; historic exposure is unknown. Required-check settings, rulesets, invitations and other repository settings were not changed. New first pushes without an explicit trusted base mapping fail closed.
+- Temporary fixtures and the isolated actionlint binary were removed. No application runtime, EAS, Play, deployment, credential or user-data action occurred.
 
 ## Affected modules
 
-Brain planning only. Future pilot scope is the Mobile GitHub workflow and scanner files listed above. No application implementation is in scope.
+The four Mobile GitHub workflow/security files listed in the implementation slice were merged. No application code changed.
 
 ## Side effects
 
-None performed. A later merge would add a GitHub workflow and local pre-commit configuration. GitHub Actions runs will consume hosted runner time; Vercel/Play production effects are explicitly excluded.
+The merge adds bounded Gitleaks push and trusted PR workflow paths plus the local staged-content hook configuration. The only hosted runs were bounded push scans. No application, Vercel, EAS or Play deployment occurred.
 
 ## Verification steps
 
-This document was checked against Mobile repository metadata, open-PR search, signed-in GitHub ruleset/branch/Actions/access pages, the configured `origin/main` tree, and signed-in Vercel production environment and overview pages for Consumer and Vendor. No tests or scans were run for this documentation-only plan.
+The current refs, PR file list, workflow jobs and run logs were checked through GitHub and the configured Mobile worktree. `actionlint` and the actual pinned Gitleaks wrapper were exercised against disposable synthetic fixtures only. No full-history or real-credential scan was performed. Trusted PR-path behavior remains unverified until the next synthetic PR.

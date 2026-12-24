@@ -1,38 +1,12 @@
-# Current checkpoint — CB-03A2 Mobile trusted PR pilot plan finalized locally (2026-12-24)
+# Current checkpoint — CB-03A2 Mobile bootstrap merged; advisory scans passed (2026-12-24)
 
-The local Mobile pilot plan is
-[`REPORTS/TASK-closed-beta-cb-03a2-mobile-trusted-pr-pilot-plan.md`](../REPORTS/TASK-closed-beta-cb-03a2-mobile-trusted-pr-pilot-plan.md).
-GitHub verified `susantp/bazzarify-app` as public, default `main` at
-`6922c247fb5fe16ffca71fe7207486f8faf4106e`, with admin access and no open PRs.
-`main` has no workflow files, no classic branch protections, and no effective
-required checks. The active `dnt push` ruleset has 0 targets, so its PR/one-
-approval, deletion and force-push rules do not apply; its bypass list is empty.
-Mobile Actions are enabled with all actions allowed, full-SHA pinning not
-required, default token read/write and PR creation/approval enabled. Fork
-workflow approval is required for first-time contributors. Any pilot workflow
-must explicitly use read-only permissions. Access settings show zero
-collaborators, so there is no independent eligible reviewer. The existing
-`codex/cb-03a2-gitleaks` branch contains a 544-file app diff and is not a pilot
-head. The plan proposes a fresh security-only branch from newly verified
-`main`; no branch, PR, scan, workflow run, merge, invitation, or setting change
-occurred. The owner approved an owner-only review exception for the initial
-bootstrap diff review only. It does not authorize PR merge or bypass an
-enforced GitHub rule. A separate authorization is required to open a PR; a
-separate merge approval remains necessary. No invitation or ruleset setting
-change is authorized.
+The Mobile trusted Gitleaks bootstrap in [PR #37](https://github.com/susantp/bazzarify-app/pull/37) was merged with the expected head `72d661e51b5880558a812e56dfc2d438f7b0e0b5`. Live `main` is `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9`; the merge added exactly `.github/workflows/gitleaks.yml`, `.gitleaks.toml`, `.pre-commit-config.yaml`, and `scripts/security/gitleaks-check.sh`. The feature branch remains on origin; it was not deleted. No app, EAS, Play, deployment, or GitHub settings changes were made.
 
-Signed-in Vercel settings and overview pages confirm Consumer and Vendor are
-linked to their respective GitHub repositories and both Production environments
-track `release-next`. The latest Ready production cards observed were Consumer
-commit `a89c79dd1138d6353a82efaaa1672c4de32f73c6` (Dec 6) and Vendor commit
-`94bb51bf1e1f68663b873d620203815cf448cf22` (Dec 18). Consumer's GitHub default
-is `release-next`; Vendor's is `main`, so Vendor has a default/production branch
-mismatch. Earlier Vercel MCP lookups returned 403; signed-in UI provided the
-current evidence. The local plan records the findings and rollout gates. The owner approved
-an owner-only review exception for the initial bootstrap diff review only.
-Any PR creation or merge still needs separate authorization. Ruleset targeting
-and required-check settings also need separate authorization. No tests or
-scans ran for this documentation-only update.
+Hosted Gitleaks **Advisory Push** run [#3](https://github.com/susantp/bazzarify-app/actions/runs/51519050435) passed on `72d661e5…`, bounded from `264436b3…`. Post-merge **Advisory Push** run [#4](https://github.com/susantp/bazzarify-app/actions/runs/51520702554) passed on the merge SHA, bounded from prior `main` `6922c247…` to `32a2e95e…` (3 commits). PR #37 itself had no trusted PR check because `main` lacked the workflow when it was opened. The separate trusted `pull_request_target` path still needs a synthetic PR proof from the now-bootstrapped `main`; required-check settings were not changed. No full-history scan ran, so historic Mobile exposure is unknown. New branch first pushes without an explicit trusted base mapping fail closed.
+
+The job name now selects `Gitleaks Advisory Push` for `push` and `Gitleaks Trusted PR` for `pull_request_target`, with a single non-conditional job so push runs do not emit a skipped trusted check. `actionlint` v1.7.12 passed after verifying the official release digest/checksum. Actual Gitleaks 8.30.1 synthetic tests passed for clean first push, an added-then-removed marker with redacted failure, missing/invalid bases, the 1,000-commit cap, and candidate config/code isolation. A prior AWS-shaped synthetic marker was not detected and its earlier assertion was inconclusive; the corrected regression uses a random non-valid token-shaped fixture that Gitleaks detected. All temporary fixtures and the validator binary were removed. The local evidence is in the [pilot plan](../REPORTS/TASK-closed-beta-cb-03a2-mobile-trusted-pr-pilot-plan.md).
+
+Signed-in Vercel settings and overview pages confirm Consumer and Vendor are linked to their respective GitHub repositories and both Production environments track `release-next`. The latest Ready production cards observed were Consumer commit `a89c79dd1138d6353a82efaaa1672c4de32f73c6` (Dec 6) and Vendor commit `94bb51bf1e1f68663b873d620203815cf448cf22` (Dec 18). Consumer's GitHub default is `release-next`; Vendor's is `main`, so Vendor has a default/production branch mismatch. Earlier Vercel MCP lookups returned 403; signed-in UI provided the current evidence. The approved owner-only review exception applied only to the initial bootstrap review; the later merge had separate user authorization. No independent reviewer was added. Any ruleset targeting or required-check settings still need separate authorization.
 
 # Current checkpoint — CI workflow maintenance verified (2026-12-22)
 
