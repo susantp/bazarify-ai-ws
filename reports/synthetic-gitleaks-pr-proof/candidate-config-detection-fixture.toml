@@ -1,0 +1,9 @@
+title = "Disposable candidate-only suppression fixture"
+
+[[allowlists]]
+description = "Would suppress all matches if candidate configuration were trusted"
+regexTarget = "match"
+regexes = ['''.*''']
+
+# Harmless random synthetic value, not a credential.
+synthetic_api_key = "xWgX5ZaCkcTpwW3IUD4dTXCZNKeRlCnDPf0D9LA9"
