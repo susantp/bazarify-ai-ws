@@ -12,11 +12,11 @@ permissions:
 
 jobs:
   gitleaks:
-    name: Gitleaks bounded range check
+    name: ${{ github.event_name == 'pull_request_target' && 'Gitleaks Trusted PR' || 'Gitleaks Advisory Push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      FIRST_PUSH_BASE_REF: ${{ github.ref_name == 'codex/cb-03a2-gitleaks' && 'main' || github.ref_name == 'codex/cb-03a2-gitleaks-delivery-review' && 'main' || '' }}
+      FIRST_PUSH_BASE_REF: ${{ github.ref_name == 'codex/cb-03a2-gitleaks' && 'main' || github.ref_name == 'codex/cb-03a2-gitleaks-delivery-review' && 'main' || github.ref_name == 'codex/cb03a2-gitleaks-job-names-main' && 'main' || '' }}
     steps:
       - name: Check out pushed branch history
         if: github.event_name == 'push'
