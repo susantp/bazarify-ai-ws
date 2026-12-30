@@ -56,6 +56,108 @@ declared build script invoke `next build --webpack`; that actual script passed
 the same locked Linux x86_64 emulation build. The branch is not pushed or
 committed. Preview confirmation remains a future owner-authorized step.
 
+## Draft PR delivery and Vendor PR #6 integration review (2026-12-30)
+
+Brain draft [PR #3](https://github.com/susantp/bazarify-ai-ws/pull/3) is open
+from `codex/cb03a2-gitleaks-job-names-main` at
+`d1578578ec28697980196bc3f5d9813cb2243e77` into `main` at
+`ce0c1c8ec1d3422954bb3c0fe451296b76039762`. It is two commits ahead and its
+complete diff is one file, `.github/workflows/gitleaks.yml`, with two added
+and two removed lines. The branch's bounded first-push Advisory Push
+[run #14](https://github.com/susantp/bazarify-ai-ws/actions/runs/52707187604)
+passed; the push job was named `Gitleaks Advisory Push`, and the trusted PR
+steps were skipped. After opening the draft, trusted PR
+[run #15](https://github.com/susantp/bazarify-ai-ws/actions/runs/52715533868)
+passed with the trusted scanner, target history, PR head-as-data checkout and
+scan steps all successful. Its actual job name was still
+`Gitleaks bounded range check`, because `pull_request_target` executes the
+workflow from base `main`. The event-specific names in the proposed diff only
+apply after that change reaches `main`. PR #3 remains a draft.
+
+Vendor draft [PR #7](https://github.com/susantp/bazzarify-vendor/pull/7) is
+open from `codex/vendor-webpack-main-pr` at
+`41bc77c39878b153052b66843da5b7b6176daf3b` into current `main` at
+`bb81591c509f8098b1c518efcd3d8babf760e9b8`. It is one commit ahead and changes
+only `package.json` (`bun --bun next build` to `bun --bun next build
+--webpack`). An isolated Docker Linux amd64 build passed with Bun 1.3.14,
+Next 16.3.5 and frozen dependencies; the local amd64 execution is emulated on
+the ARM64 host. Vercel created the exact-SHA
+[Preview](https://bazzarify-vendor-wjzov8nww-susanta-paudels-projects.vercel.app),
+which reached READY and logged Next.js 16.3.5 using Webpack. Vercel's latest
+production deployment remains `release-next` at
+`94bb51bf1e1f68663b873d620203815cf448cf22`; the feature branch deployment is
+a Preview. No GitHub Actions run was returned for the feature push or PR; the
+verified Vendor `main` contains no active workflow files for this check.
+PR #7 remains a draft.
+
+PR #6 was rechecked read-only and remains at
+`5578e1fec991211349713477b0ec5128302349a4`. Commit
+`40f071fb6b92c75acdd92441ba08f39e9c1bafa3` is a one-file job-name expression
+change whose parent is exactly the PR #6 head. Commit
+`0673da40c45c7af1734731f7bec42f447af34ac8` only adds a first-push mapping for
+the distinct branch `codex/cb03a2-vendor-pr6-job-names`; PR #6 uses
+`codex/cb-03a2-vendor-main-pr` and already maps its first push to `main`.
+Recommended later integration is to apply only `40f071fb` to the unchanged
+PR #6 head, preserving its current mapping. At this review checkpoint, neither
+commit had yet been applied to PR #6; the delivery is recorded below.
+
+No production deployment, merge, settings change, or PR #6 update occurred.
+
+### PR #6 naming update delivery (2026-12-30)
+
+The Vendor root was re-resolved and the remote PR #6 branch was verified at
+`5578e1fec991211349713477b0ec5128302349a4`. Commit
+`40f071fb6b92c75acdd92441ba08f39e9c1bafa3` is its direct child and changes
+only `.github/workflows/gitleaks.yml`; the first-push mapping for
+`codex/cb-03a2-vendor-main-pr` remains mapped to `main`. The separate follow-up
+`0673da40c45c7af1734731f7bec42f447af34ac8`, which maps another branch name,
+was not applied. The normal push fast-forwarded the existing PR #6 branch from
+`5578e1f` to `40f071f`; GitHub then reported PR #6 at the new head, still open
+and draft. No PR #6 application or release files changed.
+
+`actionlint` v1.7.12 and `bash -n` passed on the exact workflow and wrapper
+from `40f071f`. Synthetic event-name checks mapped `push` to
+`Gitleaks Advisory Push` and `pull_request_target` to `Gitleaks Trusted PR`.
+The range check confirmed `5578e1f..40f071f` is a one-commit fast-forward and
+the diff is workflow-only. Hosted Advisory Push
+[run #4](https://github.com/susantp/bazzarify-vendor/actions/runs/52719153487)
+passed; its `Scan pushed commit range` step succeeded, and the job name was
+`Gitleaks Advisory Push`. The first-push-base, trusted-checkout and PR scan
+steps were skipped as expected on this subsequent push. No trusted PR check
+is established because the workflow is not yet on Vendor `main`.
+
+Vercel Preview for the exact `40f071f` head ended in ERROR at the build step:
+Next.js 16.3.5 used Turbopack and Bun 1.3.14 exited with SIGILL. This is the
+same failure mode observed on the original PR #6 head; no retry was attempted.
+The Preview is [available in the deployment inspector](https://vercel.com/susanta-paudels-projects/bazzarify-vendor/6yzXNZNQjzS4YCspo28LE3jKKqXX).
+No production deployment occurred. The Webpack build correction remains in
+separate PR #7 and is not part of PR #6.
+
+### Draft PR merge-readiness snapshot (2026-12-30)
+
+GitHub metadata reports all three PRs open and draft, with `mergeable=true`
+(no diff conflict reported) and no submitted reviews. Draft status still
+holds each from merge; this snapshot does not establish required-check or
+approval policy.
+
+- Brain [PR #3](https://github.com/susantp/bazarify-ai-ws/pull/3): base
+  `main` `ce0c1c8`; head `d157857`; one workflow file, two commits. Advisory
+  Push and trusted PR checks passed. The trusted PR run used the current base
+  workflow and its old generic job name. **HOLD** until owner review and the
+  normal draft/review gates are satisfied.
+- Vendor [PR #7](https://github.com/susantp/bazzarify-vendor/pull/7): base
+  `main` `bb81591`; head `41bc77c`; only `package.json`. Its exact-SHA Preview
+  is READY with Webpack, but no GitHub Actions run or review submission is
+  present. **HOLD** until owner review and the normal draft/review gates are
+  satisfied.
+- Vendor [PR #6](https://github.com/susantp/bazzarify-vendor/pull/6): base
+  `main` `bb81591`; current head `40f071f`; four security files and one
+  additional workflow-only commit. The bounded Advisory Push passed, but the
+  exact-head Vercel Preview failed with SIGILL and there is no trusted PR
+  check from Vendor `main`. The PR description still names the prior head
+  `5578e1f`; it was not edited in this task. **HOLD** pending the Preview
+  failure resolution, trusted-check rollout gate and owner review.
+
 ## Local delivery acceptance and automatic-trigger review (2026-12-22)
 
 The user accepted the local synthetic verification gate with documented exceptions and authorized local commits in the five isolated implementation worktrees only. Pushes, merges, PR creation, hosted runs, real-repository scans and full-history scans remain out of scope.
@@ -285,3 +387,137 @@ The original temporary worktree directories were absent at task resume. Remote r
 | Mobile Gitleaks feature | `codex/cb03a2-gitleaks-job-names` | `9f8c92acd545ebc2188aabce3d68a700fbb66aa5` | `91ffdee6b00933db43027ea65b704768ec33a3e1` |
 
 Mobile `main` needs no correction. Branches above are local refs only; no release/default ref, PR, GitHub setting or configured working branch changed.
+
+## Authorized merges and Vendor PR #6 main integration — 2026-12-30
+
+Following explicit owner authorization, Brain draft PR
+[#3](https://github.com/susantp/bazarify-ai-ws/pull/3) was rechecked before
+merge. Its base remained `main` at
+`ce0c1c8ec1d3422954bb3c0fe451296b76039762`; head remained
+`codex/cb03a2-gitleaks-job-names-main` at
+`d1578578ec28697980196bc3f5d9813cb2243e77`. The complete diff was one file,
+`.github/workflows/gitleaks.yml` (2 additions, 2 deletions), and the advisory
+and trusted PR checks were green. It was marked ready and merged with an
+expected-head guard, no bypass, producing
+`3e95e8d4ff0073f9d9ed673d1d57261249d18a8b`. A live comparison confirmed Brain
+`main` equals that merge commit. Post-merge [Advisory Push run #17](https://github.com/susantp/bazarify-ai-ws/actions/runs/52736909634)
+completed successfully as `Gitleaks Advisory Push`; the `Scan pushed commit
+range` step passed. Trusted PR steps were skipped because the event was a
+push. The bounded push covered the merge update from the prior `main` tip to
+the resulting commit; no full-history scan ran.
+
+Vendor draft PR
+[#7](https://github.com/susantp/bazzarify-vendor/pull/7) was rechecked at
+base `main` `bb81591c509f8098b1c518efcd3d8babf760e9b8` and head
+`codex/vendor-webpack-main-pr` `41bc77c39878b153052b66843da5b7b6176daf3b`.
+Its only change was `package.json` adding `--webpack`; the exact-SHA Vercel
+check was successful and no GitHub Actions workflow ran. It was marked ready
+and merged with an expected-head guard, producing
+`f856e93c52b87cd55f096b14810632cd13a0d335`; a live comparison confirmed
+Vendor `main` equals that commit. Vercel Settings showed Production tracking
+`release-next` and Preview tracking all unassigned Git branches. The
+deployment for merged `main` SHA `f856e93c52b87cd55f096b14810632cd13a0d335`
+reached READY under the `main` alias. The latest observed Production
+deployment still referenced `release-next` at
+`94bb51bf1e1f68663b873d620203815cf448cf22`; no production deployment
+occurred. No GitHub Actions run is configured for Vendor `main`.
+
+### Vendor PR #6 integration
+
+Before integration, open draft PR
+[#6](https://github.com/susantp/bazzarify-vendor/pull/6) still pointed to
+`main` from `codex/cb-03a2-vendor-main-pr` at
+`40f071fb6b92c75acdd92441ba08f39e9c1bafa3`. Its four-file Gitleaks change
+and prior bounded advisory scan were verified. A fresh worktree was made
+because the recorded local worktree for this existing branch pointed to a
+missing temporary directory; the original branch commits were preserved. The
+local branch was fast-forwarded from `5578e1fec991211349713477b0ec5128302349a4`
+to `40f071fb6b92c75acdd92441ba08f39e9c1bafa3`, then current Vendor `main`
+`f856e93c52b87cd55f096b14810632cd13a0d335` was merged without rewriting
+history. Merge commit `c2ee98bb41ada515ada25b9b8018b4aa1bbf8ef3` was pushed
+normally to the existing PR branch and verified against live `origin`.
+
+The PR branch is seven commits ahead of current `main` with zero commits
+behind; its merge base is the current `main` SHA. Its complete diff remains
+exactly `.github/workflows/gitleaks.yml`, `.gitleaks.toml`,
+`.pre-commit-config.yaml`, and `scripts/security/gitleaks-check.sh`. The
+Webpack change is part of the base, not the PR's diff. The explicit first-push
+base mapping to `main` and event-specific names remain in the workflow. Shell
+syntax and `git diff --check` passed. `actionlint` was unavailable in the
+current environment; the unchanged workflow had passed actionlint v1.7.12
+before this integration.
+
+The push triggered [Advisory Push run #5](https://github.com/susantp/bazzarify-vendor/actions/runs/52737965678)
+on exact head `c2ee98bb41ada515ada25b9b8018b4aa1bbf8ef3`. It completed
+successfully with job name `Gitleaks Advisory Push`; its bounded `Scan pushed
+commit range` step passed. Trusted PR steps were skipped on push, and no
+trusted PR check is established because that workflow is not loaded from
+Vendor `main` and the previously reviewed event policy blocks the relevant
+event. This remains advisory evidence, not enforcement.
+
+Vercel created Preview deployment
+[`dpl_54a1FtWTtY1kfvoQymEENopoTYSV`](https://vercel.com/susanta-paudels-projects/bazzarify-vendor/54a1FtWTtY1kfvoQymEENopoTYSV)
+for exact head `c2ee98bb41ada515ada25b9b8018b4aa1bbf8ef3` on
+`codex/cb-03a2-vendor-main-pr`. The initial deployment API read returned
+`BUILDING`; the later live PR page and Vercel bot status confirmed this same
+exact-SHA Preview reached READY. The PR page now shows 3/3 successful checks:
+the Vercel deployment, Vercel Preview Comments, and the Gitleaks Advisory
+Push. No trusted PR check ran. PR #6 remains draft and unmerged. Its old
+description still references head `5578e1f` and pre-merge Preview details;
+that description was not edited.
+
+No source file outside Vendor's approved Gitleaks branch changed; no other
+feature branch, PR, default/release branch, Vercel setting, or production
+deployment was changed. Brain `ACTIVE_CONTEXT.md` and this report remain local
+uncommitted edits on top of Brain `a6c792406bc37f11f96a7bf8b81ea575dfb53953`.
+
+## Vendor PR #6 final review and description update (2026-12-30)
+
+The configured Vendor root was re-resolved through the Brain workspace
+resolver. The live [PR #6](https://github.com/susantp/bazzarify-vendor/pull/6)
+remains open and draft at base `main`
+`f856e93c52b87cd55f096b14810632cd13a0d335` and head
+`codex/cb-03a2-vendor-main-pr`
+`c2ee98bb41ada515ada25b9b8018b4aa1bbf8ef3`. GitHub's API reports the diff as
+four files (253 additions, no deletions), `mergeable=true`, and merge state
+`clean`. The exact changed files are `.github/workflows/gitleaks.yml`,
+`.gitleaks.toml`, `.pre-commit-config.yaml`, and
+`scripts/security/gitleaks-check.sh`; no application or deployment files are
+in the PR diff.
+
+Final local checks used actionlint v1.7.12 on macOS ARM64; the official
+release archive matched its published SHA-256. `actionlint` passed on the
+current workflow, `bash -n` passed on the current wrapper, and
+`git diff --check` passed. The review confirmed read-only `contents` workflow
+permissions, full-SHA-pinned checkout actions, disabled checkout credential
+persistence, bounded range handling with a 1,000-commit cap and fail-closed
+base selection, and distinct event-specific check names. For the trusted PR
+event, the scanner script and config come from the repository default branch;
+the candidate head is checked out separately as data, with no candidate code
+execution. The candidate config is not selected by the trusted scan. Local
+synthetic test evidence for this unchanged wrapper includes clean/range
+coverage, an added-then-removed marker with redacted output, candidate-config
+isolation, invalid/missing base rejection, and the cap. No real-repository or
+full-history scan was run.
+
+The exact-head [Advisory Push run #5](https://github.com/susantp/bazzarify-vendor/actions/runs/52737965678)
+passed its bounded range as `Gitleaks Advisory Push`. This is push-event
+evidence only; trusted PR verification did not run. The exact-head Vercel
+[Preview deployment](https://vercel.com/susanta-paudels-projects/bazzarify-vendor/54a1FtWTtY1kfvoQymEENopoTYSV)
+reached READY, with the corresponding Preview URL visible on the live PR.
+No production deployment occurred.
+
+The description was updated and fetched back from GitHub. It now identifies
+the current base/head, four-file scope, current advisory run, exact-head
+Preview result, and the missing trusted-PR evidence without describing the
+push result as a trusted or required check.
+
+The signed-in merge panel showed the PR still draft, 3/3 successful checks,
+and zero approvals required. The actual rules settings showed no classic
+branch-protection rules. The only active repository ruleset is named `dnt
+push`, but its detail page explicitly states it targets no resources; target
+branches are unconfigured, and status checks are not required by it. GitHub
+reported the merge state clean, but draft status prevents merge. Thus the
+technical review found no blocker in the four-file diff, while the decision
+remains **HOLD**: no successful trusted PR scan is established and this PR
+must remain draft. Advisory checks are not merge enforcement here.

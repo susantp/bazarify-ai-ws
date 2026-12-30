@@ -1,3 +1,96 @@
+# Current checkpoint — Brain and Vendor controlled merges (2026-12-30)
+
+Brain PR [#3](https://github.com/susantp/bazarify-ai-ws/pull/3) merged with
+expected head `d1578578ec28697980196bc3f5d9813cb2243e77` and base
+`ce0c1c8ec1d3422954bb3c0fe451296b76039762`. Live Brain `main` is merge
+commit `3e95e8d4ff0073f9d9ed673d1d57261249d18a8b`. Post-merge Gitleaks
+[run #17](https://github.com/susantp/bazarify-ai-ws/actions/runs/52736909634)
+passed its bounded push scan as `Gitleaks Advisory Push`; trusted PR steps
+were skipped for the push event.
+
+Vendor PR [#7](https://github.com/susantp/bazzarify-vendor/pull/7) merged
+with expected head `41bc77c39878b153052b66843da5b7b6176daf3b` and base
+`bb81591c509f8098b1c518efcd3d8babf760e9b8`. Live Vendor `main` is merge
+commit `f856e93c52b87cd55f096b14810632cd13a0d335`. Vercel's deployment for
+that exact `main` SHA reached READY. Vercel Production still tracks
+`release-next`; unassigned Git branches deploy to Preview. No production
+deployment occurred.
+
+Vendor PR [#6](https://github.com/susantp/bazzarify-vendor/pull/6) remains
+open and draft. Its prior head `40f071fb6b92c75acdd92441ba08f39e9c1bafa3`
+was updated by merging the verified Vendor `main` into its feature branch,
+then pushed normally. The resulting branch head `c2ee98bb41ada515ada25b9b8018b4aa1bbf8ef3`
+matches the live remote. Its diff against `main` remains exactly the four
+Gitleaks files, and first-push base mapping to `main` plus event-specific job
+names are present. Hosted Advisory Push
+[run #5](https://github.com/susantp/bazzarify-vendor/actions/runs/52737965678)
+passed its bounded scan as `Gitleaks Advisory Push`. Trusted PR verification
+did not run. The exact-head Vercel Preview
+([deployment](https://vercel.com/susanta-paudels-projects/bazzarify-vendor/54a1FtWTtY1kfvoQymEENopoTYSV))
+later reached READY; the live PR page shows 3/3 successful checks. The PR
+remains draft. Its description is now updated and verified against the live
+base/head, current bounded Advisory Push result, exact-head READY Preview, and
+the unrun trusted-PR gate. The browser merge panel reports 3/3 successful
+checks and no approvals required. GitHub reports the merge state clean; the
+active `dnt push` ruleset targets no branches, and no classic branch
+protection rules are configured. Draft status still prevents merging.
+
+The authorized PR merges used expected-head guards. No PR #6 merge, branch
+protection change, full-history scan, production deployment, or unrelated
+push occurred. The Brain documentation is reconciled on local branch
+`codex/vendor-pr6-brain-reconcile-20261230`, based on verified `origin/main`
+`3e95e8d4ff0073f9d9ed673d1d57261249d18a8b`. It preserves the content of
+`a6c792406bc37f11f96a7bf8b81ea575dfb53953` and the pending report/checkpoint
+edits; the original Brain `main` checkout and its pending edits remain
+untouched. No Brain push is authorized. The current Vendor integration
+worktree is `/private/tmp/vendor-pr6-integration-20261230`. Re-resolve
+siblings before further work. See the
+[Gitleaks verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md)
+for verification details.
+
+# Prior checkpoint — Gitleaks naming PR and Vendor Webpack PR (2026-12-30)
+
+Brain draft [PR #3](https://github.com/susantp/bazarify-ai-ws/pull/3) targets
+`main` at `ce0c1c8ec1d3422954bb3c0fe451296b76039762` from
+`codex/cb03a2-gitleaks-job-names-main` at
+`d1578578ec28697980196bc3f5d9813cb2243e77`. It contains only
+`.github/workflows/gitleaks.yml`. Advisory Push [run #14](https://github.com/susantp/bazarify-ai-ws/actions/runs/52707187604)
+and trusted PR [run #15](https://github.com/susantp/bazarify-ai-ws/actions/runs/52715533868)
+passed. The PR run used the base `main` workflow and reported the old generic
+job name `Gitleaks bounded range check`; the proposed event-specific names
+take effect only after the workflow update is on `main`.
+
+Vendor draft [PR #7](https://github.com/susantp/bazzarify-vendor/pull/7)
+targets `main` at `bb81591c509f8098b1c518efcd3d8babf760e9b8` from
+`codex/vendor-webpack-main-pr` at `41bc77c39878b153052b66843da5b7b6176daf3b`.
+Its only file change is the `package.json` build script adding `--webpack`.
+The locked Bun 1.3.14 / Next 16.3.5 build passed in emulated Linux amd64, and
+the exact-SHA [Vercel Preview](https://bazzarify-vendor-wjzov8nww-susanta-paudels-projects.vercel.app)
+reached READY with Webpack. No GitHub Actions run occurred; Vendor `main` has
+no active workflow for this check. Production still tracks `release-next`.
+
+Vendor PR #6 was advanced by one fast-forward commit to
+`40f071fb6b92c75acdd92441ba08f39e9c1bafa3`; the previous head was
+`5578e1fec991211349713477b0ec5128302349a4`. The update changes only the
+workflow job name; the existing first-push mapping to `main` is preserved.
+Hosted [Advisory Push run #4](https://github.com/susantp/bazzarify-vendor/actions/runs/52719153487)
+passed its bounded one-commit scan and reported `Gitleaks Advisory Push`.
+Trusted PR steps were skipped. Vercel Preview for this exact SHA ended in
+ERROR: the unchanged PR #6 build script ran Next.js 16.3.5 with Turbopack
+and Bun exited with SIGILL. The separate Webpack PR #7 is not included in PR
+#6. Commit `0673da40c45c7af1734731f7bec42f447af34ac8` only adds a first-push
+mapping for the different branch `codex/cb03a2-vendor-pr6-job-names`; it was
+not applied to PR #6.
+
+Read-only GitHub metadata reports PR #3, #6 and #7 open and draft, with no
+review submissions and no merge conflicts reported. PR #3's trusted PR check
+passed; PR #7 has no GitHub Actions run and its Preview is READY. PR #6's
+updated Preview failed with SIGILL. All remain on HOLD for merging while
+draft/review and applicable check gates are unresolved.
+
+Details and links are in the [Gitleaks verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#draft-pr-delivery-and-vendor-pr-6-integration-review-2026-12-30).
+This update is local only. Preserve existing Brain commit `a6c792406bc37f11f96a7bf8b81ea575dfb53953`; do not commit or push these documentation edits without a separate request.
+
 # Current checkpoint — local Gitleaks reconciliation, Vendor workaround, and PostgreSQL volume (2026-12-30)
 
 Seven local Gitleaks naming branches were reconciled and committed locally;
@@ -58,13 +151,13 @@ Resume from Brain, re-read the mandatory kernel and this checkpoint/plan, and re
 
 The configured Mobile repository is `mobile` from `python3 scripts/workspace.py mobile`. Live `main` is `956ca2c8abc12629bfbcbbdb2c9bc1dc0e28b6e4`, the merge commit for PR #40. PR #40 was rechecked at base `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9` and head `12805dfb55eede6a6492eb4f9351e261a1b0f8a3`, marked ready, then merged with an expected-head guard and no bypass. Its post-merge bounded Gitleaks Advisory Push run [#15](https://github.com/susantp/bazzarify-app/actions/runs/52229564407) passed over the three-commit range `32a2e95e8d312ff281c8927a9ac52c4d342fbeb9..956ca2c8abc12629bfbcbbdb2c9bc1dc0e28b6e4`.
 
-Disposable draft PR #41 was created from that verified main to test the trusted PR path. The clean trusted scan passed on head `cb2cea7b92d840ab3f166b783ad6f3c257ae9e36` in [run #18](https://github.com/susantp/bazzarify-app/actions/runs/52230285329). A later case put a broad candidate-only allowlist attempt and a harmless synthetic marker in the candidate. Trusted PR run [#24](https://github.com/susantp/bazzarify-app/actions/runs/52230843440) correctly detected it and failed closed; the wrapper emitted only the sanitized findings category and blocked marker, not the fixture. Candidate config isolation therefore passed. The corresponding bounded advisory push run [#23](https://github.com/susantp/bazzarify-app/actions/runs/52230840790) passed. The trusted test range was `956ca2c8abc12629bfbcbbdb2c9bc1dc0e28b6e4..abb9e6b628ba232a0e9fe5c18c5282e0462c7e66` (four commits). PR #41 is closed without merging, and its sole disposable branch was deleted. Full run links, evidence and limitations are in the [Mobile trusted PR pilot report](../REPORTS/TASK-closed-beta-cb-03a2-mobile-trusted-pr-pilot-plan.md#hosted-trusted-pr-validation-after-pr-40).
+Disposable draft PR #41 was created from that verified main to test the trusted PR path. The clean trusted scan passed on head `cb2cea7b92d840ab3f166b783ad6f3c257ae9e36` in [run #18](https://github.com/susantp/bazzarify-app/actions/runs/52230285329). A later case put a broad candidate-only allowlist attempt and a harmless synthetic marker in the candidate. Trusted PR run [#24](https://github.com/susantp/bazzarify-app/actions/runs/52230843440) correctly detected it and failed closed; the wrapper emitted only the sanitized findings category and blocked marker, not the fixture. Candidate config isolation therefore passed. The corresponding bounded advisory push run [#23](https://github.com/susantp/bazzarify-app/actions/runs/52230840790) passed. The trusted test range was `956ca2c8abc12629bfbcbbdb2c9bc1dc0e28b6e4..abb9e6b628ba232a0e9fe5c18c5282e0462c7e66` (four commits). PR #41 is closed without merging, and its sole disposable branch was deleted. Full run links, evidence and limitations are in the [Mobile trusted PR pilot report](../REPORTS/TASK-closed-beta-cb-03a2-mobile-trusted-pr-pilot-plan.md#hosted-trusted-pr-validation-after-pr-40--2026-12-28).
 
 No full-history or real-credential scans, settings changes, or other merges occurred. This establishes the tested hosted trusted path for bounded clean and synthetic-finding cases; it is not required-check enforcement and does not establish historic repository cleanliness. The remaining four-repository trusted-PR rollout plan is now extended locally in the [CB-03A2 Gitleaks plan](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-plan.md). It is planning only and uncommitted. Vendor is the proposed first hosted pilot; Backend enforcement and Consumer production-deployment decisions remain open.
 
 The cross-repo CB-03A2 implementation refs are local-only in the current workspace: Brain `codex/cb-03a2-gitleaks` `3b0e375f6bdb499d9bdc0215e9d34e56477e74cc`; Backend `e262c911aea0a0aad5face891a9059d6bc736e39`; Consumer `195461909bac184e19a938ad98043e29b366694d`; Vendor `61f8c91faa0df3e39ca23367a2818b41e48244f2`; Mobile `fc25b945bd395684665e4b3e80de68764406f873`. No sibling branch was pushed in the prior checkpoint task; reconcile live remote refs before using these local branches. Prior SSH context diagnostics remain in the linked pilot report; they are historical and do not affect the completed GitHub connector-based PR work here.
 
-Resume in Brain, read the mandatory kernel and this checkpoint/report, then re-resolve Mobile before any sibling operation. Main chat performs repository work; side chats coordinate or monitor only when explicitly asked. No further action is authorized by this checkpoint. Historic repository exposure remains unknown; no full-history or real-credential scan was run, and the Gitleaks checks are not required merge checks. The detailed current evidence is in the [Mobile trusted PR pilot report](../REPORTS/TASK-closed-beta-cb-03a2-mobile-trusted-pr-pilot-plan.md#hosted-trusted-pr-validation-after-pr-40).
+Resume in Brain, read the mandatory kernel and this checkpoint/report, then re-resolve Mobile before any sibling operation. Main chat performs repository work; side chats coordinate or monitor only when explicitly asked. No further action is authorized by this checkpoint. Historic repository exposure remains unknown; no full-history or real-credential scan was run, and the Gitleaks checks are not required merge checks. The detailed current evidence is in the [Mobile trusted PR pilot report](../REPORTS/TASK-closed-beta-cb-03a2-mobile-trusted-pr-pilot-plan.md#hosted-trusted-pr-validation-after-pr-40--2026-12-28).
 
 # Prior checkpoint — CB-03A2 Mobile PR #39 failure diagnosed locally (2026-12-24)
 
