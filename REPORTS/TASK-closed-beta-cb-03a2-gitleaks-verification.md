@@ -521,3 +521,39 @@ reported the merge state clean, but draft status prevents merge. Thus the
 technical review found no blocker in the four-file diff, while the decision
 remains **HOLD**: no successful trusted PR scan is established and this PR
 must remain draft. Advisory checks are not merge enforcement here.
+
+
+## Vendor PR #6 merge and post-merge checks (2026-12-30)
+
+Following the separate owner authorization, PR #6 was marked ready after
+rechecking base `main` at
+`f856e93c52b87cd55f096b14810632cd13a0d335` and head
+`codex/cb-03a2-vendor-main-pr` at
+`c2ee98bb41ada515ada25b9b8018b4aa1bbf8ef3`. The four-file Gitleaks-only
+diff, clean merge state, and successful checks were unchanged. The merge
+used an expected-head guard and no bypass. GitHub returned merged commit
+`a49701f30e4101dd0546cceaf4d6d29437859bfb`, and the live `main` branch now
+points to that SHA. The source branch still exists at the expected head;
+the repository's auto-delete-head-branches setting is false.
+
+The automatic post-merge [Advisory Push run #6](https://github.com/susantp/bazzarify-vendor/actions/runs/52742425479)
+completed successfully with job name `Gitleaks Advisory Push`. Its
+`Scan pushed commit range` step passed. The merge update was bounded from
+the prior `main` SHA `f856e93c52b87cd55f096b14810632cd13a0d335` to merge SHA
+`a49701f30e4101dd0546cceaf4d6d29437859bfb`; trusted PR steps were skipped
+for the push event.
+
+Vercel's [deployment record](https://vercel.com/susanta-paudels-projects/bazzarify-vendor/BYyFqCCZQUiwPoR6c99kgKCwLTGf)
+for exact merge SHA `a49701f30e4101dd0546cceaf4d6d29437859bfb` on branch
+`main` reached READY with target `preview`. The signed-in Vercel Production
+settings still track `release-next`. The current Production deployment is
+READY at `94bb51bf1e1f68663b873d620203815cf448cf22` on `release-next`, so the
+merge did not deploy to Production.
+
+No successful trusted PR scan was obtained before the merge. The
+`pull_request_target` policy/verification gate remains open for future PRs;
+the advisory push result is not equivalent evidence. No branch-protection or
+Actions setting changed, no full-history scan ran, and no other PR was
+merged. The reconciled Brain docs were pushed at
+`da680578a20c44c5ef92ba76644853aea492f8af`; this post-merge update remains
+local only.

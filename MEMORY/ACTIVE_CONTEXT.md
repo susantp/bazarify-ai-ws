@@ -2,51 +2,42 @@
 
 Brain PR [#3](https://github.com/susantp/bazarify-ai-ws/pull/3) merged with
 expected head `d1578578ec28697980196bc3f5d9813cb2243e77` and base
-`ce0c1c8ec1d3422954bb3c0fe451296b76039762`. Live Brain `main` is merge
-commit `3e95e8d4ff0073f9d9ed673d1d57261249d18a8b`. Post-merge Gitleaks
-[run #17](https://github.com/susantp/bazarify-ai-ws/actions/runs/52736909634)
-passed its bounded push scan as `Gitleaks Advisory Push`; trusted PR steps
-were skipped for the push event.
+`ce0c1c8ec1d3422954bb3c0fe451296b76039762`. The reconciled Brain docs were
+fast-forward pushed to `main` at `da680578a20c44c5ef92ba76644853aea492f8af`.
+The automatic post-push Gitleaks
+[run #18](https://github.com/susantp/bazarify-ai-ws/actions/runs/52741951056)
+passed its bounded range as `Gitleaks Advisory Push`.
 
 Vendor PR [#7](https://github.com/susantp/bazzarify-vendor/pull/7) merged
 with expected head `41bc77c39878b153052b66843da5b7b6176daf3b` and base
-`bb81591c509f8098b1c518efcd3d8babf760e9b8`. Live Vendor `main` is merge
-commit `f856e93c52b87cd55f096b14810632cd13a0d335`. Vercel's deployment for
-that exact `main` SHA reached READY. Vercel Production still tracks
-`release-next`; unassigned Git branches deploy to Preview. No production
-deployment occurred.
+`bb81591c509f8098b1c518efcd3d8babf760e9b8`. Vendor `main` then advanced to
+`f856e93c52b87cd55f096b14810632cd13a0d335`.
 
-Vendor PR [#6](https://github.com/susantp/bazzarify-vendor/pull/6) remains
-open and draft. Its prior head `40f071fb6b92c75acdd92441ba08f39e9c1bafa3`
-was updated by merging the verified Vendor `main` into its feature branch,
-then pushed normally. The resulting branch head `c2ee98bb41ada515ada25b9b8018b4aa1bbf8ef3`
-matches the live remote. Its diff against `main` remains exactly the four
-Gitleaks files, and first-push base mapping to `main` plus event-specific job
-names are present. Hosted Advisory Push
-[run #5](https://github.com/susantp/bazzarify-vendor/actions/runs/52737965678)
-passed its bounded scan as `Gitleaks Advisory Push`. Trusted PR verification
-did not run. The exact-head Vercel Preview
-([deployment](https://vercel.com/susanta-paudels-projects/bazzarify-vendor/54a1FtWTtY1kfvoQymEENopoTYSV))
-later reached READY; the live PR page shows 3/3 successful checks. The PR
-remains draft. Its description is now updated and verified against the live
-base/head, current bounded Advisory Push result, exact-head READY Preview, and
-the unrun trusted-PR gate. The browser merge panel reports 3/3 successful
-checks and no approvals required. GitHub reports the merge state clean; the
-active `dnt push` ruleset targets no branches, and no classic branch
-protection rules are configured. Draft status still prevents merging.
+Vendor PR [#6](https://github.com/susantp/bazzarify-vendor/pull/6) was
+rechecked at base `f856e93c52b87cd55f096b14810632cd13a0d335` and head
+`c2ee98bb41ada515ada25b9b8018b4aa1bbf8ef3`. Its four-file security-only
+diff and 3/3 successful checks were unchanged. It was marked ready and
+merged with an expected-head guard and no bypass into commit
+`a49701f30e4101dd0546cceaf4d6d29437859bfb`; live Vendor `main` matches that
+merge SHA. The source branch remains at
+`c2ee98bb41ada515ada25b9b8018b4aa1bbf8ef3`. Post-merge
+[Advisory Push run #6](https://github.com/susantp/bazzarify-vendor/actions/runs/52742425479)
+passed the bounded scan as `Gitleaks Advisory Push`.
 
-The authorized PR merges used expected-head guards. No PR #6 merge, branch
-protection change, full-history scan, production deployment, or unrelated
-push occurred. The Brain documentation is reconciled on local branch
-`codex/vendor-pr6-brain-reconcile-20261230`, based on verified `origin/main`
-`3e95e8d4ff0073f9d9ed673d1d57261249d18a8b`. It preserves the content of
-`a6c792406bc37f11f96a7bf8b81ea575dfb53953` and the pending report/checkpoint
-edits; the original Brain `main` checkout and its pending edits remain
-untouched. No Brain push is authorized. The current Vendor integration
-worktree is `/private/tmp/vendor-pr6-integration-20261230`. Re-resolve
-siblings before further work. See the
-[Gitleaks verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md)
-for verification details.
+Vercel's deployment for exact merge SHA
+`a49701f30e4101dd0546cceaf4d6d29437859bfb` reached READY as a Preview
+([deployment](https://vercel.com/susanta-paudels-projects/bazzarify-vendor/BYyFqCCZQUiwPoR6c99kgKCwLTGf)).
+The signed-in Production environment still tracks `release-next`; its current
+READY deployment remains `94bb51bf1e1f68663b873d620203815cf448cf22`. No
+production deployment occurred. A trusted PR scan was not established before
+the merge; the outstanding `pull_request_target` policy/verification gate
+remains open. No settings changed, and no full-history scan ran.
+
+Post-merge evidence is recorded locally on the reconciled Brain branch
+`codex/vendor-pr6-brain-reconcile-20261230`, based on Brain `main` tip
+`da680578a20c44c5ef92ba76644853aea492f8af`. No further Brain push is
+authorized. See the
+[Gitleaks verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md).
 
 # Prior checkpoint — Gitleaks naming PR and Vendor Webpack PR (2026-12-30)
 
