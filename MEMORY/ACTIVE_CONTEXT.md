@@ -1,3 +1,33 @@
+# Current checkpoint — local Gitleaks reconciliation, Vendor workaround, and PostgreSQL volume (2026-12-30)
+
+Seven local Gitleaks naming branches were reconciled and committed locally;
+the prior naming commits remain intact. New follow-up SHAs, exact first-push
+base mappings, actual-binary synthetic results, and actionlint evidence are in
+[`REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md`](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#local-branch-reconciliation-and-verification-2026-12-30).
+All seven worktrees are clean, and no branch was pushed.
+
+Vendor PR #6 head `5578e1fec991211349713477b0ec5128302349a4` reproduced a Bun
+`SIGILL` crash in the Turbopack build under emulated Linux x86_64; Webpack
+passed with the same Bun/Next versions and frozen dependencies. Local branch
+`codex/vendor-pr6-webpack-workaround` is based on that exact head with one
+uncommitted `package.json` build-script change to Webpack; its actual build
+script passed under the same emulated conditions. No Preview or deployment
+was triggered.
+
+Read-only inspection of Infra volume `infra_local_pg` confirmed Compose labels
+`infra/local_pg`, PostgreSQL 13 marker, and standard top-level cluster
+directories using a no-network, read-only UID/GID 70 probe. No server started,
+records/secrets were read, or backup was made. Three stopped earlier Postgres
+probe containers/implicit anonymous volumes and the stopped BusyBox probe
+remain untouched. The Docker VM disk is excluded from Time Machine. A
+backup/restore verification plan and open owner decisions are recorded in
+[`REPORTS/TASK-local-workspace-runtime-documentation.md`](../REPORTS/TASK-local-workspace-runtime-documentation.md#follow-up-postgresql-volume-inventory-and-backuprestore-verification-plan-2026-12-30).
+
+Brain documentation edits are local and uncommitted for review. No remote
+refs, deployments, settings, services, or data were changed; no full-history
+scan or archive inspection occurred. The separate Vendor workaround branch is
+local and uncommitted. Re-resolve sibling roots before any further work.
+
 # Current checkpoint — Brain trusted Gitleaks proof and Docker availability (2026-12-28)
 
 Brain PR #1 is merged into `main` at `0b2faa0133d036e6de02889459021f8e6cf54bd9` (base `839ae436610655bda1c4d96bf8b019c17fbe1f12`, head `5c7dfb113c605f92fe5ca89142cf8d30a17da63e`). The bounded post-merge Advisory Push [run #7](https://github.com/susantp/bazarify-ai-ws/actions/runs/52282911174) passed on the exact merge SHA. Disposable synthetic PR #2 then verified the trusted path: clean bounded scan [run #10](https://github.com/susantp/bazarify-ai-ws/actions/runs/52284243135) passed; a harmless synthetic finding with a candidate-only allowlist was blocked with redacted output in [run #12](https://github.com/susantp/bazarify-ai-ws/actions/runs/52284440286). PR #2 closed unmerged and its temporary branch was deleted. These checks establish bounded workflow behavior, not required-check enforcement or historic repository cleanliness.
@@ -7,6 +37,10 @@ The current cross-repo job-name audit found a collision on Brain: both `push` an
 Read-only Docker checks found Docker CLI 29.10.2 and an installed Docker Desktop bundle. Its declared backend executable exists, but `codesign --verify --deep --strict` reports an invalid app signature. The `desktop-linux` context points at the local socket; the socket exists, but `docker version` cannot connect because access is denied. No daemon/server version was returned, and this does not establish whether the daemon is stopped or the denial comes from this execution environment. Process inspection was denied by the environment, and no daemon logs were read. No Docker service was started or stopped, and no settings, images, containers, volumes or PostgreSQL data were changed. For safe recovery, first preserve the Docker Desktop VM disk and verify project PostgreSQL volume/bind-mount backup; only then have the owner repair/reinstall the app bundle. Docker documents that uninstall destroys local containers, images and volumes, and provides a backup procedure for a non-launching installation: [backup and restore](https://docs.docker.com/desktop/settings-and-maintenance/backup-and-restore/) and [uninstall behavior](https://docs.docker.com/desktop/uninstall). Do not use reset, cleanup or prune as a repair step.
 
 The existing Vendor checkpoint below is historical and its Brain PR state is superseded by this section. Resume in Brain and re-read the mandatory kernel. Any future workflow-name fix, Docker repair, scan, merge, deployment or settings change needs its own scope/authorization; this documentation update is local and uncommitted.
+
+Follow-up: the four authorized Brain documents were committed as `ce0c1c8ec1d3422954bb3c0fe451296b76039762`, pushed and verified on `origin/main`; bounded Advisory Push [run #13](https://github.com/susantp/bazarify-ai-ws/actions/runs/52291640913) passed for `0b2faa0133d036e6de02889459021f8e6cf54bd9..ce0c1c8ec1d3422954bb3c0fe451296b76039762`. Seven isolated workflow-name fixes were committed to new local-only branches, all actionlint 1.7.12 and synthetic event-name checks passed; none were pushed. Mobile `main` already has unique names. Exact branch/base/commit mappings are in the [verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#local-only-naming-commits--2026-12-28).
+
+Infra re-resolution confirmed the active checkout is `bazzarify-config` with its pre-existing `.env.example` deletion. Elevated read-only Docker access confirmed Desktop server 29.10.2/aarch64, zero containers, and a local volume `infra_local_pg` at the Docker VM mountpoint `/var/lib/docker/volumes/infra_local_pg/_data`; no PostgreSQL container exists, and volume contents were not inspected. The default VM disk file exists but is excluded from Time Machine. No separate backup was verified. The earlier sandbox-only signature and socket-denial observations are superseded by the elevated result. No service, data, app or setting was changed. See the verification report for details and the safe backup gate.
 
 # Prior checkpoint — Vendor Gitleaks draft and Brain review branch (2026-12-28)
 

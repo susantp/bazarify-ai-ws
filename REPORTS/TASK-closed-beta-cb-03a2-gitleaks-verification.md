@@ -4,6 +4,58 @@
 **Mode:** APPLY / verification
 **Scope:** Synthetic fixtures only; no repository/history scan or hosted workflow.
 
+## Local branch reconciliation and verification (2026-12-30)
+
+The user authorized seven existing local naming-fix branches to be reconciled
+with the earlier wrapper correction while preserving their original commits.
+Each branch received a follow-up commit; none was pushed. The new exact first-
+push mapping names the local branch and its intended comparison base.
+
+| Repository / branch | Prior naming commit | Follow-up commit | First-push base |
+| --- | --- | --- | --- |
+| Brain `codex/cb03a2-gitleaks-job-names-main` | `0cb367dd13412a7b27ac863d794d3b2e560a9998` | `d1578578ec28697980196bc3f5d9813cb2243e77` | `main` |
+| Brain `codex/cb03a2-gitleaks-job-names-feature` | `d56b38031b995fd96627db66980ec27a218167a4` | `d826641a0b42cbd774f27b571eef20d85c9b1f8b` | `main` |
+| Backend `codex/cb03a2-gitleaks-job-names` | `61c22276029f0b8a2f653bafa45ed8d0fe5c1817` | `c1787ed29282f8fc7378d42315cfaf71d02e1a94` | `release-next` |
+| Consumer `codex/cb03a2-gitleaks-job-names` | `6cbcb46ee9a226b9adefb6f51f854906b57275d1` | `4ecdeff8d6754449c146d8c5180f33e9541f6bb7` | `release-next` |
+| Vendor `codex/cb03a2-gitleaks-job-names` | `0839c5d3affdc6baa0c4f93cc4f9707f232fdd94` | `ee42013c5cb9fcbbcf6f36d91f42ebfc0e8a5b3c` | `release-next` |
+| Vendor PR #6 `codex/cb03a2-vendor-pr6-job-names` | `40f071fb6b92c75acdd92441ba08f39e9c1bafa3` | `0673da40c45c7af1734731f7bec42f447af34ac8` | `main` |
+| Mobile `codex/cb03a2-gitleaks-job-names` | `91ffdee6b00933db43027ea65b704768ec33a3e1` | `f78c4e9bbac5f7a54e138d68756abbd4c7465ecb` | `release-next` |
+
+The Brain main and Vendor PR #6 wrappers already had byte-equivalent corrected
+content. The other five follow-ups include the local wrapper correction. All
+seven preserve event-specific job names, remove `git fetch --no-local`, keep
+the 1,000-commit bound and fail closed, and distinguish findings from scanner,
+range, install, checksum, version, config and sanitization errors. The only
+changed files are the workflow and, where needed, the wrapper; every branch
+worktree was clean after commit.
+
+`actionlint` v1.7.12 and Bash syntax checks passed for all seven. Actual pinned
+Gitleaks v8.30.1 synthetic tests passed for each branch: mapped clean first
+push; detection of a marker added and later removed, with redacted output;
+subsequent push; missing first-push mapping rejection; trusted PR scanning
+despite candidate-only suppression; and a 1,001-commit range rejection. The
+wrappers were byte-identical after correction, so the cap case was exercised
+once against that shared implementation. No configured repository, repository
+history, credential, hosted workflow or remote ref was scanned or changed.
+
+## Vendor PR #6 Webpack comparison (2026-12-30)
+
+On PR #6 head `5578e1fec991211349713477b0ec5128302349a4`, both builds used Bun
+1.3.14, Next 16.3.5, `bun install --frozen-lockfile`, `NODE_ENV=production`,
+`NEXT_TELEMETRY_DISABLED=1`, and no environment files or host data mounts. The
+Turbopack build exited 1 with a Bun segmentation fault and `SIGILL`; the
+Webpack build exited 0. Both ran as Linux x86_64 under emulation on the local
+ARM64 Docker Desktop engine. This reproduces the Bun crash symptom locally but
+does not isolate whether Turbopack, Bun or emulation is causal. The prior Vercel
+Preview on the same commit also reported a Bun crash after compilation and
+static generation; the local emulated run is not equivalent Vercel evidence.
+
+A separate local Vendor branch `codex/vendor-pr6-webpack-workaround` was
+created from the verified PR #6 head. Its sole uncommitted change makes the
+declared build script invoke `next build --webpack`; that actual script passed
+the same locked Linux x86_64 emulation build. The branch is not pushed or
+committed. Preview confirmation remains a future owner-authorized step.
+
 ## Local delivery acceptance and automatic-trigger review (2026-12-22)
 
 The user accepted the local synthetic verification gate with documented exceptions and authorized local commits in the five isolated implementation worktrees only. Pushes, merges, PR creation, hosted runs, real-repository scans and full-history scans remain out of scope.
@@ -203,3 +255,33 @@ The failed temporary first-push runs above are not unexplained regression failur
 Observed locally: Docker CLI 29.10.2 is installed on an ARM64 Mac. `/Applications/Docker.app` and its declared `com.docker.backend` executable exist, but `codesign --verify --deep --strict` reports an invalid app signature. The `desktop-linux` Docker context targets the local Docker Desktop socket; that socket exists, while a read-only `docker version` request is denied and returns no server version. This does not establish whether the daemon is stopped or the denial comes from this execution environment. Process inspection was denied by the host environment, so no claim is made about the process list. No Docker daemon logs were read; no engine connection was available through the CLI. The earlier app-launch attempt in the preceding task returned a Launch Services no-executable error; the present metadata check proves only that the declared backend file currently exists, not that the app bundle is valid or launchable.
 
 No app repair, launch, service start/stop, settings change, cleanup, reset, container/image/volume operation or data inspection occurred. Safe owner-led recovery: preserve/verify a copy of the Docker Desktop VM disk first, and separately verify the project PostgreSQL named-volume or bind-mount backup and Compose recreation settings. Then repair/reinstall the app bundle without selecting any data-reset option. Docker's documentation says uninstall destroys local containers, images and volumes and describes backing up a VM disk when Desktop cannot launch: [backup and restore](https://docs.docker.com/desktop/settings-and-maintenance/backup-and-restore/) and [uninstall](https://docs.docker.com/desktop/uninstall). Do not run Docker cleanup, factory reset, prune or volume-removal commands as diagnostics. Recheck daemon health and existing PostgreSQL data only after the owner performs a repair and explicitly authorizes runtime checks.
+
+## Isolated check-name correction preflight — 2026-12-28
+
+The explicitly authorized Brain documentation commit is `ce0c1c8ec1d3422954bb3c0fe451296b76039762`, verified on `origin/main`. Its hosted bounded push run [#13](https://github.com/susantp/bazarify-ai-ws/actions/runs/52291640913) succeeded with job `Gitleaks bounded range check` over `0b2faa0133d036e6de02889459021f8e6cf54bd9..ce0c1c8ec1d3422954bb3c0fe451296b76039762`.
+
+Only the generic job-name line was changed in seven isolated, uncommitted temporary worktrees under `/private/tmp/cb03a2-name-fix/`: Brain `main` at `ce0c1c8e` and `codex/cb-03a2-gitleaks` at `3318d4e1`; Backend `codex/cb-03a2-gitleaks` at `009d0667`; Consumer `codex/cb-03a2-gitleaks` at `e6beb47e`; Vendor `codex/cb-03a2-gitleaks` at `2407668d` and open draft PR #6 branch `codex/cb-03a2-vendor-main-pr` at `5578e1fe`; Mobile `codex/cb-03a2-gitleaks` at `9f8c92ac`. Each change uses the same single unconditional job with event-specific names. Mobile `main` already has those names and was left unchanged. All seven configured checkouts remain unmodified; Infra's pre-existing `.env.example` deletion remains untouched.
+
+Validation: official actionlint 1.7.12 was downloaded to temporary storage after checking the GitHub release API digest and archive SHA-256; it passed all seven edited workflow files. Synthetic event-selection assertions passed for `push` → Advisory Push and `pull_request_target` → Trusted PR. The change only modifies labels; scanner/range behavior was not rerun because no executable scan logic changed. No worktree is committed or pushed. No repository-local required-check name reference exists in the inspected `.github` workflow files; effective GitHub branch settings were not changed or newly inferred. Review these temporary diffs before any separate delivery authorization.
+
+Docker storage evidence is limited to metadata: Docker's documented default VM disk path, `~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw`, exists. It is the live VM disk, not proof of a backup; a custom Docker Desktop disk location was not checked. Infra's current ignored local Compose overlay exists and maps named volume `local_pg` to PostgreSQL container path `/var/lib/postgresql/data`; no bind mount is configured for that database in the overlay. The physical Docker volume path and contents could not be verified because engine access remains denied. No separate backup copy or completed backup evidence was verified; no backup destination was provided or searched. Docker says the VM disk must be fully stopped before copying it, so do not copy it until the owner verifies Desktop is fully stopped. The local Infra checkout remains on `bazzarify-config` with a pre-existing `.env.example` deletion and was not modified.
+
+### Elevated read-only confirmation — 2026-12-28
+
+One explicitly authorized elevated check confirmed the earlier API denial and app-signature failure were limited to the sandboxed context: Docker Desktop's API responds in the elevated context, and the app bundle signature verifies there. `docker info` reports Docker Desktop server 29.10.2 on `aarch64`; `docker ps -q` returned zero running containers, and no container (running or stopped) with Compose service label `postgres` was found. The named volume `infra_local_pg` exists with local driver and Docker VM mountpoint `/var/lib/docker/volumes/infra_local_pg/_data`. Its contents were not inspected. Thus the volume exists, but whether it contains the intended database is unknown. The Docker.raw file is marked **Excluded** by Time Machine; the backup-list query was unavailable, and no separate backup was verified. These findings supersede the sandbox-only signature and socket-denial inference above. No service was started/stopped, and no data or settings were changed.
+
+## Local-only naming commits — 2026-12-28
+
+The original temporary worktree directories were absent at task resume. Remote refs were rechecked against the exact recorded heads, then the one-line fixes were reconstructed in new isolated worktrees under `/private/tmp/cb03a2-name-fix-recovered-20261228/`. Each changed only `.github/workflows/gitleaks.yml`, passed actionlint 1.7.12 and the synthetic event-name cases, and was committed on a durable local branch. All seven worktrees are clean. No commit was pushed.
+
+| Repo / target | Local branch | Parent | Local commit |
+| --- | --- | --- | --- |
+| Brain current `main` | `codex/cb03a2-gitleaks-job-names-main` | `ce0c1c8ec1d3422954bb3c0fe451296b76039762` | `0cb367dd13412a7b27ac863d794d3b2e560a9998` |
+| Brain prior Gitleaks feature | `codex/cb03a2-gitleaks-job-names-feature` | `3318d4e1e9ea9f2583be2b432e4892e37ce6e8a5` | `d56b38031b995fd96627db66980ec27a218167a4` |
+| Backend Gitleaks feature | `codex/cb03a2-gitleaks-job-names` | `009d06678bc51caf704603c88cc0c61757131d7e` | `61c22276029f0b8a2f653bafa45ed8d0fe5c1817` |
+| Consumer Gitleaks feature | `codex/cb03a2-gitleaks-job-names` | `e6beb47e93e3c9e6ef4d1089d0a097e1fd34e8da` | `6cbcb46ee9a226b9adefb6f51f854906b57275d1` |
+| Vendor Gitleaks feature | `codex/cb03a2-gitleaks-job-names` | `2407668df0a8b824d83a5dd8f758d8da76434b77` | `0839c5d3affdc6baa0c4f93cc4f9707f232fdd94` |
+| Vendor draft PR #6 feature | `codex/cb03a2-vendor-pr6-job-names` | `5578e1fec991211349713477b0ec5128302349a4` | `40f071fb6b92c75acdd92441ba08f39e9c1bafa3` |
+| Mobile Gitleaks feature | `codex/cb03a2-gitleaks-job-names` | `9f8c92acd545ebc2188aabce3d68a700fbb66aa5` | `91ffdee6b00933db43027ea65b704768ec33a3e1` |
+
+Mobile `main` needs no correction. Branches above are local refs only; no release/default ref, PR, GitHub setting or configured working branch changed.

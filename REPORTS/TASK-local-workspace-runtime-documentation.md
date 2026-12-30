@@ -2,6 +2,58 @@
 
 Date: 2026-12-17
 
+## Follow-up: PostgreSQL volume inventory and backup/restore verification plan (2026-12-30)
+
+The configured Infra root was re-resolved from Brain. Docker volume labels
+identify `infra_local_pg` as Compose project `infra`, volume `local_pg`; the
+local overlay maps it to `/var/lib/postgresql/data`. Using the official
+BusyBox 1.36.1 image (Linux ARM64, no declared image volumes), a no-network
+probe ran as UID/GID 70:70 with all capabilities dropped, a read-only
+container filesystem, and a read-only `volume-nocopy` mount. It confirmed
+`PG_VERSION=13`, and the standard `base`, `global`, and `pg_wal` directories.
+The volume root is mode 700 and owned by 70:70. This confirms a PostgreSQL 13
+data-directory layout, not cluster consistency or backup integrity. No
+PostgreSQL server was started; no records, secrets, or database files beyond
+the version marker and top-level directory metadata were read.
+
+No independent backup was verified. The Docker VM disk exists but is excluded
+from Time Machine. A prior probe using the PostgreSQL image ran with dropped
+capabilities and was permission-inconclusive; it did not establish that the
+marker was missing. Three stopped Postgres-image probes and their implicit
+anonymous volumes remain, plus one stopped BusyBox metadata probe. They were
+not removed. The intended `infra_local_pg` volume was never writable-mounted.
+
+### Proposed backup/restore verification sequence — not performed
+
+1. The owner selects an encrypted, access-restricted destination outside Git
+   checkouts and temporary build storage, confirms capacity, retention, and
+   who may access the backup. No destination or retention policy is verified.
+2. Choose and authorize one capture method. A logical custom-format dump needs
+   an authorized compatible PostgreSQL 13 runtime and a consistency window.
+   A physical volume copy/snapshot must follow a clean PostgreSQL shutdown and
+   confirmation that no writer has the source volume mounted. Do not copy a
+   live data directory or start the current service under this task.
+3. Record only non-secret backup metadata: source PostgreSQL major version,
+   capture time and method, byte size, and a verified checksum. Keep any dump,
+   role/global metadata, and credentials out of Brain, repositories, and
+   general-purpose temporary directories.
+4. For a future restore test, use a distinct disposable volume and isolated
+   network with no published ports or application containers. Use PostgreSQL
+   13 for a physical restore; for a logical restore, record compatible client
+   and server versions. Never attach a test restore to `infra_local_pg`.
+5. Validate backup listing, restore exit status, cluster control metadata,
+   required extensions and migration state. Any row or business-data checks
+   require separate owner approval and should remain aggregate-only. Record
+   pass/fail evidence without customer values or secrets.
+6. Preserve the original volume and backup throughout verification. Test
+   resource cleanup or deletion needs separate authorization; no cleanup,
+   volume removal, Compose reset, or service start is part of this plan.
+
+Open decisions: backup destination and retention, capture method, approval to
+start a compatible PostgreSQL runtime if a logical backup is chosen, restore
+test capacity, aggregate validation criteria, and the owner authorized to
+approve later cleanup. No backup, restore, startup, or data copy occurred.
+
 ## Problem statement
 
 Document the verified host-local Bazarify runtime so future agents can start
