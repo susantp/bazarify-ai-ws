@@ -557,3 +557,63 @@ Actions setting changed, no full-history scan ran, and no other PR was
 merged. The reconciled Brain docs were pushed at
 `da680578a20c44c5ef92ba76644853aea492f8af`; this post-merge update remains
 local only.
+
+## Vendor trusted PR policy and synthetic hosted validation (2026-12-30)
+
+Brain `main` was previously verified at
+`a787a10c7d0cec18f234377a0c7694d0f89e3d80`. Its automatic [Advisory Push run #19](https://github.com/susantp/bazarify-ai-ws/actions/runs/52743579791)
+completed successfully, including its bounded scan step.
+
+Signed-in GitHub settings read back Mobile Actions policy [40030](https://github.com/susantp/bazzarify-app/settings/actions/rules/40030)
+and Vendor policy [44163](https://github.com/susantp/bazzarify-vendor/settings/actions/rules/44163)
+as active. Each policy targets only `.github/workflows/gitleaks.yml` and
+allows exactly `push` and `pull_request_target`; actor restrictions and
+lockfile requirements are off. Vendor had no other Actions event policy
+before this narrow policy was saved.
+
+Disposable [Vendor PR #8](https://github.com/susantp/bazzarify-vendor/pull/8)
+was opened against `main` at
+`a49701f30e4101dd0546cceaf4d6d29437859bfb` from branch
+`codex/gitleaks-vendor-trusted-validation-20261230`. Its final head was
+`aa183d4fe8e4a6b7f93b40703d386ff41eceb104`. It is now closed without merge;
+the branch still exists at that head. The trusted workflow loads its scanner
+and configuration from default-branch content and treats candidate history
+as data. The test branch is not Production's `release-next` branch.
+
+Hosted trusted PR evidence:
+
+- [Run #9](https://github.com/susantp/bazzarify-vendor/actions/runs/52745207866),
+  `pull_request_target`, `Gitleaks Trusted PR`: success on the clean bounded
+  range `a49701f30e4101dd0546cceaf4d6d29437859bfb..7b3c13d70a33f66bca0a4635fe2d32f3500a7c5b`.
+- [Run #11](https://github.com/susantp/bazzarify-vendor/actions/runs/52745388375),
+  same event and job: expected finding failure on
+  `a49701f30e4101dd0546cceaf4d6d29437859bfb..abd138d107281e43e26256b35ed0a3f31771e1ce`.
+  Output contained only sanitized category `GITLEAKS_FINDINGS`; the synthetic
+  marker did not appear in retrieved logs.
+- [Run #13](https://github.com/susantp/bazzarify-vendor/actions/runs/52745677823),
+  same event and job: expected finding failure on
+  `a49701f30e4101dd0546cceaf4d6d29437859bfb..aa183d4fe8e4a6b7f93b40703d386ff41eceb104`.
+  A temporary candidate-only allowlist did not suppress the trusted scan; the
+  output remained sanitized and did not expose the marker.
+
+The push event used the distinct `Gitleaks Advisory Push` job:
+[run #8](https://github.com/susantp/bazzarify-vendor/actions/runs/52745176654)
+passed clean range `a49701f..7b3c13d`;
+[run #10](https://github.com/susantp/bazzarify-vendor/actions/runs/52745384970)
+failed as expected on the synthetic finding in `7b3c13d..abd138d`; and
+[run #12](https://github.com/susantp/bazzarify-vendor/actions/runs/52745674756)
+passed `abd138d..aa183d4` after candidate-only allowlisting was present.
+This illustrates that advisory push scanning followed candidate config and
+does not substitute for trusted PR scanning. The expected finding failures
+were scanner findings, not infrastructure failures.
+
+The synthetic marker and temporary allowlist contents are not recorded here.
+The test branch remains intact with those temporary fixtures because the
+requested cleanup was limited to closing the PR without deleting its branch.
+No full-history scan, branch deletion, additional merge, branch-protection
+change, or production deployment occurred in this validation slice. The
+Active Context now reflects the PR closure and evidence. Its latest
+two-document update is prepared in an isolated worktree based on the
+previously verified `a787a10`; a later elevated fetch failed with SSH
+`Permission denied (publickey)`, so the update has not yet been committed or
+pushed. The primary Brain checkout's unrelated local edits were left intact.
