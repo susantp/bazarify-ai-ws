@@ -612,8 +612,96 @@ The test branch remains intact with those temporary fixtures because the
 requested cleanup was limited to closing the PR without deleting its branch.
 No full-history scan, branch deletion, additional merge, branch-protection
 change, or production deployment occurred in this validation slice. The
-Active Context now reflects the PR closure and evidence. Its latest
-two-document update is prepared in an isolated worktree based on the
-previously verified `a787a10`; a later elevated fetch failed with SSH
-`Permission denied (publickey)`, so the update has not yet been committed or
-pushed. The primary Brain checkout's unrelated local edits were left intact.
+two-document Brain update was committed as
+`a3fd2ccb0808f8982e5936c32781b723f452554a`, pushed normally to `main`, and
+verified live at the same SHA. Automatic [Advisory Push run #20](https://github.com/susantp/bazarify-ai-ws/actions/runs/52908054446)
+passed; job `Gitleaks Advisory Push` completed and `Scan pushed commit
+range` succeeded. The primary Brain checkout's unrelated local edits were
+left intact.
+
+## Backend Gitleaks bootstrap locally committed (2026-12-31)
+
+The Brain resolver verified the Backend root before inspection. GitHub
+repository metadata identifies `susantp/ecommerce` as private, with `main`
+as its default branch and admin/push permission for the connected account.
+GitHub's live `main` ref resolved to
+`b7af417434ab9f0bcfe57e49d60e38b3f444351e`; local `origin/main` matched when
+the isolated branch was created. The default branch does not yet contain
+`.github/workflows/gitleaks.yml`.
+
+An isolated local branch `codex/cb03a2-backend-gitleaks-bootstrap` was created
+from that exact default-branch SHA. After review it was committed locally as
+`745b6cf35391e8040082da4aa5f1d8cb427940d5`, parent
+`b7af417434ab9f0bcfe57e49d60e38b3f444351e`. The commit contains exactly four
+new security files:
+`.github/workflows/gitleaks.yml`, `.gitleaks.toml`,
+`.pre-commit-config.yaml`, and `scripts/security/gitleaks-check.sh`. The
+workflow names push and trusted PR jobs distinctly and retains prior explicit
+release-next mappings while mapping this exact feature branch's first push
+to `main`. Only these four security files were copied from previously
+reviewed local Gitleaks work; no application files or older release-next
+feature work were brought in. The wrapper and configuration, pre-commit
+definition, and prior sanitized diagnostics were preserved. The branch is
+clean after commit and has not been pushed.
+
+Local verification used the official actionlint v1.7.12 and Gitleaks 8.30.1
+macOS ARM64 archives with matching published/embedded SHA-256 values.
+Actionlint and `bash -n` passed; the TOML config parsed. Synthetic-only tests
+passed for a clean first push mapped to `main`, a marker added then removed
+within first-push and later-push ranges, a candidate-only broad allowlist
+that did not suppress trusted PR detection, a missing first-push base mapping
+that failed closed, and a 1,001-commit request rejected as
+`GITLEAKS_RANGE_LIMIT_EXCEEDED` before scanning. Captured output did not
+contain the synthetic marker. No real Backend history or files were scanned.
+Pre-commit 4.7.0 was installed only in an isolated temporary Python
+environment. `pre-commit validate-config` passed, and the actual Backend hook
+configuration was exercised in a disposable synthetic Git repository:
+clean staged content passed; a staged harmless synthetic marker was rejected
+as `GITLEAKS_FINDINGS` without printing the marker; and an unstaged marker
+with a clean staged version did not affect the staged-only check. The actual
+Backend checkout's hooks were not installed or run. No real repository files
+or history were scanned.
+
+Laravel Cloud's matching `ecommerce` application points to
+`susantp/ecommerce`. The only listed environment is named `relese-next`,
+tracks branch `release-next`, is stopped, has push-to-deploy enabled, and has
+no PR preview automation (`pull_request` and `automation` are null; deploy
+hook is disabled). Its recorded last successful deployment is on
+`release-next`, not this feature branch. The matching app has no production
+environment in the returned list; this does not rule out a separate
+out-of-scope production connection. The unrelated `techbizz-pos` Laravel
+Cloud app points to another repository and was not touched. No deployment
+was triggered.
+
+Per the user's prior plan decision, the GitHub account is Free; current repo
+metadata confirms the Backend repository is private. GitHub documents
+protected branches and branch rulesets as available on Free for public
+repositories, while private repositories require Pro, Team, or Enterprise
+Cloud ([protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches),
+[rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)).
+The connected GitHub tools report admin/push permissions but do not expose
+repository Actions settings. The user then verified the signed-in repository
+Settings → Actions → General page and reported: all actions and reusable
+workflows are allowed; the repository-wide action SHA-pinning requirement is
+off; fork pull-request workflows are off; the default `GITHUB_TOKEN` is
+read/write; and Actions may create and approve pull requests. The user also
+verified Settings → Actions → Rules shows “You haven't created any policies”.
+Thus no explicit Actions event policies were visible there. These are
+user-reported UI observations, not an independently captured browser result;
+hosted `push` and `pull_request_target` behavior remains untested. The
+workflow itself declares top-level `contents: read`, which narrows its job
+token from the broader repository default. Keep that restriction; do not
+infer that the global default is safe for other workflows. GitHub's security
+guidance explains the elevated trust associated with `pull_request_target`
+([documentation](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)).
+
+This leaves a bootstrap gate: the trusted PR workflow is not available on
+the current default branch until the initial security-only change reaches
+`main`, and GitHub Free cannot require it on this private repo through branch
+protection/rulesets. Keep the branch local pending a choice between an
+owner-reviewed manual bootstrap with explicit follow-up checks and changing
+the GitHub plan to enable protected required checks. No Backend push, merge,
+Actions setting change, deployment, branch deletion, or full-history scan
+occurred. The local commit is not a hosted workflow result. The read-only UI
+observations establish settings as displayed by the user, not successful
+hosted trigger behavior or a passing remote check.

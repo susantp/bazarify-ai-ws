@@ -1,24 +1,43 @@
-# Current checkpoint — Vendor trusted PR policy and synthetic validation (2026-12-30)
+# Current checkpoint — Backend Gitleaks bootstrap locally committed (2026-12-31)
 
-Brain `main` was verified at `a787a10c7d0cec18f234377a0c7694d0f89e3d80` in
-the previous authorized push; its automatic [Advisory Push run #19](https://github.com/susantp/bazarify-ai-ws/actions/runs/52743579791)
-passed. The latest Vendor policy and synthetic-test evidence is documented in
-the [Gitleaks verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#vendor-trusted-pr-policy-and-synthetic-hosted-validation-2026-12-30).
+The two-document Vendor evidence commit `a3fd2ccb0808f8982e5936c32781b723f452554a`
+was pushed to Brain `main`; live `origin/main` matched. [Advisory Push run #20](https://github.com/susantp/bazarify-ai-ws/actions/runs/52908054446)
+passed its bounded scan. Vendor policy 44163 and Mobile policy 40030 allow
+only `push` and `pull_request_target` for `.github/workflows/gitleaks.yml`.
+Vendor PR #8 is closed without merge; its branch and temporary test fixtures
+remain at `aa183d4fe8e4a6b7f93b40703d386ff41eceb104`.
 
-Mobile Actions policy 40030 and Vendor policy 44163 are active for only
-`.github/workflows/gitleaks.yml`, allowing `push` and `pull_request_target`.
-Vendor draft PR #8's clean trusted scan passed; synthetic finding runs failed
-with sanitized `GITLEAKS_FINDINGS`, including when candidate-only suppression
-was present. Its advisory push result followed candidate config and is not
-trusted evidence. PR #8 was closed without merging, and its branch remains
-present at `aa183d4fe8e4a6b7f93b40703d386ff41eceb104`; the synthetic fixture
-and temporary candidate allowlist remain in that retained test branch.
+Backend's GitHub default branch is `main` at verified live SHA
+`b7af417434ab9f0bcfe57e49d60e38b3f444351e`. Local branch
+`codex/cb03a2-backend-gitleaks-bootstrap` is based on that SHA and has local
+commit `745b6cf35391e8040082da4aa5f1d8cb427940d5`, parent equal to the
+verified `main` SHA. Its exact four-file diff adds the Gitleaks workflow,
+root config, pre-commit hook config, and wrapper. It has event-specific check
+names and maps this exact first push to `main`. The branch is clean and has
+not been pushed. actionlint 1.7.12, shell syntax, actual Gitleaks 8.30.1
+bounded synthetic checks, redaction, candidate-config isolation, invalid-base
+rejection, and the 1,000-commit cap passed. Isolated pre-commit 4.7.0
+validation and synthetic-hook tests passed: clean staged content passed,
+staged harmless detection failed with sanitized output, and unstaged content
+did not affect the staged-only scan. The real Backend hook was not installed
+or run.
 
-The newest two-document Brain evidence update is prepared separately from
-the primary checkout's unrelated local changes. An elevated fetch failed with
-SSH `Permission denied (publickey)` in this runtime. Do not repeat the same
-attempt without new access evidence. The update is unpushed until secure Git
-access is restored and remote fast-forward state can be verified.
+The matching Laravel Cloud `ecommerce` application points to
+`susantp/ecommerce`; its only listed environment is stopped and connected to
+`release-next` with push-to-deploy on, no PR preview automation, and no
+production environment shown. GitHub identifies this repository as private
+and the account as Free; official GitHub docs reserve protected branches and
+branch rulesets on private repos for paid plans. The user verified the
+signed-in Backend Settings → Actions → General and Actions → Rules pages:
+all actions/reusable workflows allowed, SHA-pinning requirement off, fork PR
+workflows off, default `GITHUB_TOKEN` read/write, Actions PR creation and
+approval enabled, and no Actions rulesets. Push and `pull_request_target`
+hosted behavior has not been tested. The candidate Gitleaks workflow still
+restricts its token to `contents: read`. See the [verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#backend-gitleaks-bootstrap-locally-committed-2026-12-31).
+
+Brain's pushed vendor-evidence commit is `a3fd2cc`; subsequent Backend notes
+in this worktree are local and uncommitted. No backend push, merge, settings
+change, deployment, branch deletion, or full-history scan occurred.
 
 # Prior checkpoint — Gitleaks naming PR and Vendor Webpack PR (2026-12-30)
 
