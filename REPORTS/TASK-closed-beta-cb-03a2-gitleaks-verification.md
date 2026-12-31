@@ -705,3 +705,147 @@ Actions setting change, deployment, branch deletion, or full-history scan
 occurred. The local commit is not a hosted workflow result. The read-only UI
 observations establish settings as displayed by the user, not successful
 hosted trigger behavior or a passing remote check.
+
+
+## Backend bootstrap merge and trusted PR synthetic verification (2026-12-31)
+
+Following owner authorization, Backend PR [#52](https://github.com/susantp/ecommerce/pull/52)
+was moved out of draft and is recorded closed/merged. Its exact reviewed base
+was `b7af417434ab9f0bcfe57e49d60e38b3f444351e`; exact head was
+`745b6cf35391e8040082da4aa5f1d8cb427940d5`. GitHub records merge user
+`susantp` and merge commit `6381c48b7df176518285b53ec8990629e79cce6b`.
+A fresh fetch confirmed Backend `origin/main` at that SHA. The merge commit's
+parents are the reviewed base and head, and its only introduced files are the
+four reviewed Gitleaks files. No bypass was requested. The API readback did
+not expose the merge method or whether the merge followed an explicit
+expected-head request; the resulting base/head identities match the approved
+PR. Post-merge [Advisory Push run #3](https://github.com/susantp/ecommerce/actions/runs/52936864913)
+completed with `Gitleaks Advisory Push` success and `Scan pushed commit
+range` success. It covered the bounded two-commit range from the old main
+SHA through the merge SHA; no full history was scanned.
+
+### Disposable trusted PR verification
+
+A separate same-repository branch `codex/backend-gitleaks-trusted-synthetic-20261231`
+was created from merged Backend `main`. It remains remotely at
+`94006772023ab56d93be7e940ef325c3de3abea1`. Draft [PR #53](https://github.com/susantp/ecommerce/pull/53)
+targeted `main` at `6381c48b7df176518285b53ec8990629e79cce6b`; it is now
+closed without merging. The branch and synthetic fixtures remain intact. The branch changes only the workflow's explicit test-branch first-
+push map, synthetic fixture files and its test-only candidate Gitleaks
+allowlist. No application source or real credentials/data were used.
+
+| Event/evidence | Run | Result |
+| --- | --- | --- |
+| First push, clean fixture, explicit main base | [Advisory Push #4](https://github.com/susantp/ecommerce/actions/runs/52937661659) | Pass; first-push base checkout and bounded scan passed |
+| Initial PR head, 9dabdac | [Trusted PR #5](https://github.com/susantp/ecommerce/actions/runs/52937766529) | Pass; `pull_request_target`, created 3 seconds after PR #53; run metadata does not expose the action subtype |
+| Later clean PR head, 8555031 | [Trusted PR #7](https://github.com/susantp/ecommerce/actions/runs/52937898786) | Pass; trusted scanner/config, target base, candidate-as-data checkout and PR scan passed; action subtype not exposed |
+| Marker commit with candidate-only allowlist | [Advisory Push #8](https://github.com/susantp/ecommerce/actions/runs/52938197636) | Pass under candidate configuration |
+| Same PR marker range under trusted config | [Trusted PR #9](https://github.com/susantp/ecommerce/actions/runs/52938200262) | Expected failure `GITLEAKS_FINDINGS` |
+
+Local Gitleaks 8.30.1 testing confirmed the harmless synthetic marker matches
+the default config, while the candidate-only allowlist suppresses it under
+the candidate config. Hosted trusted run #9 still failed as expected because
+it loaded scanner/config from default-branch `main`. Retrieved job output
+contained the generic finding category, not the exact synthetic marker or a
+GitHub-token-shaped match. The trusted scan range was merge-base `main`
+`6381c48b7df176518285b53ec8990629e79cce6b` through PR head
+`94006772023ab56d93be7e940ef325c3de3abea1`, three commits. Every tested
+range was within the 1,000-commit cap; no full-history scan ran.
+
+The initial head `9dabdac` was created at 09:14:19Z; successful
+`pull_request_target` run #5 started at 09:14:22Z, three seconds later. This
+timing is consistent with the PR creation path, but the Actions run metadata
+does not expose the activity subtype, so it is not evidence that an `opened`
+subtype specifically ran. A later direct push preceded clean run #7 on head
+`8555031`; its `pull_request_target` event likewise does not identify the
+activity subtype. These runs establish successful trusted-path execution for
+the recorded PR heads, without proving which subtype triggered each run. The
+user-reported Actions Rules page showed no explicit policies; no setting was
+changed to enable these runs. The separate `dependabot-auto-merge` event run
+was skipped and is unrelated to Gitleaks.
+
+### Laravel Cloud and remaining gates
+
+Read-only Laravel Cloud state still shows only the `relese-next` environment
+tracking `release-next`. It is stopped, push-to-deploy is enabled, and PR
+preview automation is unset. Its current deployment remains on
+`release-next`; no deployment occurred from `main` or the synthetic PR.
+
+PR #52 was the authorized bootstrap merge despite the initial lack of trusted
+PR evidence. The subsequent clean, synthetic detection, redaction and
+candidate-allowlist isolation checks establish trusted workflow behavior for
+the recorded same-repository PR heads; the run metadata does not identify
+the action subtype. GitHub Free
+cannot enforce required checks on this private repository; owner review
+remains manual. Fork PR workflows remain disabled as user-reported. Synthetic PR #53 is closed without merging; its branch and fixtures remain
+intact. No cleanup, settings changes, other merges or production action
+occurred.
+
+
+## Consumer bootstrap prepared locally and Vercel evidence (2026-12-31)
+
+### Confirmed repository and deployment state
+
+The Consumer key was re-resolved from the canonical Brain checkout to the
+configured sibling. GitHub identifies `susantp/bazzarify-consumer` as public,
+with default branch `release-next` at
+`a89c79dd1138d6353a82efaaa1672c4de32f73c6`. The isolated task checkout was
+created from that exact remote branch tip; the configured Consumer worktree
+was not changed. GitHub currently lists only open draft PR
+[#7](https://github.com/susantp/bazzarify-consumer/pull/7), targeting
+`release-next` from `codex/consumer-actions-release-next` at
+`45c5b812e7017090bbe50bef1203a85a9902797b`.
+
+Vercel project `bazzarify-consumer` deployment records include GitHub source
+metadata for `susantp/bazzarify-consumer`. Recent feature and PR branch
+records are Preview deployments in READY state, including the above PR #7
+head. Production records are READY deployments sourced from `release-next`;
+the latest observed production commit is `a89c79dd1138d6353a82efaaa1672c4de32f73c6`.
+The signed-in Vercel dashboard had previously confirmed Production tracks
+`release-next`; this MCP read returned deployment history but not the current
+project setting itself. This evidence supports Preview-on-branch-push and
+Production-on-`release-next` deployment risk, but no settings were changed
+or deployment triggered by this task.
+
+### Local-only security bootstrap
+
+A new disposable worktree under `/private/tmp` is on
+`codex/cb03a2-consumer-gitleaks-bootstrap`, based exactly on the verified
+`release-next` SHA above. Its only additions are:
+
+- `.github/workflows/gitleaks.yml`
+- `.gitleaks.toml`
+- `.pre-commit-config.yaml`
+- `scripts/security/gitleaks-check.sh` (mode `100755`)
+
+The workflow uses event-specific `Gitleaks Advisory Push` and `Gitleaks
+Trusted PR` job names, pinned checkout action SHAs, `contents: read`, and
+separate trusted scanner/config handling for PR ranges. Its first-push base
+map contains only this exact bootstrap branch → `release-next`; the wrapper
+keeps range fetches bounded at 1,000 commits, rejects missing/invalid bases,
+and has no unbounded fallback. No app files or existing workflow files were
+changed. The configured Consumer checkout, existing PR #7, and Vercel project
+settings were untouched.
+
+Validation passed: actionlint 1.7.12; `bash -n`; actual Gitleaks 8.30.1 in
+disposable Git fixtures for a clean mapped first-push range, a random synthetic
+marker added then removed (blocked with redacted output), missing first-push
+mapping (fail closed), and trusted config detection when candidate config
+contained a synthetic path allowlist. An initial repeated-character
+low-entropy canary did not trigger the scanner; it was replaced with a random
+synthetic canary and the detection/redaction test passed. All scanner runs
+were confined to disposable fixtures; the configured Consumer repo/history
+was not scanned.
+
+### State and remaining gates
+
+The local Consumer branch is uncommitted and unpublished. No Consumer push, PR,
+workflow run, Vercel deployment, settings change, or merge occurred. GitHub
+Actions event-policy behavior for Consumer and hosted trusted-PR proof remain
+unverified. Before any publication, review the four-file diff and verify the
+effective Consumer Actions policy and expected bounded first-push range. A
+feature push would produce a Vercel Preview based on observed deployment
+records; merging into Production branch `release-next` could deploy to
+Production. Current Vercel MCP data does not expose the project’s configured
+Production branch field, so recheck the signed-in project setting before any
+future branch promotion.

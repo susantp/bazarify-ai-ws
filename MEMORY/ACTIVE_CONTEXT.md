@@ -1,43 +1,58 @@
-# Current checkpoint — Backend Gitleaks bootstrap locally committed (2026-12-31)
+# Current checkpoint — Backend trusted PR evidence and Consumer Gitleaks bootstrap (2026-12-31)
 
-The two-document Vendor evidence commit `a3fd2ccb0808f8982e5936c32781b723f452554a`
-was pushed to Brain `main`; live `origin/main` matched. [Advisory Push run #20](https://github.com/susantp/bazarify-ai-ws/actions/runs/52908054446)
-passed its bounded scan. Vendor policy 44163 and Mobile policy 40030 allow
-only `push` and `pull_request_target` for `.github/workflows/gitleaks.yml`.
-Vendor PR #8 is closed without merge; its branch and temporary test fixtures
-remain at `aa183d4fe8e4a6b7f93b40703d386ff41eceb104`.
+Brain documentation commit `49448065342308c1915a905321a8e16aa8747cff` is live
+on `main`; bounded [Advisory Push run #21](https://github.com/susantp/bazarify-ai-ws/actions/runs/52933220623)
+passed. The updates below remain local until the authorized two-document
+push is verified.
 
-Backend's GitHub default branch is `main` at verified live SHA
-`b7af417434ab9f0bcfe57e49d60e38b3f444351e`. Local branch
-`codex/cb03a2-backend-gitleaks-bootstrap` is based on that SHA and has local
-commit `745b6cf35391e8040082da4aa5f1d8cb427940d5`, parent equal to the
-verified `main` SHA. Its exact four-file diff adds the Gitleaks workflow,
-root config, pre-commit hook config, and wrapper. It has event-specific check
-names and maps this exact first push to `main`. The branch is clean and has
-not been pushed. actionlint 1.7.12, shell syntax, actual Gitleaks 8.30.1
-bounded synthetic checks, redaction, candidate-config isolation, invalid-base
-rejection, and the 1,000-commit cap passed. Isolated pre-commit 4.7.0
-validation and synthetic-hook tests passed: clean staged content passed,
-staged harmless detection failed with sanitized output, and unstaged content
-did not affect the staged-only scan. The real Backend hook was not installed
-or run.
+Backend PR [#52](https://github.com/susantp/ecommerce/pull/52) merged to
+`main` at `6381c48b7df176518285b53ec8990629e79cce6b`. Its post-merge bounded
+[Advisory Push run #3](https://github.com/susantp/ecommerce/actions/runs/52936864913)
+passed. Disposable same-repository PR [#53](https://github.com/susantp/ecommerce/pull/53)
+is now closed without merge; branch `codex/backend-gitleaks-trusted-synthetic-20261231`
+and fixture commits remain at `94006772023ab56d93be7e940ef325c3de3abea1`.
+Run [#5](https://github.com/susantp/ecommerce/actions/runs/52937766529) was a
+successful `pull_request_target` run at initial PR head `9dabdac`, created
+three seconds after PR creation. The run metadata does not expose the event
+activity subtype; attribution specifically to `opened` is not proven. Clean
+trusted [run #7](https://github.com/susantp/ecommerce/actions/runs/52937898786)
+passed at a later head; its subtype is also unavailable. Advisory [run #8](https://github.com/susantp/ecommerce/actions/runs/52938197636)
+passed under candidate config while trusted [run #9](https://github.com/susantp/ecommerce/actions/runs/52938200262)
+blocked the synthetic marker with redacted output. No full-history scan ran.
+See the [verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#backend-bootstrap-merge-and-trusted-pr-synthetic-verification-2026-12-31).
 
-The matching Laravel Cloud `ecommerce` application points to
-`susantp/ecommerce`; its only listed environment is stopped and connected to
-`release-next` with push-to-deploy on, no PR preview automation, and no
-production environment shown. GitHub identifies this repository as private
-and the account as Free; official GitHub docs reserve protected branches and
-branch rulesets on private repos for paid plans. The user verified the
-signed-in Backend Settings → Actions → General and Actions → Rules pages:
-all actions/reusable workflows allowed, SHA-pinning requirement off, fork PR
-workflows off, default `GITHUB_TOKEN` read/write, Actions PR creation and
-approval enabled, and no Actions rulesets. Push and `pull_request_target`
-hosted behavior has not been tested. The candidate Gitleaks workflow still
-restricts its token to `contents: read`. See the [verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#backend-gitleaks-bootstrap-locally-committed-2026-12-31).
+Consumer root was re-resolved from canonical Brain. GitHub confirms default
+`release-next` at `a89c79dd1138d6353a82efaaa1672c4de32f73c6`. An isolated,
+uncommitted local branch `codex/cb03a2-consumer-gitleaks-bootstrap` is based
+on that SHA and adds only `.github/workflows/gitleaks.yml`, `.gitleaks.toml`,
+`.pre-commit-config.yaml`, and executable `scripts/security/gitleaks-check.sh`.
+It has event-specific advisory/trusted job names, pinned checkout actions,
+read-only workflow permissions, a 1,000-commit bound, fail-closed range
+handling, and an explicit first-push map for that branch to `release-next`.
+`actionlint` 1.7.12, shell syntax, and actual Gitleaks 8.30.1 disposable
+synthetic tests passed for clean mapped first push, marker add/remove
+redaction, missing mapping rejection, and trusted-config detection despite a
+candidate-only allowlist. An initial low-entropy repeated-character canary was
+not detected; the regression was rerun successfully with a random synthetic
+canary. No Consumer source/history scan was run, and no Consumer push, PR, or
+Vercel deployment occurred. Keep this local branch for review; do not publish
+without a separate instruction.
 
-Brain's pushed vendor-evidence commit is `a3fd2cc`; subsequent Backend notes
-in this worktree are local and uncommitted. No backend push, merge, settings
-change, deployment, branch deletion, or full-history scan occurred.
+Vercel deployment records identify Consumer deployments as sourced from
+`susantp/bazzarify-consumer`. Recent feature-branch and PR-branch records are
+READY Preview deployments; Production records are READY deployments from
+`release-next`, most recently `a89c79dd`. The signed-in dashboard had
+previously shown Production tracking `release-next`; the current MCP project
+response does not expose the branch-setting field. GitHub currently lists
+only Consumer draft PR [#7](https://github.com/susantp/bazzarify-consumer/pull/7),
+targeting `release-next` from `codex/consumer-actions-release-next` at
+`45c5b812e7017090bbe50bef1203a85a9902797b`, with a READY Preview. A branch
+push is therefore evidenced to create a Preview; merging to `release-next`
+can deploy Production. The prepared local branch has triggered neither.
+
+No unrelated changes or cleanup were made. Synthetic fixtures remain only in
+temporary directories for this verification. See the verification report for
+Vercel evidence, boundaries, and the remaining publication gate.
 
 # Prior checkpoint — Gitleaks naming PR and Vendor Webpack PR (2026-12-30)
 
