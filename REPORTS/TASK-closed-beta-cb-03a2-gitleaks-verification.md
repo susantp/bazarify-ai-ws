@@ -849,3 +849,13 @@ records; merging into Production branch `release-next` could deploy to
 Production. Current Vercel MCP data does not expose the project’s configured
 Production branch field, so recheck the signed-in project setting before any
 future branch promotion.
+
+
+### Brain documentation delivery verification
+
+The two-document update was fast-forwarded to Brain `main` at
+`f0c5af284c792f963dbda89caee5c0c10fa0ad03`. Hosted [Advisory Push run #22](https://github.com/susantp/bazarify-ai-ws/actions/runs/52945250908)
+completed successfully on that exact SHA; the pushed-commit-range step passed
+and trusted PR-only steps were skipped for the push event. The range was the
+one new commit from prior `main` `49448065342308c1915a905321a8e16aa8747cff`
+to `f0c5af284c792f963dbda89caee5c0c10fa0ad03`; no full-history scan ran.

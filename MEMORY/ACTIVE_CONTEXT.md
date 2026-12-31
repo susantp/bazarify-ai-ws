@@ -1,9 +1,9 @@
 # Current checkpoint — Backend trusted PR evidence and Consumer Gitleaks bootstrap (2026-12-31)
 
-Brain documentation commit `49448065342308c1915a905321a8e16aa8747cff` is live
-on `main`; bounded [Advisory Push run #21](https://github.com/susantp/bazarify-ai-ws/actions/runs/52933220623)
-passed. The updates below remain local until the authorized two-document
-push is verified.
+Brain documentation commit `f0c5af284c792f963dbda89caee5c0c10fa0ad03` is live
+on `main`; bounded [Advisory Push run #22](https://github.com/susantp/bazarify-ai-ws/actions/runs/52945250908)
+passed on that exact SHA. The pushed-range scan passed; PR-only trusted steps
+were skipped for the push event.
 
 Backend PR [#52](https://github.com/susantp/ecommerce/pull/52) merged to
 `main` at `6381c48b7df176518285b53ec8990629e79cce6b`. Its post-merge bounded
