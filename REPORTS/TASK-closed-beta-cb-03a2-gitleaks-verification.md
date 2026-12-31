@@ -859,3 +859,166 @@ completed successfully on that exact SHA; the pushed-commit-range step passed
 and trusted PR-only steps were skipped for the push event. The range was the
 one new commit from prior `main` `49448065342308c1915a905321a8e16aa8747cff`
 to `f0c5af284c792f963dbda89caee5c0c10fa0ad03`; no full-history scan ran.
+
+
+## Consumer push, PR #8, and production-risk review (2026-12-31)
+
+### First-push and Vercel results
+
+After refreshing `release-next`, it remained at
+`a89c79dd1138d6353a82efaaa1672c4de32f73c6`. The reviewed local head
+`e45584fedb998ebd37e2f1207b16e84cf27ab3c9` had that exact parent, the four
+security-only files, and a clean worktree. The same-named feature branch was
+pushed normally; GitHub reports its live branch at the expected SHA.
+
+Hosted [Advisory Push run #1](https://github.com/susantp/bazzarify-consumer/actions/runs/52950032860)
+completed successfully on the exact head. The job was `Gitleaks Advisory Push`;
+both pushed-branch and explicit `release-next` first-push checkouts succeeded,
+and the bounded range scan passed. The merge base was
+`a89c79dd1138d6353a82efaaa1672c4de32f73c6`, through
+`e45584fedb998ebd37e2f1207b16e84cf27ab3c9` (one commit). Trusted PR-only
+steps were skipped for this push event. No full-history scan ran.
+
+Vercel created a Preview for the exact SHA and it reached READY:
+[deployment](https://vercel.com/susanta-paudels-projects/bazzarify-consumer/8RMo8syeXxyeABXGp8gEn4fanMUC).
+Its source metadata identifies the intended branch and repository; target is
+Preview. The latest observed Production deployment remains READY from
+`release-next` at `a89c79dd`; no production deployment occurred. Owner
+confirmed the current production branch is `release-next` and Ignored Build
+Step is `Automatic`. Vercel documents Automatic as building each new commit;
+merging to the configured production branch is therefore expected to trigger
+a Production build/deployment. The workflow-only Preview did not exercise
+production build handling.
+
+### Draft PR and effective gates
+
+A duplicate check found no existing PR for this head/base. Draft
+[PR #8](https://github.com/susantp/bazzarify-consumer/pull/8) now targets
+`release-next` at `a89c79dd` from head `e45584f`; the live PR diff is exactly
+`.github/workflows/gitleaks.yml`, `.gitleaks.toml`,
+`.pre-commit-config.yaml`, and `scripts/security/gitleaks-check.sh`. The PR
+is open, draft, mergeable, and unmerged with no submitted reviews. Its actual
+checks are passing **Gitleaks Advisory Push** and **Vercel Preview Comments**.
+No **Gitleaks Trusted PR** check ran: the base branch did not yet contain the
+trusted workflow. PR #7 remains open and draft, based on the same
+`release-next` SHA, and changes only `.github/workflows/docker_image_dev.yml`;
+there is no file overlap and PR #7 was not edited.
+
+Owner verified signed-in GitHub settings: all Actions are allowed, default
+`GITHUB_TOKEN` is read-only, Actions PR creation and approval are disabled,
+no explicit event policies exist, and no classic branch protection exists.
+The active ruleset `dnt push` targets zero branches. The connector independently
+returned empty include/exclude target arrays for that ruleset and denied the
+classic protection endpoint; it cannot read the Actions permission endpoints.
+Therefore the owner-confirmed effective state is no required checks or review
+rule on `release-next`, and the actual `pull_request_target` execution policy
+remains unproven until a trusted PR event runs. A browser escalation was
+rejected by automatic review, so no independent signed-in browser readback
+was available in this session.
+
+### Security review and recommendation
+
+The branch diff retains read-only workflow permissions, full-SHA action pins,
+distinct event-specific job names, a single-branch first-push mapping to
+`release-next`, the wrapper’s 1,000-commit cap, fail-closed missing-base
+handling, redaction, and trusted scanner/config isolation. Local tests and the
+actual hosted bounded advisory scan passed. This is not a trusted PR proof;
+the candidate branch cannot establish its own trusted check while the base
+workflow is absent. PR #8 remains a draft and is **HOLD** for merge: it has no
+review, no effective required-check protection, no trusted PR evidence, and
+merging to the Production branch may deploy. No merge, settings change,
+full-history scan, deletion, or production action occurred. The prior Ready
+Production deployment provides a visible previous deployment, but rollback
+was not exercised.
+
+### Current Production triggers and rollback evidence
+
+Read-only Vercel project/deployment data identifies project
+`bazzarify-consumer` and Git source metadata for
+`susantp/bazzarify-consumer`. Owner-confirmed Production branch tracking is
+`release-next`; the current Ready Production SHA is
+`a89c79dd1138d6353a82efaaa1672c4de32f73c6` (deployment
+`dpl_65bkWnC2Z4wWQPRMEZoSTzRtQxxk`). Owner-confirmed Ignored Build Step is
+`Automatic`. Vercel documents Automatic as building each new commit, while
+merges/pushes to the configured Production branch create Production
+deployments. Therefore a merge of PR #8 to `release-next` is expected to
+trigger a Production build/deployment; its feature-branch Preview is separate.
+See [Vercel Ignored Build Step](https://vercel.com/docs/project-configuration/project-settings)
+and [Git deployments](https://vercel.com/docs/git).
+
+No tracked root `vercel.json`, `vercel.ts`, `.vercelignore`, or `.vercel/`
+configuration exists in the reviewed Consumer branch. The Vercel project API
+response does not expose Git branch tracking or ignore-step settings; those
+values above are owner-confirmed, with deployment records consistent with
+them. The exact production build result for this merge was not exercised
+because no merge or production deployment was authorized.
+
+The Vercel team plan is Hobby and the connected `susantp` account is listed
+as team `OWNER`. Current production and previous production deployment
+records are both READY: current baseline `a89c79dd` and preceding
+`86f26ebf5db488018bba64e6bdcb178da108308c`. The current deployment-list
+response marks both as `isRollbackCandidate=true`, while a fresh query with
+`rollbackCandidate=true` returned 403 Forbidden. This is inconsistent API
+evidence, not proof of rollback permission. Vercel documentation says Hobby
+can roll back only to the immediately previous Production deployment. If PR
+#8 creates a new Production deployment, the pre-merge baseline `a89c79dd`
+should become the intended immediate rollback target; verify exact eligibility
+and owner access in the dashboard before merge. No rollback request was made.
+See [Vercel rollback documentation](https://vercel.com/docs/deployments/rollback-production-deployment).
+
+### Controlled merge, non-mutating smoke, and post-bootstrap plan
+
+This is a plan only; PR #8 remains draft, and no merge, readiness change,
+Production build, smoke request, or rollback occurred. A future controlled
+merge requires a separate explicit owner decision because it changes
+Production. Proposed sequence:
+
+1. **Preflight:** confirm PR #8 is still draft/open at head
+   `e45584fedb998ebd37e2f1207b16e84cf27ab3c9`, base
+   `a89c79dd1138d6353a82efaaa1672c4de32f73c6`, with exactly four Gitleaks
+   files, passing Advisory Push and READY exact-head Preview. Confirm no new
+   comments/reviews, conflicts, unexpected files, or base drift.
+2. **Production decision:** re-read Vercel Production branch and active SHA,
+   confirm Ignored Build Step still says `Automatic`, and accept that a new
+   merge commit on `release-next` will trigger Production. If that deployment
+   is not acceptable, stop before making PR #8 ready or merging it. Confirm
+   the immediately prior READY Production deployment and exact rollback
+   eligibility; on Hobby the prior Production deployment is the only
+   documented rollback target. Do not assume API candidate flags imply
+   permission.
+3. **Owner gate:** independently review the four-file security diff and
+   manually approve the bootstrap. There is no effective branch protection,
+   no required status check, and no trusted PR check on this bootstrap PR. Do
+   not treat the push advisory check as trusted proof. Only after owner
+   authorization should a maintainer mark the PR ready and merge with an
+   expected-head guard; stop on SHA drift or a new blocker.
+4. **Deployment verification:** follow the exact merge SHA in Vercel. Require
+   either a completed READY Production deployment for that SHA and
+   `release-next`, or an explicitly recorded Vercel skip/cancel outcome; a
+   preview URL or unrelated deployment is not proof. Stop on build ERROR,
+   branch/SHA mismatch, or any unexpected production deployment.
+5. **Read-only smoke:** after a READY Production deployment, issue only
+   unauthenticated GET requests to `https://consumer.techbizzmart.com/` and
+   `/api/v1/consumers/categories`. The reviewed category route implements GET
+   and validates the API envelope. Check HTTP success, response envelope, and
+   absence of server errors; do not create accounts, submit orders, or mutate
+   data. If route access is blocked or upstream is unhealthy, capture only
+   status and sanitized diagnostics and stop.
+6. **Rollback decision:** if the production smoke fails or the deployment
+   causes material errors, ask the owner to authorize rollback. Confirm the
+   current Vercel target points to the new deployment and the immediate prior
+   READY Production target is `a89c79dd`; use Vercel rollback only if the
+   dashboard/API confirms eligibility and the owner authorizes it. Then
+   verify rollback status and run the same non-mutating GET checks. No rollback
+   action is authorized or performed in this task.
+7. **Post-bootstrap trusted proof:** after the workflow is present on
+   `release-next`, separately create an approved disposable same-repository
+   draft PR with an explicit bounded base. Verify a clean trusted pass, then
+   a harmless synthetic marker detected with redaction despite candidate-only
+   suppression. Confirm the actual `pull_request_target` event, exact head,
+   trusted job name, and merge-base-to-head range. Keep this proof separate
+   from PR #8 and Production; no test PR or scan was created here.
+
+**Current recommendation: HOLD PR #8 for merge.** The bootstrap push, bounded
+advisory scan, and Preview succeeded, but trusted PR verification is pending,
+branch protection does not enforce checks, and merge is a Production change.

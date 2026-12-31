@@ -21,38 +21,44 @@ passed under candidate config while trusted [run #9](https://github.com/susantp/
 blocked the synthetic marker with redacted output. No full-history scan ran.
 See the [verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#backend-bootstrap-merge-and-trusted-pr-synthetic-verification-2026-12-31).
 
-Consumer root was re-resolved from canonical Brain. GitHub confirms default
-`release-next` at `a89c79dd1138d6353a82efaaa1672c4de32f73c6`. An isolated,
-uncommitted local branch `codex/cb03a2-consumer-gitleaks-bootstrap` is based
-on that SHA and adds only `.github/workflows/gitleaks.yml`, `.gitleaks.toml`,
-`.pre-commit-config.yaml`, and executable `scripts/security/gitleaks-check.sh`.
-It has event-specific advisory/trusted job names, pinned checkout actions,
-read-only workflow permissions, a 1,000-commit bound, fail-closed range
-handling, and an explicit first-push map for that branch to `release-next`.
-`actionlint` 1.7.12, shell syntax, and actual Gitleaks 8.30.1 disposable
-synthetic tests passed for clean mapped first push, marker add/remove
-redaction, missing mapping rejection, and trusted-config detection despite a
-candidate-only allowlist. An initial low-entropy repeated-character canary was
-not detected; the regression was rerun successfully with a random synthetic
-canary. No Consumer source/history scan was run, and no Consumer push, PR, or
-Vercel deployment occurred. Keep this local branch for review; do not publish
-without a separate instruction.
+Consumer root was re-resolved from canonical Brain. GitHub default
+`release-next` was verified at `a89c79dd1138d6353a82efaaa1672c4de32f73c6`.
+Branch `codex/cb03a2-consumer-gitleaks-bootstrap` was pushed at
+`e45584fedb998ebd37e2f1207b16e84cf27ab3c9`, parent exactly the verified
+base. Its first-push [Advisory Push run #1](https://github.com/susantp/bazzarify-consumer/actions/runs/52950032860)
+passed on the one-commit range `a89c79dd1138d6353a82efaaa1672c4de32f73c6..e45584fedb998ebd37e2f1207b16e84cf27ab3c9`; explicit base checkout and bounded scan passed.
+The exact-SHA [Vercel Preview](https://vercel.com/susanta-paudels-projects/bazzarify-consumer/8RMo8syeXxyeABXGp8gEn4fanMUC)
+is READY. Latest observed Production remains READY on `release-next` at the
+base SHA; no production deployment occurred.
 
-Vercel deployment records identify Consumer deployments as sourced from
-`susantp/bazzarify-consumer`. Recent feature-branch and PR-branch records are
-READY Preview deployments; Production records are READY deployments from
-`release-next`, most recently `a89c79dd`. The signed-in dashboard had
-previously shown Production tracking `release-next`; the current MCP project
-response does not expose the branch-setting field. GitHub currently lists
-only Consumer draft PR [#7](https://github.com/susantp/bazzarify-consumer/pull/7),
-targeting `release-next` from `codex/consumer-actions-release-next` at
-`45c5b812e7017090bbe50bef1203a85a9902797b`, with a READY Preview. A branch
-push is therefore evidenced to create a Preview; merging to `release-next`
-can deploy Production. The prepared local branch has triggered neither.
+Draft [Consumer PR #8](https://github.com/susantp/bazzarify-consumer/pull/8)
+targets `release-next` at `a89c79dd` from the feature branch at `e45584f`;
+it has exactly four Gitleaks files, is mergeable with no conflicts reported,
+and has no submitted reviews. Its checks are the passing Advisory Push and
+Vercel Preview Comments; no trusted PR check ran because the base lacks this
+workflow. PR #7 remains draft and unchanged; its sole changed file is
+`.github/workflows/docker_image_dev.yml`, so it does not overlap PR #8.
 
-No unrelated changes or cleanup were made. Synthetic fixtures remain only in
-temporary directories for this verification. See the verification report for
-Vercel evidence, boundaries, and the remaining publication gate.
+Owner confirmed via signed-in GitHub that all Actions are allowed, default
+`GITHUB_TOKEN` is read-only, Actions PR creation/approval are disabled, there
+are no explicit event policies or classic protection, and active ruleset
+`dnt push` targets zero branches. The connector cannot independently read
+Actions permissions or classic protection; `pull_request_target` hosted
+behavior remains unproven. No status check is required for `release-next`.
+Owner confirmed Vercel Production tracks `release-next` and Ignored Build
+Step is `Automatic`. Vercel documents Automatic as building each new commit,
+so merging PR #8 to `release-next` will trigger a Production build/deployment.
+The active Production SHA is `a89c79dd` (deployment
+`dpl_65bkWnC2Z4wWQPRMEZoSTzRtQxxk`). Vercel Hobby limits rollback to the
+immediately previous Production deployment; the current baseline `a89c79dd`
+would become the intended rollback target after a new deployment. A fresh
+deployment-list response marks the current baseline and preceding deployment
+as rollback candidates, but the dedicated rollback-candidate query returned
+403; eligibility-list behavior is inconsistent and must be checked in the
+dashboard before any future merge. No rollback action was called. Keep PR #8
+draft and do not merge without an explicit production
+change decision and exact-target rollback preflight. See the [verification
+report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#consumer-push-pr-8-and-production-risk-review-2026-12-31).
 
 # Prior checkpoint — Gitleaks naming PR and Vendor Webpack PR (2026-12-30)
 
