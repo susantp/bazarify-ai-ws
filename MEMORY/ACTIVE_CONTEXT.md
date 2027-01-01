@@ -1,64 +1,75 @@
-# Current checkpoint — Backend trusted PR evidence and Consumer Gitleaks bootstrap (2026-12-31)
+# Current checkpoint — Consumer PR #8 production preflight (2027-01-01)
 
-Brain documentation commit `f0c5af284c792f963dbda89caee5c0c10fa0ad03` is live
-on `main`; bounded [Advisory Push run #22](https://github.com/susantp/bazarify-ai-ws/actions/runs/52945250908)
-passed on that exact SHA. The pushed-range scan passed; PR-only trusted steps
-were skipped for the push event.
+Consumer PR [#8](https://github.com/susantp/bazzarify-consumer/pull/8)
+remains open, draft and unmerged. The verified base is `release-next` at
+`a89c79dd1138d6353a82efaaa1672c4de32f73c6`; head is
+`codex/cb03a2-consumer-gitleaks-bootstrap` at
+`e45584fedb998ebd37e2f1207b16e84cf27ab3c9`. It still changes exactly four
+Gitleaks files, is mergeable, and has no submitted reviews. The one-commit
+bounded Advisory Push passed at
+[run #1](https://github.com/susantp/bazzarify-consumer/actions/runs/52950032860).
+The exact-head [Vercel Preview](https://vercel.com/susanta-paudels-projects/bazzarify-consumer/8RMo8syeXxyeABXGp8gEn4fanMUC)
+is READY. No trusted PR check ran because the base did not contain this
+workflow. No branch protection or required check applies to `release-next`.
 
-Backend PR [#52](https://github.com/susantp/ecommerce/pull/52) merged to
-`main` at `6381c48b7df176518285b53ec8990629e79cce6b`. Its post-merge bounded
-[Advisory Push run #3](https://github.com/susantp/ecommerce/actions/runs/52936864913)
-passed. Disposable same-repository PR [#53](https://github.com/susantp/ecommerce/pull/53)
-is now closed without merge; branch `codex/backend-gitleaks-trusted-synthetic-20261231`
-and fixture commits remain at `94006772023ab56d93be7e940ef325c3de3abea1`.
-Run [#5](https://github.com/susantp/ecommerce/actions/runs/52937766529) was a
-successful `pull_request_target` run at initial PR head `9dabdac`, created
-three seconds after PR creation. The run metadata does not expose the event
-activity subtype; attribution specifically to `opened` is not proven. Clean
-trusted [run #7](https://github.com/susantp/ecommerce/actions/runs/52937898786)
-passed at a later head; its subtype is also unavailable. Advisory [run #8](https://github.com/susantp/ecommerce/actions/runs/52938197636)
-passed under candidate config while trusted [run #9](https://github.com/susantp/ecommerce/actions/runs/52938200262)
-blocked the synthetic marker with redacted output. No full-history scan ran.
-See the [verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#backend-bootstrap-merge-and-trusted-pr-synthetic-verification-2026-12-31).
+Signed-in Vercel dashboard confirms Production tracks `release-next`; its
+branch page says every commit to that branch creates a Production deployment.
+Ignored Build Step is `Automatic`. Root Directory is the repository root and
+skip deployments when no root/dependency changes is enabled; this PR changes
+root-level files. Production is still READY at
+`a89c79dd1138d6353a82efaaa1672c4de32f73c6`, deployment
+`dpl_65bkWnC2Z4wWQPRMEZoSTzRtQxxk`. The PR's Preview is separate from
+Production. No deployment followed this preflight.
 
-Consumer root was re-resolved from canonical Brain. GitHub default
-`release-next` was verified at `a89c79dd1138d6353a82efaaa1672c4de32f73c6`.
-Branch `codex/cb03a2-consumer-gitleaks-bootstrap` was pushed at
-`e45584fedb998ebd37e2f1207b16e84cf27ab3c9`, parent exactly the verified
-base. Its first-push [Advisory Push run #1](https://github.com/susantp/bazzarify-consumer/actions/runs/52950032860)
-passed on the one-commit range `a89c79dd1138d6353a82efaaa1672c4de32f73c6..e45584fedb998ebd37e2f1207b16e84cf27ab3c9`; explicit base checkout and bounded scan passed.
-The exact-SHA [Vercel Preview](https://vercel.com/susanta-paudels-projects/bazzarify-consumer/8RMo8syeXxyeABXGp8gEn4fanMUC)
-is READY. Latest observed Production remains READY on `release-next` at the
-base SHA; no production deployment occurred.
+Read-only production GET baseline on the current deployment:
+- `/` stayed on the requested URL and rendered “Under Construction”.
+- `/api/v1/consumers/categories` returned JSON with `errorCode: 500`; the
+  sanitized error category was upstream hostname-resolution failure. This
+  predates any PR #8 deployment and is not attributable to the workflow-only
+  diff.
 
-Draft [Consumer PR #8](https://github.com/susantp/bazzarify-consumer/pull/8)
-targets `release-next` at `a89c79dd` from the feature branch at `e45584f`;
-it has exactly four Gitleaks files, is mergeable with no conflicts reported,
-and has no submitted reviews. Its checks are the passing Advisory Push and
-Vercel Preview Comments; no trusted PR check ran because the base lacks this
-workflow. PR #7 remains draft and unchanged; its sole changed file is
-`.github/workflows/docker_image_dev.yml`, so it does not overlap PR #8.
+Rollback was inspected in the signed-in dashboard without invoking it. The
+currently previous READY production deployment is
+`dpl_BqMAZTeLbSjzeoyXfbLDL2yeMYFT`, SHA
+`86f26ebf5db488018bba64e6bdcb178da108308c`; its Deployment Actions menu has
+Instant Rollback enabled, confirming rollback access to that deployment now.
+The current `a89c79dd` deployment is marked Current and its own Instant
+Rollback action is disabled. After a successful new Production deployment,
+`a89c79dd` is the expected immediate previous target on Hobby; that future
+target/permission remains an inference until checked after deployment. API
+metadata marks both current and previous records as rollback candidates, but
+the dedicated candidate query returns 403. Dashboard eligibility is the
+required preflight. No rollback occurred.
 
-Owner confirmed via signed-in GitHub that all Actions are allowed, default
-`GITHUB_TOKEN` is read-only, Actions PR creation/approval are disabled, there
-are no explicit event policies or classic protection, and active ruleset
-`dnt push` targets zero branches. The connector cannot independently read
-Actions permissions or classic protection; `pull_request_target` hosted
-behavior remains unproven. No status check is required for `release-next`.
-Owner confirmed Vercel Production tracks `release-next` and Ignored Build
-Step is `Automatic`. Vercel documents Automatic as building each new commit,
-so merging PR #8 to `release-next` will trigger a Production build/deployment.
-The active Production SHA is `a89c79dd` (deployment
-`dpl_65bkWnC2Z4wWQPRMEZoSTzRtQxxk`). Vercel Hobby limits rollback to the
-immediately previous Production deployment; the current baseline `a89c79dd`
-would become the intended rollback target after a new deployment. A fresh
-deployment-list response marks the current baseline and preceding deployment
-as rollback candidates, but the dedicated rollback-candidate query returned
-403; eligibility-list behavior is inconsistent and must be checked in the
-dashboard before any future merge. No rollback action was called. Keep PR #8
-draft and do not merge without an explicit production
-change decision and exact-target rollback preflight. See the [verification
-report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#consumer-push-pr-8-and-production-risk-review-2026-12-31).
+**Current disposition: HOLD PR #8.** It lacks trusted PR proof and effective
+required-check protection, merging is expected to deploy Production, and the
+current categories endpoint already fails. Do not make the PR ready or merge
+without an explicit Production decision, a manual security review, a confirmed
+rollback target, and a decision on the baseline API failure.
+
+All workspace keys were re-resolved from Brain: backend, infra, vendor,
+consumer and mobile each resolve to their configured root. This verifies root
+identity only; no other sibling source or service was inspected or started.
+The next read-only step is to recheck PR/base/head and deployment refs, then
+inspect Consumer's non-secret upstream-origin configuration metadata and
+Laravel Cloud deployment/health status to explain the existing DNS error.
+Never print environment values or secrets, and do not start local services.
+Before any production action, obtain a separate owner decision.
+
+Cross-machine resume: open the updated `bazarify-ai-ws` checkout as the
+mandatory project and read its kernel, this checkpoint, and the linked
+verification report. Re-resolve every sibling before searching it. Luna in
+the main conversation performs repository work; Astra coordinates/reviews
+through the current parent side conversation only when explicitly asked. Do
+not reuse old thread IDs or depend on temporary worktrees. Stop repeated
+failures without new evidence and request focused human input. The resume
+prompt is: “Resume the Consumer PR #8 read-only preflight from the current
+Brain checkpoint. Recheck live refs, inspect only non-secret Consumer upstream
+configuration metadata and Laravel Cloud health, and report the upstream DNS
+failure cause if evidence supports it. Keep PR #8 draft; no merge, deployment,
+rollback, settings change, service start, or secret disclosure.”
+
+See the [CB-03A2 verification report](../REPORTS/TASK-closed-beta-cb-03a2-gitleaks-verification.md#consumer-pr-8-production-smoke-and-rollback-follow-up-2027-01-01).
 
 # Prior checkpoint — Gitleaks naming PR and Vendor Webpack PR (2026-12-30)
 

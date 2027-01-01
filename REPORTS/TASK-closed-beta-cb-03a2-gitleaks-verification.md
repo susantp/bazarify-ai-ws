@@ -1022,3 +1022,97 @@ Production. Proposed sequence:
 **Current recommendation: HOLD PR #8 for merge.** The bootstrap push, bounded
 advisory scan, and Preview succeeded, but trusted PR verification is pending,
 branch protection does not enforce checks, and merge is a Production change.
+
+
+## Consumer PR #8 production smoke and rollback follow-up (2027-01-01)
+
+The PR was rechecked through GitHub: [#8](https://github.com/susantp/bazzarify-consumer/pull/8)
+is still open, draft, unmerged and mergeable. Base is `release-next` at
+`a89c79dd1138d6353a82efaaa1672c4de32f73c6`; head is
+`e45584fedb998ebd37e2f1207b16e84cf27ab3c9`. The diff remains four
+Gitleaks-only files, and no review was submitted. Its bounded Advisory Push
+[run #1](https://github.com/susantp/bazzarify-consumer/actions/runs/52950032860)
+passed; the exact-head [Preview](https://vercel.com/susanta-paudels-projects/bazzarify-consumer/8RMo8syeXxyeABXGp8gEn4fanMUC)
+is READY. No trusted PR check is established because this workflow is absent
+from the base.
+
+### Dashboard production trigger
+
+Signed-in Vercel dashboard at the project's Production environment shows
+branch tracking `release-next`, with every commit on that branch creating a
+Production deployment. Build and Deployment settings show Ignored Build Step
+`Automatic`, repository-root build directory, and enabled skipping only when
+there are no changes to the root directory or its dependencies. PR #8 changes
+root-level files, so a merge commit is expected to build and deploy to
+Production. The current deployment remains READY at
+`a89c79dd1138d6353a82efaaa1672c4de32f73c6` (`dpl_65bkWnC2Z4wWQPRMEZoSTzRtQxxk`).
+No Production deployment was created. No Vercel Deployment Checks are
+configured. The exact-head PR Preview remains separate.
+
+### Public production GET baseline
+
+Only non-mutating browser GETs were made against the current Production
+deployment; neither operation redirected from the requested URL.
+
+| Request | Observed result |
+| --- | --- |
+| `GET https://consumer.techbizzmart.com/` | Page title “Welcome to Bazzarify”; heading “Under Construction”. |
+| `GET https://consumer.techbizzmart.com/api/v1/consumers/categories` | JSON error payload with `errorCode: 500`; sanitized failure category is upstream hostname-resolution failure. |
+
+This is a baseline against unchanged Production SHA `a89c79dd`; PR #8 has no
+application files and has not been deployed, so the categories failure is
+pre-existing relative to this PR. After any separately authorized deployment,
+compare these same URLs, redirect behavior, homepage heading and API envelope.
+Stop for a new redirect, changed public page, new error, or changed failure
+category. If the same API error remains, report it as an existing issue, not a
+regression from the workflow diff; decide whether to proceed with Production
+when that failure is unresolved. No request with a mutation method or body was
+made.
+
+### Actual rollback access and expected future fallback
+
+The signed-in dashboard shows the current Production deployment
+`dpl_65bkWnC2Z4wWQPRMEZoSTzRtQxxk` at `a89c79dd` as Current; its own
+Instant Rollback action is disabled. The currently previous READY Production
+deployment is `dpl_BqMAZTeLbSjzeoyXfbLDL2yeMYFT` at
+`86f26ebf5db488018bba64e6bdcb178da108308c`; its Deployment Actions menu
+shows Instant Rollback enabled. This confirms current dashboard rollback
+access to the `86f26ebf` deployment without invoking the action.
+
+The Vercel team shows Hobby. Vercel's [rollback documentation](https://vercel.com/docs/deployments/rollback-production-deployment)
+says Hobby rollback is limited to the immediately previous Production
+deployment. If a new deployment from PR #8 becomes current, today's baseline
+`a89c79dd` is the expected immediate previous fallback. This is a future
+inference, not a present eligible-target observation; verify the new
+deployment is current and `a89c79dd` is the available/enabled rollback target
+before considering any rollback. The Vercel deployment list marks both the
+current and previous deployments as rollback candidates, but a fresh
+`rollbackCandidate=true` query returned 403, so the API views are inconsistent.
+Do not infer rollback permission from that metadata. No rollback, promotion,
+or settings change occurred.
+
+### Recommendation and next gate
+
+**HOLD PR #8.** Trusted PR verification is absent, GitHub has no effective
+required-check protection on `release-next`, a merge is expected to create a
+Production deployment, and the baseline categories GET already returns
+`errorCode: 500`. Before any separately authorized merge, require an explicit
+Production decision, manual security review, fresh exact-head/base/check
+preflight, explicit treatment of the existing API failure, and dashboard
+confirmation of the intended rollback target. If later authorized and the
+exact merge SHA reaches READY Production, run the two GETs above and compare
+against this baseline. Ask the owner before rollback; verify Vercel still shows
+the deployed SHA as Current and the immediate prior READY deployment as an
+enabled target. Never treat Preview as Production evidence.
+
+### Cross-machine resume
+
+Next read-only task: recheck current PR/base/head and deployed refs, then
+inspect only non-secret Consumer upstream-origin configuration metadata and
+Laravel Cloud deployment/health status to explain the sanitized DNS failure.
+Do not reveal env values/secrets or start local services. Re-resolve roots in
+Brain first. Open the updated Brain checkout as the mandatory project; Luna
+executes from the main conversation, Astra coordinates/reviews using the
+current parent side conversation only when explicitly asked. Do not depend on
+old thread IDs or temporary worktrees. Repeated failures without new
+evidence require focused human input.
