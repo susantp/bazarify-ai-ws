@@ -1116,3 +1116,41 @@ executes from the main conversation, Astra coordinates/reviews using the
 current parent side conversation only when explicitly asked. Do not depend on
 old thread IDs or temporary worktrees. Repeated failures without new
 evidence require focused human input.
+
+## Cross-machine sibling Gitleaks branch publication (2027-01-01)
+
+The four sibling CB-03A2 wrapper-correction commits previously described as
+local-only are now pushed to their same-named remote feature branches. Each
+remote tip was verified after a normal fast-forward push. The update from the
+previous remote tip is one commit per repo and changes only
+`scripts/security/gitleaks-check.sh`.
+
+| Repo / feature branch | Previous remote tip | Verified live tip | Bounded hosted Advisory Push |
+| --- | --- | --- | --- |
+| Backend `codex/cb-03a2-gitleaks` | `009d06678bc51caf704603c88cc0c61757131d7e` | `e262c911aea0a0aad5face891a9059d6bc736e39` | [run #10](https://github.com/susantp/ecommerce/actions/runs/53119225889) passed |
+| Consumer `codex/cb-03a2-gitleaks` | `e6beb47e93e3c9e6ef4d1089d0a097e1fd34e8da` | `195461909bac184e19a938ad98043e29b366694d` | [run #3](https://github.com/susantp/bazzarify-consumer/actions/runs/53119253818) passed |
+| Vendor `codex/cb-03a2-gitleaks` | `2407668df0a8b824d83a5dd8f758d8da76434b77` | `61f8c91faa0df3e39ca23367a2818b41e48244f2` | [run #14](https://github.com/susantp/bazzarify-vendor/actions/runs/53119278272) passed |
+| Mobile `codex/cb-03a2-gitleaks` | `9f8c92acd545ebc2188aabce3d68a700fbb66aa5` | `fc25b945bd395684665e4b3e80de68764406f873` | [run #25](https://github.com/susantp/bazzarify-app/actions/runs/53119301745) passed |
+
+Each hosted job reported `Gitleaks bounded range check`; pushed-branch
+checkout and `Scan pushed commit range` passed, while trusted PR-only steps
+were skipped. Because each remote tip was the direct parent of the published
+commit, each scan covered one commit from the previous SHA through the listed
+live tip. No full-history scans ran. No release/default branch was updated.
+
+Vercel created separate Preview deployments for the two Next.js feature
+branches. Consumer Preview for exact SHA `19546190` reached READY:
+[deployment](https://vercel.com/susanta-paudels-projects/bazzarify-consumer/EAAmhknrKnWL2upBchCB4UJnvAQq).
+Vendor Preview for exact SHA `61f8c91f` reached READY at the latest
+read-only check:
+[deployment](https://vercel.com/susanta-paudels-projects/bazzarify-vendor/6HamaAyEyuTJs6oxkzEg6BR1SfKY).
+Both deployment records had no Production target. Backend and Mobile do not
+use these Vercel project previews.
+
+Before publishing, the local commits were one-commit fast-forwards from the
+live refs, with only the wrapper changed. The temporary worktree directories
+for Backend, Consumer and Vendor had already disappeared; their Git branch
+objects remained intact, so pushes were made from the configured repository
+refs. Backend and Consumer CB-03A1 feature branches were also checked and
+already existed remotely at their matching local SHAs. No push was needed for
+them. Infra and all production branches were left untouched.

@@ -47,9 +47,20 @@ current categories endpoint already fails. Do not make the PR ready or merge
 without an explicit Production decision, a manual security review, a confirmed
 rollback target, and a decision on the baseline API failure.
 
-All workspace keys were re-resolved from Brain: backend, infra, vendor,
-consumer and mobile each resolve to their configured root. This verifies root
-identity only; no other sibling source or service was inspected or started.
+All workspace keys were re-resolved from Brain. The four local sibling
+CB-03A2 wrapper-correction commits previously recorded as local-only are now
+on their matching remote feature branches: Backend `e262c911`, Consumer
+`19546190`, Vendor `61f8c91f`, and Mobile `fc25b945`. Each branch advanced
+one commit from its previously recorded remote SHA and changed only
+`scripts/security/gitleaks-check.sh`. Hosted bounded Advisory Push runs
+passed for all four; trusted PR steps were skipped. Consumer and Vendor
+exact-head Previews reached READY. No production/default branch was pushed. Backend and
+Consumer CB-03A1 branches were already present remotely at their local SHAs;
+no push was needed for those. Details and run links are in the verification
+report. No application changes beyond the recorded wrapper commits were made
+in this task; no services were started. The prior temporary worktree paths
+are gone and are not needed to find these commits remotely.
+
 The next read-only step is to recheck PR/base/head and deployment refs, then
 inspect Consumer's non-secret upstream-origin configuration metadata and
 Laravel Cloud deployment/health status to explain the existing DNS error.
