@@ -52,6 +52,29 @@ Then: classify mode → load matching `TEMPLATES/` file → work.
 
 ## Key Phrases
 
+### “take a look brain has checkpoint to resume”
+
+Treat this phrase as a request to resume from the latest Brain checkpoint.
+Use this saved prompt after loading the mandatory kernel.
+
+> Check the current Brain revision against upstream main when available.
+> Flag stale or divergent state without overwriting local work. Read the
+> newest checkpoint in [Active Context](MEMORY/ACTIVE_CONTEXT.md) and its
+> linked verification report. Carry forward pending decisions and limits.
+> Verify workspace identities on this machine and recheck live references
+> before relying on recorded results. Skip completed work.
+>
+> In a side chat, use the current parent conversation to ask Luna to resume
+> the checkpoint’s read-only next step and review the result as Astra.
+> In the main chat, perform that read-only step directly. If the parent
+> is unavailable, report the handoff gap. Never reuse a previous thread ID
+> or temporary checkout. If a blocker repeats without new evidence, stop
+> retrying and report the evidence and decision needed.
+>
+> Summarize what is complete, what remains blocked, and the next decision.
+> This phrase alone authorizes no writes, pushes, merges, deployments,
+> service starts, settings changes, deletions, or full-history scans.
+
 - `/help` or `help` → read only `HELP.md`, skip kernel
 - `close task` → `TEMPLATES/CLOSE_TASK.md` (after Verification Gate)
 - `digest` → `CORE/DIGESTION_PROTOCOL.md` + `TEMPLATES/DIGEST.md`
