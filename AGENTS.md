@@ -52,9 +52,14 @@ Then: classify mode → load matching `TEMPLATES/` file → work.
 
 ## Key Phrases
 
-### “take a look brain has checkpoint to resume”
+### Resume from a Brain checkpoint
 
-Treat this phrase as a request to resume from the latest Brain checkpoint.
+Recognize requests to continue from the saved Brain checkpoint by intent.
+Allow variations in wording, word order, capitalization, punctuation and
+minor typos. Examples include “take a look brain has checkpoint to resume”,
+“checkpiont is in brain resume” and “pick up where we left off in Brain”.
+A question about a checkpoint alone does not request resumption.
+
 Use this saved prompt after loading the mandatory kernel.
 
 > Check the current Brain revision against upstream main when available.
